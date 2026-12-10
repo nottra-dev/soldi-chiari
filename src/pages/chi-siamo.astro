@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Chi siamo | Soldi Chiari"
+  description="Soldi Chiari è un progetto editoriale indipendente che spiega bollette, busta paga e tasse con fonti ufficiali e senza gergo."
+  breadcrumb={[{ nome: 'Chi siamo', path: '/chi-siamo/' }]}
+>
+  <div class="contenitore-stretto" style="padding-block:48px">
+    <p class="occhiello">Identità editoriale</p>
+    <h1 style="margin-top:12px">Chi siamo</h1>
+    <p class="sommario tenue" style="margin-top:16px">
+      Soldi Chiari è un progetto editoriale indipendente. Spiega come si leggono le bollette, la busta paga e le tasse a
+      chi non è un commercialista.
+    </p>
+
+    <section class="blocco">
+      <h2>La promessa</h2>
+      <p style="margin-top:12px">
+        In ogni pagina capisci una cosa che prima non capivi, in meno di tre minuti. Se una guida ha bisogno di un
+        paragrafo in più, lo aggiungiamo solo quando serve a capire, non a riempire.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Come lavoriamo</h2>
+      <ul class="lista-frecce" style="margin-top:12px">
+        <li>Ogni numero ha una fonte ufficiale: ARERA, Agenzia delle Entrate, INPS, Banca d’Italia.</li>
+        <li>In fondo a ogni pagina trovi il link alla fonte e la data in cui l’abbiamo consultata.</li>
+        <li>Quando un valore cambia ogni anno, lo diciamo e indichiamo dove verificarlo.</li>
+        <li>Non diamo consigli sulla tua situazione: spieghiamo come si legge e come si controlla.</li>
+      </ul>
+    </section>
+
+    <section class="blocco">
+      <h2>Cosa non siamo</h2>
+      <p style="margin-top:12px">
+        Non siamo un’agenzia fiscale, non siamo un comparatore di offerte e non siamo un caf. Non vendiamo contratti di
+        luce o gas, non abbiamo una newsletter e non raccogliamo dati personali.
+      </p>
+      <p style="margin-top:12px">
+        Per un caso concreto servono i documenti e una persona che li guardi: un CAF, un commercialista o lo sportello
+        del consumatore. Noi ti aiutiamo a capire cosa stai guardando.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Un errore in una guida?</h2>
+      <p style="margin-top:12px">
+        Se un importo o un link non è più valido, segnalalo nella pagina dei
+        <a href="/contatti/">contatti</a>. Ogni segnalazione porta a controllare la fonte, non solo il numero.
+      </p>
+    </section>
+  </div>
+</Base>

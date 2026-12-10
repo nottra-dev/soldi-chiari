@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Contatti | Soldi Chiari"
+  description="Come segnalare un errore in una guida di Soldi Chiari e a chi rivolgerti per un caso personale su bollette, busta paga o tasse."
+  breadcrumb={[{ nome: 'Contatti', path: '/contatti/' }]}
+>
+  <div class="contenitore-stretto" style="padding-block:48px">
+    <h1>Contatti</h1>
+    <p class="sommario tenue" style="margin-top:16px">
+      Soldi Chiari non risponde a casi personali. Risponde alle segnalazioni sugli errori delle guide. Qui trovi come fare
+      e, soprattutto, dove andare per il tuo caso.
+    </p>
+
+    <section class="blocco">
+      <h2>Segnalare un errore in una guida</h2>
+      <p style="margin-top:12px">
+        Se un importo, una soglia o un link non è più valido, apri una segnalazione nel repository pubblico del progetto:
+        <a href="https://github.com/nottra-dev/soldi-chiari">github.com/nottra-dev/soldi-chiari</a>. Indica la pagina e la
+        fonte che hai consultato. Ogni segnalazione porta a ricontrollare il dato alla fonte.
+      </p>
+      <p class="piccolo tenue" style="margin-top:12px">
+        Non inserire dati personali nella segnalazione: non servono e non vengono trattati.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Per il tuo caso: i canali giusti</h2>
+      <ul class="lista-frecce" style="margin-top:12px">
+        <li>
+          <strong>Bollette.</strong> Prima il fornitore, con un reclamo scritto. Poi lo
+          <a href="https://www.arera.it/consumatori">Sportello per il consumatore di ARERA</a>.
+        </li>
+        <li>
+          <strong>Busta paga.</strong> L’ufficio del personale per il cedolino, un CAF o un consulente del lavoro per i
+          conteggi.
+        </li>
+        <li>
+          <strong>Tasse.</strong> L’<a href="https://www.agenziaentrate.gov.it/portale/contatta">Agenzia delle Entrate</a>,
+          un CAF o un commercialista.
+        </li>
+        <li>
+          <strong>Bonus e ISEE.</strong> Un CAF o lo sportello INPS per la DSU.
+        </li>
+      </ul>
+    </section>
+
+    <section class="blocco">
+      <h2>Cosa non facciamo</h2>
+      <p style="margin-top:12px">
+        Non leggiamo bollette o cedolini, non calcoliamo rimborsi, non consigliamo contratti. Le guide spiegano come si
+        legge un documento e come si controlla un calcolo: la decisione resta tua, con un professionista se serve.
+      </p>
+    </section>
+  </div>
+</Base>
