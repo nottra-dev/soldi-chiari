@@ -4,18 +4,22 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Informativa privacy | Soldi Chiari"
-  description="Informativa sul trattamento dei dati di Soldi Chiari: nessun profilo, nessuna analisi, nessuna newsletter. Solo i log tecnici dell’hosting."
+  description="Informativa privacy di Soldi Chiari: nessuna analisi, nessuna newsletter. Carattere servito dal sito, log tecnici dell’hosting e checklist salvate nel browser."
   breadcrumb={[{ nome: 'Privacy', path: '/privacy/' }]}
 >
   <div class="contenitore-stretto" style="padding-block:48px">
     <h1>Informativa privacy</h1>
     <p class="piccolo tenue num" style="margin-top:12px">Ultimo aggiornamento: 10 dicembre 2026</p>
+    <p class="sommario tenue" style="margin-top:16px">
+      Il sito non ha account, newsletter, moduli e traccianti. Restano solo i log tecnici dell’hosting e le preferenze
+      delle checklist, che non escono dal tuo browser.
+    </p>
 
     <section class="blocco">
       <h2>Chi tratta i dati</h2>
       <p style="margin-top:12px">
-        Il titolare è il progetto editoriale Soldi Chiari, che pubblica questo sito. Il sito non pubblica recapiti
-        personali: le segnalazioni editoriali si inviano come spiegato nella pagina dei
+        Il titolare del trattamento è il progetto editoriale Soldi Chiari, che pubblica questo sito. Il progetto non
+        pubblica recapiti personali: le segnalazioni editoriali si inviano come spiegato nella pagina dei
         <a href="/contatti/">contatti</a>.
       </p>
     </section>
@@ -25,41 +29,96 @@ import Base from '../layouts/Base.astro';
       <ul class="lista-frecce" style="margin-top:12px">
         <li>
           <strong>Dati tecnici di connessione.</strong> Il fornitore di hosting registra indirizzo IP, data e ora della
-          richiesta e tipo di browser nei log di servizio. Servono a erogare il sito e a difenderlo da abusi.
+          richiesta e tipo di browser nei log di servizio. Servono a erogare il sito, a misurarne la disponibilità e a
+          difenderlo da abusi.
         </li>
         <li>
-          <strong>Richieste al carattere tipografico.</strong> La pagina carica il carattere Instrument Serif dai server
-          di Google Fonts: in quel momento Google riceve l’indirizzo IP del browser. È una richiesta tecnica, senza
-          cookie di profilazione da parte nostra.
+          <strong>Preferenze delle checklist.</strong> Le caselle che spunti in una checklist restano nella memoria locale
+          del browser (localStorage), sul tuo dispositivo. Non arrivano a noi e non identificano nessuno.
+        </li>
+        <li>
+          <strong>Carattere tipografico.</strong> Il carattere dei titoli è servito dal sito stesso, dentro il suo file
+          CSS. La pagina non chiama Google Fonts né altri server di caratteri: nessuna richiesta esce verso di loro.
         </li>
         <li>
           <strong>Dati che non raccogliamo.</strong> Il sito non ha registrazione, newsletter, modulo di contatto, cookie
-          propri, strumenti di analisi o pubblicità.
+          di profilazione, strumenti di analisi statistica o pubblicità.
         </li>
       </ul>
     </section>
 
     <section class="blocco">
-      <h2>Base giuridica e conservazione</h2>
+      <h2>Cookie e memoria locale</h2>
       <p style="margin-top:12px">
-        I log tecnici si trattano per il legittimo interesse a mantenere il sito sicuro e funzionante. Si conservano per
-        il tempo stabilito dal fornitore di hosting, di norma poche settimane.
+        Il sito non usa cookie di profilazione e non usa cookie tecnici di sessione. Le uniche informazioni salvate nel
+        browser sono le preferenze delle checklist (quali caselle hai spuntato), in localStorage: sono tecniche, servono
+        solo a non perdere le spunte mentre leggi, e non richiedono consenso. Puoi cancellarle in ogni momento dalle
+        impostazioni del browser. Il dettaglio è nella pagina <a href="/cookie/">cookie</a>.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Base giuridica</h2>
+      <ul class="lista-frecce" style="margin-top:12px">
+        <li>
+          <strong>Log tecnici:</strong> legittimo interesse a mantenere il sito sicuro e funzionante (art. 6, par. 1,
+          lett. f, GDPR).
+        </li>
+        <li>
+          <strong>Preferenze delle checklist:</strong> non sono un trattamento nostro, perché restano sul tuo dispositivo.
+        </li>
+      </ul>
+    </section>
+
+    <section class="blocco">
+      <h2>Conservazione</h2>
+      <p style="margin-top:12px">
+        I log tecnici si conservano per il tempo stabilito dal fornitore di hosting, di norma poche settimane, e poi
+        vengono cancellati o aggregati. Le preferenze delle checklist restano nel browser finché non le cancelli tu o
+        finché il browser non le elimina.
       </p>
     </section>
 
     <section class="blocco">
       <h2>Destinatari</h2>
       <p style="margin-top:12px">
-        I dati passano solo ai fornitori tecnici necessari: l’hosting del sito e il servizio che distribuisce il
-        carattere. Non ci sono cessioni a terzi per fini commerciali.
+        I dati passano solo ai fornitori tecnici necessari: l’hosting che pubblica il sito e, se attivo, il servizio che
+        distribuisce i file statici. Non ci sono cessioni a terzi per fini commerciali e non c’è profilazione.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Trasferimenti fuori dall’Unione europea</h2>
+      <p style="margin-top:12px">
+        Il sito è pubblicato su una rete di distribuzione che può servire le pagine da server in più Paesi. Il fornitore
+        di hosting applica le garanzie previste dal GDPR per i trasferimenti; i log tecnici non contengono dati
+        particolari.
       </p>
     </section>
 
     <section class="blocco">
       <h2>I tuoi diritti</h2>
       <p style="margin-top:12px">
-        Puoi chiedere accesso, rettifica o cancellazione dei dati che ti riguardano e opporti al trattamento. Puoi
-        presentare reclamo al Garante per la protezione dei dati personali.
+        Puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei dati che ti riguardano, e puoi
+        opporti al trattamento basato sul legittimo interesse (artt. 15-21 GDPR). Per i log tecnici la richiesta si
+        inoltra dalla pagina dei <a href="/contatti/">contatti</a>, indicando la data e l’ora della visita.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Reclamo</h2>
+      <p style="margin-top:12px">
+        Se ritieni che il trattamento violi la normativa, puoi presentare reclamo al
+        <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>, oppure
+        rivolgerti all’autorità di controllo del tuo Stato di residenza.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Modifiche</h2>
+      <p style="margin-top:12px">
+        Se cambia qualcosa — per esempio l’arrivo della pubblicità o di uno strumento di analisi — questa pagina viene
+        aggiornata prima dell’attivazione, con la nuova data in cima.
       </p>
     </section>
   </div>

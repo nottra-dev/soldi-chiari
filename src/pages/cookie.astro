@@ -4,40 +4,68 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Cookie | Soldi Chiari"
-  description="Soldi Chiari non usa cookie di profilazione, non ha banner e non traccia gli utenti. Cosa resta nel browser: solo le preferenze delle checklist."
+  description="Soldi Chiari non usa cookie di profilazione e non ha banner. Cosa resta nel browser: solo le preferenze delle checklist, in localStorage, senza consenso."
   breadcrumb={[{ nome: 'Cookie', path: '/cookie/' }]}
 >
   <div class="contenitore-stretto" style="padding-block:48px">
     <h1>Cookie</h1>
-    <p class="sommario tenue" style="margin-top:12px">Questo sito non usa cookie. Non c’è un banner perché non c’è nulla da accettare.</p>
+    <p class="sommario tenue" style="margin-top:12px">
+      Il sito non usa cookie di profilazione e non ha un banner: non c’è nulla da accettare. L’unica cosa che resta nel
+      browser sono le spunte delle checklist.
+    </p>
+
+    <section class="blocco">
+      <h2>Cosa resta nel browser</h2>
+      <ul class="voci" style="margin-top:16px">
+        <li class="voce">
+          <span class="voce-nome num">sc-checklist</span>
+          <span class="voce-significato">
+            Quali caselle hai spuntato in una checklist. Tipo: tecnico, in localStorage. Durata: fino a quando non
+            cancelli i dati del sito.
+          </span>
+          <span class="voce-esito" data-esito="non-evitabile">Tecnico</span>
+        </li>
+      </ul>
+      <p class="piccolo tenue" style="margin-top:12px">
+        Le preferenze servono solo a non perdere le spunte mentre leggi lo stesso elenco. Non identificano nessuno, non
+        vengono inviate a noi e non richiedono consenso.
+      </p>
+    </section>
 
     <section class="blocco">
       <h2>Cosa non facciamo</h2>
       <ul class="lista-frecce" style="margin-top:12px">
         <li>Nessun cookie di profilazione o pubblicitario.</li>
-        <li>Nessuno strumento di analisi statistica.</li>
-        <li>Nessun tracciamento fra pagine o fra siti.</li>
+        <li>Nessuno strumento di analisi statistica, nemmeno in forma anonima.</li>
+        <li>Nessun tracciamento fra pagine o fra siti diversi.</li>
         <li>Nessuna newsletter e nessun modulo che invii dati.</li>
+        <li>Nessuna richiesta a Google Fonts o ad altri server di caratteri: il carattere arriva insieme al CSS del sito.</li>
       </ul>
     </section>
 
     <section class="blocco">
-      <h2>Cosa resta nel browser</h2>
+      <h2>Perché non c’è il banner</h2>
       <p style="margin-top:12px">
-        Le caselle delle checklist vivono nella pagina: quando la chiudi, si azzerano. Non salviamo niente e non
-        scriviamo cookie.
+        Il banner di consenso serve quando il sito installa cookie o traccianti che non sono tecnici. Qui non ce ne sono:
+        un banner sarebbe solo un ostacolo da chiudere. Quando arriverà la pubblicità, sarà attivato un banner di
+        consenso certificato e questa pagina sarà aggiornata prima dell’attivazione.
       </p>
     </section>
 
     <section class="blocco">
-      <h2>Richieste esterne</h2>
+      <h2>Come cancellare le preferenze</h2>
       <p style="margin-top:12px">
-        Il carattere Instrument Serif arriva da Google Fonts. È una richiesta di un file, non un cookie. Il provider
-        riceve l’indirizzo IP per consegnare il file, come per qualsiasi risorsa esterna.
+        Puoi svuotare la memoria locale dalle impostazioni del browser, alla voce privacy e dati dei siti. Le checklist
+        tornano vuote; il resto del sito funziona allo stesso modo.
       </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Link esterni</h2>
       <p style="margin-top:12px">
-        I link alle fonti ufficiali portano a siti di terzi, con le loro regole. Quando esci da Soldi Chiari, valgono le
-        informative di quei siti.
+        I link alle fonti ufficiali portano a siti di terzi, con le loro regole su cookie e dati. Quando esci da Soldi
+        Chiari valgono le informative di quei siti. Il dettaglio dei dati che trattiamo è nella pagina
+        <a href="/privacy/">privacy</a>.
       </p>
     </section>
   </div>
