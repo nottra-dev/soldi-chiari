@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { SEZIONI } from '../data/site';
+---
+
+<Base
+  title="Pagina non trovata (404) | Soldi Chiari"
+  description="La pagina che cerchi non esiste o è stata spostata. Torna alle guide su bollette, busta paga, tasse e risparmio di Soldi Chiari."
+  noindex={true}
+>
+  <div class="contenitore-stretto" style="padding-block:72px">
+    <p class="occhiello">Errore 404</p>
+    <h1 style="margin-top:12px">Questa pagina non c’è</h1>
+    <p class="sommario tenue" style="margin-top:16px">
+      L’indirizzo è sbagliato o la pagina è stata spostata. Le guide sono tutte al loro posto.
+    </p>
+
+    <div class="griglia-guide" style="margin-top:32px">
+      {
+        SEZIONI.map((sezione) => (
+          <article class="scheda-guida">
+            <h2 style="font-size:1.3rem">
+              <a href={sezione.path}>{sezione.nome}</a>
+            </h2>
+            <p class="piccolo tenue">{sezione.sommario}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <p style="margin-top:32px">
+      <a href="/guide/">Tutte le guide, in una pagina</a>
+    </p>
+  </div>
+</Base>

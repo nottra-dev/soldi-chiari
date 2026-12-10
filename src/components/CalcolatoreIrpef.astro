@@ -1,0 +1,154 @@
+---
+interface Props {
+  id?: string;
+  aggiornato: string;
+}
+const { id = 'calc-irpef', aggiornato } = Astro.props;
+
+const scaglioni = [
+  { testo: 'Fino a 28.000 €', aliquota: '23%' },
+  { testo: 'Da 28.000 a 50.000 €', aliquota: '33%' },
+  { testo: 'Oltre 50.000 €', aliquota: '43%' },
+];
+---
+
+<section class="calcolatore" aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calcolatore</p>
+  <h2 id={`${id}-titolo`}>IRPEF 2026 a scaglioni</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Inserisci il reddito annuo lordo. Il calcolo è quello di un lavoratore dipendente senza altri redditi, con la sola
+    detrazione base.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-reddito`}>Reddito annuo lordo in euro</label>
+      <span class="aiuto" id={`${id}-reddito-aiuto`}>Il reddito complessivo prima delle imposte. Esempio: 30000</span>
+      <input
+        id={`${id}-reddito`}
+        name="reddito"
+        type="text"
+        inputmode="decimal"
+        placeholder="30000"
+        aria-describedby={`${id}-reddito-aiuto`}
+      />
+    </div>
+    <div class="campo">
+      <label for={`${id}-tipo`}>Tipo di reddito</label>
+      <span class="aiuto" id={`${id}-tipo-aiuto`}>Cambia solo la detrazione, non gli scaglioni</span>
+      <select id={`${id}-tipo`} name="tipo" aria-describedby={`${id}-tipo-aiuto`}>
+        <option value="dipendente" selected>Lavoro dipendente</option>
+        <option value="nessuna">Nessuna detrazione (per esempio altri redditi)</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-risultato>—</span>
+      <span class="piccolo tenue">netto indicativo in un anno</span>
+    </div>
+    <div class="dettaglio" data-dettaglio>
+      <div><span>Imposta lorda</span><span data-lorda>—</span></div>
+      <div><span>Detrazione</span><span data-detrazione>—</span></div>
+      <div><span>Aliquota media</span><span data-media>—</span></div>
+    </div>
+    <ul class="lista-pulita" data-scaglioni style="margin-top:16px;display:grid;gap:6px;font-size:0.9375rem"></ul>
+  </div>
+
+  <p class="nota-calcolo">
+    Scaglioni in vigore dal 1° gennaio 2026: 23% fino a 28.000 €, 33% da 28.000 a 50.000 €, 43% oltre 50.000 €. La
+    seconda aliquota è scesa dal 35% al 33% con la legge di bilancio 2026 (legge n. 199/2025). Il calcolo non include
+    contributi INPS, addizionali regionali e comunali e altre detrazioni: il netto in busta paga è diverso. Sopra
+    200.000 € di reddito c’è un meccanismo che riduce il vantaggio della seconda aliquota: qui non è calcolato.
+    Aggiornato al {aggiornato}.
+  </p>
+</section>
+
+<script>
+  const blocco = document.querySelector<HTMLElement>('.calcolatore');
+  if (blocco) {
+    const campoReddito = blocco.querySelector<HTMLInputElement>('[name="reddito"]');
+    const campoTipo = blocco.querySelector<HTMLSelectElement>('[name="tipo"]');
+    const uscita = blocco.querySelector<HTMLElement>('[data-risultato]');
+    const cellaLorda = blocco.querySelector<HTMLElement>('[data-lorda]');
+    const cellaDetrazione = blocco.querySelector<HTMLElement>('[data-detrazione]');
+    const cellaMedia = blocco.querySelector<HTMLElement>('[data-media]');
+    const listaScaglioni = blocco.querySelector<HTMLElement>('[data-scaglioni]');
+
+    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+    const percento = new Intl.NumberFormat('it-IT', { style: 'percent', maximumFractionDigits: 1 });
+
+    const numero = (valore: string) => {
+      const pulito = valore.replace(/\./g, '').replace(/\s/g, '').replace(',', '.');
+      const n = Number(pulito);
+      return pulito !== '' && Number.isFinite(n) && n >= 0 ? n : NaN;
+    };
+
+    const impostaLorda = (reddito: number) => {
+      const primo = Math.min(reddito, 28000);
+      const secondo = Math.min(Math.max(reddito - 28000, 0), 22000);
+      const terzo = Math.max(reddito - 50000, 0);
+      return { primo, secondo, terzo, totale: primo * 0.23 + secondo * 0.33 + terzo * 0.43 };
+    };
+
+    const detrazioneLavoro = (reddito: number) => {
+      if (reddito <= 15000) return 1955;
+      if (reddito <= 28000) return 1910 + (1190 * (28000 - reddito)) / 13000;
+      if (reddito <= 50000) return (1910 * (50000 - reddito)) / 22000;
+      return 0;
+    };
+
+    const riga = (nome: string, valore: string) => {
+      const li = document.createElement('li');
+      li.style.display = 'flex';
+      li.style.justifyContent = 'space-between';
+      li.style.gap = '16px';
+      li.style.borderBottom = '1px dotted #e2dfd6';
+      li.style.paddingBottom = '4px';
+      const a = document.createElement('span');
+      a.textContent = nome;
+      a.style.color = '#565851';
+      const b = document.createElement('span');
+      b.textContent = valore;
+      b.style.fontFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      b.style.whiteSpace = 'nowrap';
+      li.append(a, b);
+      return li;
+    };
+
+    const calcola = () => {
+      if (!campoReddito || !campoTipo || !uscita || !cellaLorda || !cellaDetrazione || !cellaMedia || !listaScaglioni)
+        return;
+      const reddito = numero(campoReddito.value);
+
+      if (Number.isNaN(reddito)) {
+        uscita.textContent = '—';
+        cellaLorda.textContent = '—';
+        cellaDetrazione.textContent = '—';
+        cellaMedia.textContent = '—';
+        listaScaglioni.replaceChildren();
+        return;
+      }
+
+      const lorda = impostaLorda(reddito);
+      const detrazione = campoTipo.value === 'dipendente' ? Math.min(detrazioneLavoro(reddito), lorda.totale) : 0;
+      const netto = lorda.totale - detrazione;
+
+      uscita.textContent = euro.format(reddito - netto);
+      cellaLorda.textContent = euro.format(lorda.totale);
+      cellaDetrazione.textContent = euro.format(detrazione);
+      cellaMedia.textContent = reddito > 0 ? percento.format(lorda.totale / reddito) : '—';
+
+      listaScaglioni.replaceChildren(
+        riga('Fino a 28.000 € al 23%', euro.format(lorda.primo * 0.23)),
+        riga('Da 28.000 a 50.000 € al 33%', euro.format(lorda.secondo * 0.33)),
+        riga('Oltre 50.000 € al 43%', euro.format(lorda.terzo * 0.43))
+      );
+    };
+
+    campoReddito?.addEventListener('input', calcola);
+    campoTipo?.addEventListener('change', calcola);
+    calcola();
+  }
+</script>
