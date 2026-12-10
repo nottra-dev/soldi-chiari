@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Accessibilità | Soldi Chiari"
+  description="Come è fatto il sito di Soldi Chiari per essere leggibile e usabile da tastiera: contrasto, testi ridimensionabili, nessuna animazione, calcolatori accessibili."
+  breadcrumb={[{ nome: 'Accessibilità', path: '/accessibilita/' }]}
+>
+  <div class="contenitore-stretto" style="padding-block:48px">
+    <h1>Accessibilità</h1>
+    <p class="sommario tenue" style="margin-top:16px">
+      Il sito punta allo standard WCAG 2.2 livello AA. Qui trovi cosa abbiamo fatto e come segnalare un problema.
+    </p>
+
+    <section class="blocco">
+      <h2>Cosa abbiamo fatto</h2>
+      <ul class="lista-frecce" style="margin-top:12px">
+        <li>Contrasto del testo verificato su sfondo chiaro e su sfondo scuro.</li>
+        <li>Testi che si ingrandiscono senza rompere il layout e senza tagliare contenuti.</li>
+        <li>Navigazione completa da tastiera, con indicatore di focus visibile.</li>
+        <li>Calcolatori con etichette collegate ai campi e risultato annunciato dai lettori di schermo.</li>
+        <li>Checklist con caselle native: funzionano anche senza JavaScript.</li>
+        <li>Nessuna animazione decorativa. Se il sistema chiede di ridurre il movimento, non c’è movimento.</li>
+        <li>Tabelle con intestazioni dichiarate e prima colonna ferma su schermo stretto.</li>
+      </ul>
+    </section>
+
+    <section class="blocco">
+      <h2>Come lo verifichiamo</h2>
+      <p style="margin-top:12px">
+        Ogni revisione passa un controllo automatico di accessibilità su tutte le pagine, più un controllo manuale di
+        tastiera e di larghezza dello schermo. I risultati sono nel repository del progetto.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Segnalare un problema</h2>
+      <p style="margin-top:12px">
+        Se una parte del sito non è leggibile o non si usa da tastiera, scrivilo nella
+        <a href="https://github.com/nottra-dev/soldi-chiari">pagina delle segnalazioni del progetto</a>, indicando la
+        pagina e il problema. La correzione arriva con il rilascio successivo.
+      </p>
+    </section>
+  </div>
+</Base>
