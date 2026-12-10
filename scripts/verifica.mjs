@@ -1,0 +1,172 @@
+import { spawn } from 'node:child_process';
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+
+const PORTA = 4321;
+const BASE = `http://127.0.0.1:${PORTA}`;
+
+const pagine = [
+  '/',
+  '/bollette/',
+  '/busta-paga/',
+  '/tasse/',
+  '/risparmio/',
+  '/guide/',
+  '/bollette/come-leggere-bolletta-luce/',
+  '/bollette/come-leggere-bolletta-gas/',
+  '/bollette/costo-al-kwh/',
+  '/bollette/bolletta-stimata-o-effettiva/',
+  '/bollette/cambiare-fornitore/',
+  '/bollette/bolletta-troppo-alta/',
+  '/bollette/mercato-libero-e-tutelato/',
+  '/busta-paga/come-leggerla/',
+  '/busta-paga/voci-della-busta-paga/',
+  '/busta-paga/conguaglio-irpef/',
+  '/busta-paga/detrazioni/',
+  '/busta-paga/tfr/',
+  '/busta-paga/stipendio-giusto-checklist/',
+  '/tasse/come-si-calcola-irpef/',
+  '/tasse/addizionali/',
+  '/tasse/chi-deve-dichiarare/',
+  '/tasse/730-precompilato/',
+  '/risparmio/ridurre-bolletta-luce/',
+  '/risparmio/consumi-elettrodomestici/',
+  '/risparmio/bonus-sociale/',
+  '/risparmio/costi-conto-corrente/',
+  '/risparmio/leggere-estratto-conto/',
+  '/chi-siamo/',
+  '/privacy/',
+  '/cookie/',
+  '/contatti/',
+  '/accessibilita/',
+  '/404.html',
+];
+
+const larghezze = [360, 390, 768, 1024, 1440];
+const pagineLayout = ['/', '/bollette/come-leggere-bolletta-luce/', '/tasse/come-si-calcola-irpef/', '/risparmio/consumi-elettrodomestici/', '/busta-paga/stipendio-giusto-checklist/', '/formule-assenti/'];
+
+const server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(PORTA)], {
+  stdio: 'ignore',
+});
+
+const attendi = async () => {
+  for (let i = 0; i < 60; i += 1) {
+    try {
+      const risposta = await fetch(BASE, { signal: AbortSignal.timeout(1000) });
+      if (risposta.ok) return;
+    } catch {
+      // server non ancora pronto
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error('Server di anteprima non raggiungibile');
+};
+
+const problemi = [];
+let browser;
+
+try {
+  await attendi();
+  browser = await chromium.launch({
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--single-process'],
+  });
+
+  const contesto = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  const pagina = await contesto.newPage();
+
+  for (const percorso of pagine) {
+    await pagina.goto(BASE + percorso, { waitUntil: 'load' });
+    await pagina.evaluate(() => document.fonts.ready);
+
+    const risultati = await new AxeBuilder({ page: pagina })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
+      .analyze();
+
+    if (risultati.violations.length > 0) {
+      for (const violazione of risultati.violations) {
+        problemi.push(`axe ${percorso}: ${violazione.id} (${violazione.nodes.length} nodi)`);
+      }
+    }
+
+    const overflow = await pagina.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    if (overflow > 0) problemi.push(`overflow a 390px in ${percorso}: ${overflow}px`);
+
+    const titolo = await pagina.title();
+    if (!titolo) problemi.push(`titolo mancante in ${percorso}`);
+  }
+
+  for (const percorso of pagineLayout) {
+    for (const larghezza of larghezze) {
+      await pagina.setViewportSize({ width: larghezza, height: 900 });
+      await pagina.goto(BASE + percorso, { waitUntil: 'load' });
+      await pagina.evaluate(() => document.fonts.ready);
+      const esito = await pagina.evaluate(() => {
+        const overflowPagina = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        const tabelle = [...document.querySelectorAll('table')].map((t) => {
+          const contenitore = t.parentElement;
+          return contenitore ? contenitore.scrollWidth - contenitore.clientWidth : 0;
+        });
+        return { overflowPagina, tabelle };
+      });
+      if (esito.overflowPagina > 0) problemi.push(`overflow pagina ${percorso} a ${larghezza}px: ${esito.overflowPagina}px`);
+      const letturaTabelle = await pagina.evaluate(() =>
+        [...document.querySelectorAll('.tabella-scorrimento')].every((c) => c.getBoundingClientRect().width <= window.innerWidth)
+      );
+      if (!letturaTabelle) problemi.push(`tabella fuori schermo in ${percorso} a ${larghezza}px`);
+    }
+  }
+
+  // Calcolatori con la tastiera
+  await pagina.setViewportSize({ width: 390, height: 900 });
+
+  const calcolatori = [
+    { percorso: '/bollette/costo-al-kwh/', campi: [['kwh', '250'], ['prezzo', '0,15']], atteso: '41,25' },
+    { percorso: '/tasse/come-si-calcola-irpef/', campi: [['reddito', '30000']], atteso: '24.636,36' },
+    { percorso: '/risparmio/consumi-elettrodomestici/', campi: [['potenza', '2000'], ['ore', '1'], ['prezzo', '0,15']], atteso: '9,00' },
+  ];
+
+  for (const calcolatore of calcolatori) {
+    await pagina.goto(BASE + calcolatore.percorso, { waitUntil: 'load' });
+    for (const [nome, valore] of calcolatore.campi) {
+      await pagina.focus(`[name="${nome}"]`);
+      await pagina.keyboard.type(valore);
+    }
+    const testo = await pagina.locator('[data-risultato]').innerText();
+    if (!testo.includes(calcolatore.atteso)) {
+      problemi.push(`calcolatore ${calcolatore.percorso}: atteso ${calcolatore.atteso}, trovato ${testo}`);
+    }
+  }
+
+  // Checklist: spunta e conta
+  await pagina.goto(BASE + '/busta-paga/stipendio-giusto-checklist/', { waitUntil: 'load' });
+  const caselle = pagina.locator('[data-checklist]');
+  const totale = await caselle.count();
+  if (totale === 0) problemi.push('checklist assente nella pagina con la checklist');
+  else {
+    await caselle.first().check();
+    const esito = await pagina.locator('[data-checklist-esito]').first().innerText();
+    if (!esito.includes('1 di')) problemi.push(`checklist non aggiorna il conteggio: "${esito}"`);
+  }
+
+  // Ricerca della home
+  await pagina.goto(BASE + '/', { waitUntil: 'load' });
+  await pagina.focus('[data-filtro]');
+  await pagina.keyboard.type('tfr');
+  const visibili = await pagina.locator('[data-guida]:not([hidden])').count();
+  if (visibili === 0 || visibili > 5) problemi.push(`filtro della home: ${visibili} schede visibili con "tfr"`);
+} finally {
+  if (browser) await browser.close();
+  server.kill();
+}
+
+if (problemi.length) {
+  console.log('Problemi trovati:');
+  for (const problema of problemi) console.log(' - ' + problema);
+  process.exit(1);
+}
+
+console.log(`Pagine verificate con axe: ${pagine.length}. Zero violazioni.`);
+console.log(`Layout verificato a ${larghezze.join(', ')} px. Nessun overflow.`);
+console.log('Calcolatori verificati da tastiera. Checklist e ricerca funzionanti.');
