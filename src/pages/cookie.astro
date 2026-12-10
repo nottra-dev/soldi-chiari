@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Cookie | Soldi Chiari"
+  description="Soldi Chiari non usa cookie di profilazione, non ha banner e non traccia gli utenti. Cosa resta nel browser: solo le preferenze delle checklist."
+  breadcrumb={[{ nome: 'Cookie', path: '/cookie/' }]}
+>
+  <div class="contenitore-stretto" style="padding-block:48px">
+    <h1>Cookie</h1>
+    <p class="sommario tenue" style="margin-top:12px">Questo sito non usa cookie. Non c’è un banner perché non c’è nulla da accettare.</p>
+
+    <section class="blocco">
+      <h2>Cosa non facciamo</h2>
+      <ul class="lista-frecce" style="margin-top:12px">
+        <li>Nessun cookie di profilazione o pubblicitario.</li>
+        <li>Nessuno strumento di analisi statistica.</li>
+        <li>Nessun tracciamento fra pagine o fra siti.</li>
+        <li>Nessuna newsletter e nessun modulo che invii dati.</li>
+      </ul>
+    </section>
+
+    <section class="blocco">
+      <h2>Cosa resta nel browser</h2>
+      <p style="margin-top:12px">
+        Le caselle delle checklist vivono nella pagina: quando la chiudi, si azzerano. Non salviamo niente e non
+        scriviamo cookie.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Richieste esterne</h2>
+      <p style="margin-top:12px">
+        Il carattere Instrument Serif arriva da Google Fonts. È una richiesta di un file, non un cookie. Il provider
+        riceve l’indirizzo IP per consegnare il file, come per qualsiasi risorsa esterna.
+      </p>
+      <p style="margin-top:12px">
+        I link alle fonti ufficiali portano a siti di terzi, con le loro regole. Quando esci da Soldi Chiari, valgono le
+        informative di quei siti.
+      </p>
+    </section>
+  </div>
+</Base>
