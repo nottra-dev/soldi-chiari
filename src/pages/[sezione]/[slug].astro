@@ -1,0 +1,198 @@
+---
+import Base from '../../layouts/Base.astro';
+import VoceSpiegata from '../../components/VoceSpiegata.astro';
+import TabellaImporti from '../../components/TabellaImporti.astro';
+import Checklist from '../../components/Checklist.astro';
+import CalcolatoreBolletta from '../../components/CalcolatoreBolletta.astro';
+import CalcolatoreIrpef from '../../components/CalcolatoreIrpef.astro';
+import CalcolatoreElettrodomestico from '../../components/CalcolatoreElettrodomestico.astro';
+import { guide, percorso, sezioneDi } from '../../data/guide';
+
+export function getStaticPaths() {
+  return guide.map((guida) => ({
+    params: { sezione: guida.sezione, slug: guida.slug },
+    props: { guida },
+  }));
+}
+
+const { guida } = Astro.props;
+const sezione = sezioneDi(guida.sezione);
+
+const articoloLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guida.titolo,
+  description: guida.descrizione,
+  inLanguage: 'it-IT',
+  dateModified: '2026-12-10',
+  author: { '@type': 'Organization', name: 'Soldi Chiari' },
+  publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
+  mainEntityOfPage: `https://soldi-chiari.pages.dev${percorso(guida)}`,
+};
+---
+
+<Base
+  title={`${guida.titolo} | Soldi Chiari`}
+  description={guida.descrizione}
+  ogType="article"
+  breadcrumb={[
+    { nome: sezione.nome, path: sezione.path },
+    { nome: guida.titolo, path: percorso(guida) },
+  ]}
+  jsonLd={[articoloLd]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href={sezione.path}>{sezione.nome}</a></li>
+          <li aria-current="page">{guida.titolo}</li>
+        </ol>
+      </nav>
+      <h1>{guida.titolo}</h1>
+      <p class="sommario tenue" style="margin-top:16px">{guida.sommario}</p>
+      <p class="meta-riga">
+        <span>{guida.minuti} minuti di lettura</span>
+        <span>Aggiornato al {guida.aggiornato}</span>
+        <span>Fonti ufficiali</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="a-cosa-serve">
+        <h2 id="a-cosa-serve">A cosa serve questa guida</h2>
+        <div class="prosa" style="margin-top:16px">
+          {guida.aCosaServe.map((riga) => <p>{riga}</p>)}
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="passi">
+        <h2 id="passi">La spiegazione in 3 passi</h2>
+        <ol class="lista-pulita" style="margin-top:20px;display:grid;gap:24px">
+          {
+            guida.passi.map((passo, i) => (
+              <li style="display:grid;grid-template-columns:2.5rem 1fr;gap:12px;align-items:start">
+                <span class="num" style="color:var(--verde);font-size:0.875rem;padding-top:5px">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3>{passo.titolo}</h3>
+                  <p class="tenue" style="margin-top:6px">
+                    {passo.testo}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      {
+        guida.widget === 'bolletta' && (
+          <div class="blocco">
+            <CalcolatoreBolletta />
+          </div>
+        )
+      }
+      {
+        guida.widget === 'irpef' && (
+          <div class="blocco">
+            <CalcolatoreIrpef aggiornato={guida.aggiornato} />
+          </div>
+        )
+      }
+      {
+        guida.widget === 'elettrodomestico' && (
+          <div class="blocco">
+            <CalcolatoreElettrodomestico />
+          </div>
+        )
+      }
+
+      {
+        guida.voci && (
+          <VoceSpiegata titolo={guida.voci.titolo} voci={guida.voci.elenco} />
+        )
+      }
+
+      {
+        guida.tabella && (
+          <section class="blocco" aria-labelledby="tabella-titolo">
+            <h2 id="tabella-titolo">I numeri, in tabella</h2>
+            <div style="margin-top:16px">
+              <TabellaImporti tabella={guida.tabella} />
+            </div>
+          </section>
+        )
+      }
+
+      {
+        guida.elenco && (
+          <section class="blocco" aria-labelledby="elenco-titolo">
+            <h2 id="elenco-titolo">{guida.elenco.titolo}</h2>
+            <ul class="lista-frecce" style="margin-top:16px">
+              {guida.elenco.punti.map((punto) => (
+                <li>{punto}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <section class="blocco" aria-labelledby="errori">
+        <h2 id="errori">Gli errori comuni</h2>
+        <div style="margin-top:16px;display:grid;gap:20px">
+          {
+            guida.errori.map((errore) => (
+              <div>
+                <h3 style="font-size:1.15rem">{errore.titolo}</h3>
+                <p class="tenue" style="margin-top:4px">
+                  {errore.testo}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <Checklist titolo="Come controllare in 1 minuto" punti={guida.controllo} id="controllo" />
+
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">Due passi avanti</h2>
+        <div class="link-utili" style="margin-top:16px">
+          {
+            guida.link.map((link) => (
+              <div class="link-utile">
+                <a href={link.href}>
+                  <strong>{link.testo}</strong>
+                  <span class="perche">{link.perche}</span>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">Le fonti</h2>
+        <ul class="fonti" style="margin-top:16px">
+          {
+            guida.fonti.map((fonte) => (
+              <li>
+                <a href={fonte.url} rel="noopener">{fonte.nome}</a>
+                <span class="consultato">Consultata il {fonte.consultato}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            Soldi Chiari spiega come si leggono documenti e calcoli. Non dà consulenza fiscale o legale e non conosce la
+            tua situazione: per le decisioni del tuo caso rivolgiti a un professionista o a un CAF.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
