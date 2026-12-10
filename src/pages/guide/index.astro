@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import SchedaGuida from '../../components/SchedaGuida.astro';
+import { SEZIONI } from '../../data/site';
+import { guide, perSezione } from '../../data/guide';
+---
+
+<Base
+  title="Tutte le guide | Soldi Chiari"
+  description="L’elenco completo delle guide di Soldi Chiari: bollette, busta paga, tasse e risparmio. Ogni guida spiega una cosa in meno di 3 minuti."
+  breadcrumb={[{ nome: 'Tutte le guide', path: '/guide/' }]}
+>
+  <section class="contenitore" style="padding-block:48px 40px;border-bottom:1px solid var(--riga)">
+    <p class="occhiello">Indice</p>
+    <h1 style="margin-top:12px">Tutte le guide</h1>
+    <p class="sommario tenue" style="margin-top:16px;max-width:52ch">
+      {guide.length} guide brevi, divise per argomento. Ognuna ha una spiegazione in tre passi, gli errori comuni, un
+      controllo da fare in un minuto e le fonti.
+    </p>
+  </section>
+
+  {
+    SEZIONI.map((sezione) => (
+      <section class="contenitore sezione" aria-labelledby={`sezione-${sezione.id}`} style="padding-block:40px">
+        <h2 id={`sezione-${sezione.id}`} style="font-size:1.6rem">
+          <a href={sezione.path} style="text-decoration:none">
+            {sezione.nome}
+          </a>
+        </h2>
+        <p class="piccolo tenue" style="margin-top:6px">
+          {sezione.descrizione}
+        </p>
+        <div class="griglia-guide" style="margin-top:20px">
+          {perSezione(sezione.id).map((guida) => (
+            <SchedaGuida guida={guida} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</Base>

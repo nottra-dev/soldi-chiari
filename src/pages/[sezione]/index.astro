@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import SchedaGuida from '../../components/SchedaGuida.astro';
+import { SEZIONI } from '../../data/site';
+import { perSezione } from '../../data/guide';
+
+export function getStaticPaths() {
+  return SEZIONI.map((sezione) => ({
+    params: { sezione: sezione.id },
+    props: { sezione },
+  }));
+}
+
+const { sezione } = Astro.props;
+const guide = perSezione(sezione.id);
+const altre = SEZIONI.filter((s) => s.id !== sezione.id);
+---
+
+<Base
+  title={`${sezione.nome}: guide brevi e con le fonti | Soldi Chiari`}
+  description={sezione.descrizione}
+  breadcrumb={[{ nome: sezione.nome, path: sezione.path }]}
+>
+  <section class="contenitore" style="padding-block:48px 40px;border-bottom:1px solid var(--riga)">
+    <p class="occhiello">{sezione.nome}</p>
+    <h1 style="margin-top:12px;max-width:26ch">{sezione.titolo}</h1>
+    <p class="sommario tenue" style="margin-top:16px;max-width:52ch">{sezione.sommario}</p>
+    <p class="piccolo tenue num" style="margin-top:24px">{guide.length} guide, 3 minuti circa ciascuna</p>
+  </section>
+
+  <section class="contenitore sezione" aria-labelledby="elenco-titolo">
+    <h2 id="elenco-titolo" class="sr-solo">Le guide</h2>
+    <div class="griglia-guide">
+      {
+        guide.map((voce) => (
+          <SchedaGuida guida={voce} />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="contenitore" style="padding-bottom:64px">
+    <div class="sezione-riga">
+      <div><p class="occhiello">Continua</p></div>
+      <div>
+        <h2 style="max-width:28ch">Le altre sezioni</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          {
+            altre.map((altra) => (
+              <li>
+                <a href={altra.path}>{altra.titolo}</a>
+              </li>
+            ))
+          }
+          <li><a href="/guide/">Tutte le guide, in una pagina</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
