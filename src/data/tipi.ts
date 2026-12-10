@@ -1,0 +1,62 @@
+import type { SezioneId } from './site';
+
+export type EsitoVoce = 'evitabile' | 'non-evitabile' | 'dipende';
+
+export type Voce = {
+  nome: string;
+  significato: string;
+  esito: EsitoVoce;
+  etichettaEsito?: string;
+};
+
+export type Passo = {
+  titolo: string;
+  testo: string;
+};
+
+export type Errore = {
+  titolo: string;
+  testo: string;
+};
+
+export type Tabella = {
+  titolo: string;
+  colonne: string[];
+  righe: string[][];
+  nota?: string;
+  numeriDopoLaPrima?: boolean;
+};
+
+export type LinkUtile = {
+  href: string;
+  testo: string;
+  perche: string;
+};
+
+export type Fonte = {
+  nome: string;
+  url: string;
+  consultato: string;
+};
+
+export type Widget = 'bolletta' | 'irpef' | 'elettrodomestico';
+
+export type Articolo = {
+  slug: string;
+  sezione: SezioneId;
+  titolo: string;
+  descrizione: string;
+  sommario: string;
+  minuti: number;
+  aggiornato: string;
+  aCosaServe: string[];
+  passi: Passo[];
+  voci?: { titolo: string; elenco: Voce[] };
+  tabella?: Tabella;
+  elenco?: { titolo: string; punti: string[] };
+  widget?: Widget;
+  errori: Errore[];
+  controllo: string[];
+  link: LinkUtile[];
+  fonti: Fonte[];
+};
