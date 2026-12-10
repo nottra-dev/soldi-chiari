@@ -1,0 +1,102 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'calc-bolletta' } = Astro.props;
+---
+
+<section class="calcolatore" aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calcolatore</p>
+  <h2 id={`${id}-titolo`}>Quanto costa la tua bolletta</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Inserisci i tuoi numeri. Il risultato si aggiorna mentre scrivi. Il conto è quello della sola energia, con l’IVA
+    spiegata a parte.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-kwh`}>kWh consumati nel periodo</label>
+      <span class="aiuto" id={`${id}-kwh-aiuto`}>Li trovi in bolletta, sotto “consumo”. Esempio: 250</span>
+      <input id={`${id}-kwh`} name="kwh" type="text" inputmode="decimal" placeholder="250" aria-describedby={`${id}-kwh-aiuto`} />
+    </div>
+    <div class="campo">
+      <label for={`${id}-prezzo`}>Prezzo dell’energia in €/kWh</label>
+      <span class="aiuto" id={`${id}-prezzo-aiuto`}>È la voce “spesa per la materia energia”. Esempio: 0,15</span>
+      <input id={`${id}-prezzo`} name="prezzo" type="text" inputmode="decimal" placeholder="0,15" aria-describedby={`${id}-prezzo-aiuto`} />
+    </div>
+    <div class="campo">
+      <label for={`${id}-uso`}>Uso della fornitura</label>
+      <span class="aiuto" id={`${id}-uso-aiuto`}>L’IVA dipende dall’uso, non dal fornitore</span>
+      <select id={`${id}-uso`} name="uso" aria-describedby={`${id}-uso-aiuto`}>
+        <option value="10" selected>Casa (IVA 10%)</option>
+        <option value="22">Altri usi, come ufficio o negozio (IVA 22%)</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-risultato>—</span>
+      <span class="piccolo tenue">totale con IVA</span>
+    </div>
+    <div class="dettaglio" data-dettaglio>
+      <div><span>Energia</span><span data-energia>—</span></div>
+      <div><span>IVA</span><span data-iva>—</span></div>
+    </div>
+  </div>
+
+  <p class="nota-calcolo">
+    Il conto copre la sola energia più l’IVA. Trasporto, gestione del contatore, oneri di sistema e accise non sono qui:
+    dipendono dalla fornitura e dalla zona. Per questo la bolletta vera è più alta. Per l’IVA al 10% sulle forniture
+    domestiche vedi le
+    <a href="https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/norme-generali-e-aliquote"
+      >aliquote IVA dell’Agenzia delle Entrate</a
+    >.
+  </p>
+</section>
+
+<script>
+  const radice = document.querySelector<HTMLElement>('.calcolatore');
+  if (radice) {
+    const campoKwh = radice.querySelector<HTMLInputElement>('[name="kwh"]');
+    const campoPrezzo = radice.querySelector<HTMLInputElement>('[name="prezzo"]');
+    const campoUso = radice.querySelector<HTMLSelectElement>('[name="uso"]');
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const cellaEnergia = radice.querySelector<HTMLElement>('[data-energia]');
+    const cellaIva = radice.querySelector<HTMLElement>('[data-iva]');
+
+    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+
+    const numero = (valore: string) => {
+      const pulito = valore.replace(/\s/g, '').replace(',', '.');
+      if (pulito === '') return NaN;
+      const n = Number(pulito);
+      return Number.isFinite(n) && n >= 0 ? n : NaN;
+    };
+
+    const calcola = () => {
+      if (!campoKwh || !campoPrezzo || !campoUso || !uscita || !cellaEnergia || !cellaIva) return;
+      const kwh = numero(campoKwh.value);
+      const prezzo = numero(campoPrezzo.value);
+
+      if (Number.isNaN(kwh) || Number.isNaN(prezzo)) {
+        uscita.textContent = '—';
+        cellaEnergia.textContent = '—';
+        cellaIva.textContent = '—';
+        return;
+      }
+
+      const energia = kwh * prezzo;
+      const aliquota = Number(campoUso.value) / 100;
+      const iva = energia * aliquota;
+
+      uscita.textContent = euro.format(energia + iva);
+      cellaEnergia.textContent = euro.format(energia);
+      cellaIva.textContent = `${euro.format(iva)} (${Math.round(aliquota * 100)}%)`;
+    };
+
+    [campoKwh, campoPrezzo].forEach((campo) => campo?.addEventListener('input', calcola));
+    campoUso?.addEventListener('change', calcola);
+    calcola();
+  }
+</script>
