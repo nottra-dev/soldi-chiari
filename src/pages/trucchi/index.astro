@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GRUPPI, perGruppo, percorsoTrucco, trucchi } from '../../data/trucchi';
+---
+
+<Base
+  title="Trucchi: cose che quasi nessuno sa su soldi e bollette"
+  description="Indennizzi che non chiedi, surroga gratuita, termini delle multe e voci del conto da togliere: 17 cose documentate con fonte e data, spiegate in 3 minuti."
+  breadcrumb={[{ nome: 'Trucchi', path: '/trucchi/' }]}
+>
+  <section class="contenitore" style="padding-block:48px 40px;border-bottom:1px solid var(--riga)">
+    <p class="occhiello">Trucchi</p>
+    <h1 style="margin-top:12px;max-width:24ch">Cose che quasi nessuno sa sui soldi</h1>
+    <p class="sommario tenue" style="margin-top:16px;max-width:54ch">
+      {trucchi.length} regole che esistono, funzionano e restano nascoste: indennizzi automatici, tutele sul mutuo,
+      termini delle multe, voci che puoi togliere. Ognuna ha la fonte ufficiale e la data di verifica.
+    </p>
+    <p class="piccolo tenue num" style="margin-top:24px">
+      {trucchi.length} pagine, 3 minuti circa ciascuna, 4 gruppi
+    </p>
+  </section>
+
+  <section class="contenitore" style="padding-block:40px 0">
+    <div class="avviso">
+      <p class="piccolo">
+        Multe e mutuo cambiano con le norme e con le sentenze. In cima a ogni pagina trovi la data di verifica: prima di
+        agire, controlla la fonte ufficiale e il tuo caso.
+      </p>
+    </div>
+  </section>
+
+  {
+    GRUPPI.map((gruppo) => (
+      <section class="contenitore sezione" aria-labelledby={`gruppo-${gruppo.id}`} style="padding-block:32px">
+        <div class="sezione-riga" style="border-top:1px solid var(--riga);padding-block:32px">
+          <div>
+            <h2 id={`gruppo-${gruppo.id}`} style="font-size:1.6rem">
+              {gruppo.nome}
+            </h2>
+            <p class="piccolo tenue" style="margin-top:8px;max-width:22ch">
+              {gruppo.descrizione}
+            </p>
+          </div>
+          <div>
+            <ul class="lista-pulita" style="display:grid;gap:0">
+              {perGruppo(gruppo.id).map((trucco) => (
+                <li style="border-top:1px solid var(--riga);padding-block:16px">
+                  <a href={percorsoTrucco(trucco)} style="text-decoration:none">
+                    <span style="font-family:var(--serif);font-size:1.35rem;line-height:1.2;display:block">
+                      {trucco.titolo}
+                    </span>
+                  </a>
+                  <p class="piccolo tenue" style="margin-top:6px">
+                    {trucco.sommario}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="contenitore" style="padding-block:24px 64px">
+    <div class="sezione-riga">
+      <div><p class="occhiello">Continua</p></div>
+      <div>
+        <h2 style="max-width:28ch">Le guide, se vuoi il quadro completo</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li><a href="/bollette/">Bollette: come si leggono</a></li>
+          <li><a href="/busta-paga/">Busta paga: voci e conguagli</a></li>
+          <li><a href="/tasse/">Tasse: IRPEF e dichiarazione</a></li>
+          <li><a href="/risparmio/">Risparmio: consumi e conti</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

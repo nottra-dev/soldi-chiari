@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import TabellaImporti from '../../components/TabellaImporti.astro';
+import { GRUPPI, trucchi, percorsoTrucco } from '../../data/trucchi';
+import type { Trucco } from '../../data/tipi';
+
+export function getStaticPaths() {
+  return trucchi.map((trucco) => ({
+    params: { slug: trucco.slug },
+    props: { trucco },
+  }));
+}
+
+const { trucco } = Astro.props as { trucco: Trucco };
+const gruppo = GRUPPI.find((g) => g.id === trucco.gruppo)!;
+const passi = trucco.passi.map((passo) => (typeof passo === 'string' ? { titolo: '', testo: passo } : passo));
+
+const articoloLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: trucco.titolo,
+  description: trucco.descrizione,
+  inLanguage: 'it-IT',
+  dateModified: '2026-12-10',
+  author: { '@type': 'Organization', name: 'Soldi Chiari' },
+  publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
+  mainEntityOfPage: `https://soldi-chiari.pages.dev${percorsoTrucco(trucco)}`,
+};
+---
+
+<Base
+  title={`${trucco.titolo} | Soldi Chiari`}
+  description={trucco.descrizione}
+  ogType="article"
+  breadcrumb={[
+    { nome: 'Trucchi', path: '/trucchi/' },
+    { nome: trucco.titolo, path: percorsoTrucco(trucco) },
+  ]}
+  jsonLd={[articoloLd]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/trucchi/">Trucchi</a></li>
+          <li><a href={`/trucchi/#gruppo-${gruppo.id}`}>{gruppo.nome}</a></li>
+          <li aria-current="page">{trucco.titolo}</li>
+        </ol>
+      </nav>
+      <h1>{trucco.titolo}</h1>
+      <p class="sommario tenue" style="margin-top:16px">{trucco.sommario}</p>
+      <p class="meta-riga">
+        <span>3 minuti di lettura</span>
+        <span>Verificato il {trucco.verificato}</span>
+        <span>Fonti ufficiali</span>
+      </p>
+      <div class="avviso" style="margin-top:24px">
+        <p class="piccolo">
+          Norme e importi cambiano. Questa pagina è verificata al {trucco.verificato}: prima di agire, controlla la
+          fonte ufficiale in fondo e il tuo caso.
+        </p>
+      </div>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="cosa">
+        <h2 id="cosa">Cosa quasi nessuno sa</h2>
+        <div class="prosa" style="margin-top:16px">
+          {trucco.cosa.map((riga) => <p>{riga}</p>)}
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="come-funziona">
+        <h2 id="come-funziona">Come funziona</h2>
+        <p class="riquadro" style="margin-top:16px">
+          <span class="occhiello" style="display:block;margin-bottom:6px">La regola</span>
+          {trucco.regola}
+        </p>
+        <div class="prosa" style="margin-top:16px">
+          {trucco.funziona.map((riga) => <p>{riga}</p>)}
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="passi">
+        <h2 id="passi">Cosa fare, passo passo</h2>
+        <ol class="lista-pulita" style="margin-top:20px;display:grid;gap:24px">
+          {
+            passi.map((passo, i) => (
+              <li style="display:grid;grid-template-columns:2.5rem 1fr;gap:12px;align-items:start">
+                <span class="num" style="color:var(--verde);font-size:0.875rem;padding-top:5px">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  {passo.titolo && <h3>{passo.titolo}</h3>}
+                  <p class="tenue" style={passo.titolo ? 'margin-top:6px' : 'padding-top:2px'}>
+                    {passo.testo}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="blocco" aria-labelledby="quanto-vale">
+        <h2 id="quanto-vale">Quanto vale</h2>
+        {trucco.quantoVale.tipo === 'dipende' && (
+          <p class="occhiello" style="margin-top:12px">Dipende, ecco da cosa</p>
+        )}
+        <div class="prosa" style="margin-top:12px">
+          {trucco.quantoVale.testo.map((riga) => <p>{riga}</p>)}
+        </div>
+        {trucco.quantoVale.daCosa && (
+          <ul class="lista-frecce" style="margin-top:16px">
+            {trucco.quantoVale.daCosa.map((punto) => <li>{punto}</li>)}
+          </ul>
+        )}
+        {
+          trucco.quantoVale.tabella && (
+            <div style="margin-top:24px">
+              <TabellaImporti tabella={trucco.quantoVale.tabella} />
+            </div>
+          )
+        }
+      </section>
+
+      <section class="blocco" aria-labelledby="limiti">
+        <h2 id="limiti">Quando non funziona</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          {trucco.limiti.map((limite) => <li>{limite}</li>)}
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">Due passi avanti</h2>
+        <div class="link-utili" style="margin-top:16px">
+          {
+            trucco.link.map((link) => (
+              <div class="link-utile">
+                <a href={link.href}>
+                  <strong>{link.testo}</strong>
+                  <span class="perche">{link.perche}</span>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">Le fonti</h2>
+        <ul class="fonti" style="margin-top:16px">
+          {
+            trucco.fonti.map((fonte) => (
+              <li>
+                <a href={fonte.url} rel="noopener">{fonte.nome}</a>
+                <span class="consultato">Consultata il {fonte.consultato}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            Informazione, non consulenza: verifica la fonte ufficiale e il tuo caso prima di agire. Soldi Chiari non
+            conosce la tua situazione e non dà consigli personalizzati.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
