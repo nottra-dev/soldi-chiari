@@ -1,0 +1,20 @@
+---
+import type { Articolo } from '../data/tipi';
+import { percorso, sezioneDi } from '../data/guide';
+
+interface Props {
+  guida: Articolo;
+  mostraSezione?: boolean;
+  ricerca?: string;
+}
+
+const { guida, mostraSezione = false, ricerca = '' } = Astro.props;
+const sezione = sezioneDi(guida.sezione);
+---
+
+<article class="scheda-guida" data-guida data-cerca={ricerca}>
+  {mostraSezione && <p class="occhiello">{sezione.nome}</p>}
+  <h3><a href={percorso(guida)}>{guida.titolo}</a></h3>
+  <p class="piccolo tenue">{guida.sommario}</p>
+  <p class="tempo">{guida.minuti} min</p>
+</article>

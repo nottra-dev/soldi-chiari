@@ -1,0 +1,168 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+  breadcrumb?: { nome: string; path: string }[];
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, ogType = 'website', breadcrumb = [], jsonLd = [], noindex = false } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const percorso = Astro.url.pathname;
+const briciole = [{ nome: 'Home', path: '/' }, ...breadcrumb];
+
+const bricioleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: briciole.map((voce, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: voce.nome,
+    item: new URL(voce.path, SITE.url).href,
+  })),
+};
+
+const sitoLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.nome,
+  url: SITE.url,
+  inLanguage: 'it-IT',
+};
+
+const dati = [sitoLd, bricioleLd, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Guide di Soldi Chiari" href="/rss.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+      href="https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2"
+    />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+      media="print"
+      data-font="Instrument Serif"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+      />
+    </noscript>
+
+    {dati.map((dato) => <script type="application/ld+json" set:html={JSON.stringify(dato)} />)}
+
+    <script is:inline>
+      // Il foglio dei caratteri non blocca il primo disegno: si attiva appena arriva.
+      document.querySelectorAll('link[data-font]').forEach((link) => {
+        const attiva = () => {
+          link.media = 'all';
+        };
+        if (link.sheet) attiva();
+        else link.addEventListener('load', attiva);
+      });
+    </script>
+  </head>
+  <body>
+    <a class="salto" href="#contenuto">Vai al contenuto</a>
+
+    <header class="testata">
+      <div class="contenitore testata-interna">
+        <a class="marchio" href="/">Soldi<span>Chiari</span></a>
+        <nav class="nav" aria-label="Navigazione principale">
+          {
+            NAV.map((voce) => (
+              <a href={voce.href} aria-current={percorso.startsWith(voce.href) && voce.href !== '/' ? 'page' : undefined}>
+                {voce.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenuto">
+      <slot />
+    </main>
+
+    <footer class="piede">
+      <div class="contenitore piede-griglia">
+        <div>
+          <p class="marchio" style="font-size:1.35rem">Soldi<span>Chiari</span></p>
+          <p class="piccolo tenue" style="margin-top:8px;max-width:28ch">{SITE.promessa}</p>
+        </div>
+        <nav aria-label="Guide">
+          <h2>Guide</h2>
+          <ul>
+            <li><a href="/bollette/">Bollette</a></li>
+            <li><a href="/busta-paga/">Busta paga</a></li>
+            <li><a href="/tasse/">Tasse</a></li>
+            <li><a href="/risparmio/">Risparmio</a></li>
+            <li><a href="/guide/">Tutte le guide</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Il sito">
+          <h2>Il sito</h2>
+          <ul>
+            <li><a href="/chi-siamo/">Chi siamo</a></li>
+            <li><a href="/contatti/">Contatti</a></li>
+            <li><a href="/accessibilita/">Accessibilità</a></li>
+            <li><a href="/rss.xml">RSS</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legale">
+          <h2>Legale</h2>
+          <ul>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/cookie/">Cookie</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="piede-basso">
+        <div class="contenitore">
+          <p>
+            © {new Date().getFullYear()} Soldi Chiari. Progetto editoriale indipendente. I contenuti spiegano come si leggono
+            documenti e calcoli: non sono consulenza fiscale o legale.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

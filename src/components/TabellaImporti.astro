@@ -1,0 +1,37 @@
+---
+import type { Tabella } from '../data/tipi';
+
+interface Props {
+  tabella: Tabella;
+}
+
+const { tabella } = Astro.props;
+const id = tabella.titolo.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+
+<div class="tabella-scorrimento" role="region" aria-labelledby={id} tabindex="0">
+  <table>
+    <caption id={id}>{tabella.titolo}</caption>
+    <thead>
+      <tr>
+        {tabella.colonne.map((colonna, i) => <th scope="col" class={i > 0 && tabella.numeriDopoLaPrima ? 'num' : undefined}>{colonna}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        tabella.righe.map((riga) => (
+          <tr>
+            {riga.map((cella, i) =>
+              i === 0 ? (
+                <th scope="row">{cella}</th>
+              ) : (
+                <td class={tabella.numeriDopoLaPrima ? 'num' : undefined}>{cella}</td>
+              )
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+{tabella.nota && <p class="nota-calcolo">{tabella.nota}</p>}

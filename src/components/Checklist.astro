@@ -1,0 +1,42 @@
+---
+interface Props {
+  titolo?: string;
+  punti: string[];
+  id?: string;
+}
+
+const { titolo = 'Controlla uno per uno', punti, id = 'checklist' } = Astro.props;
+---
+
+<section class="blocco" aria-labelledby={`${id}-titolo`}>
+  <h2 id={`${id}-titolo`}>{titolo}</h2>
+  <div class="checklist">
+    <ol>
+      {
+        punti.map((punto) => (
+          <li>
+            <label>
+              <input type="checkbox" data-checklist />
+              <span>{punto}</span>
+            </label>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <p class="checklist-esito" data-checklist-esito aria-live="polite"></p>
+</section>
+
+<script>
+  const caselle = Array.from(document.querySelectorAll<HTMLInputElement>('[data-checklist]'));
+  const esito = document.querySelector<HTMLElement>('[data-checklist-esito]');
+
+  if (caselle.length > 0 && esito) {
+    const aggiorna = () => {
+      const fatte = caselle.filter((c) => c.checked).length;
+      esito.textContent = `${fatte} di ${caselle.length} controlli fatti.`;
+    };
+    caselle.forEach((c) => c.addEventListener('change', aggiorna));
+    aggiorna();
+  }
+</script>
