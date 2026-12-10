@@ -64,5 +64,6 @@ export const NAV = [
   { href: '/busta-paga/', label: 'Busta paga' },
   { href: '/tasse/', label: 'Tasse' },
   { href: '/risparmio/', label: 'Risparmio' },
+  { href: '/trucchi/', label: 'Trucchi' },
   { href: '/guide/', label: 'Tutte le guide' },
 ];
