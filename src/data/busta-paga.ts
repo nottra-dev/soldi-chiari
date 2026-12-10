@@ -223,4 +223,336 @@ export const bustaPaga: Articolo[] = [
       },
     ],
   },
+  {
+    slug: 'conguaglio-irpef',
+    sezione: 'busta-paga',
+    titolo: 'Conguaglio IRPEF: perché cambia il netto',
+    descrizione:
+      'Cos’è il conguaglio IRPEF in busta paga, perché arriva a dicembre o a marzo e come controllare se il calcolo è corretto.',
+    sommario:
+      'Durante l’anno l’azienda trattiene un’imposta stimata. A fine anno fa i conti veri. La differenza è il conguaglio.',
+    minuti: 3,
+    aggiornato: '10 dicembre 2026',
+    aCosaServe: [
+      'Serve a capire perché a dicembre o a marzo il netto cambia senza che cambi lo stipendio.',
+      'Serve anche a distinguere un conguaglio fiscale da un errore di calcolo.',
+    ],
+    passi: [
+      {
+        titolo: 'Capisci il meccanismo',
+        testo:
+          'Ogni mese l’azienda trattiene l’IRPEF in base alla retribuzione del mese. A fine anno somma tutti i redditi e ricalcola l’imposta vera sull’anno.',
+      },
+      {
+        titolo: 'Leggi la differenza',
+        testo:
+          'Se durante l’anno hai pagato più del dovuto, la differenza torna a credito nel netto. Se hai pagato meno, viene trattenuta. Nel cedolino compare come conguaglio.',
+      },
+      {
+        titolo: 'Controlla la Certificazione Unica',
+        testo:
+          'La CU riporta redditi, contributi, ritenute e detrazioni dell’anno. È il documento da confrontare con il conguaglio: se i numeri non combaciano, chiedi la correzione.',
+      },
+    ],
+    tabella: {
+      titolo: 'Le cause più comuni di un conguaglio',
+      colonne: ['Causa', 'Effetto sul netto'],
+      righe: [
+        ['Più redditi nello stesso anno', 'Conguaglio, a debito o a credito'],
+        ['Detrazioni non applicate', 'Credito'],
+        ['Detrazioni applicate in più', 'Debito'],
+        ['Addizionali regionali e comunali', 'Trattenute o rimborsi'],
+        ['Cambio di aliquota o di contratto', 'Differenza da recuperare'],
+      ],
+    },
+    errori: [
+      {
+        titolo: 'Pensare a uno stipendio più basso',
+        testo: 'Il conguaglio è una voce una tantum. Il mese dopo il netto torna quello normale.',
+      },
+      {
+        titolo: 'Non conservare le CU',
+        testo: 'Senza Certificazione Unica non puoi controllare il conguaglio né fare il 730 con i dati giusti.',
+      },
+      {
+        titolo: 'Ignorare un debito alto',
+        testo: 'Un conguaglio a debito può essere rateizzato nella dichiarazione. Chiedilo prima che venga trattenuto tutto.',
+      },
+    ],
+    controllo: [
+      'Cerca la voce “conguaglio” nel cedolino di dicembre o di marzo.',
+      'Confronta reddito e ritenute con la Certificazione Unica.',
+      'Verifica che le detrazioni applicate siano quelle che ti spettano.',
+      'Se l’importo non torna, chiedi il dettaglio all’ufficio del personale o al CAF.',
+    ],
+    link: [
+      {
+        href: '/busta-paga/detrazioni/',
+        testo: 'Le detrazioni',
+        perche: 'Per capire una delle cause più comuni del conguaglio.',
+      },
+      {
+        href: '/tasse/730-precompilato/',
+        testo: 'Il 730 precompilato',
+        perche: 'Per vedere dove finiscono i dati della tua busta paga.',
+      },
+    ],
+    fonti: [
+      {
+        nome: 'Agenzia delle Entrate — Modello 730/2026, istruzioni',
+        url: 'https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026',
+        consultato,
+      },
+    ],
+  },
+  {
+    slug: 'detrazioni',
+    sezione: 'busta-paga',
+    titolo: 'Le detrazioni: quanto valgono davvero',
+    descrizione:
+      'Come funzionano le detrazioni per lavoro dipendente nel 2026: importi per fascia di reddito, differenza con le deduzioni e cosa succede se l’imposta è bassa.',
+    sommario:
+      'Una detrazione non è uno sconto sullo stipendio. È una riduzione dell’imposta, e vale solo se l’imposta c’è.',
+    minuti: 3,
+    aggiornato: '10 dicembre 2026',
+    aCosaServe: [
+      'Serve a capire perché il netto non scende in proporzione quando il lordo aumenta.',
+      'Serve anche a distinguere una detrazione da una deduzione, che sono cose diverse.',
+    ],
+    passi: [
+      {
+        titolo: 'Distingui deduzione e detrazione',
+        testo:
+          'La deduzione riduce il reddito su cui si calcola l’imposta. La detrazione riduce l’imposta già calcolata. La prima abbassa la base, la seconda il conto.',
+      },
+      {
+        titolo: 'Applica la detrazione per lavoro dipendente',
+        testo:
+          'Per i redditi da lavoro dipendente la detrazione base è di 1.955 € se il reddito non supera 15.000 €. Sopra quella soglia diminuisce secondo formule fissate dalla legge, fino ad azzerarsi a 50.000 €.',
+      },
+      {
+        titolo: 'Controlla il limite dell’imposta',
+        testo:
+          'Le detrazioni non possono superare l’imposta dovuta e non generano rimborsi oltre quel limite. Se l’imposta è zero, la detrazione non produce un pagamento in più.',
+      },
+    ],
+    tabella: {
+      titolo: 'Detrazione per lavoro dipendente, 2026',
+      colonne: ['Reddito complessivo', 'Detrazione annua'],
+      righe: [
+        ['Fino a 15.000 €', '1.955 €'],
+        ['Da 15.000 a 28.000 €', '1.910 + 1.190 × (28.000 − reddito) / 13.000'],
+        ['Da 28.000 a 50.000 €', '1.910 × (50.000 − reddito) / 22.000'],
+        ['Oltre 50.000 €', 'Nessuna detrazione'],
+      ],
+      nota: 'Importi da circolare Agenzia delle Entrate n. 4 del 2025, in vigore dal 2025 e confermati per il 2026. Le altre detrazioni (famiglia, spese) si aggiungono con regole proprie.',
+    },
+    errori: [
+      {
+        titolo: 'Sommare detrazioni e deduzioni',
+        testo: 'Non si sommano allo stesso modo: una toglie reddito, l’altra toglie imposta. Il risultato sul netto è diverso.',
+      },
+      {
+        titolo: 'Aspettarsi un rimborso oltre l’imposta',
+        testo: 'La detrazione si ferma all’imposta dovuta. Il resto non diventa un credito.',
+      },
+      {
+        titolo: 'Non comunicare i dati al datore di lavoro',
+        testo: 'Per alcune detrazioni servono documenti e scelte. Senza, l’azienda applica solo la parte base.',
+      },
+    ],
+    controllo: [
+      'Trova nel cedolino la voce “detrazioni” o “detrazione lavoro dipendente”.',
+      'Confronta il tuo reddito annuo con le fasce della tabella.',
+      'Controlla la Certificazione Unica per gli importi riconosciuti.',
+      'Se hai spese detraibili, valuta il 730 per recuperare la parte non applicata.',
+    ],
+    link: [
+      {
+        href: '/tasse/come-si-calcola-irpef/',
+        testo: 'Come si calcola l’IRPEF',
+        perche: 'Per vedere dove si inserisce la detrazione nel calcolo.',
+      },
+      {
+        href: '/busta-paga/conguaglio-irpef/',
+        testo: 'Il conguaglio IRPEF',
+        perche: 'Per capire cosa succede quando le detrazioni cambiano il conto.',
+      },
+    ],
+    fonti: [fonteDetrazioni],
+  },
+  {
+    slug: 'tfr',
+    sezione: 'busta-paga',
+    titolo: 'Il TFR: quanto maturi e dove finisce',
+    descrizione:
+      'Il trattamento di fine rapporto spiegato: come si calcola, la rivalutazione, la scelta del fondo pensione e cosa controllare in busta paga.',
+    sommario:
+      'Ogni mese maturi una quota che non vedi nel netto. È il TFR, e alla fine del rapporto vale come uno stipendio in più.',
+    minuti: 3,
+    aggiornato: '10 dicembre 2026',
+    aCosaServe: [
+      'Serve a sapere quanto denaro si accumula mentre lavori, anche se non lo vedi in busta paga.',
+      'Serve anche a capire la scelta fra lasciarlo in azienda e versarlo a un fondo pensione.',
+    ],
+    passi: [
+      {
+        titolo: 'Calcola la quota annua',
+        testo:
+          'Ogni anno si accantona una quota della retribuzione lorda pari a circa il 6,91%: è un tredicesimo della retribuzione annua diviso per 13,5. L’importo esatto lo trovi nel cedolino.',
+      },
+      {
+        titolo: 'Segui la rivalutazione',
+        testo:
+          'Il TFR accantonato si rivaluta ogni anno con una quota fissa dell’1,5% più il 75% dell’aumento dei prezzi al consumo. La rivalutazione è soggetta a un’imposta separata.',
+      },
+      {
+        titolo: 'Scegli dove destinarlo',
+        testo:
+          'Puoi lasciarlo in azienda o versarlo a un fondo pensione. La scelta si fa di solito entro sei mesi dall’assunzione e può essere cambiata in casi previsti. Vale la pena leggere le condizioni prima di firmare.',
+      },
+    ],
+    tabella: {
+      titolo: 'Come si forma il TFR',
+      colonne: ['Elemento', 'Regola', 'Nota'],
+      righe: [
+        ['Accantonamento annuo', 'Circa 6,91% della retribuzione lorda', 'Un tredicesimo diviso 13,5'],
+        ['Rivalutazione', '1,5% fisso più 75% dell’inflazione', 'Prevista dal codice civile'],
+        ['Imposta sulla rivalutazione', 'Applicata sulla parte rivalutata', 'Si paga alla fine o all’anticipo'],
+        ['Anticipo', 'Possibile in casi previsti', 'Serve una richiesta formale'],
+      ],
+    },
+    errori: [
+      {
+        titolo: 'Cercare il TFR nel netto',
+        testo: 'Il TFR non è una voce del netto mensile. È un accantonamento separato.',
+      },
+      {
+        titolo: 'Non controllare l’estratto conto del fondo',
+        testo: 'Se hai scelto un fondo pensione, il TFR va lì. Controlla almeno una volta all’anno che i versamenti arrivino.',
+      },
+      {
+        titolo: 'Dimenticare il TFR quando cambi lavoro',
+        testo: 'Alla fine del rapporto il TFR maturato va liquidato o trasferito. Chiedi il conteggio prima di firmare la chiusura.',
+      },
+    ],
+    controllo: [
+      'Cerca la voce TFR nel cedolino: c’è una quota ogni mese.',
+      'Controlla la destinazione: azienda o fondo pensione.',
+      'Se hai un fondo, verifica i versamenti nell’area riservata.',
+      'Alla fine del rapporto chiedi il conteggio scritto del TFR.',
+    ],
+    link: [
+      {
+        href: '/busta-paga/voci-della-busta-paga/',
+        testo: 'Le voci della busta paga',
+        perche: 'Per trovare la riga del TFR nel cedolino.',
+      },
+      {
+        href: '/busta-paga/stipendio-giusto-checklist/',
+        testo: 'Lo stipendio è giusto? La checklist',
+        perche: 'Per controllare il cedolino completo, TFR compreso.',
+      },
+    ],
+    fonti: [
+      {
+        nome: 'INPS — Trattamento di fine rapporto',
+        url: 'https://www.inps.it',
+        consultato,
+      },
+    ],
+  },
+  {
+    slug: 'stipendio-giusto-checklist',
+    sezione: 'busta-paga',
+    titolo: 'Lo stipendio è giusto? La checklist',
+    descrizione:
+      'Cinque controlli per verificare lo stipendio netto: lordo di contratto, giorni, straordinari, trattenute e conguagli. Una checklist da usare ogni mese.',
+    sommario:
+      'Non serve un commercialista per accorgersi di un errore. Serve un ordine: cinque controlli, sempre gli stessi.',
+    minuti: 3,
+    aggiornato: '10 dicembre 2026',
+    aCosaServe: [
+      'Serve a verificare il netto mese per mese senza rifare i calcoli da zero.',
+      'Serve anche a raccogliere le prove giuste quando qualcosa non torna.',
+    ],
+    passi: [
+      {
+        titolo: 'Prendi i tre documenti',
+        testo:
+          'Ti servono il contratto (o la lettera di assunzione), il cedolino del mese e il cedolino del mese precedente. Con questi tre fogli fai quasi tutti i controlli.',
+      },
+      {
+        titolo: 'Confronta le voci fisse',
+        testo:
+          'Paga base, livello e qualifica non devono cambiare senza motivo. Se cambiano, deve esserci un atto scritto: un aumento, un cambio di mansione, un nuovo contratto.',
+      },
+      {
+        titolo: 'Verifica le voci variabili',
+        testo:
+          'Straordinari, trasferte, indennità e assenze cambiano ogni mese. Confronta le ore e i giorni con quello che hai lavorato davvero, non con la memoria.',
+      },
+    ],
+    elenco: {
+      titolo: 'Le cinque domande da farsi',
+      punti: [
+        'Il lordo di questo mese corrisponde al mio contratto, più le voci variabili?',
+        'I giorni retribuiti sono tutti i giorni lavorativi del mese?',
+        'Gli straordinari e le indennità corrispondono a quello che ho fatto?',
+        'Le trattenute hanno un nome che riconosco e un importo plausibile?',
+        'C’è un conguaglio o una voce una tantum che non mi aspettavo?',
+      ],
+    },
+    tabella: {
+      titolo: 'Dove guardare per ogni controllo',
+      colonne: ['Controllo', 'Dove lo vedi', 'Cosa fare se non torna'],
+      righe: [
+        ['Lordo', 'Totale competenze', 'Chiedi il dettaglio al personale'],
+        ['Giorni', 'Intestazione del cedolino', 'Segnala assenze o part-time'],
+        ['Variabili', 'Righe delle competenze', 'Confronta con i turni'],
+        ['Trattenute', 'Blocco trattenute', 'Chiedi la spiegazione della voce'],
+        ['Conguagli', 'Righe di conguaglio', 'Chiedi il ricalcolo scritto'],
+      ],
+    },
+    errori: [
+      {
+        titolo: 'Controllare solo a fine anno',
+        testo: 'Un errore ripetuto per dodici mesi è più difficile da correggere. Il controllo mensile costa cinque minuti.',
+      },
+      {
+        titolo: 'Chiedere a voce',
+        testo: 'Le richieste scritte lasciano traccia. Usa l’email o l’area del personale e conserva la risposta.',
+      },
+      {
+        titolo: 'Dare la colpa al netto',
+        testo: 'Il netto cambia per tante ragioni. Il controllo va fatto sulle voci, non sul totale.',
+      },
+    ],
+    controllo: [
+      'Prendi contratto, cedolino del mese e cedolino precedente.',
+      'Controlla paga base, livello e giorni.',
+      'Confronta le voci variabili con le ore reali.',
+      'Leggi ogni trattenuta e chiedi quelle che non riconosci.',
+      'Conserva tutto: cedolini, CU e risposte dell’ufficio del personale.',
+    ],
+    link: [
+      {
+        href: '/busta-paga/come-leggerla/',
+        testo: 'Come leggere la busta paga',
+        perche: 'Per la struttura del cedolino, prima dei controlli.',
+      },
+      {
+        href: '/busta-paga/conguaglio-irpef/',
+        testo: 'Il conguaglio IRPEF',
+        perche: 'Per capire le voci una tantum di dicembre e marzo.',
+      },
+    ],
+    fonti: [
+      {
+        nome: 'INPS — Cedolino e contributi',
+        url: 'https://www.inps.it',
+        consultato,
+      },
+    ],
+  },
 ];
