@@ -10,6 +10,16 @@ const inEvidenza = trucchi.filter((t) =>
 );
 
 const calcolatori = [
+  {
+    href: '/calcolatori/stipendio-netto/',
+    testo: 'Stipendio netto dalla RAL',
+    perche: 'Contributi, IRPEF, addizionali e detrazioni, voce per voce.',
+  },
+  {
+    href: '/calcolatori/rata-mutuo/',
+    testo: 'Rata e costo del mutuo',
+    perche: 'Rata, interessi totali e tabella anno per anno.',
+  },
   { href: '/bollette/costo-al-kwh/', testo: 'Costo di una bolletta', perche: 'kWh e prezzo al kWh: totale con IVA.' },
   { href: '/tasse/come-si-calcola-irpef/', testo: 'IRPEF 2026', perche: 'Scaglioni, detrazione e netto indicativo.' },
   {
@@ -146,7 +156,7 @@ const calcolatori = [
 
   <section class="sezione contenitore" aria-labelledby="calcolatori-titolo" style="border-top:1px solid var(--riga)">
     <p class="occhiello">Calcolatori</p>
-    <h2 id="calcolatori-titolo" style="margin-top:8px">Tre conti che servono davvero</h2>
+    <h2 id="calcolatori-titolo" style="margin-top:8px">Cinque conti che servono davvero</h2>
     <div class="griglia-guide" style="margin-top:24px">
       {
         calcolatori.map((calcolatore) => (
@@ -160,6 +170,9 @@ const calcolatori = [
         ))
       }
     </div>
+    <p style="margin-top:24px">
+      <a href="/calcolatori/">Tutti i calcolatori</a>
+    </p>
   </section>
 
   <section class="sezione contenitore" aria-labelledby="metodo-titolo" style="border-top:1px solid var(--riga)">
