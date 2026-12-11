@@ -1,37 +1,24 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
 const DIST = 'dist';
 
-const pagine = [
-  { percorso: '/', nome: 'Home' },
-  { percorso: '/bollette/', nome: 'Hub bollette' },
-  { percorso: '/busta-paga/', nome: 'Hub busta paga' },
-  { percorso: '/tasse/', nome: 'Hub tasse' },
-  { percorso: '/risparmio/', nome: 'Hub risparmio' },
-  { percorso: '/bollette/come-leggere-bolletta-luce/', nome: 'Bolletta luce' },
-  { percorso: '/bollette/come-leggere-bolletta-gas/', nome: 'Bolletta gas' },
-  { percorso: '/bollette/costo-al-kwh/', nome: 'Costo al kWh' },
-  { percorso: '/bollette/bolletta-stimata-o-effettiva/', nome: 'Stimata o effettiva' },
-  { percorso: '/bollette/cambiare-fornitore/', nome: 'Cambiare fornitore' },
-  { percorso: '/bollette/bolletta-troppo-alta/', nome: 'Bolletta alta' },
-  { percorso: '/bollette/mercato-libero-e-tutelato/', nome: 'Mercato libero' },
-  { percorso: '/busta-paga/come-leggerla/', nome: 'Leggere la busta' },
-  { percorso: '/busta-paga/voci-della-busta-paga/', nome: 'Voci della busta' },
-  { percorso: '/busta-paga/conguaglio-irpef/', nome: 'Conguaglio IRPEF' },
-  { percorso: '/busta-paga/detrazioni/', nome: 'Detrazioni' },
-  { percorso: '/busta-paga/tfr/', nome: 'TFR' },
-  { percorso: '/busta-paga/stipendio-giusto-checklist/', nome: 'Stipendio giusto' },
-  { percorso: '/tasse/come-si-calcola-irpef/', nome: 'IRPEF' },
-  { percorso: '/tasse/addizionali/', nome: 'Addizionali' },
-  { percorso: '/tasse/chi-deve-dichiarare/', nome: 'Chi dichiara' },
-  { percorso: '/tasse/730-precompilato/', nome: '730 precompilato' },
-  { percorso: '/risparmio/ridurre-bolletta-luce/', nome: 'Ridurre la bolletta' },
-  { percorso: '/risparmio/consumi-elettrodomestici/', nome: 'Elettrodomestici' },
-  { percorso: '/risparmio/bonus-sociale/', nome: 'Bonus sociale' },
-  { percorso: '/risparmio/costi-conto-corrente/', nome: 'Conto corrente' },
-  { percorso: '/risparmio/leggere-estratto-conto/', nome: 'Estratto conto' },
-];
+async function pagineHtml(dir) {
+  const voci = await readdir(dir, { withFileTypes: true });
+  const risultati = [];
+  for (const voce of voci) {
+    const completo = path.join(dir, voce.name);
+    if (voce.isDirectory()) risultati.push(...(await pagineHtml(completo)));
+    else if (voce.name.endsWith('.html')) risultati.push(completo);
+  }
+  return risultati.sort();
+}
+
+const file = await pagineHtml(DIST);
+const pagine = file.map((percorsoFile) => {
+  const relativo = '/' + path.relative(DIST, percorsoFile).replace(/index\.html$/, '').replace(/\\/g, '/');
+  return { percorso: relativo === '/' ? '/' : relativo, file: percorsoFile };
+});
 
 // Parole di due o più maiuscole: sigle e unità di misura da spiegare.
 const SIGLA = /\b(?:[A-Z][A-Z0-9]{1,5}|kWh|Smc)\b/g;
@@ -79,8 +66,7 @@ const risultati = [];
 const problemi = [];
 
 for (const pagina of pagine) {
-  const file = path.join(DIST, pagina.percorso.replace(/^\//, ''), 'index.html');
-  const html = await readFile(file, 'utf8');
+  const html = await readFile(pagina.file, 'utf8');
 
   const principale = html.match(/<main id="contenuto">([\s\S]*?)<\/main>/)?.[1] ?? html;
   const glossarioHtml = principale.match(/<section[^>]*data-glossario[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
@@ -109,7 +95,6 @@ for (const pagina of pagine) {
   });
 
   risultati.push({
-    nome: pagina.nome,
     percorso: pagina.percorso,
     periodi: periodi.length,
     parole,
@@ -126,24 +111,56 @@ for (const pagina of pagine) {
       `${pagina.percorso}: ${lunghi.length} periodi oltre 30 parole, il più lungo ${paroleDi(piuLungo)}: "${piuLungo.slice(0, 90)}…"`
     );
   }
-  if (nonSpiegate.length) problemi.push(`${pagina.percorso}: sigle non spiegate nel glossario: ${nonSpiegate.join(', ')}.`);
+  if (nonSpiegate.length) problemi.push(`${pagina.percorso}: sigle non spiegate: ${nonSpiegate.join(', ')}.`);
 }
 
-console.log('Pagina                          periodi  media  massimo  sigle  non spiegate');
+// Gruppi di pagine, per la media.
+const statiche = [
+  '/chi-siamo/',
+  '/contatti/',
+  '/privacy/',
+  '/cookie/',
+  '/termini/',
+  '/disclosure/',
+  '/accessibilita/',
+  '/404.html',
+];
+
+const gruppo = (percorso) => {
+  if (percorso.startsWith('/trucchi/')) return 'trucchi';
+  if (percorso.startsWith('/calcolatori/')) return 'calcolatori';
+  if (percorso === '/' || ['/bollette/', '/busta-paga/', '/tasse/', '/risparmio/', '/guide/'].includes(percorso)) return 'indici';
+  if (statiche.includes(percorso)) return 'statiche';
+  return 'guide';
+};
+
+const gruppi = new Map();
 for (const r of risultati) {
-  const nome = r.nome.padEnd(31).slice(0, 31);
+  const nome = gruppo(r.percorso);
+  const voce = gruppi.get(nome) ?? { pagine: 0, parole: 0, periodi: 0, max: 0 };
+  voce.pagine += 1;
+  voce.parole += r.parole;
+  voce.periodi += r.periodi;
+  voce.max = Math.max(voce.max, r.piuLungo);
+  gruppi.set(nome, voce);
+}
+
+console.log(`Pagine misurate: ${risultati.length}`);
+console.log('Gruppo          pagine  parole  periodi  media  periodo più lungo');
+for (const [nome, v] of [...gruppi.entries()].sort()) {
+  const media = v.periodi ? v.parole / v.periodi : 0;
   console.log(
-    `${nome} ${String(r.periodi).padStart(7)} ${r.media.toFixed(1).padStart(6)} ${String(r.piuLungo).padStart(8)} ${String(r.sigle).padStart(6)} ${String(r.nonSpiegate.length).padStart(13)}`
+    `${nome.padEnd(14)} ${String(v.pagine).padStart(6)} ${String(v.parole).padStart(7)} ${String(v.periodi).padStart(8)} ${media.toFixed(1).padStart(6)} ${String(v.max).padStart(18)}`
   );
 }
 
-const mediaGenerale = risultati.reduce((a, r) => a + r.media, 0) / risultati.length;
-const periodiTotali = risultati.reduce((a, r) => a + r.periodi, 0);
-const paroleTotali = risultati.reduce((a, r) => a + r.parole, 0);
+const mediaTotale =
+  risultati.reduce((a, r) => a + r.parole, 0) / risultati.reduce((a, r) => a + r.periodi, 0);
+console.log(`\nTotale: ${risultati.length} pagine, media ${mediaTotale.toFixed(1)} parole per periodo.`);
 
-console.log(
-  `\nTotale: ${risultati.length} pagine, ${periodiTotali} periodi, ${paroleTotali} parole, media generale ${mediaGenerale.toFixed(1)} parole.`
-);
+for (const r of [...risultati].sort((a, b) => b.media - a.media).slice(0, 5)) {
+  console.log(` - più densa: ${r.percorso} (${r.media.toFixed(1)} parole, massimo ${r.piuLungo})`);
+}
 
 if (problemi.length) {
   console.log('\nProblemi di leggibilità:');
