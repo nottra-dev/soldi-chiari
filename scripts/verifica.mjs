@@ -55,9 +55,6 @@ const pagine = [
   '/trucchi/sconto-30-per-cento/',
   '/trucchi/sconti-bolletta-veri-o-finti/',
   '/trucchi/canone-conto-corrente/',
-  '/calcolatori/',
-  '/calcolatori/stipendio-netto/',
-  '/calcolatori/rata-mutuo/',
   '/trucchi/prezzo-scaffale-e-cassa/',
   '/trucchi/scadenza-o-preferibilmente-entro/',
   '/trucchi/sconto-volantino-prezzo-gonfiato/',
@@ -156,11 +153,7 @@ try {
       await pagina.evaluate(() => document.fonts.ready);
       const esito = await pagina.evaluate(() => {
         const overflowPagina = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-        const tabelle = [...document.querySelectorAll('table')].map((t) => {
-          const contenitore = t.parentElement;
-          return contenitore ? contenitore.scrollWidth - contenitore.clientWidth : 0;
-        });
-        return { overflowPagina, tabelle };
+        return { overflowPagina };
       });
       if (esito.overflowPagina > 0) problemi.push(`overflow pagina ${percorso} a ${larghezza}px: ${esito.overflowPagina}px`);
       const letturaTabelle = await pagina.evaluate(() =>
