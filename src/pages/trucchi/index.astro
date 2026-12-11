@@ -5,7 +5,7 @@ import { GRUPPI, perGruppo, percorsoTrucco, trucchi } from '../../data/trucchi';
 
 <Base
   title="Trucchi: cose che quasi nessuno sa su soldi e bollette"
-  description="Indennizzi che non chiedi, surroga gratuita, termini delle multe e voci del conto da togliere: 17 cose documentate con fonte e data, spiegate in 3 minuti."
+  description="Indennizzi che non chiedi, prezzo sbagliato alla cassa, termini delle multe e detrazioni dimenticate: 25 cose documentate con fonte e data, in 3 minuti."
   breadcrumb={[{ nome: 'Trucchi', path: '/trucchi/' }]}
 >
   <section class="contenitore" style="padding-block:48px 40px;border-bottom:1px solid var(--riga)">
@@ -16,15 +16,15 @@ import { GRUPPI, perGruppo, percorsoTrucco, trucchi } from '../../data/trucchi';
       termini delle multe, voci che puoi togliere. Ognuna ha la fonte ufficiale e la data di verifica.
     </p>
     <p class="piccolo tenue num" style="margin-top:24px">
-      {trucchi.length} pagine, 3 minuti circa ciascuna, 4 gruppi
+      {trucchi.length} pagine, 3 minuti circa ciascuna, {GRUPPI.length} gruppi
     </p>
   </section>
 
   <section class="contenitore" style="padding-block:40px 0">
     <div class="avviso">
       <p class="piccolo">
-        Multe e mutuo cambiano con le norme e con le sentenze. In cima a ogni pagina trovi la data di verifica: prima di
-        agire, controlla la fonte ufficiale e il tuo caso.
+        Multe, mutuo e detrazioni cambiano con le norme e con le sentenze. In cima a ogni pagina trovi la data di
+        verifica: prima di agire, controlla la fonte ufficiale e il tuo caso.
       </p>
     </div>
   </section>
