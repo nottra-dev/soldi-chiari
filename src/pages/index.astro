@@ -12,16 +12,24 @@ const inEvidenza = trucchi.filter((t) =>
 const calcolatori = [
   {
     href: '/calcolatori/stipendio-netto/',
-    testo: 'Stipendio netto dalla RAL',
-    perche: 'Contributi, IRPEF, addizionali e detrazioni, voce per voce.',
+    testo: 'Stipendio netto dalla retribuzione lorda',
+    perche: 'Contributi, imposte, addizionali e detrazioni, voce per voce.',
   },
   {
     href: '/calcolatori/rata-mutuo/',
     testo: 'Rata e costo del mutuo',
     perche: 'Rata, interessi totali e tabella anno per anno.',
   },
-  { href: '/bollette/costo-al-kwh/', testo: 'Costo di una bolletta', perche: 'kWh e prezzo al kWh: totale con IVA.' },
-  { href: '/tasse/come-si-calcola-irpef/', testo: 'IRPEF 2026', perche: 'Scaglioni, detrazione e netto indicativo.' },
+  {
+    href: '/bollette/costo-al-kwh/',
+    testo: 'Costo di una bolletta',
+    perche: 'Consumo e prezzo dell’energia: il totale con l’imposta.',
+  },
+  {
+    href: '/tasse/come-si-calcola-irpef/',
+    testo: 'Imposta sul reddito',
+    perche: 'Scaglioni, detrazioni e netto: il conto a mano.',
+  },
   {
     href: '/risparmio/consumi-elettrodomestici/',
     testo: 'Consumo di un elettrodomestico',
@@ -38,7 +46,7 @@ const calcolatori = [
     <div class="contenitore hero-griglia">
       <div>
         <p class="occhiello occhiello-chiaro">Soldi Chiari</p>
-        <h1>Quanto ti costa davvero una bolletta?</h1>
+        <h1>Capire una bolletta, uno stipendio, una tassa</h1>
         <div class="cerca">
           <label for="cerca-guide">Cerca una guida</label>
           <input
@@ -58,8 +66,8 @@ const calcolatori = [
         <span class="numero-grande">3</span>
         <span class="numero-etichetta">minuti per capire una cosa in più</span>
         <p class="piccolo" style="margin-top:24px;max-width:34ch;color:#c9c7bd">
-          Ogni guida spiega una cosa sola: come si legge, come si controlla, dove sta la fonte. Niente consigli
-          personalizzati.
+          Ogni guida spiega una cosa sola. Impari a leggere un documento e a controllare un numero. Nessun consiglio
+          personale.
         </p>
       </div>
     </div>
@@ -111,8 +119,8 @@ const calcolatori = [
       <div>
         <h2 id="trucchi-titolo" style="max-width:26ch">Le cose che quasi nessuno sa</h2>
         <p class="tenue" style="margin-top:8px;max-width:52ch">
-          Regole che esistono e restano nascoste: un indennizzo che non chiedi, una surroga gratis per legge, il prezzo
-          sbagliato alla cassa. {trucchi.length} pagine con la fonte in fondo.
+          Sono regole che esistono e restano nascoste. Un indennizzo che nessuno chiede. Una surroga gratis per legge. Un
+          prezzo sbagliato alla cassa. {trucchi.length} pagine, ognuna con la fonte in fondo.
         </p>
         <div class="griglia-guide" style="margin-top:24px">
           {
@@ -150,7 +158,7 @@ const calcolatori = [
       }
     </div>
     <p data-filtro-vuoto hidden class="tenue" style="margin-top:24px">
-      Nessuna guida con questa parola. Prova con “bolletta”, “stipendio” o “IRPEF”.
+      Nessuna guida con questa parola. Prova con “bolletta”, “stipendio” o “imposta”.
     </p>
   </section>
 
@@ -182,16 +190,19 @@ const calcolatori = [
         <h2 id="metodo-titolo" style="max-width:30ch">Numeri con la fonte, mai con la fantasia</h2>
         <div class="prosa" style="margin-top:16px;max-width:56ch">
           <p>
-            Ogni importo, aliquota e soglia che leggi qui viene da ARERA, dall’Agenzia delle Entrate o dall’INPS. In fondo
-            a ogni pagina trovi il link e la data in cui l’abbiamo consultato.
+            Ogni importo e ogni soglia viene da un ente pubblico. Le fonti sono l’autorità dell’energia, l’Agenzia delle
+            Entrate e l’istituto di previdenza.
           </p>
           <p>
-            Quando un valore cambia ogni anno, lo scriviamo chiaro e ti diciamo dove verificarlo. Quando un calcolo
-            dipende dal tuo caso, non lo inventiamo: spieghiamo come si fa.
+            In fondo a ogni pagina trovi il link e il giorno in cui l’abbiamo letto. Così puoi controllare da solo.
+          </p>
+          <p>
+            Quando un valore cambia ogni anno, lo scriviamo. Quando un conto dipende dal tuo caso, spieghiamo come si fa.
+            Non inventiamo un numero che non possiamo conoscere.
           </p>
           <p class="piccolo tenue">
-            {guide.length} guide, {guide.length} fonti verificabili. Nessun consiglio personalizzato: questo non è un
-            studio di commercialista.
+            {guide.length} guide, {guide.length} fonti verificabili. Nessun consiglio personale: non siamo uno studio di
+            commercialista.
           </p>
         </div>
       </div>
