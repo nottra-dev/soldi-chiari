@@ -22,7 +22,7 @@ export type Errore = {
 export type Tabella = {
   titolo: string;
   colonne: string[];
-  righe: string[][;
+  righe: string[][];
   nota?: string;
   numeriDopoLaPrima?: boolean;
 };
