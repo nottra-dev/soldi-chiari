@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import SchedaGuida from '../components/SchedaGuida.astro';
 import { SEZIONI } from '../data/site';
 import { guide, perSezione, percorso } from '../data/guide';
-import { trucchi, percorsoTrucco } from '../data/trucchi';
+import { GRUPPI, trucchi, percorsoTrucco } from '../data/trucchi';
 
 const inEvidenza = trucchi.filter((t) =>
   ['indennizzo-automatico-bolletta', 'surroga-gratuita', 'sconto-30-per-cento'].includes(t.slug)
@@ -101,8 +101,8 @@ const calcolatori = [
       <div>
         <h2 id="trucchi-titolo" style="max-width:26ch">Le cose che quasi nessuno sa</h2>
         <p class="tenue" style="margin-top:8px;max-width:52ch">
-          Regole che esistono e restano nascoste: un indennizzo che non chiedi, una surroga gratis per legge, cinque
-          giorni per pagare meno. {trucchi.length} pagine con la fonte in fondo.
+          Regole che esistono e restano nascoste: un indennizzo che non chiedi, una surroga gratis per legge, il prezzo
+          sbagliato alla cassa. {trucchi.length} pagine con la fonte in fondo.
         </p>
         <div class="griglia-guide" style="margin-top:24px">
           {
@@ -118,7 +118,7 @@ const calcolatori = [
           }
         </div>
         <p style="margin-top:24px">
-          <a href="/trucchi/">Tutti i trucchi, divisi in quattro gruppi</a>
+          <a href="/trucchi/">Tutti i trucchi, divisi in {GRUPPI.length} gruppi</a>
         </p>
       </div>
     </div>
