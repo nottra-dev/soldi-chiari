@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import VoceSpiegata from '../../components/VoceSpiegata.astro';
 import TabellaImporti from '../../components/TabellaImporti.astro';
 import Checklist from '../../components/Checklist.astro';
 import CalcolatoreBolletta from '../../components/CalcolatoreBolletta.astro';
 import CalcolatoreIrpef from '../../components/CalcolatoreIrpef.astro';
 import CalcolatoreElettrodomestico from '../../components/CalcolatoreElettrodomestico.astro';
 import { guide, percorso, sezioneDi } from '../../data/guide';
+import { spiegazioneDi } from '../../data/spiegazioni';
 
 export function getStaticPaths() {
   return guide.map((guida) => ({
@@ -17,6 +17,8 @@ export function getStaticPaths() {
 
 const { guida } = Astro.props;
 const sezione = sezioneDi(guida.sezione);
+const s = spiegazioneDi(guida.slug);
+const tabella = s.tabella ?? guida.tabella;
 
 const articoloLd = {
   '@context': 'https://schema.org',
@@ -24,7 +26,7 @@ const articoloLd = {
   headline: guida.titolo,
   description: guida.descrizione,
   inLanguage: 'it-IT',
-  dateModified: '2026-12-10',
+  dateModified: '2026-12-11',
   author: { '@type': 'Organization', name: 'Soldi Chiari' },
   publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
   mainEntityOfPage: `https://soldi-chiari.pages.dev${percorso(guida)}`,
@@ -60,18 +62,42 @@ const articoloLd = {
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
-      <section class="blocco" style="margin-top:0" aria-labelledby="a-cosa-serve">
-        <h2 id="a-cosa-serve">A cosa serve questa guida</h2>
+      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
+        <h2 id="due-righe">In due righe</h2>
+        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">{s.dueRighe}</p>
+      </section>
+
+      <section class="blocco" aria-labelledby="parole-semplici">
+        <h2 id="parole-semplici">In parole semplici</h2>
         <div class="prosa" style="margin-top:16px">
-          {guida.aCosaServe.map((riga) => <p>{riga}</p>)}
+          {s.paroleSemplici.map((riga) => <p>{riga}</p>)}
         </div>
       </section>
 
+      <section class="blocco" data-glossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">Le parole difficili</h2>
+        <p class="tenue" style="margin-top:8px">
+          Sei termini che tornano nella pagina, spiegati come li spiegheresti a chi non li ha mai sentiti.
+        </p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          {
+            s.glossario.map((voce) => (
+              <div>
+                <dt style="font-weight:600">{voce.termine}</dt>
+                <dd class="tenue" style="margin-top:4px;max-width:60ch">
+                  {voce.spiegazione}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
       <section class="blocco" aria-labelledby="passi">
-        <h2 id="passi">La spiegazione in 3 passi</h2>
+        <h2 id="passi">Cosa devi fare, passo per passo</h2>
         <ol class="lista-pulita" style="margin-top:20px;display:grid;gap:24px">
           {
-            guida.passi.map((passo, i) => (
+            s.passi.map((passo, i) => (
               <li style="display:grid;grid-template-columns:2.5rem 1fr;gap:12px;align-items:start">
                 <span class="num" style="color:var(--verde);font-size:0.875rem;padding-top:5px">
                   {String(i + 1).padStart(2, '0')}
@@ -86,6 +112,9 @@ const articoloLd = {
             ))
           }
         </ol>
+        <div style="margin-top:32px">
+          <Checklist titolo="Controlla in un minuto" punti={s.controlli} id="controllo" />
+        </div>
       </section>
 
       {
@@ -110,70 +139,29 @@ const articoloLd = {
         )
       }
 
-      {
-        guida.widget && (
-          <section class="blocco" aria-labelledby="calcolatori-completi">
-            <h2 id="calcolatori-completi">Se il conto ti serve più completo</h2>
-            <p class="tenue" style="margin-top:8px;max-width:56ch">
-              Due calcolatori a parte, con il dettaglio di ogni voce: lo stipendio netto dalla RAL e la rata del mutuo.
-            </p>
-            <div class="link-utili" style="margin-top:16px">
-              <div class="link-utile">
-                <a href="/calcolatori/stipendio-netto/">
-                  <strong>Stipendio netto dalla RAL</strong>
-                  <span class="perche">Contributi, IRPEF, addizionali e detrazioni.</span>
-                </a>
-              </div>
-              <div class="link-utile">
-                <a href="/calcolatori/rata-mutuo/">
-                  <strong>Rata e costo del mutuo</strong>
-                  <span class="perche">Rata, interessi totali e tabella anno per anno.</span>
-                </a>
-              </div>
-            </div>
-          </section>
-        )
-      }
+      <section class="blocco" aria-labelledby="quanto-ci-vuole">
+        <h2 id="quanto-ci-vuole">Quanto ci vuole e quanto vale</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          {s.quantoCiVuole.map((riga) => <li>{riga}</li>)}
+        </ul>
+      </section>
 
-      {
-        guida.voci && (
-          <VoceSpiegata titolo={guida.voci.titolo} voci={guida.voci.elenco} />
-        )
-      }
+      <section class="blocco" aria-labelledby="quando-non-funziona">
+        <h2 id="quando-non-funziona">Quando non funziona</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          {s.quandoNo.map((riga) => <li>{riga}</li>)}
+        </ul>
+      </section>
 
-      {
-        guida.tabella && (
-          <section class="blocco" aria-labelledby="tabella-titolo">
-            <h2 id="tabella-titolo">I numeri, in tabella</h2>
-            <div style="margin-top:16px">
-              <TabellaImporti tabella={guida.tabella} />
-            </div>
-          </section>
-        )
-      }
-
-      {
-        guida.elenco && (
-          <section class="blocco" aria-labelledby="elenco-titolo">
-            <h2 id="elenco-titolo">{guida.elenco.titolo}</h2>
-            <ul class="lista-frecce" style="margin-top:16px">
-              {guida.elenco.punti.map((punto) => (
-                <li>{punto}</li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
-
-      <section class="blocco" aria-labelledby="errori">
-        <h2 id="errori">Gli errori comuni</h2>
+      <section class="blocco" aria-labelledby="se-sbagli">
+        <h2 id="se-sbagli">Se sbagli</h2>
         <div style="margin-top:16px;display:grid;gap:20px">
           {
-            guida.errori.map((errore) => (
+            s.seSbagli.map((caso) => (
               <div>
-                <h3 style="font-size:1.15rem">{errore.titolo}</h3>
+                <h3 style="font-size:1.15rem">{caso.titolo}</h3>
                 <p class="tenue" style="margin-top:4px">
-                  {errore.testo}
+                  {caso.testo}
                 </p>
               </div>
             ))
@@ -181,7 +169,16 @@ const articoloLd = {
         </div>
       </section>
 
-      <Checklist titolo="Come controllare in 1 minuto" punti={guida.controllo} id="controllo" />
+      {
+        tabella && (
+          <section class="blocco" aria-labelledby="tabella-titolo">
+            <h2 id="tabella-titolo">I numeri, in tabella</h2>
+            <div style="margin-top:16px">
+              <TabellaImporti tabella={tabella} />
+            </div>
+          </section>
+        )
+      }
 
       <section class="blocco" aria-labelledby="link-titolo">
         <h2 id="link-titolo">Due passi avanti</h2>
@@ -200,7 +197,10 @@ const articoloLd = {
       </section>
 
       <section class="blocco" aria-labelledby="fonti">
-        <h2 id="fonti">Le fonti</h2>
+        <h2 id="fonti">Le fonti ufficiali</h2>
+        <p class="tenue" style="margin-top:8px">
+          Ogni numero di questa pagina viene da qui. Se un importo cambia, la fonte è il posto dove controllarlo.
+        </p>
         <ul class="fonti" style="margin-top:16px">
           {
             guida.fonti.map((fonte) => (
@@ -213,8 +213,8 @@ const articoloLd = {
         </ul>
         <div class="avviso" style="margin-top:24px">
           <p class="piccolo">
-            Soldi Chiari spiega come si leggono documenti e calcoli. Non dà consulenza fiscale o legale e non conosce la
-            tua situazione: per le decisioni del tuo caso rivolgiti a un professionista o a un CAF.
+            Questa pagina è informazione, non consulenza. Soldi Chiari non conosce la tua situazione: per le decisioni
+            del tuo caso rivolgiti a un centro di assistenza fiscale o a un professionista.
           </p>
         </div>
       </section>

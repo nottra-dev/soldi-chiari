@@ -23,11 +23,11 @@ export const SEZIONI: Sezione[] = [
     id: 'bollette',
     nome: 'Bollette',
     path: '/bollette/',
-    titolo: 'Bollette di luce e gas: come si leggono e cosa controllare',
+    titolo: 'Bollette di luce e gas: come si leggono',
     descrizione:
       'Guide alle bollette di luce e gas: voci della fattura, costo al kWh, letture stimate, cambio fornitore e mercato libero.',
     sommario:
-      'Una bolletta non è un numero casuale. È una somma di voci, ognuna con una regola. Qui impari a riconoscerle.',
+      'Una bolletta è una somma di voci. Ogni voce ha la sua regola. Qui impari a riconoscerle e a controllarle.',
   },
   {
     id: 'busta-paga',
@@ -37,16 +37,16 @@ export const SEZIONI: Sezione[] = [
     descrizione:
       'Come leggere la busta paga: voci del cedolino, conguaglio IRPEF, detrazioni, TFR e controllo dello stipendio netto.',
     sommario:
-      'Il cedolino è scritto per chi lo compila, non per chi lo riceve. Con sei guide diventa leggibile.',
+      'Il cedolino è scritto per chi lo compila, non per chi lo riceve. Con sei guide diventa leggibile anche per te.',
   },
   {
     id: 'tasse',
     nome: 'Tasse',
     path: '/tasse/',
-    titolo: 'Tasse sul lavoro: IRPEF, addizionali e dichiarazione',
+    titolo: 'Tasse sul lavoro: imposte, addizionali e dichiarazione',
     descrizione:
       'Come si calcola l’IRPEF a scaglioni, cosa sono le addizionali, chi deve dichiarare e come funziona il 730 precompilato.',
-    sommario: 'Le tasse sul lavoro seguono poche regole. Se conosci gli scaglioni, capisci quasi tutto il resto.',
+    sommario: 'Le tasse seguono poche regole. Se capisci gli scaglioni, capisci quasi tutto il resto.',
   },
   {
     id: 'risparmio',
@@ -65,6 +65,5 @@ export const NAV = [
   { href: '/tasse/', label: 'Tasse' },
   { href: '/risparmio/', label: 'Risparmio' },
   { href: '/trucchi/', label: 'Trucchi' },
-  { href: '/calcolatori/', label: 'Calcolatori' },
-  { href: '/guide/', label: 'Tutte le guide' },
+  { href: '/tutte-le-guide/', label: 'Tutte le guide' },
 ];
