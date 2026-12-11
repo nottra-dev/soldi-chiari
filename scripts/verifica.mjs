@@ -52,6 +52,14 @@ const pagine = [
   '/trucchi/sconto-30-per-cento/',
   '/trucchi/sconti-bolletta-veri-o-finti/',
   '/trucchi/canone-conto-corrente/',
+  '/trucchi/prezzo-scaffale-e-cassa/',
+  '/trucchi/scadenza-o-preferibilmente-entro/',
+  '/trucchi/sconto-volantino-prezzo-gonfiato/',
+  '/trucchi/marca-supermercato-stabilimento/',
+  '/trucchi/spese-detraibili-dimenticate/',
+  '/trucchi/conguaglio-irpef-busta-paga/',
+  '/trucchi/multa-vecchio-indirizzo/',
+  '/trucchi/rateizzare-multa/',
   '/chi-siamo/',
   '/privacy/',
   '/cookie/',
@@ -69,6 +77,9 @@ const pagineLayout = [
   '/trucchi/indennizzo-automatico-bolletta/',
   '/trucchi/verbale-oltre-90-giorni/',
   '/trucchi/canone-conto-corrente/',
+  '/trucchi/prezzo-scaffale-e-cassa/',
+  '/trucchi/spese-detraibili-dimenticate/',
+  '/trucchi/rateizzare-multa/',
   '/termini/',
   '/bollette/come-leggere-bolletta-luce/',
   '/tasse/come-si-calcola-irpef/',
@@ -100,7 +111,7 @@ let browser;
 try {
   await attendi();
   browser = await chromium.launch({
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--single-process'],
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
   });
 
   const contesto = await browser.newContext({ viewport: { width: 390, height: 900 } });
