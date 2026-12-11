@@ -22,7 +22,7 @@ export type Errore = {
 export type Tabella = {
   titolo: string;
   colonne: string[];
-  righe: string[][];
+  righe: string[][;
   nota?: string;
   numeriDopoLaPrima?: boolean;
 };
@@ -75,6 +75,8 @@ export type Trucco = {
   passi: (Passo | string)[];
   quantoVale: QuantoVale;
   limiti: string[];
+  glossario?: { termine: string; spiegazione: string }[];
+  seSbagli?: Errore[];
   link: LinkUtile[];
   fonti: Fonte[];
 };
