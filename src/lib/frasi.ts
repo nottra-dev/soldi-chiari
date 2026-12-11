@@ -13,7 +13,7 @@ const conMaiuscola = (testo: string) => {
 /**
  * Rende un testo più leggibile senza cambiare le parole: divide i periodi
  * troppo lunghi nei punti in cui c'è già una pausa (i due punti, il punto e
- * virgola, la virgola). I numeri restano identici.
+ * virgola, la congiunzione). I numeri restano identici.
  */
 export function frasiCorte(testo: string): string {
   const frasi = testo.split(/(?<=[.!?])\s+/);
@@ -27,8 +27,11 @@ export function frasiCorte(testo: string): string {
 
     // Prima scelta: i due punti e il punto e virgola, che già separano concetti.
     let pezzi = frase.split(/:\s+|;\s+/);
+    // Se ancora lunghi, si spezza sulla congiunzione.
     // Poi sulle virgole, che in queste frasi separano già elenchi e concetti.
-    pezzi = pezzi.flatMap((pezzo) => (parole(pezzo) > LIMITE + 4 ? pezzo.split(/,\s+/) : [pezzo]));
+    pezzi = pezzi.flatMap((pezzo) =>
+      parole(pezzo) > LIMITE + 4 ? pezzo.split(/,\s+/).map((p, i) => (i === 0 ? p : p)) : [pezzo]
+    );
 
     uscita.push(
       ...pezzi
