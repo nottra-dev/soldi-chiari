@@ -111,6 +111,31 @@ const articoloLd = {
       }
 
       {
+        guida.widget && (
+          <section class="blocco" aria-labelledby="calcolatori-completi">
+            <h2 id="calcolatori-completi">Se il conto ti serve più completo</h2>
+            <p class="tenue" style="margin-top:8px;max-width:56ch">
+              Due calcolatori a parte, con il dettaglio di ogni voce: lo stipendio netto dalla RAL e la rata del mutuo.
+            </p>
+            <div class="link-utili" style="margin-top:16px">
+              <div class="link-utile">
+                <a href="/calcolatori/stipendio-netto/">
+                  <strong>Stipendio netto dalla RAL</strong>
+                  <span class="perche">Contributi, IRPEF, addizionali e detrazioni.</span>
+                </a>
+              </div>
+              <div class="link-utile">
+                <a href="/calcolatori/rata-mutuo/">
+                  <strong>Rata e costo del mutuo</strong>
+                  <span class="perche">Rata, interessi totali e tabella anno per anno.</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      {
         guida.voci && (
           <VoceSpiegata titolo={guida.voci.titolo} voci={guida.voci.elenco} />
         )
