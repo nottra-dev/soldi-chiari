@@ -59,19 +59,73 @@ const faqLd = {
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
-      <section class="blocco" style="margin-top:0" aria-labelledby="a-cosa-serve">
-        <h2 id="a-cosa-serve">A cosa serve</h2>
+      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
+        <h2 id="due-righe">In due righe</h2>
+        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
+          La rata dipende da tre numeri: quanto chiedi, per quanti anni e a che tasso. La durata cambia il costo più di
+          quanto immagini.
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="parole-semplici">
+        <h2 id="parole-semplici">In parole semplici</h2>
         <div class="prosa" style="margin-top:16px">
           <p>
-            La rata dipende da tre numeri: quanto chiedi, per quanti anni e a che tasso. Lo stesso importo può costare
-            decine di migliaia di euro di interessi in più se la durata si allunga. Qui vedi la rata, il costo totale e
-            la tabella anno per anno.
+            Ogni mese paghi una quota di capitale e una quota di interessi. All’inizio gli interessi pesano molto, alla
+            fine quasi nulla.
           </p>
           <p>
-            Serve a confrontare due preventivi, a capire quanto incide un punto di tasso e a controllare se la rata
-            sta dentro lo stipendio. Non è un’offerta della banca: il TAEG e le spese le trovi nel foglio informativo.
+            Esempio: 150.000 € in 30 anni al 3% danno una rata di 632,41 €. Gli interessi totali sono 77.666 €, quindi il
+            mutuo costa 227.666 €.
+          </p>
+          <p>
+            Lo stesso importo in 20 anni ha una rata più alta e interessi molto più bassi. La rata comoda non è sempre la
+            scelta più economica.
+          </p>
+          <p>
+            Il calcolatore mostra anche quanto pesa la rata sullo stipendio. Con 1.900 € netti al mese, 632 € sono un
+            terzo del reddito.
           </p>
         </div>
+      </section>
+
+      <section class="blocco" data-glossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">Le parole difficili</h2>
+        <p class="tenue" style="margin-top:8px">
+          Le sigle del mutuo, spiegate come a chi non le ha mai sentite.
+        </p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          <div>
+            <dt style="font-weight:600">Ammortamento alla francese</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il modo più diffuso di calcolare un mutuo: rata costante, interessi che scendono e capitale che sale.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">TAN</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il tasso annuo nominale: è il prezzo del mutuo, senza le spese. È il numero che inserisci nel calcolatore.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">TAEG</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il costo totale del credito, spese comprese. Per confrontare due preventivi serve questo, non la sola rata.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">IRPEF</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              L’imposta sul reddito. Serve per capire la detrazione degli interessi della prima casa.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Surroga</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il passaggio del mutuo a un’altra banca, senza aprire un nuovo contratto. È gratuita per legge.
+            </dd>
+          </div>
+        </dl>
       </section>
 
       <div class="blocco">
@@ -86,30 +140,60 @@ const faqLd = {
             è costante e si calcola così:
           </p>
           <p>
-            <strong>rata = importo × i ÷ (1 − (1 + i)<sup>−n</sup>)</strong>, dove <strong>i</strong> è il tasso annuo
-            diviso 12 e <strong>n</strong> è il numero di rate, cioè gli anni per 12.
+            <strong>rata = importo × i ÷ (1 − (1 + i)<sup>−n</sup>)</strong>
+          </p>
+          <p>
+            Qui <strong>i</strong> è il tasso annuo diviso 12. <strong>n</strong> è il numero di rate, cioè gli anni per
+            dodici.
           </p>
           <p>
             Esempio: 150.000 € in 30 anni al 3%. Il tasso mensile è 0,25%, le rate sono 360. La rata è 632,41 €. Gli
-            interessi totali sono 77.666 €, quindi il costo totale è 227.666 €. Con la stessa formula puoi rifare il
-            conto per ogni preventivo.
+            interessi totali sono 77.666 €, quindi il costo totale è 227.666 €.
           </p>
           <p>
             Ogni mese gli interessi si calcolano sul debito che resta. All’inizio sono alti e la quota capitale è
-            piccola; con gli anni succede il contrario. Per questo la tabella anno per anno non è una linea retta.
+            piccola. Con gli anni succede il contrario.
           </p>
         </div>
       </section>
 
       <section class="blocco" aria-labelledby="limiti">
-        <h2 id="limiti">Che cosa non considera</h2>
+        <h2 id="limiti">Quando non funziona</h2>
         <ul class="lista-frecce" style="margin-top:16px">
-          <li>Spese di istruttoria, perizia, assicurazioni obbligatorie o consigliate e onorari del notaio.</li>
-          <li>Imposta sostitutiva e altri oneri fiscali del mutuo.</li>
-          <li>Il TAEG: per confrontare due preventivi serve quello, non la sola rata.</li>
-          <li>Le variazioni del tasso variabile: la simulazione tiene il tasso fermo per tutti gli anni.</li>
-          <li>La rata con detrazione vale solo per la prima casa, se hai IRPEF capiente e entro 4.000 € di interessi all’anno.</li>
+          <li>Spese di istruttoria, perizia, assicurazioni obbligatorie o consigliate e onorari del notaio restano fuori.</li>
+          <li>L’imposta sostitutiva e gli altri oneri fiscali del mutuo non sono compresi.</li>
+          <li>Il TAEG non si ricava dalla sola rata: per confrontare due preventivi serve il foglio informativo.</li>
+          <li>Le variazioni del tasso variabile non sono simulate: il calcolo tiene il tasso fermo per tutti gli anni.</li>
+          <li>
+            La rata con detrazione vale solo per la prima casa, se hai IRPEF capiente e entro 4.000 € di interessi
+            all’anno.
+          </li>
+          <li>Il calcolatore non conosce il tuo merito di credito né le condizioni della banca.</li>
         </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="se-sbagli">
+        <h2 id="se-sbagli">Se sbagli</h2>
+        <div style="margin-top:16px;display:grid;gap:20px">
+          <div>
+            <h3 style="font-size:1.15rem">Inserisci il tasso sbagliato</h3>
+            <p class="tenue" style="margin-top:4px">
+              Il TAN è un numero annuo, non mensile. Se metti lo 0,3 al posto del 3, la rata crolla e il conto non vale.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem">Dimentichi la durata</h3>
+            <p class="tenue" style="margin-top:4px">
+              La stessa cifra in 20 o in 30 anni cambia la rata e gli interessi. La durata è la variabile che pesa di più.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem">Confronti solo la rata</h3>
+            <p class="tenue" style="margin-top:4px">
+              Due offerte con la stessa rata possono avere costi diversi. Confronta il TAEG del preventivo.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section class="blocco" aria-labelledby="faq">

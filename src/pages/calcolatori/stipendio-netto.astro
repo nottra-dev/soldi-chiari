@@ -59,20 +59,74 @@ const faqLd = {
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
-      <section class="blocco" style="margin-top:0" aria-labelledby="a-cosa-serve">
-        <h2 id="a-cosa-serve">A cosa serve</h2>
+      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
+        <h2 id="due-righe">In due righe</h2>
+        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
+          La RAL è il lordo annuo scritto nel contratto. Il netto è quello che arriva in banca, dopo contributi e
+          imposte.
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="parole-semplici">
+        <h2 id="parole-semplici">In parole semplici</h2>
         <div class="prosa" style="margin-top:16px">
           <p>
-            La RAL è il lordo annuo scritto nel contratto. Il netto è quello che arriva in banca, dopo contributi,
-            imposte e addizionali. Tra i due numeri ci sono cinque passaggi, e questo calcolatore li mostra uno per
-            uno.
+            Prendi lo stipendio lordo annuo e togli prima i contributi. Sono circa il 9,19% e vanno alla pensione.
           </p>
           <p>
-            Serve a capire quanto pesano davvero le tasse su una proposta di lavoro, a confrontare due offerte e a
-            controllare se la prima busta paga è plausibile. Non sostituisce il cedolino: il datore applica anche
-            conguagli e voci del tuo contratto.
+            Poi arriva l’imposta sul reddito, a scaglioni: 23% fino a 28.000 €, 33% fino a 50.000 €, 43% sopra. Le
+            aliquote alte valgono solo sulla parte che supera la soglia.
+          </p>
+          <p>
+            Esempio: con 30.000 € di RAL, 13 mensilità e residenza in Lombardia, il netto è circa 23.426 € all’anno, cioè
+            1.802 € al mese. Il conto comprende contributi, imposta, addizionali e detrazioni.
+          </p>
+          <p>
+            Il risultato è una stima. Il cedolino vero dipende anche dal conguaglio, dagli straordinari e dalle voci del
+            tuo contratto.
           </p>
         </div>
+      </section>
+
+      <section class="blocco" data-glossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">Le parole difficili</h2>
+        <p class="tenue" style="margin-top:8px">
+          Le sigle del calcolatore, spiegate come a chi non le ha mai sentite.
+        </p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          <div>
+            <dt style="font-weight:600">RAL</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              La retribuzione annua lorda: lo stipendio di dodici mesi prima di tasse e contributi. Le mensilità in più
+              si aggiungono a parte.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">IRPEF</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              L’imposta sul reddito delle persone fisiche. Si paga a scaglioni e si versa in busta paga ogni mese.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">INPS</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              L’istituto che gestisce la pensione. I contributi che vedi tolti in busta sono la tua parte.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">CIGS</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              La cassa integrazione guadagni straordinaria. Dove è prevista, aggiunge lo 0,30% ai contributi. Il
+              calcolatore non la applica.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Addizionale</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Un’imposta locale che si aggiunge all’IRPEF. Una la decide la Regione, una il Comune.
+            </dd>
+          </div>
+        </dl>
       </section>
 
       <div class="blocco">
@@ -85,21 +139,31 @@ const faqLd = {
           <p>Il conto segue sempre lo stesso ordine. Puoi rifarlo a mano con una calcolatrice:</p>
           <ol>
             <li><strong>Contributi:</strong> RAL × 9,19%.</li>
-            <li><strong>Imponibile fiscale:</strong> RAL − contributi. Sotto 20.000 € si toglie anche la somma esente del cuneo fiscale.</li>
+            <li>
+              <strong>Imponibile fiscale:</strong> RAL meno i contributi. Sotto 20.000 € si toglie anche la somma esente
+              del cuneo fiscale.
+            </li>
             <li>
               <strong>IRPEF lorda:</strong> 23% fino a 28.000 €, 33% da 28.000 a 50.000 €, 43% oltre 50.000 €.
             </li>
             <li>
-              <strong>Detrazioni:</strong> 1.955 € fino a 15.000 € di reddito; poi 1.910 + 1.190 × (28.000 − reddito) ÷ 13.000
-              fino a 28.000 €; poi 1.910 × (50.000 − reddito) ÷ 22.000 fino a 50.000 €. La detrazione si moltiplica per
-              i giorni lavorati e si divide per 365, con un minimo di 690 € (1.380 € a tempo determinato). Tra 25.000 e
-              35.000 € si aggiungono 65 €, e tra 20.000 e 40.000 € c’è la detrazione aggiuntiva del cuneo fiscale.
+              <strong>Detrazioni:</strong> 1.955 € fino a 15.000 € di reddito. Poi 1.910 € più 1.190 € per la parte che
+              manca a 28.000, diviso 13.000. Fino a 50.000 € si usa 1.910 € per la parte che manca a 50.000, diviso
+              22.000.
             </li>
             <li>
-              <strong>Addizionali:</strong> regionale a scaglioni secondo la tabella 2026, comunale con l’aliquota del
-              tuo Comune.
+              <strong>Giorni lavorati:</strong> la detrazione si moltiplica per i giorni e si divide per 365. Il minimo è
+              690 €, oppure 1.380 € a tempo determinato.
             </li>
-            <li><strong>Netto:</strong> RAL − contributi − IRPEF netta − addizionali.</li>
+            <li>
+              <strong>Aggiunte:</strong> 65 € fra 25.000 e 35.000 € di reddito, più la detrazione aggiuntiva del cuneo
+              fra 20.000 e 40.000 €.
+            </li>
+            <li>
+              <strong>Addizionali:</strong> regionale a scaglioni secondo la tabella 2026, comunale con l’aliquota del tuo
+              Comune.
+            </li>
+            <li><strong>Netto:</strong> RAL meno contributi, IRPEF netta e addizionali.</li>
           </ol>
           <p>
             Con 30.000 € di RAL, 13 mensilità, Lombardia e 365 giorni lavorati il conto dà circa 1.802 € al mese. Senza
@@ -109,14 +173,44 @@ const faqLd = {
       </section>
 
       <section class="blocco" aria-labelledby="limiti">
-        <h2 id="limiti">Che cosa non considera</h2>
+        <h2 id="limiti">Quando non funziona</h2>
         <ul class="lista-frecce" style="margin-top:16px">
-          <li>Il conguaglio di fine anno e le addizionali dell’anno prima, che possono cambiare la busta di dicembre.</li>
-          <li>Straordinari, premi di produzione, benefit, buoni pasto e rimborsi spese.</li>
-          <li>Familiari a carico, altri redditi e detrazioni diverse da quelle da lavoro dipendente.</li>
-          <li>Part-time con orari complessi e contratti con contributi diversi dal 9,19%: apprendisti, agricoli, CIGS allo 0,30%, 1% sopra 56.224 €.</li>
-          <li>Il meccanismo che riduce le detrazioni sopra 200.000 € di reddito.</li>
+          <li>Il conguaglio di fine anno e le addizionali dell’anno prima possono cambiare la busta di dicembre.</li>
+          <li>Straordinari, premi di produzione, benefit, buoni pasto e rimborsi spese restano fuori dal conto.</li>
+          <li>Familiari a carico, altri redditi e detrazioni diverse da quelle da lavoro dipendente non sono considerati.</li>
+          <li>
+            Part-time con orari complessi e contratti con contributi diversi dal 9,19%: apprendisti, agricoli, CIGS allo
+            0,30%, 1% sopra 56.224 €.
+          </li>
+          <li>Il meccanismo che riduce le detrazioni sopra 200.000 € di reddito non è applicato.</li>
+          <li>Le aliquote e le soglie cambiano con la legge di bilancio: controlla la data di verifica in alto.</li>
         </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="se-sbagli">
+        <h2 id="se-sbagli">Se sbagli</h2>
+        <div style="margin-top:16px;display:grid;gap:20px">
+          <div>
+            <h3 style="font-size:1.15rem">Inserisci il netto al posto del lordo</h3>
+            <p class="tenue" style="margin-top:4px">
+              Il risultato sarà più basso del vero. La RAL è sempre il numero prima delle trattenute.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem">Scegli la regione sbagliata</h3>
+            <p class="tenue" style="margin-top:4px">
+              L’addizionale regionale cambia, e con lei il netto di qualche decina di euro all’anno. Conta la residenza
+              fiscale, non la sede del lavoro.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem">Prendi la stima per una busta paga</h3>
+            <p class="tenue" style="margin-top:4px">
+              Il calcolatore non conosce il tuo conguaglio. Confronta il risultato con il cedolino e, se la differenza è
+              grande, chiedi all’ufficio paghe.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section class="blocco" aria-labelledby="faq">
@@ -166,7 +260,8 @@ const faqLd = {
         <div class="avviso" style="margin-top:24px">
           <p class="piccolo">
             Informazione, non consulenza: il risultato è una stima e Soldi Chiari non conosce la tua situazione. Per il
-            calcolo esatto della tua busta paga rivolgiti a un CAF, a un consulente del lavoro o al tuo ufficio paghe.
+            calcolo esatto della tua busta paga rivolgiti a un centro di assistenza fiscale, a un consulente del lavoro o
+            al tuo ufficio paghe.
           </p>
         </div>
       </section>
