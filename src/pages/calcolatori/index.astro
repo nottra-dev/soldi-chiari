@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { elencoCalcolatori } from '../../data/calcolatori';
+
+const grandi = elencoCalcolatori.filter((c) => c.grande);
+const piccoli = elencoCalcolatori.filter((c) => !c.grande);
+---
+
+<Base
+  title="Calcolatori: stipendio netto e rata del mutuo | Soldi Chiari"
+  description="Calcolatori per stipendio netto, rata del mutuo, bolletta, IRPEF e consumi: conti spiegati voce per voce, con formule e fonti ufficiali."
+  breadcrumb={[{ nome: 'Calcolatori', path: '/calcolatori/' }]}
+>
+  <section class="contenitore" style="padding-block:48px 40px;border-bottom:1px solid var(--riga)">
+    <p class="occhiello">Calcolatori</p>
+    <h1 style="margin-top:12px;max-width:24ch">I conti, rifatti davanti a te</h1>
+    <p class="sommario tenue" style="margin-top:16px;max-width:54ch">
+      Cinque calcolatori: due completi, tre rapidi. Ogni numero ha la formula scritta e la fonte in fondo. Il calcolo
+      resta nel tuo browser.
+    </p>
+  </section>
+
+  <section class="contenitore sezione" aria-labelledby="grandi-titolo" style="padding-block:40px 0">
+    <div class="sezione-riga" style="border-top:0;padding-top:0">
+      <div>
+        <h2 id="grandi-titolo" style="font-size:1.6rem">I due completi</h2>
+      </div>
+      <div>
+        <div class="griglia-guide">
+          {
+            grandi.map((calcolatore) => (
+              <article class="scheda-guida">
+                <h3>
+                  <a href={calcolatore.href}>{calcolatore.titolo}</a>
+                </h3>
+                <p class="piccolo tenue">{calcolatore.descrizione}</p>
+                <p class="tempo">Dettaglio voce per voce</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenitore sezione" aria-labelledby="piccoli-titolo" style="padding-block:32px 64px">
+    <div class="sezione-riga">
+      <div>
+        <h2 id="piccoli-titolo" style="font-size:1.6rem">I tre rapidi</h2>
+        <p class="piccolo tenue" style="margin-top:8px;max-width:24ch">
+          Un solo conto, dentro le guide che lo spiegano.
+        </p>
+      </div>
+      <div>
+        <div class="griglia-guide">
+          {
+            piccoli.map((calcolatore) => (
+              <article class="scheda-guida">
+                <h3>
+                  <a href={calcolatore.href}>{calcolatore.titolo}</a>
+                </h3>
+                <p class="piccolo tenue">{calcolatore.descrizione}</p>
+                <p class="tempo">Dentro la guida</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

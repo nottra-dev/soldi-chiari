@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import CalcolatoreStipendio from '../../components/CalcolatoreStipendio.astro';
+import { calcolatoreDi, percorsoCalcolatore } from '../../data/calcolatori';
+
+const calc = calcolatoreDi('stipendio-netto');
+
+const applicazioneLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Calcolatore dello stipendio netto dalla RAL',
+  description: calc.descrizione,
+  url: 'https://soldi-chiari.pages.dev/calcolatori/stipendio-netto/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'it-IT',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: calc.faq.map((voce) => ({
+    '@type': 'Question',
+    name: voce.domanda,
+    acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
+  })),
+};
+---
+
+<Base
+  title="Stipendio netto 2026: calcolalo dalla RAL | Soldi Chiari"
+  description={calc.descrizione}
+  breadcrumb={[
+    { nome: 'Calcolatori', path: '/calcolatori/' },
+    { nome: 'Stipendio netto', path: percorsoCalcolatore(calc) },
+  ]}
+  jsonLd={[applicazioneLd, faqLd]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/calcolatori/">Calcolatori</a></li>
+          <li aria-current="page">Stipendio netto</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Calcolatore</p>
+      <h1 style="margin-top:12px">Dalla RAL allo stipendio netto</h1>
+      <p class="sommario tenue" style="margin-top:16px">{calc.sommario}</p>
+      <p class="meta-riga">
+        <span>Stima, non busta paga</span>
+        <span>Verificato l’{calc.verificato}</span>
+        <span>Fonti ufficiali</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="a-cosa-serve">
+        <h2 id="a-cosa-serve">A cosa serve</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            La RAL è il lordo annuo scritto nel contratto. Il netto è quello che arriva in banca, dopo contributi,
+            imposte e addizionali. Tra i due numeri ci sono cinque passaggi, e questo calcolatore li mostra uno per
+            uno.
+          </p>
+          <p>
+            Serve a capire quanto pesano davvero le tasse su una proposta di lavoro, a confrontare due offerte e a
+            controllare se la prima busta paga è plausibile. Non sostituisce il cedolino: il datore applica anche
+            conguagli e voci del tuo contratto.
+          </p>
+        </div>
+      </section>
+
+      <div class="blocco">
+        <CalcolatoreStipendio />
+      </div>
+
+      <section class="blocco" aria-labelledby="formula">
+        <h2 id="formula">Come si calcola, anche senza JavaScript</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>Il conto segue sempre lo stesso ordine. Puoi rifarlo a mano con una calcolatrice:</p>
+          <ol>
+            <li><strong>Contributi:</strong> RAL × 9,19%.</li>
+            <li><strong>Imponibile fiscale:</strong> RAL − contributi. Sotto 20.000 € si toglie anche la somma esente del cuneo fiscale.</li>
+            <li>
+              <strong>IRPEF lorda:</strong> 23% fino a 28.000 €, 33% da 28.000 a 50.000 €, 43% oltre 50.000 €.
+            </li>
+            <li>
+              <strong>Detrazioni:</strong> 1.955 € fino a 15.000 € di reddito; poi 1.910 + 1.190 × (28.000 − reddito) ÷ 13.000
+              fino a 28.000 €; poi 1.910 × (50.000 − reddito) ÷ 22.000 fino a 50.000 €. La detrazione si moltiplica per
+              i giorni lavorati e si divide per 365, con un minimo di 690 € (1.380 € a tempo determinato). Tra 25.000 e
+              35.000 € si aggiungono 65 €, e tra 20.000 e 40.000 € c’è la detrazione aggiuntiva del cuneo fiscale.
+            </li>
+            <li>
+              <strong>Addizionali:</strong> regionale a scaglioni secondo la tabella 2026, comunale con l’aliquota del
+              tuo Comune.
+            </li>
+            <li><strong>Netto:</strong> RAL − contributi − IRPEF netta − addizionali.</li>
+          </ol>
+          <p>
+            Con 30.000 € di RAL, 13 mensilità, Lombardia e 365 giorni lavorati il conto dà circa 1.802 € al mese. Senza
+            JavaScript il modulo resta fermo: i numeri puoi ricavarti con queste formule e con le fonti in fondo.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="limiti">
+        <h2 id="limiti">Che cosa non considera</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li>Il conguaglio di fine anno e le addizionali dell’anno prima, che possono cambiare la busta di dicembre.</li>
+          <li>Straordinari, premi di produzione, benefit, buoni pasto e rimborsi spese.</li>
+          <li>Familiari a carico, altri redditi e detrazioni diverse da quelle da lavoro dipendente.</li>
+          <li>Part-time con orari complessi e contratti con contributi diversi dal 9,19%: apprendisti, agricoli, CIGS allo 0,30%, 1% sopra 56.224 €.</li>
+          <li>Il meccanismo che riduce le detrazioni sopra 200.000 € di reddito.</li>
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="faq">
+        <h2 id="faq">Domande frequenti</h2>
+        <div style="margin-top:20px;display:grid;gap:20px">
+          {
+            calc.faq.map((voce) => (
+              <div>
+                <h3 style="font-size:1.15rem">{voce.domanda}</h3>
+                <p class="tenue" style="margin-top:6px">
+                  {voce.risposta}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">Le guide collegate</h2>
+        <div class="link-utili" style="margin-top:16px">
+          {
+            calc.link.map((link) => (
+              <div class="link-utile">
+                <a href={link.href}>
+                  <strong>{link.testo}</strong>
+                  <span class="perche">{link.perche}</span>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">Le fonti</h2>
+        <ul class="fonti" style="margin-top:16px">
+          {
+            calc.fonti.map((fonte) => (
+              <li>
+                <a href={fonte.url} rel="noopener">{fonte.nome}</a>
+                <span class="consultato">Consultata il {fonte.consultato}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            Informazione, non consulenza: il risultato è una stima e Soldi Chiari non conosce la tua situazione. Per il
+            calcolo esatto della tua busta paga rivolgiti a un CAF, a un consulente del lavoro o al tuo ufficio paghe.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
