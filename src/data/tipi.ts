@@ -41,7 +41,7 @@ export type Fonte = {
 
 export type Widget = 'bolletta' | 'irpef' | 'elettrodomestico';
 
-export type GruppoId = 'bollette' | 'mutuo' | 'multe' | 'sconti';
+export type GruppoId = 'bollette' | 'spesa' | 'tasse' | 'mutuo' | 'multe' | 'sconti';
 
 export type QuantoVale = {
   tipo: 'documentato' | 'dipende';
