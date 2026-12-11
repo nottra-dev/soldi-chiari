@@ -33,6 +33,8 @@ const senzaHtml = (html) =>
     .replace(/<h[1-4][\s\S]*?<\/h[1-4]>/gi, ' ')
     .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
     .replace(/<article class="scheda-guida"[\s\S]*?<\/article>/gi, ' ')
+    // I riassunti delle schede negli indici descrivono altre pagine: non sono prosa dell’indice.
+    .replace(/<p[^>]*data-teaser[^>]*>[\s\S]*?<\/p>/gi, ' ')
     // I titoli dei link sono etichette di navigazione, non frasi dell’articolo.
     .replace(/<a [\s\S]*?<\/a>/gi, ' ')
     .replace(/<section class="calcolatore"[\s\S]*?<\/section>/gi, ' ')
