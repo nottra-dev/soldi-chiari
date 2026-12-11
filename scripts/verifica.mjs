@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -226,6 +226,18 @@ try {
 } finally {
   if (browser) await browser.close();
   server.kill();
+}
+
+// Leggibilità: media sotto 20 parole, nessun periodo oltre 30, sigle spiegate.
+try {
+  const esito = execFileSync('node', ['scripts/leggibilita.mjs'], { encoding: 'utf8' });
+  console.log(esito.trim().split('\n').slice(-1)[0]);
+} catch (errore) {
+  const output = errore.stdout?.toString() ?? '';
+  for (const riga of output.split('\n')) {
+    if (riga.startsWith(' - ')) problemi.push(`leggibilita ${riga.slice(3)}`);
+  }
+  if (!output.includes(' - ')) problemi.push('leggibilita: script fallito');
 }
 
 if (problemi.length) {
