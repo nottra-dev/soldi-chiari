@@ -9,6 +9,10 @@ import { trucchiSconti } from './trucchi-sconti';
 import { trucchiSpesa } from './trucchi-spesa';
 import { trucchiTasse } from './trucchi-tasse';
 import { trucchiMulte3 } from './trucchi-multe-3';
+import { testoTrucchi1 } from './trucchi-testo-1';
+import { testoTrucchi2 } from './trucchi-testo-2';
+
+const testi = { ...testoTrucchi1, ...testoTrucchi2 };
 
 export const GRUPPI: { id: GruppoId; nome: string; descrizione: string }[] = [
   {
@@ -24,7 +28,7 @@ export const GRUPPI: { id: GruppoId; nome: string; descrizione: string }[] = [
   {
     id: 'tasse',
     nome: 'Tasse',
-    descrizione: 'Detrazioni dimenticate e conguaglio IRPEF in busta paga.',
+    descrizione: 'Detrazioni dimenticate e conguaglio in busta paga.',
   },
   {
     id: 'mutuo',
@@ -43,7 +47,7 @@ export const GRUPPI: { id: GruppoId; nome: string; descrizione: string }[] = [
   },
 ];
 
-export const trucchi: Trucco[] = [
+const elenco: Trucco[] = [
   ...trucchiBollette1,
   ...trucchiBollette2,
   ...trucchiSpesa,
@@ -55,6 +59,8 @@ export const trucchi: Trucco[] = [
   ...trucchiMulte3,
   ...trucchiSconti,
 ];
+
+export const trucchi: Trucco[] = elenco.map((trucco) => ({ ...trucco, ...testi[trucco.slug] }));
 
 export const perGruppo = (gruppo: GruppoId) => trucchi.filter((t) => t.gruppo === gruppo);
 
