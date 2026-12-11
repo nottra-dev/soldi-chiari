@@ -38,6 +38,123 @@ const sitoLd = {
 };
 
 const dati = [sitoLd, bricioleLd, ...jsonLd];
+
+// Le sigle delle pagine senza glossario proprio: una voce per pagina.
+type VoceGlossario = { termine: string; spiegazione: string };
+const GLOSSARIO: Record<string, VoceGlossario[]> = {
+  '/accessibilita/': [
+    {
+      termine: 'WCAG',
+      spiegazione:
+        'Le linee guida internazionali per l’accessibilità del web. Fissano cosa deve fare una pagina per essere usabile da tutti.',
+    },
+    {
+      termine: 'Livello AA',
+      spiegazione:
+        'Il livello di conformità intermedio delle linee guida, quello richiesto dalla legge italiana ai siti pubblici. Il massimo è AAA.',
+    },
+  ],
+  '/chi-siamo/': [
+    {
+      termine: 'ARERA',
+      spiegazione: 'L’autorità che regola luce, gas e acqua. Pubblica le delibere e i testi citati nelle guide.',
+    },
+    {
+      termine: 'INPS',
+      spiegazione: 'L’istituto di previdenza. Gestisce pensioni, bonus e la dichiarazione per l’ISEE.',
+    },
+    {
+      termine: 'CAF',
+      spiegazione: 'Il centro di assistenza fiscale. Compila la dichiarazione e trasmette la DSU.',
+    },
+  ],
+  '/contatti/': [
+    {
+      termine: 'CAF',
+      spiegazione: 'Il centro di assistenza fiscale. Ti aiuta con dichiarazione e ISEE, spesso gratis o a poco.',
+    },
+    {
+      termine: 'ISEE',
+      spiegazione: 'L’indicatore che misura reddito e patrimonio della famiglia. Da lui dipendono bonus e sconti.',
+    },
+    {
+      termine: 'DSU',
+      spiegazione: 'La dichiarazione sostitutiva unica: il modulo con cui si calcola l’ISEE.',
+    },
+    {
+      termine: 'INPS',
+      spiegazione: 'L’istituto di previdenza. Riceve la dichiarazione e riconosce le prestazioni.',
+    },
+  ],
+  '/cookie/': [
+    {
+      termine: 'CSS',
+      spiegazione: 'Il foglio di stile: il file che decide colori e caratteri della pagina. Non è un dato personale.',
+    },
+  ],
+  '/privacy/': [
+    {
+      termine: 'IP',
+      spiegazione: 'L’indirizzo di rete del dispositivo: il numero che il server vede quando apri una pagina.',
+    },
+    {
+      termine: 'CSS',
+      spiegazione: 'Il foglio di stile del sito: un file di formato, non un dato personale.',
+    },
+  ],
+  '/termini/': [
+    {
+      termine: 'CAF',
+      spiegazione: 'Il centro di assistenza fiscale, uno degli sportelli a cui puoi rivolgerti per il tuo caso.',
+    },
+    {
+      termine: 'ARERA',
+      spiegazione: 'L’autorità dell’energia, tra le istituzioni linkate dalle pagine.',
+    },
+    {
+      termine: 'INPS',
+      spiegazione: 'L’istituto di previdenza, tra le istituzioni linkate dalle pagine.',
+    },
+  ],
+  '/guide/': [
+    {
+      termine: 'kWh',
+      spiegazione: 'Il chilowattora: l’unità con cui si misurano i consumi di luce e si confrontano le offerte.',
+    },
+    {
+      termine: 'IRPEF',
+      spiegazione: 'L’imposta sul reddito delle persone fisiche. Si paga a scaglioni.',
+    },
+    {
+      termine: 'TFR',
+      spiegazione: 'Il trattamento di fine rapporto: la somma che si accumula in busta paga e si prende alla fine del lavoro.',
+    },
+  ],
+  '/trucchi/': [
+    {
+      termine: 'ENEA',
+      spiegazione: 'L’ente pubblico per l’energia e l’efficienza. Pubblica i dati sui consumi degli apparecchi.',
+    },
+    {
+      termine: 'ISEE',
+      spiegazione: 'L’indicatore che misura reddito e patrimonio della famiglia. Da lui dipendono bonus e sconti.',
+    },
+    {
+      termine: 'DSU',
+      spiegazione: 'La dichiarazione sostitutiva unica: il modulo con cui si calcola l’ISEE.',
+    },
+    {
+      termine: 'INPS',
+      spiegazione: 'L’istituto di previdenza. Riceve la dichiarazione e riconosce il bonus sociale.',
+    },
+    {
+      termine: 'IRPEF',
+      spiegazione: 'L’imposta sul reddito delle persone fisiche. Il conguaglio in busta paga la recupera o la restituisce.',
+    },
+  ],
+};
+
+const glossarioPagina = GLOSSARIO[percorso] ?? [];
 ---
 
 <!doctype html>
@@ -84,6 +201,27 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
 
     <main id="contenuto">
       <slot />
+
+      {
+        glossarioPagina.length > 0 && (
+          <section class="contenitore" data-glossario aria-labelledby="parole-difficili">
+            <h2 id="parole-difficili">Le parole difficili</h2>
+            <p class="tenue" style="margin-top:8px;max-width:54ch">
+              Le sigle che trovi in questa pagina, spiegate una volta per tutte.
+            </p>
+            <dl style="margin-top:20px;display:grid;gap:16px">
+              {glossarioPagina.map((voce) => (
+                <div>
+                  <dt style="font-weight:600">{voce.termine}</dt>
+                  <dd class="tenue" style="margin-top:4px;max-width:60ch">
+                    {voce.spiegazione}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
     </main>
 
     <footer class="piede">
