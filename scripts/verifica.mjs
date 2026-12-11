@@ -34,6 +34,9 @@ const pagine = [
   '/risparmio/bonus-sociale/',
   '/risparmio/costi-conto-corrente/',
   '/risparmio/leggere-estratto-conto/',
+  '/calcolatori/',
+  '/calcolatori/stipendio-netto/',
+  '/calcolatori/rata-mutuo/',
   '/trucchi/',
   '/trucchi/indennizzo-automatico-bolletta/',
   '/trucchi/bolletta-stimata-rettifica/',
@@ -52,6 +55,9 @@ const pagine = [
   '/trucchi/sconto-30-per-cento/',
   '/trucchi/sconti-bolletta-veri-o-finti/',
   '/trucchi/canone-conto-corrente/',
+  '/calcolatori/',
+  '/calcolatori/stipendio-netto/',
+  '/calcolatori/rata-mutuo/',
   '/trucchi/prezzo-scaffale-e-cassa/',
   '/trucchi/scadenza-o-preferibilmente-entro/',
   '/trucchi/sconto-volantino-prezzo-gonfiato/',
@@ -77,6 +83,9 @@ const pagineLayout = [
   '/trucchi/indennizzo-automatico-bolletta/',
   '/trucchi/verbale-oltre-90-giorni/',
   '/trucchi/canone-conto-corrente/',
+  '/calcolatori/',
+  '/calcolatori/stipendio-netto/',
+  '/calcolatori/rata-mutuo/',
   '/trucchi/prezzo-scaffale-e-cassa/',
   '/trucchi/spese-detraibili-dimenticate/',
   '/trucchi/rateizzare-multa/',
@@ -168,6 +177,25 @@ try {
     { percorso: '/bollette/costo-al-kwh/', campi: [['kwh', '250'], ['prezzo', '0,15']], atteso: '41,25' },
     { percorso: '/tasse/come-si-calcola-irpef/', campi: [['reddito', '30000']], atteso: '24.636,36' },
     { percorso: '/risparmio/consumi-elettrodomestici/', campi: [['potenza', '2000'], ['ore', '1'], ['prezzo', '0,15']], atteso: '9,00' },
+    {
+      percorso: '/calcolatori/stipendio-netto/',
+      campi: [['ral', '30000']],
+      seleziona: [['regione', 'lombardia']],
+      atteso: '23.426',
+    },
+    {
+      percorso: '/calcolatori/stipendio-netto/',
+      campi: [['ral', '30000']],
+      seleziona: [['regione', 'lombardia']],
+      selettore: '[data-mensile]',
+      atteso: '1.802',
+    },
+    {
+      percorso: '/calcolatori/rata-mutuo/',
+      campi: [['importo', '150000'], ['anni', '30'], ['tasso', '3'], ['stipendio', '1900']],
+      selettore: '[data-rata]',
+      atteso: '632,41',
+    },
   ];
 
   for (const calcolatore of calcolatori) {
@@ -176,7 +204,10 @@ try {
       await pagina.focus(`[name="${nome}"]`);
       await pagina.keyboard.type(valore);
     }
-    const testo = await pagina.locator('[data-risultato]').innerText();
+    for (const [nome, valore] of calcolatore.seleziona ?? []) {
+      await pagina.selectOption(`[name="${nome}"]`, valore);
+    }
+    const testo = await pagina.locator(calcolatore.selettore ?? '[data-risultato]').innerText();
     if (!testo.includes(calcolatore.atteso)) {
       problemi.push(`calcolatore ${calcolatore.percorso}: atteso ${calcolatore.atteso}, trovato ${testo}`);
     }
