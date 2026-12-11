@@ -3,7 +3,7 @@ export const SITE = {
   dominio: 'soldi-chiari.pages.dev',
   url: 'https://soldi-chiari.pages.dev',
   tagline: 'Bollette, busta paga e tasse spiegati in parole semplici.',
-  promessa: 'In ogni pagina capisci una cosa che prima non capivi, in meno di 3 minuti.',
+  promessa: 'In ogni pagina capisci una cosa che prima non capivi, in meno di 3 minuti. Come una chiacchierata con un amico che ne sa un po’ più di te: niente gergo, niente paternalismi, e in fondo a ogni pagina le fonti per controllare tutto.',
   locale: 'it_IT',
 };
 
@@ -65,5 +65,5 @@ export const NAV = [
   { href: '/tasse/', label: 'Tasse' },
   { href: '/risparmio/', label: 'Risparmio' },
   { href: '/trucchi/', label: 'Trucchi' },
-  { href: '/tutte-le-guide/', label: 'Tutte le guide' },
+  { href: '/guide/', label: 'Tutte le guide' },
 ];
