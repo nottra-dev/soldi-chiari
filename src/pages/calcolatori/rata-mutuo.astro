@@ -1,0 +1,168 @@
+---
+import Base from '../../layouts/Base.astro';
+import CalcolatoreMutuo from '../../components/CalcolatoreMutuo.astro';
+import { calcolatoreDi, percorsoCalcolatore } from '../../data/calcolatori';
+
+const calc = calcolatoreDi('rata-mutuo');
+
+const applicazioneLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Calcolatore della rata del mutuo',
+  description: calc.descrizione,
+  url: 'https://soldi-chiari.pages.dev/calcolatori/rata-mutuo/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'it-IT',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: calc.faq.map((voce) => ({
+    '@type': 'Question',
+    name: voce.domanda,
+    acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
+  })),
+};
+---
+
+<Base
+  title="Rata del mutuo: calcolo e costo totale | Soldi Chiari"
+  description={calc.descrizione}
+  breadcrumb={[
+    { nome: 'Calcolatori', path: '/calcolatori/' },
+    { nome: 'Rata del mutuo', path: percorsoCalcolatore(calc) },
+  ]}
+  jsonLd={[applicazioneLd, faqLd]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/calcolatori/">Calcolatori</a></li>
+          <li aria-current="page">Rata del mutuo</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Calcolatore</p>
+      <h1 style="margin-top:12px">Quanto costa davvero un mutuo</h1>
+      <p class="sommario tenue" style="margin-top:16px">{calc.sommario}</p>
+      <p class="meta-riga">
+        <span>Simulazione, non offerta</span>
+        <span>Verificato l’{calc.verificato}</span>
+        <span>Fonti ufficiali</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="a-cosa-serve">
+        <h2 id="a-cosa-serve">A cosa serve</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            La rata dipende da tre numeri: quanto chiedi, per quanti anni e a che tasso. Lo stesso importo può costare
+            decine di migliaia di euro di interessi in più se la durata si allunga. Qui vedi la rata, il costo totale e
+            la tabella anno per anno.
+          </p>
+          <p>
+            Serve a confrontare due preventivi, a capire quanto incide un punto di tasso e a controllare se la rata
+            sta dentro lo stipendio. Non è un’offerta della banca: il TAEG e le spese le trovi nel foglio informativo.
+          </p>
+        </div>
+      </section>
+
+      <div class="blocco">
+        <CalcolatoreMutuo />
+      </div>
+
+      <section class="blocco" aria-labelledby="formula">
+        <h2 id="formula">Come si calcola, anche senza JavaScript</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            Il calcolatore usa l’ammortamento alla francese, quello della maggior parte dei mutui a tasso fisso. La rata
+            è costante e si calcola così:
+          </p>
+          <p>
+            <strong>rata = importo × i ÷ (1 − (1 + i)<sup>−n</sup>)</strong>, dove <strong>i</strong> è il tasso annuo
+            diviso 12 e <strong>n</strong> è il numero di rate, cioè gli anni per 12.
+          </p>
+          <p>
+            Esempio: 150.000 € in 30 anni al 3%. Il tasso mensile è 0,25%, le rate sono 360. La rata è 632,41 €. Gli
+            interessi totali sono 77.666 €, quindi il costo totale è 227.666 €. Con la stessa formula puoi rifare il
+            conto per ogni preventivo.
+          </p>
+          <p>
+            Ogni mese gli interessi si calcolano sul debito che resta. All’inizio sono alti e la quota capitale è
+            piccola; con gli anni succede il contrario. Per questo la tabella anno per anno non è una linea retta.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="limiti">
+        <h2 id="limiti">Che cosa non considera</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li>Spese di istruttoria, perizia, assicurazioni obbligatorie o consigliate e onorari del notaio.</li>
+          <li>Imposta sostitutiva e altri oneri fiscali del mutuo.</li>
+          <li>Il TAEG: per confrontare due preventivi serve quello, non la sola rata.</li>
+          <li>Le variazioni del tasso variabile: la simulazione tiene il tasso fermo per tutti gli anni.</li>
+          <li>La rata con detrazione vale solo per la prima casa, se hai IRPEF capiente e entro 4.000 € di interessi all’anno.</li>
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="faq">
+        <h2 id="faq">Domande frequenti</h2>
+        <div style="margin-top:20px;display:grid;gap:20px">
+          {
+            calc.faq.map((voce) => (
+              <div>
+                <h3 style="font-size:1.15rem">{voce.domanda}</h3>
+                <p class="tenue" style="margin-top:6px">
+                  {voce.risposta}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">Le guide collegate</h2>
+        <div class="link-utili" style="margin-top:16px">
+          {
+            calc.link.map((link) => (
+              <div class="link-utile">
+                <a href={link.href}>
+                  <strong>{link.testo}</strong>
+                  <span class="perche">{link.perche}</span>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">Le fonti</h2>
+        <ul class="fonti" style="margin-top:16px">
+          {
+            calc.fonti.map((fonte) => (
+              <li>
+                <a href={fonte.url} rel="noopener">{fonte.nome}</a>
+                <span class="consultato">Consultata il {fonte.consultato}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            Informazione, non consulenza: la simulazione non è un’offerta e non tiene conto del tuo merito di credito.
+            Per le condizioni vere leggi il foglio informativo e il preventivo europeo standardizzato della banca.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
