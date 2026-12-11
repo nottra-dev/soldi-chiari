@@ -53,7 +53,7 @@ export type Spiegazione = {
   tabella?: Tabella;
 };
 
-export type GruppoId = 'bollette' | 'mutuo' | 'multe' | 'sconti';
+export type GruppoId = 'bollette' | 'spesa' | 'tasse' | 'mutuo' | 'multe' | 'sconti';
 
 export type QuantoVale = {
   tipo: 'documentato' | 'dipende';
