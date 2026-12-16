@@ -57,7 +57,7 @@ const calcolatori = [
             aria-describedby="cerca-esito"
             data-filtro
           />
-          <p class="cerca-esito" id="cerca-esito" role="status" aria-live="polite">
+          <p class="cerca-esito" id="cerca-esito" data-filtro-esito role="status" aria-live="polite">
             {guide.length} guide su bollette, stipendio, tasse e risparmio.
           </p>
         </div>
@@ -136,7 +136,7 @@ const calcolatori = [
           }
         </div>
         <p style="margin-top:24px">
-          <a href="/trucchi/">Tutti i trucchi, divisi in {GRUPPI.length} gruppi</a>
+          <a class="tocco" href="/trucchi/">Tutti i trucchi, divisi in {GRUPPI.length} gruppi</a>
         </p>
       </div>
     </div>
@@ -145,7 +145,6 @@ const calcolatori = [
   <section class="sezione contenitore" aria-labelledby="guide-titolo" style="border-top:1px solid var(--riga)">
     <p class="occhiello">Tutte le guide</p>
     <h2 id="guide-titolo" style="margin-top:8px">Da dove vuoi partire?</h2>
-    <p class="cerca-esito" data-filtro-esito style="color:var(--tenue)"></p>
     <div class="griglia-guide" style="margin-top:24px">
       {
         guide.map((guida) => (
@@ -179,7 +178,7 @@ const calcolatori = [
       }
     </div>
     <p style="margin-top:24px">
-      <a href="/calcolatori/">Tutti i calcolatori</a>
+                <a class="tocco" href="/calcolatori/">Tutti i calcolatori</a>
     </p>
   </section>
 
@@ -231,7 +230,14 @@ const calcolatori = [
           scheda.hidden = !corrisponde;
           if (corrisponde) visibili += 1;
         }
-        if (esito) esito.textContent = visibili === 1 ? '1 guida trovata.' : `${visibili} guide trovate.`;
+        if (esito) {
+          esito.textContent =
+            cerca === ''
+              ? `${schede.length} guide su bollette, stipendio, tasse e risparmio.`
+              : visibili === 1
+                ? '1 guida trovata.'
+                : `${visibili} guide trovate.`;
+        }
         if (vuoto) vuoto.hidden = visibili !== 0;
       };
       campo.addEventListener('input', filtra);
