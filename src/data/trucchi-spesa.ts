@@ -34,7 +34,7 @@ export const trucchiSpesa: Trucco[] = [
       'Valuta il tempo: per pochi euro la via pratica è il reclamo, non il giudice.',
     ],
     quantoVale: {
-      tipo: 'dipende',
+      tipo: 'documentato',
       testo: [
         'Non esiste un rimborso standard: vale la differenza tra prezzo esposto e prezzo pagato, e spesso è piccola.',
         'Il valore vero è il tempo che non perdi: controllare alla cassa evita la trattativa dopo.',
@@ -110,7 +110,7 @@ export const trucchiSpesa: Trucco[] = [
     regola:
       'Per gli alimenti molto deperibili il termine minimo di conservazione è sostituito dalla data di scadenza; dopo la scadenza l’alimento è considerato a rischio (art. 24, Reg. UE 1169/2011).',
     funziona: [
-      'L’etichetta deve riportare una delle due diciture (art. 9, Reg. UE 1169/2011). La formula è fissa nell’allegato X: «da consumarsi preferibilmente entro il…» oppure «da consumare entro…».',
+      'L’etichetta deve riportare una delle due diciture (art. 9, Reg. UE 1169/2011). La formula è fissa nell’allegato X: «da consumarsi preferibilmente entro il…» oppure «da consumarsi entro…».',
       'La data segue il formato: giorno e mese se il prodotto dura meno di 3 mesi, mese e anno fino a 18 mesi, solo l’anno oltre. Il produttore sceglie la data in base a prove di qualità e conservazione.',
       'Dopo la data di scadenza l’alimento è «a rischio» ai sensi dell’art. 14 del Reg. CE 178/2002: non può essere venduto né usato come ingrediente. Dopo il termine minimo resta commestibile se conservato bene, ma la valutazione è tua.',
       'La norma italiana sanziona chi cede o espone un alimento oltre la scadenza (art. 12, comma 3, D.Lgs. 231/2017). Per il termine minimo di conservazione non c’è una sanzione specifica.',
@@ -166,7 +166,7 @@ export const trucchiSpesa: Trucco[] = [
     fonti: [
       {
         nome: 'Reg. UE 1169/2011 — informazioni sugli alimenti, testo consolidato',
-        url: 'https://eur-lex.europa.eu/legal-content/IT/TXT/HTML?uri=CELEX%3A02011R1169-20250401',
+        url: 'https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A02011R1169-20250401',
         consultato,
       },
       {
@@ -337,7 +337,7 @@ export const trucchiSpesa: Trucco[] = [
     fonti: [
       {
         nome: 'Reg. CE 853/2004 — igiene degli alimenti di origine animale, allegato II',
-        url: 'https://eur-lex.europa.eu/legal-content/IT/TXT/HTML?uri=CELEX%3A02004R0853-20260127',
+        url: 'https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A02004R0853-20260127',
         consultato,
       },
       {
