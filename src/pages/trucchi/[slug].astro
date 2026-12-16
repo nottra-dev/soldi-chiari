@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import TabellaImporti from '../../components/TabellaImporti.astro';
 import { GRUPPI, trucchi, percorsoTrucco } from '../../data/trucchi';
 import { frasiCorte } from '../../lib/frasi';
+import { sempliciTrucchi } from '../../data/semplice';
 import type { Trucco } from '../../data/tipi';
 
 export function getStaticPaths() {
@@ -16,6 +17,8 @@ const { trucco } = Astro.props as { trucco: Trucco };
 const gruppo = GRUPPI.find((g) => g.id === trucco.gruppo)!;
 const passi = trucco.passi.map((passo) => (typeof passo === 'string' ? { titolo: '', testo: passo } : passo));
 const glossario = trucco.glossario ?? [];
+const semplice = sempliciTrucchi[trucco.slug];
+const sommario = semplice?.sommario ?? trucco.sommario;
 
 const articoloLd = {
   '@context': 'https://schema.org',
@@ -51,7 +54,7 @@ const articoloLd = {
         </ol>
       </nav>
       <h1>{trucco.titolo}</h1>
-      <p class="sommario tenue" style="margin-top:16px">{trucco.sommario}</p>
+      <p class="sommario tenue" style="margin-top:16px">{sommario}</p>
       <p class="meta-riga">
         <span>3 minuti di lettura</span>
         <span>Verificato il {trucco.verificato}</span>
@@ -59,8 +62,8 @@ const articoloLd = {
       </p>
       <div class="avviso" style="margin-top:24px">
         <p class="piccolo">
-          Norme e importi cambiano. Questa pagina è verificata al {trucco.verificato}: prima di agire, controlla la
-          fonte ufficiale in fondo e il tuo caso.
+          Norme e importi cambiano. Pagina verificata al {trucco.verificato}. Controlla la fonte ufficiale e il tuo
+          caso.
         </p>
       </div>
     </header>
@@ -68,8 +71,17 @@ const articoloLd = {
     <div class="contenitore-stretto" style="padding-block:40px">
       <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
         <h2 id="due-righe">In due righe</h2>
-        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">{frasiCorte(trucco.sommario)}</p>
+        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">{frasiCorte(sommario)}</p>
       </section>
+
+      {
+        semplice && (
+          <section class="blocco" aria-labelledby="esempio">
+            <h2 id="esempio">Un esempio con numeri</h2>
+            <p class="riquadro" style="margin-top:16px">{semplice.esempio}</p>
+          </section>
+        )
+      }
 
       <section class="blocco" aria-labelledby="parole-semplici">
         <h2 id="parole-semplici">In parole semplici</h2>
@@ -107,7 +119,7 @@ const articoloLd = {
       }
 
       <section class="blocco" aria-labelledby="passi">
-        <h2 id="passi">Cosa devi fare, passo per passo</h2>
+        <h2 id="passi">Cosa fare in pratica</h2>
         <ol class="lista-pulita" style="margin-top:20px;display:grid;gap:24px">
           {
             passi.map((passo, i) => (

@@ -30,13 +30,40 @@ const { titolo = 'Controlla uno per uno', punti, id = 'checklist' } = Astro.prop
 <script>
   const caselle = Array.from(document.querySelectorAll<HTMLInputElement>('[data-checklist]'));
   const esito = document.querySelector<HTMLElement>('[data-checklist-esito]');
+  const CHIAVE = 'sc-checklist';
 
   if (caselle.length > 0 && esito) {
-    const aggiorna = () => {
+    const leggi = (): Record<string, number[]> => {
+      try {
+        const dati = JSON.parse(localStorage.getItem(CHIAVE) ?? '{}');
+        return dati && typeof dati === 'object' ? dati : {};
+      } catch {
+        return {};
+      }
+    };
+
+    const aggiorna = (salva: boolean) => {
       const fatte = caselle.filter((c) => c.checked).length;
       esito.textContent = `${fatte} di ${caselle.length} controlli fatti.`;
+      if (salva) {
+        try {
+          const dati = leggi();
+          dati[location.pathname] = caselle.map((c, i) => (c.checked ? i : -1)).filter((i) => i >= 0);
+          localStorage.setItem(CHIAVE, JSON.stringify(dati));
+        } catch {
+          // Se il browser blocca la memoria locale, la checklist funziona comunque.
+        }
+      }
     };
-    caselle.forEach((c) => c.addEventListener('change', aggiorna));
-    aggiorna();
+
+    const salvate = leggi()[location.pathname];
+    if (Array.isArray(salvate)) {
+      salvate.forEach((indice) => {
+        if (caselle[indice]) caselle[indice].checked = true;
+      });
+    }
+
+    caselle.forEach((c) => c.addEventListener('change', () => aggiorna(true)));
+    aggiorna(false);
   }
 </script>
