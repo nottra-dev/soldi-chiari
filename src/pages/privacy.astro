@@ -4,23 +4,23 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Informativa privacy | Soldi Chiari"
-  description="Informativa privacy di Soldi Chiari: nessuna analisi, nessuna newsletter. Carattere servito dal sito, log tecnici dell’hosting e checklist salvate nel browser."
+  description="Informativa privacy di Soldi Chiari: log tecnici dell’hosting, checklist nel browser e Google Analytics solo se accetti il banner."
   breadcrumb={[{ nome: 'Privacy', path: '/privacy/' }]}
 >
   <div class="contenitore-stretto" style="padding-block:48px">
     <h1>Informativa privacy</h1>
-    <p class="piccolo tenue num" style="margin-top:12px">Ultimo aggiornamento: 10 dicembre 2026</p>
+    <p class="piccolo tenue num" style="margin-top:12px">Ultimo aggiornamento: 16 dicembre 2026</p>
     <p class="sommario tenue" style="margin-top:16px">
-      Il sito non ha account, newsletter, moduli e traccianti. Restano solo i log tecnici dell’hosting e le preferenze
-      delle checklist, che non escono dal tuo browser.
+      Il sito non ha account, newsletter o moduli. Usa Google Analytics solo dopo il consenso. Le checklist restano nel
+      tuo browser.
     </p>
 
     <section class="blocco">
       <h2>Chi tratta i dati</h2>
       <p style="margin-top:12px">
-        Il titolare del trattamento è il progetto editoriale Soldi Chiari, che pubblica questo sito. Il progetto non
-        pubblica recapiti personali: le segnalazioni editoriali si inviano come spiegato nella pagina dei
-        <a href="/contatti/">contatti</a>.
+        Il titolare del trattamento è il progetto editoriale Soldi Chiari, parte di NOTTRA (il progetto di cui Soldi
+        Chiari fa parte). Per questioni privacy scrivi
+        a <a href="mailto:contact@nottra.is-a.dev">contact@nottra.is-a.dev</a>.
       </p>
     </section>
 
@@ -28,22 +28,30 @@ import Base from '../layouts/Base.astro';
       <h2>Quali dati trattiamo</h2>
       <ul class="lista-frecce" style="margin-top:12px">
         <li>
-          <strong>Dati tecnici di connessione.</strong> Il fornitore di hosting registra l’indirizzo di rete (IP), la data
-          e l’ora della richiesta e il tipo di browser nei log di servizio. Servono a erogare il sito, a misurarne la disponibilità e a
-          difenderlo da abusi.
+          <strong>Dati tecnici di connessione.</strong> Il fornitore di hosting (Cloudflare) registra l’indirizzo di rete
+          (IP), la data e l’ora della richiesta e il tipo di browser. Servono a erogare il sito, a misurarne la
+          disponibilità e a difenderlo da abusi.
         </li>
         <li>
-          <strong>Preferenze delle checklist.</strong> Le caselle che spunti in una checklist restano nella memoria locale
-          del browser (localStorage), sul tuo dispositivo. Non arrivano a noi e non identificano nessuno.
+          <strong>Preferenze delle checklist.</strong> Le caselle che spunti restano nella memoria locale del browser
+          (localStorage), sul tuo dispositivo. Non arrivano a noi e non identificano nessuno.
         </li>
         <li>
-          <strong>Carattere tipografico.</strong> Il carattere dei titoli è servito dal sito stesso, dentro il suo foglio
-          di stile. La pagina non chiama Google Fonts né altri server di caratteri: nessuna richiesta esce verso di
-          loro.
+          <strong>Scelta sul banner.</strong> Accetta o Rifiuta vengono salvati in localStorage come
+          <span class="num">nottra-consent</span>. Serve a non ripetere il banner a ogni pagina.
+        </li>
+        <li>
+          <strong>Statistiche delle visite.</strong> Con il tuo consenso carichiamo Google Analytics (Google Ireland
+          Limited). Conta le visite e le pagine viste in forma aggregata. L’indirizzo IP è anonimizzato e la pubblicità
+          è disattivata. Senza consenso lo script non parte.
+        </li>
+        <li>
+          <strong>Carattere tipografico.</strong> Il carattere dei titoli è servito dal sito stesso. La pagina non chiama
+          Google Fonts né altri server di caratteri.
         </li>
         <li>
           <strong>Dati che non raccogliamo.</strong> Il sito non ha registrazione, newsletter, modulo di contatto, cookie
-          di profilazione, strumenti di analisi statistica o pubblicità.
+          di profilazione né pubblicità.
         </li>
       </ul>
     </section>
@@ -51,10 +59,11 @@ import Base from '../layouts/Base.astro';
     <section class="blocco">
       <h2>Cookie e memoria locale</h2>
       <p style="margin-top:12px">
-        Il sito non usa cookie di profilazione e non usa cookie tecnici di sessione. Le uniche informazioni salvate nel
-        browser sono le preferenze delle checklist, cioè quali caselle hai spuntato. Restano in localStorage: sono
-        tecniche, servono solo a non perdere le spunte mentre leggi e non richiedono consenso. Puoi cancellarle in ogni momento dalle
-        impostazioni del browser. Il dettaglio è nella pagina <a href="/cookie/">cookie</a>.
+        Il sito non usa cookie di profilazione. Nel browser restano due voci tecniche di localStorage:
+        <span class="num">sc-checklist</span> e <span class="num">nottra-consent</span>. I cookie statistici di Google
+        Analytics (<span class="num">_ga</span> e <span class="num">_ga_G-GGCT5RKW4X</span>) si installano solo se
+        premi Accetta. Puoi cambiare scelta dal link «Preferenze cookie» in fondo a ogni pagina. Il dettaglio è nella
+        pagina <a href="/cookie/">cookie</a>.
       </p>
     </section>
 
@@ -66,7 +75,10 @@ import Base from '../layouts/Base.astro';
           lett. f, GDPR).
         </li>
         <li>
-          <strong>Preferenze delle checklist:</strong> non sono un trattamento nostro, perché restano sul tuo dispositivo.
+          <strong>Checklist e scelta sul banner:</strong> restano sul tuo dispositivo. Non sono un trattamento nostro.
+        </li>
+        <li>
+          <strong>Google Analytics:</strong> tuo consenso (art. 6, par. 1, lett. a, GDPR e art. 122 del Codice privacy).
         </li>
       </ul>
     </section>
@@ -75,34 +87,35 @@ import Base from '../layouts/Base.astro';
       <h2>Conservazione</h2>
       <p style="margin-top:12px">
         I log tecnici si conservano per il tempo stabilito dal fornitore di hosting, di norma poche settimane, e poi
-        vengono cancellati o aggregati. Le preferenze delle checklist restano nel browser finché non le cancelli tu o
-        finché il browser non le elimina.
+        vengono cancellati o aggregati. Le checklist e la scelta sul banner restano nel browser finché non le cancelli
+        tu. I cookie statistici durano di norma fino a 2 anni. Puoi eliminarli prima dalle impostazioni del browser.
       </p>
     </section>
 
     <section class="blocco">
       <h2>Destinatari</h2>
       <p style="margin-top:12px">
-        I dati passano solo ai fornitori tecnici necessari: l’hosting che pubblica il sito e, se attivo, il servizio che
-        distribuisce i file statici. Non ci sono cessioni a terzi per fini commerciali e non c’è profilazione.
+        I dati passano solo ai fornitori tecnici necessari: Cloudflare per l’hosting e Google Ireland Limited per le
+        statistiche, se accetti. Non ci sono cessioni a terzi per fini commerciali e non c’è profilazione.
       </p>
     </section>
 
     <section class="blocco">
       <h2>Trasferimenti fuori dall’Unione europea</h2>
       <p style="margin-top:12px">
-        Il sito è pubblicato su una rete di distribuzione che può servire le pagine da server in più Paesi. Il fornitore
-        di hosting applica le garanzie previste dal GDPR per i trasferimenti; i log tecnici non contengono dati
-        particolari.
+        Il sito è pubblicato su una rete di distribuzione che può servire le pagine da server in più Paesi. Cloudflare
+        applica le garanzie previste dal GDPR per i trasferimenti. Google può trattare i dati statistici anche fuori
+        dall’Unione europea, con le clausole contrattuali standard.
       </p>
     </section>
 
     <section class="blocco">
       <h2>I tuoi diritti</h2>
       <p style="margin-top:12px">
-        Puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei dati che ti riguardano, e puoi
-        opporti al trattamento basato sul legittimo interesse (artt. 15-21 GDPR). Per i log tecnici la richiesta si
-        inoltra dalla pagina dei <a href="/contatti/">contatti</a>, indicando la data e l’ora della visita.
+        Puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei dati che ti riguardano. Puoi
+        opporti al trattamento basato sul legittimo interesse (artt. 15-21 GDPR). Puoi revocare il consenso alle
+        statistiche in ogni momento dal link «Preferenze cookie». Per le richieste scrivi a
+        <a href="mailto:contact@nottra.is-a.dev">contact@nottra.is-a.dev</a>, indicando la data e l’ora della visita.
       </p>
     </section>
 
@@ -118,7 +131,7 @@ import Base from '../layouts/Base.astro';
     <section class="blocco">
       <h2>Modifiche</h2>
       <p style="margin-top:12px">
-        Se cambia qualcosa — per esempio l’arrivo della pubblicità o di uno strumento di analisi — questa pagina viene
+        Se cambia qualcosa, per esempio l’arrivo della pubblicità o di un altro strumento di analisi, questa pagina viene
         aggiornata prima dell’attivazione, con la nuova data in cima.
       </p>
     </section>
