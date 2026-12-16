@@ -33,8 +33,8 @@ const regioni = [
   <p class="occhiello">Calcolatore</p>
   <h2 id={`${id}-titolo`}>Dalla RAL al netto in busta paga</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Retribuzione annua lorda, mensilità e regione. Il risultato si aggiorna mentre scrivi. Tutto il calcolo resta nel
-    tuo browser.
+    Scrivi la retribuzione annua lorda (RAL), cioè lo stipendio lordo di un anno. Scegli la regione di residenza e
+    quante mensilità hai. Il sito stima il netto. Tutto il calcolo resta nel tuo browser.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
@@ -49,7 +49,7 @@ const regioni = [
         placeholder="30000"
         aria-describedby={`${id}-ral-aiuto ${id}-ral-errore`}
       />
-      <span class="piccolo" id={`${id}-ral-errore`} data-errore="ral" role="alert" hidden style="color:#8f2f1f;font-weight:600"></span>
+      <span class="piccolo errore" id={`${id}-ral-errore`} data-errore="ral" role="alert" hidden></span>
     </div>
 
     <div class="campo">
@@ -63,13 +63,13 @@ const regioni = [
     </div>
 
     <div class="campo">
-      <label for={`${id}-regione`}>Regione di lavoro</label>
-      <span class="aiuto" id={`${id}-regione-aiuto`}>Serve per l’addizionale regionale</span>
+      <label for={`${id}-regione`}>Regione di residenza fiscale</label>
+      <span class="aiuto" id={`${id}-regione-aiuto`}>Serve per l’addizionale regionale. Conta la residenza, non la sede del lavoro</span>
       <select id={`${id}-regione`} name="regione" aria-describedby={`${id}-regione-aiuto ${id}-regione-errore`}>
         <option value="" selected>Scegli la regione</option>
         {regioni.map((regione) => <option value={regione.id}>{regione.nome}</option>)}
       </select>
-      <span class="piccolo" id={`${id}-regione-errore`} data-errore="regione" role="alert" hidden style="color:#8f2f1f;font-weight:600"></span>
+      <span class="piccolo errore" id={`${id}-regione-errore`} data-errore="regione" role="alert" hidden></span>
     </div>
 
     <div class="campo">
@@ -93,7 +93,7 @@ const regioni = [
         placeholder="365"
         aria-describedby={`${id}-giorni-aiuto ${id}-giorni-errore`}
       />
-      <span class="piccolo" id={`${id}-giorni-errore`} data-errore="giorni" role="alert" hidden style="color:#8f2f1f;font-weight:600"></span>
+      <span class="piccolo errore" id={`${id}-giorni-errore`} data-errore="giorni" role="alert" hidden></span>
     </div>
 
     <div class="campo">
@@ -108,7 +108,7 @@ const regioni = [
         placeholder="0,8"
         aria-describedby={`${id}-comunale-aiuto ${id}-comunale-errore`}
       />
-      <span class="piccolo" id={`${id}-comunale-errore`} data-errore="comunale" role="alert" hidden style="color:#8f2f1f;font-weight:600"></span>
+      <span class="piccolo errore" id={`${id}-comunale-errore`} data-errore="comunale" role="alert" hidden></span>
     </div>
 
     <div class="campo">
@@ -123,7 +123,7 @@ const regioni = [
         placeholder="0"
         aria-describedby={`${id}-soglia-aiuto ${id}-soglia-errore`}
       />
-      <span class="piccolo" id={`${id}-soglia-errore`} data-errore="soglia" role="alert" hidden style="color:#8f2f1f;font-weight:600"></span>
+      <span class="piccolo errore" id={`${id}-soglia-errore`} data-errore="soglia" role="alert" hidden></span>
     </div>
   </form>
 
@@ -146,29 +146,25 @@ const regioni = [
   </div>
 
   <p class="nota-calcolo">
-    Stima con le regole del 2026. Lo scarto tipico è dell’1-3%: il conto non considera conguaglio, straordinari, premi,
-    benefit, familiari a carico, altri redditi, part-time con orari complessi, lo 0,30% CIGS, l’1% sopra 56.224 € e i
-    contributi di apprendisti e agricoli. Le addizionali di Trento e Bolzano possono azzerarsi con detrazioni
-    regionali che qui non sono applicate. Gli importi sono arrotondati all’euro. Nessun dato viene salvato o inviato a
-    un server: il calcolo resta nel browser.
+    Stima con le regole del 2026. Lo scarto tipico è dell’1-3%. Il conto non include conguaglio, straordinari, premi,
+    benefit, familiari a carico, altri redditi, part-time con orari complessi, lo 0,30% CIGS (cassa integrazione
+    guadagni straordinaria), l’1% sopra 56.224 € e i contributi di apprendisti e agricoli. Le addizionali di Trento e
+    Bolzano possono azzerarsi con detrazioni regionali che qui non sono applicate. Gli importi sono arrotondati
+    all’euro. Nessun dato viene salvato o inviato a un server: il calcolo resta nel browser.
   </p>
 </section>
 
 <script type="application/json" data-aliquote-regioni set:html={JSON.stringify(regioni)} />
 
 <script>
+  import { numeroItaliano } from '../lib/numero';
+
   const radice = document.querySelector<HTMLElement>('[data-calcolatore-stipendio]');
   if (radice) {
     const opzioni: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', useGrouping: 'always' };
     const euro = new Intl.NumberFormat('it-IT', { ...opzioni, maximumFractionDigits: 0 });
     const euroCentesimi = new Intl.NumberFormat('it-IT', opzioni);
-
-    const numero = (valore: string) => {
-      const pulito = valore.replace(/\./g, '').replace(/\s/g, '').replace(',', '.');
-      if (pulito === '') return NaN;
-      const n = Number(pulito);
-      return Number.isFinite(n) && n >= 0 ? n : NaN;
-    };
+    const numero = numeroItaliano;
 
     const datiRegioni = (() => {
       const tag = document.querySelector<HTMLScriptElement>('[data-aliquote-regioni]');
@@ -288,7 +284,7 @@ const regioni = [
       if (comunaleInput?.value.trim() !== '' && (Number.isNaN(comunale) || comunale < 0 || comunale > 0.9)) {
         errore('comunale', 'Inserisci un’aliquota tra 0 e 0,9%.');
       }
-      if (sogliaInput?.value.trim() !== '' && (Number.isNaN(soglia) || soglia > 50000)) {
+      if (sogliaInput?.value.trim() !== '' && (Number.isNaN(soglia) || soglia < 0 || soglia > 50000)) {
         errore('soglia', 'Inserisci una soglia tra 0 e 50.000 €.');
       }
 
@@ -309,6 +305,7 @@ const regioni = [
         comunale >= 0 &&
         comunale <= 0.9 &&
         !Number.isNaN(soglia) &&
+        soglia >= 0 &&
         soglia <= 50000;
 
       if (!valido) {
