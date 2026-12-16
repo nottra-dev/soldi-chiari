@@ -9,7 +9,8 @@ const { id = 'mutuo' } = Astro.props;
   <p class="occhiello">Calcolatore</p>
   <h2 id={`${id}-titolo`}>La rata del mutuo e quanto costa</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Importo, durata e tasso. Il risultato si aggiorna mentre scrivi. Tutto il calcolo resta nel tuo browser.
+    Scrivi quanto chiedi alla banca, per quanti anni e a che tasso. Il sito calcola la rata, gli interessi totali e il
+    costo del mutuo. Tutto il calcolo resta nel tuo browser.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
@@ -24,7 +25,7 @@ const { id = 'mutuo' } = Astro.props;
         placeholder="150000"
         aria-describedby={`${id}-importo-aiuto ${id}-importo-errore`}
       />
-      <span class="piccolo" id={`${id}-importo-errore`} data-errore="importo" role="alert" hidden style="color:#8f2f1f;font-weight:600"></span>
+      <span class="piccolo errore" id={`${id}-importo-errore`} data-errore="importo" role="alert" hidden></span>
     </div>
 
     <div class="campo">
@@ -38,12 +39,12 @@ const { id = 'mutuo' } = Astro.props;
         placeholder="30"
         aria-describedby={`${id}-anni-aiuto ${id}-anni-errore`}
       />
-      <span class="piccolo" id={`${id}-anni-errore`} data-errore="anni" role="alert" hidden style="color:#8f2f1f;font-weight:600"></span>
+      <span class="piccolo errore" id={`${id}-anni-errore`} data-errore="anni" role="alert" hidden></span>
     </div>
 
     <div class="campo">
-      <label for={`${id}-tasso`}>Tasso annuo nominale, in percentuale</label>
-      <span class="aiuto" id={`${id}-tasso-aiuto`}>Il TAN del preventivo. Esempio: 3</span>
+      <label for={`${id}-tasso`}>Tasso annuo nominale (TAN), in percentuale</label>
+      <span class="aiuto" id={`${id}-tasso-aiuto`}>Il tasso scritto nel preventivo. Esempio: 3</span>
       <input
         id={`${id}-tasso`}
         name="tasso"
@@ -52,7 +53,7 @@ const { id = 'mutuo' } = Astro.props;
         placeholder="3"
         aria-describedby={`${id}-tasso-aiuto ${id}-tasso-errore`}
       />
-      <span class="piccolo" id={`${id}-tasso-errore`} data-errore="tasso" role="alert" hidden style="color:#8f2f1f;font-weight:600"></span>
+      <span class="piccolo errore" id={`${id}-tasso-errore`} data-errore="tasso" role="alert" hidden></span>
     </div>
 
     <div class="campo">
@@ -75,7 +76,7 @@ const { id = 'mutuo' } = Astro.props;
         placeholder="1900"
         aria-describedby={`${id}-stipendio-aiuto ${id}-stipendio-errore`}
       />
-      <span class="piccolo" id={`${id}-stipendio-errore`} data-errore="stipendio" role="alert" hidden style="color:#8f2f1f;font-weight:600"></span>
+      <span class="piccolo errore" id={`${id}-stipendio-errore`} data-errore="stipendio" role="alert" hidden></span>
     </div>
   </form>
 
@@ -110,27 +111,23 @@ const { id = 'mutuo' } = Astro.props;
   </div>
 
   <p class="nota-calcolo">
-    Rata calcolata con l’ammortamento alla francese: rata costante, interessi che scendono, capitale che sale. Gli
-    importi sono arrotondati al centesimo: l’ultima rata può differire di qualche euro. Restano fuori spese di
-    istruttoria, perizia, assicurazioni, imposte e notaio, quindi il TAEG è più alto della sola somma delle rate. La
-    rata con detrazione vale solo per la prima casa e se hai IRPEF capiente: il 19% si applica su un massimo di 4.000 €
-    di interessi all’anno. Nessun dato viene salvato o inviato a un server: il calcolo resta nel browser.
+    La rata è calcolata con l’ammortamento alla francese: la rata resta quasi uguale, gli interessi scendono e il
+    capitale restituito sale. Gli importi sono arrotondati al centesimo: l’ultima rata può cambiare di qualche euro.
+    Restano fuori spese di istruttoria, perizia, assicurazioni, imposte e notaio. Per questo il TAEG (il costo totale del
+    credito) è più alto della somma delle rate. La detrazione del 19% vale solo per la prima casa e se hai abbastanza
+    IRPEF (l’imposta sul reddito): si applica su un massimo di 4.000 € di interessi all’anno. Nessun dato viene salvato o
+    inviato a un server: il calcolo resta nel browser.
   </p>
 </section>
 
 <script>
+  import { numeroItaliano } from '../lib/numero';
+
   const radice = document.querySelector<HTMLElement>('[data-calcolatore-mutuo]');
   if (radice) {
     const opzioni: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', useGrouping: 'always' };
     const euro = new Intl.NumberFormat('it-IT', { ...opzioni, maximumFractionDigits: 0 });
     const euroCentesimi = new Intl.NumberFormat('it-IT', opzioni);
-
-    const numero = (valore: string) => {
-      const pulito = valore.replace(/\./g, '').replace(/\s/g, '').replace(',', '.');
-      if (pulito === '') return NaN;
-      const n = Number(pulito);
-      return Number.isFinite(n) && n >= 0 ? n : NaN;
-    };
 
     const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
     const cella = (nome: string) => radice.querySelector<HTMLElement>(`[data-${nome}]`);
@@ -169,40 +166,36 @@ const { id = 'mutuo' } = Astro.props;
     };
 
     const calcola = () => {
-      const importo = numero(importoInput?.value ?? '');
-      const anni = numero(anniInput?.value ?? '');
-      const tasso = numero(tassoInput?.value ?? '');
-      const stipendio = stipendioInput?.value.trim() === '' ? NaN : numero(stipendioInput?.value ?? '');
+      const importo = numeroItaliano(importoInput?.value ?? '');
+      const anni = numeroItaliano(anniInput?.value ?? '');
+      const tasso = numeroItaliano(tassoInput?.value ?? '');
+      const stipendioGrezzo = stipendioInput?.value.trim() === '' ? NaN : numeroItaliano(stipendioInput?.value ?? '');
 
       errore('importo', '');
       errore('anni', '');
       errore('tasso', '');
       errore('stipendio', '');
 
-      if (importoInput?.value.trim() !== '' && (Number.isNaN(importo) || importo < 1000 || importo > 2000000)) {
+      const importoValido = Number.isFinite(importo) && importo >= 1000 && importo <= 2000000;
+      const anniValido = Number.isInteger(anni) && anni >= 1 && anni <= 40;
+      const tassoValido = Number.isFinite(tasso) && tasso >= 0 && tasso <= 20;
+      const stipendioVuoto = stipendioInput?.value.trim() === '';
+      const stipendioValido = stipendioVuoto || (Number.isFinite(stipendioGrezzo) && stipendioGrezzo >= 0 && stipendioGrezzo <= 100000);
+
+      if (importoInput?.value.trim() !== '' && !importoValido) {
         errore('importo', 'Inserisci un importo tra 1.000 e 2.000.000 di euro.');
       }
-      if (anniInput?.value.trim() !== '' && (!Number.isInteger(anni) || anni < 1 || anni > 40)) {
+      if (anniInput?.value.trim() !== '' && !anniValido) {
         errore('anni', 'Inserisci un numero intero di anni tra 1 e 40.');
       }
-      if (tassoInput?.value.trim() !== '' && (Number.isNaN(tasso) || tasso > 20)) {
+      if (tassoInput?.value.trim() !== '' && !tassoValido) {
         errore('tasso', 'Inserisci un tasso tra 0 e 20%.');
       }
-      if (stipendioInput?.value.trim() !== '' && (Number.isNaN(stipendio) || stipendio > 100000)) {
+      if (stipendioInput?.value.trim() !== '' && !stipendioValido) {
         errore('stipendio', 'Inserisci uno stipendio tra 0 e 100.000 € al mese.');
       }
 
-      const valido =
-        !Number.isNaN(importo) &&
-        importo >= 1000 &&
-        importo <= 2000000 &&
-        Number.isInteger(anni) &&
-        anni >= 1 &&
-        anni <= 40 &&
-        !Number.isNaN(tasso) &&
-        tasso <= 20;
-
-      if (!valido) {
+      if (!importoValido || !anniValido || !tassoValido) {
         svuota();
         return;
       }
@@ -247,11 +240,13 @@ const { id = 'mutuo' } = Astro.props;
       const detrazione = Math.min(interessiPrimoAnno, 4000) * 0.19;
       scrivi('rata-netta', euroCentesimi.format(rata - detrazione / 12));
 
-      if (!Number.isNaN(stipendio) && stipendio > 0) {
-        const peso = (rata / stipendio) * 100;
+      if (Number.isFinite(stipendioGrezzo) && stipendioGrezzo > 0 && stipendioValido) {
+        const peso = (rata / stipendioGrezzo) * 100;
         scrivi('peso', `${peso.toLocaleString('it-IT', { maximumFractionDigits: 1 })}% dello stipendio netto`);
-      } else {
+      } else if (stipendioVuoto) {
         scrivi('peso', 'Inserisci lo stipendio netto');
+      } else {
+        scrivi('peso', '—');
       }
 
       if (tabella && contenitoreTabella) {

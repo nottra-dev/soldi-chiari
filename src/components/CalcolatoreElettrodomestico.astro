@@ -5,11 +5,12 @@ interface Props {
 const { id = 'calc-elettrodomestico' } = Astro.props;
 ---
 
-<section class="calcolatore" aria-labelledby={`${id}-titolo`}>
+<section class="calcolatore" data-calcolatore-elettrodomestico aria-labelledby={`${id}-titolo`}>
   <p class="occhiello">Calcolatore</p>
   <h2 id={`${id}-titolo`}>Quanto ti costa un elettrodomestico</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Prendi la potenza in watt dall’etichetta o dal libretto. Il risultato si aggiorna mentre scrivi.
+    Scrivi la potenza in watt dell’elettrodomestico. Poi scrivi quante ore lo usi al giorno. Il sito calcola quanto costa
+    al mese.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
@@ -22,13 +23,22 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
         type="text"
         inputmode="decimal"
         placeholder="2000"
-        aria-describedby={`${id}-potenza-aiuto`}
+        aria-describedby={`${id}-potenza-aiuto ${id}-potenza-errore`}
       />
+      <span class="piccolo errore" id={`${id}-potenza-errore`} data-errore="potenza" role="alert" hidden></span>
     </div>
     <div class="campo">
       <label for={`${id}-ore`}>Ore di uso al giorno</label>
       <span class="aiuto" id={`${id}-ore-aiuto`}>Anche decimali: 0,5 per mezz’ora</span>
-      <input id={`${id}-ore`} name="ore" type="text" inputmode="decimal" placeholder="1" aria-describedby={`${id}-ore-aiuto`} />
+      <input
+        id={`${id}-ore`}
+        name="ore"
+        type="text"
+        inputmode="decimal"
+        placeholder="1"
+        aria-describedby={`${id}-ore-aiuto ${id}-ore-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-ore-errore`} data-errore="ore" role="alert" hidden></span>
     </div>
     <div class="campo">
       <label for={`${id}-prezzo`}>Prezzo dell’energia in €/kWh</label>
@@ -39,37 +49,47 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
         type="text"
         inputmode="decimal"
         placeholder="0,15"
-        aria-describedby={`${id}-prezzo-aiuto`}
+        aria-describedby={`${id}-prezzo-aiuto ${id}-prezzo-errore`}
       />
+      <span class="piccolo errore" id={`${id}-prezzo-errore`} data-errore="prezzo" role="alert" hidden></span>
     </div>
     <div class="campo">
       <label for={`${id}-giorni`}>Giorni di uso al mese</label>
       <span class="aiuto" id={`${id}-giorni-aiuto`}>30 se lo usi tutti i giorni</span>
-      <input id={`${id}-giorni`} name="giorni" type="text" inputmode="decimal" value="30" aria-describedby={`${id}-giorni-aiuto`} />
+      <input
+        id={`${id}-giorni`}
+        name="giorni"
+        type="text"
+        inputmode="decimal"
+        value="30"
+        aria-describedby={`${id}-giorni-aiuto ${id}-giorni-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-giorni-errore`} data-errore="giorni" role="alert" hidden></span>
     </div>
   </form>
 
   <div class="risultato" aria-live="polite" aria-atomic="true">
     <div class="risultato-principale">
       <span class="valore" data-risultato>—</span>
-      <span class="piccolo tenue">al mese</span>
+      <span class="piccolo tenue">costo al mese</span>
     </div>
     <div class="dettaglio" data-dettaglio>
       <div><span>Al giorno</span><span data-giorno>—</span></div>
       <div><span>In un anno</span><span data-anno>—</span></div>
-      <div><span>kWh al mese</span><span data-kwh>—</span></div>
+      <div><span>kWh (chilowattora) al mese</span><span data-kwh>—</span></div>
     </div>
   </div>
 
   <p class="nota-calcolo">
-    Conto lineare: potenza × ore × giorni × prezzo. Un elettrodomestico che scalda o raffredda consuma davvero quanto
-    dichiara. Altri, come il frigorifero, accendono il compressore a intermittenza: il loro consumo reale si legge
-    sull’etichetta energetica in kWh all’anno, non sul numero di watt.
+    Il conto moltiplica watt, ore, giorni e prezzo. Un forno o un ferro da stiro consumano quanto dichiarano. Un
+    frigorifero invece si accende e si spegne: guarda i kWh all’anno sull’etichetta energetica, non i watt.
   </p>
 </section>
 
 <script>
-  const pannello = document.querySelector<HTMLElement>('.calcolatore');
+  import { numeroItaliano } from '../lib/numero';
+
+  const pannello = document.querySelector<HTMLElement>('[data-calcolatore-elettrodomestico]');
   if (pannello) {
     const campi = Array.from(pannello.querySelectorAll<HTMLInputElement>('input[name]'));
     const uscita = pannello.querySelector<HTMLElement>('[data-risultato]');
@@ -78,25 +98,50 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
     const cellaKwh = pannello.querySelector<HTMLElement>('[data-kwh]');
     const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
 
-    const valore = (name: string) => {
-      const campo = pannello.querySelector<HTMLInputElement>(`[name="${name}"]`);
-      if (!campo || campo.value.trim() === '') return NaN;
-      const n = Number(campo.value.replace(/\s/g, '').replace(',', '.'));
-      return Number.isFinite(n) && n >= 0 ? n : NaN;
+    const campo = (nome: string) => pannello.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+
+    const errore = (nome: string, testo: string) => {
+      const nodo = pannello.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const input = campo(nome);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (input) {
+        if (testo) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+    };
+
+    const svuota = () => {
+      if (uscita) uscita.textContent = '—';
+      if (cellaGiorno) cellaGiorno.textContent = '—';
+      if (cellaAnno) cellaAnno.textContent = '—';
+      if (cellaKwh) cellaKwh.textContent = '—';
     };
 
     const calcola = () => {
-      if (!uscita || !cellaGiorno || !cellaAnno || !cellaKwh) return;
-      const potenza = valore('potenza');
-      const ore = valore('ore');
-      const prezzo = valore('prezzo');
-      const giorni = valore('giorni');
+      const potenza = numeroItaliano(campo('potenza')?.value ?? '');
+      const ore = numeroItaliano(campo('ore')?.value ?? '');
+      const prezzo = numeroItaliano(campo('prezzo')?.value ?? '');
+      const giorni = numeroItaliano(campo('giorni')?.value ?? '');
 
-      if ([potenza, ore, prezzo, giorni].some((n) => Number.isNaN(n))) {
-        uscita.textContent = '—';
-        cellaGiorno.textContent = '—';
-        cellaAnno.textContent = '—';
-        cellaKwh.textContent = '—';
+      const regole: [string, number, number, number, string][] = [
+        ['potenza', potenza, 0, 10000, 'Inserisci una potenza tra 0 e 10.000 W.'],
+        ['ore', ore, 0, 24, 'Inserisci un numero di ore tra 0 e 24.'],
+        ['prezzo', prezzo, 0, 100, 'Inserisci un prezzo tra 0 e 100 €/kWh.'],
+        ['giorni', giorni, 0, 31, 'Inserisci un numero di giorni tra 0 e 31.'],
+      ];
+      const validi: Record<string, boolean> = {};
+      for (const [nome, valore, min, max, messaggio] of regole) {
+        const grezzo = campo(nome)?.value.trim() ?? '';
+        const valido = Number.isFinite(valore) && valore >= min && valore <= max;
+        validi[nome] = valido;
+        errore(nome, grezzo !== '' && !valido ? messaggio : '');
+      }
+
+      if (!validi.potenza || !validi.ore || !validi.prezzo || !validi.giorni) {
+        svuota();
         return;
       }
 
@@ -105,13 +150,15 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
       const costoMese = costoGiorno * giorni;
       const kwhMese = kwhGiorno * giorni;
 
-      uscita.textContent = euro.format(costoMese);
-      cellaGiorno.textContent = euro.format(costoGiorno);
-      cellaAnno.textContent = euro.format(costoGiorno * 365);
-      cellaKwh.textContent = `${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 }).format(kwhMese)} kWh`;
+      if (uscita) uscita.textContent = euro.format(costoMese);
+      if (cellaGiorno) cellaGiorno.textContent = euro.format(costoGiorno);
+      if (cellaAnno) cellaAnno.textContent = euro.format(costoGiorno * 365);
+      if (cellaKwh) {
+        cellaKwh.textContent = `${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 }).format(kwhMese)} kWh`;
+      }
     };
 
-    campi.forEach((campo) => campo.addEventListener('input', calcola));
+    campi.forEach((c) => c.addEventListener('input', calcola));
     calcola();
   }
 </script>

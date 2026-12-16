@@ -5,24 +5,40 @@ interface Props {
 const { id = 'calc-bolletta' } = Astro.props;
 ---
 
-<section class="calcolatore" aria-labelledby={`${id}-titolo`}>
+<section class="calcolatore" data-calcolatore-bolletta aria-labelledby={`${id}-titolo`}>
   <p class="occhiello">Calcolatore</p>
   <h2 id={`${id}-titolo`}>Quanto costa la tua bolletta</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Inserisci i tuoi numeri. Il risultato si aggiorna mentre scrivi. Il conto è quello della sola energia, con l’IVA
-    spiegata a parte.
+    Scrivi i kWh che hai usato e il prezzo per kWh. Il sito calcola il costo dell’energia e aggiunge l’IVA (l’imposta
+    sul valore aggiunto). Non è il totale della bolletta: mancano trasporto, oneri e imposte.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
     <div class="campo">
-      <label for={`${id}-kwh`}>kWh consumati nel periodo</label>
+      <label for={`${id}-kwh`}>kWh (chilowattora) consumati nel periodo</label>
       <span class="aiuto" id={`${id}-kwh-aiuto`}>Li trovi in bolletta, sotto “consumo”. Esempio: 250</span>
-      <input id={`${id}-kwh`} name="kwh" type="text" inputmode="decimal" placeholder="250" aria-describedby={`${id}-kwh-aiuto`} />
+      <input
+        id={`${id}-kwh`}
+        name="kwh"
+        type="text"
+        inputmode="decimal"
+        placeholder="250"
+        aria-describedby={`${id}-kwh-aiuto ${id}-kwh-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-kwh-errore`} data-errore="kwh" role="alert" hidden></span>
     </div>
     <div class="campo">
       <label for={`${id}-prezzo`}>Prezzo dell’energia in €/kWh</label>
       <span class="aiuto" id={`${id}-prezzo-aiuto`}>È la voce “spesa per la materia energia”. Esempio: 0,15</span>
-      <input id={`${id}-prezzo`} name="prezzo" type="text" inputmode="decimal" placeholder="0,15" aria-describedby={`${id}-prezzo-aiuto`} />
+      <input
+        id={`${id}-prezzo`}
+        name="prezzo"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,15"
+        aria-describedby={`${id}-prezzo-aiuto ${id}-prezzo-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-prezzo-errore`} data-errore="prezzo" role="alert" hidden></span>
     </div>
     <div class="campo">
       <label for={`${id}-uso`}>Uso della fornitura</label>
@@ -37,18 +53,17 @@ const { id = 'calc-bolletta' } = Astro.props;
   <div class="risultato" aria-live="polite" aria-atomic="true">
     <div class="risultato-principale">
       <span class="valore" data-risultato>—</span>
-      <span class="piccolo tenue">totale con IVA</span>
+      <span class="piccolo tenue">costo dell’energia con IVA</span>
     </div>
     <div class="dettaglio" data-dettaglio>
-      <div><span>Energia</span><span data-energia>—</span></div>
+      <div><span>Costo dell’energia</span><span data-energia>—</span></div>
       <div><span>IVA</span><span data-iva>—</span></div>
     </div>
   </div>
 
   <p class="nota-calcolo">
-    Il conto copre la sola energia più l’IVA. Trasporto, gestione del contatore, oneri di sistema e accise non sono qui:
-    dipendono dalla fornitura e dalla zona. Per questo la bolletta vera è più alta. Per l’IVA al 10% sulle forniture
-    domestiche vedi le
+    Il conto copre solo l’energia e l’IVA. In bolletta ci sono anche trasporto, gestione del contatore, oneri e imposte.
+    Per questo il totale vero è più alto. Per l’aliquota del 10% sulle forniture domestiche vedi le
     <a href="https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/norme-generali-e-aliquote"
       >aliquote IVA dell’Agenzia delle Entrate</a
     >.
@@ -56,7 +71,9 @@ const { id = 'calc-bolletta' } = Astro.props;
 </section>
 
 <script>
-  const radice = document.querySelector<HTMLElement>('.calcolatore');
+  import { numeroItaliano } from '../lib/numero';
+
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-bolletta]');
   if (radice) {
     const campoKwh = radice.querySelector<HTMLInputElement>('[name="kwh"]');
     const campoPrezzo = radice.querySelector<HTMLInputElement>('[name="prezzo"]');
@@ -67,22 +84,47 @@ const { id = 'calc-bolletta' } = Astro.props;
 
     const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
 
-    const numero = (valore: string) => {
-      const pulito = valore.replace(/\s/g, '').replace(',', '.');
-      if (pulito === '') return NaN;
-      const n = Number(pulito);
-      return Number.isFinite(n) && n >= 0 ? n : NaN;
+    const errore = (nome: string, testo: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const campo = radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (campo) {
+        if (testo) campo.setAttribute('aria-invalid', 'true');
+        else campo.removeAttribute('aria-invalid');
+      }
+    };
+
+    const svuota = () => {
+      if (uscita) uscita.textContent = '—';
+      if (cellaEnergia) cellaEnergia.textContent = '—';
+      if (cellaIva) cellaIva.textContent = '—';
     };
 
     const calcola = () => {
-      if (!campoKwh || !campoPrezzo || !campoUso || !uscita || !cellaEnergia || !cellaIva) return;
-      const kwh = numero(campoKwh.value);
-      const prezzo = numero(campoPrezzo.value);
+      if (!campoKwh || !campoPrezzo || !campoUso) return;
+      const grezzoKwh = campoKwh.value.trim();
+      const grezzoPrezzo = campoPrezzo.value.trim();
+      const kwh = numeroItaliano(campoKwh.value);
+      const prezzo = numeroItaliano(campoPrezzo.value);
 
-      if (Number.isNaN(kwh) || Number.isNaN(prezzo)) {
-        uscita.textContent = '—';
-        cellaEnergia.textContent = '—';
-        cellaIva.textContent = '—';
+      errore('kwh', '');
+      errore('prezzo', '');
+
+      const kwhValido = Number.isFinite(kwh) && kwh >= 0 && kwh <= 1000000;
+      const prezzoValido = Number.isFinite(prezzo) && prezzo >= 0 && prezzo <= 100;
+
+      if (grezzoKwh !== '' && !kwhValido) {
+        errore('kwh', 'Inserisci un consumo tra 0 e 1.000.000 di kWh.');
+      }
+      if (grezzoPrezzo !== '' && !prezzoValido) {
+        errore('prezzo', 'Inserisci un prezzo tra 0 e 100 €/kWh.');
+      }
+
+      if (!kwhValido || !prezzoValido) {
+        svuota();
         return;
       }
 
@@ -90,9 +132,9 @@ const { id = 'calc-bolletta' } = Astro.props;
       const aliquota = Number(campoUso.value) / 100;
       const iva = energia * aliquota;
 
-      uscita.textContent = euro.format(energia + iva);
-      cellaEnergia.textContent = euro.format(energia);
-      cellaIva.textContent = `${euro.format(iva)} (${Math.round(aliquota * 100)}%)`;
+      if (uscita) uscita.textContent = euro.format(energia + iva);
+      if (cellaEnergia) cellaEnergia.textContent = euro.format(energia);
+      if (cellaIva) cellaIva.textContent = `${euro.format(iva)} (${Math.round(aliquota * 100)}%)`;
     };
 
     [campoKwh, campoPrezzo].forEach((campo) => campo?.addEventListener('input', calcola));
