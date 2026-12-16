@@ -12,11 +12,6 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),
-      customPages: [
-        'https://soldi-chiari.pages.dev/calcolatori/bolletta/',
-        'https://soldi-chiari.pages.dev/calcolatori/isee/',
-        'https://soldi-chiari.pages.dev/trucchi/autolettura-luce-gas/',
-      ],
     }),
   ],
 });
