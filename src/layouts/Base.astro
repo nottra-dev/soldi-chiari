@@ -59,9 +59,11 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
     <meta name="twitter:card" content="summary" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="google-site-verification" content="pNNS9TwSpEq3CVz6ePCIgVPK-9Lorn6atsCFsKOTxQk" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title="Guide di Soldi Chiari" href="/rss.xml" />
 
-    <!-- Il carattere è incorporato nel CSS del sito: nessuna richiesta a Google Fonts. -->
+    <!-- Il carattere è servito dal sito: nessuna richiesta a Google Fonts. -->
     {dati.map((dato) => <script type="application/ld+json" set:html={JSON.stringify(dato)} />)}
   </head>
   <body>
@@ -72,11 +74,15 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
         <a class="marchio" href="/">Soldi<span>Chiari</span></a>
         <nav class="nav" aria-label="Navigazione principale">
           {
-            NAV.map((voce) => (
-              <a href={voce.href} aria-current={percorso.startsWith(voce.href) && voce.href !== '/' ? 'page' : undefined}>
-                {voce.label}
-              </a>
-            ))
+            NAV.map((voce) => {
+              const pagina = percorso === voce.href;
+              const sezione = !pagina && percorso.startsWith(voce.href);
+              return (
+                <a href={voce.href} aria-current={pagina ? 'page' : sezione ? 'true' : undefined}>
+                  {voce.label}
+                </a>
+              );
+            })
           }
         </nav>
       </div>
@@ -223,10 +229,49 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
           window.gtag('config', GA_ID, { anonymize_ip: true });
         }
 
+        function pulisciCookieGa() {
+          var biscotti = document.cookie ? document.cookie.split(';') : [];
+          var parti = location.hostname.split('.');
+          biscotti.forEach(function (voce) {
+            var nome = voce.split('=')[0].trim();
+            if (nome.indexOf('_ga') !== 0) return;
+            document.cookie = nome + '=; Max-Age=0; path=/';
+            for (var i = 0; i < parti.length - 1; i += 1) {
+              var dominio = '.' + parti.slice(i).join('.');
+              document.cookie = nome + '=; Max-Age=0; path=/; domain=' + dominio;
+            }
+          });
+        }
+
+        function fermaGa() {
+          if (typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+            });
+          }
+          pulisciCookieGa();
+        }
+
         function applica(scelta) {
           scrivi(scelta);
           nascondi();
-          if (scelta === 'granted') caricaGa();
+          if (scelta === 'granted') {
+            if (caricato && typeof window.gtag === 'function') {
+              window.gtag('consent', 'update', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'granted',
+              });
+            } else {
+              caricaGa();
+            }
+          } else {
+            fermaGa();
+          }
         }
 
         function avvia() {
