@@ -120,6 +120,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
             <li><a href="/cookie/">Cookie</a></li>
             <li><a href="/termini/">Termini</a></li>
             <li><a href="/disclosure/">Disclosure</a></li>
+            <li><button type="button" class="apri-consenso link-bottone">Preferenze cookie</button></li>
           </ul>
         </nav>
       </div>
@@ -129,8 +130,134 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
             © {new Date().getFullYear()} Soldi Chiari. Progetto editoriale indipendente. I contenuti spiegano come si leggono
             documenti e calcoli: non sono consulenza fiscale o legale.
           </p>
+          <p class="piccolo tenue" style="margin-top:8px">
+            Soldi Chiari fa parte di <a href="https://nottra.is-a.dev">NOTTRA</a> · <a
+              href="mailto:contact@nottra.is-a.dev">contact@nottra.is-a.dev</a
+            >
+          </p>
         </div>
       </div>
     </footer>
+
+    <div
+      id="consenso"
+      class="consenso"
+      role="dialog"
+      aria-labelledby="consenso-titolo"
+      aria-describedby="consenso-testo"
+      hidden
+    >
+      <div class="consenso-interno">
+        <p id="consenso-titolo" class="consenso-titolo">Cookie e misure delle visite</p>
+        <p id="consenso-testo" class="consenso-testo">
+          Uso Google Analytics per contare le visite e capire quali pagine servono. Niente pubblicità, niente profilazione.
+          Puoi accettare o rifiutare: il sito funziona uguale. Dettagli nella pagina <a href="/cookie/">cookie</a>.
+        </p>
+        <div class="consenso-bottoni">
+          <button type="button" class="consenso-btn" data-consenso="granted">Accetta</button>
+          <button type="button" class="consenso-btn" data-consenso="denied">Rifiuta</button>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var GA_ID = 'G-GGCT5RKW4X';
+        var CHIAVE = 'nottra-consent';
+        var banner = document.getElementById('consenso');
+        var caricato = false;
+
+        function leggi() {
+          try {
+            var grezzo = localStorage.getItem(CHIAVE);
+            if (!grezzo) return null;
+            var dati = JSON.parse(grezzo);
+            if (dati && (dati.scelta === 'granted' || dati.scelta === 'denied')) return dati.scelta;
+            return null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function scrivi(scelta) {
+          try {
+            localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: new Date().toISOString() }));
+          } catch (e) {}
+        }
+
+        function mostra() {
+          if (!banner) return;
+          banner.hidden = false;
+          var primo = banner.querySelector('[data-consenso="granted"]');
+          if (primo) primo.focus();
+        }
+
+        function nascondi() {
+          if (banner) banner.hidden = true;
+        }
+
+        function caricaGa() {
+          if (caricato) return;
+          caricato = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+          });
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+          window.gtag('js', new Date());
+          window.gtag('consent', 'update', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'granted',
+          });
+          window.gtag('config', GA_ID, { anonymize_ip: true });
+        }
+
+        function applica(scelta) {
+          scrivi(scelta);
+          nascondi();
+          if (scelta === 'granted') caricaGa();
+        }
+
+        function avvia() {
+          var scelta = leggi();
+          if (scelta === 'granted') caricaGa();
+          if (scelta === null) mostra();
+        }
+
+        document.addEventListener('click', function (evento) {
+          var bottone = evento.target.closest('[data-consenso]');
+          if (bottone) {
+            applica(bottone.getAttribute('data-consenso'));
+            return;
+          }
+          var apri = evento.target.closest('.apri-consenso');
+          if (apri) {
+            evento.preventDefault();
+            mostra();
+          }
+        });
+
+        document.addEventListener('keydown', function (evento) {
+          if (evento.key === 'Escape' && banner && !banner.hidden && leggi() !== null) nascondi();
+        });
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', avvia);
+        } else {
+          avvia();
+        }
+      })();
+    </script>
   </body>
 </html>

@@ -26,11 +26,23 @@ const articoloLd = {
   headline: guida.titolo,
   description: guida.descrizione,
   inLanguage: 'it-IT',
-  dateModified: '2026-12-11',
+  dateModified: '2026-12-16',
   author: { '@type': 'Organization', name: 'Soldi Chiari' },
   publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
   mainEntityOfPage: `https://soldi-chiari.pages.dev${percorso(guida)}`,
 };
+
+const faqLd = s.faq?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: s.faq.map((voce) => ({
+        '@type': 'Question',
+        name: voce.domanda,
+        acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
+      })),
+    }
+  : null;
 ---
 
 <Base
@@ -41,7 +53,7 @@ const articoloLd = {
     { nome: sezione.nome, path: sezione.path },
     { nome: guida.titolo, path: percorso(guida) },
   ]}
-  jsonLd={[articoloLd]}
+  jsonLd={faqLd ? [articoloLd, faqLd] : [articoloLd]}
 >
   <article>
     <header class="contenitore-stretto articolo-testata">
@@ -77,7 +89,7 @@ const articoloLd = {
       <section class="blocco" data-glossario aria-labelledby="parole-difficili">
         <h2 id="parole-difficili">Le parole difficili</h2>
         <p class="tenue" style="margin-top:8px">
-          Sei termini che tornano nella pagina, spiegati come li spiegheresti a chi non li ha mai sentiti.
+          I termini che tornano nella pagina, spiegati come li spiegheresti a chi non li ha mai sentiti.
         </p>
         <dl style="margin-top:20px;display:grid;gap:16px">
           {
@@ -180,6 +192,35 @@ const articoloLd = {
         )
       }
 
+      {
+        s.professionista && s.professionista.length > 0 && (
+          <section class="blocco" aria-labelledby="professionista">
+            <h2 id="professionista">Quando serve un professionista</h2>
+            <ul class="lista-frecce" style="margin-top:16px">
+              {s.professionista.map((riga) => <li>{riga}</li>)}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        s.faq && s.faq.length > 0 && (
+          <section class="blocco" aria-labelledby="faq">
+            <h2 id="faq">Domande frequenti</h2>
+            <div style="margin-top:16px;display:grid;gap:20px">
+              {s.faq.map((voce) => (
+                <div>
+                  <h3 style="font-size:1.15rem">{voce.domanda}</h3>
+                  <p class="tenue" style="margin-top:4px">
+                    {voce.risposta}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
       <section class="blocco" aria-labelledby="link-titolo">
         <h2 id="link-titolo">Due passi avanti</h2>
         <div class="link-utili" style="margin-top:16px">
@@ -213,8 +254,9 @@ const articoloLd = {
         </ul>
         <div class="avviso" style="margin-top:24px">
           <p class="piccolo">
-            Questa pagina è informazione, non consulenza. Soldi Chiari non conosce la tua situazione: per le decisioni
-            del tuo caso rivolgiti a un centro di assistenza fiscale o a un professionista.
+            Questa pagina è informazione generale, non consulenza personalizzata. Soldi Chiari non conosce la tua
+            situazione: per le decisioni del tuo caso rivolgiti a un centro di assistenza fiscale, a un sindacato o a un
+            professionista.
           </p>
         </div>
       </section>

@@ -50,6 +50,8 @@ export type Spiegazione = {
   quantoCiVuole: string[];
   quandoNo: string[];
   seSbagli: Errore[];
+  faq?: { domanda: string; risposta: string }[];
+  professionista?: string[];
   tabella?: Tabella;
 };
 

@@ -5,18 +5,18 @@ import { GRUPPI, perGruppo, percorsoTrucco, trucchi } from '../../data/trucchi';
 
 <Base
   title="Trucchi: cose che quasi nessuno sa su soldi e bollette"
-  description="Indennizzi che non chiedi, prezzo sbagliato alla cassa, termini delle multe e detrazioni dimenticate: 25 cose documentate con fonte e data, in 3 minuti."
+  description="Indennizzi che non chiedi, prezzo sbagliato alla cassa, termini delle multe e detrazioni dimenticate: 26 cose documentate con fonte e data, in 3 minuti."
   breadcrumb={[{ nome: 'Trucchi', path: '/trucchi/' }]}
 >
   <section class="contenitore" style="padding-block:48px 40px;border-bottom:1px solid var(--riga)">
     <p class="occhiello">Trucchi</p>
     <h1 style="margin-top:12px;max-width:24ch">Cose che quasi nessuno sa sui soldi</h1>
     <p class="sommario tenue" style="margin-top:16px;max-width:54ch">
-      {trucchi.length} regole che esistono, funzionano e restano nascoste: indennizzi automatici, tutele sul mutuo,
+      {trucchi.length + 1} regole che esistono, funzionano e restano nascoste: indennizzi automatici, tutele sul mutuo,
       termini delle multe, voci che puoi togliere. Ognuna ha la fonte ufficiale e la data di verifica.
     </p>
     <p class="piccolo tenue num" style="margin-top:24px">
-      {trucchi.length} pagine, 3 minuti circa ciascuna, {GRUPPI.length} gruppi
+      {trucchi.length + 1} pagine, 3 minuti circa ciascuna, {GRUPPI.length} gruppi
     </p>
   </section>
 
@@ -55,6 +55,19 @@ import { GRUPPI, perGruppo, percorsoTrucco, trucchi } from '../../data/trucchi';
                   </p>
                 </li>
               ))}
+              {gruppo.id === 'bollette' && (
+                <li style="border-top:1px solid var(--riga);padding-block:16px">
+                  <a href="/trucchi/autolettura-luce-gas/" style="text-decoration:none">
+                    <span style="font-family:var(--serif);font-size:1.35rem;line-height:1.2;display:block">
+                      Autolettura: come si fa e cosa succede se sbagli
+                    </span>
+                  </a>
+                  <p class="piccolo tenue" style="margin-top:6px" data-teaser>
+                    Se il contatore non manda i dati da solo, la bolletta può nascere da una stima. L’autolettura la
+                    sostituisce, ma va inviata nella finestra scritta in bolletta.
+                  </p>
+                </li>
+              )}
             </ul>
           </div>
         </div>

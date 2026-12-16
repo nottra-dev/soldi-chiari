@@ -39,6 +39,19 @@ const attese = [
   'busta-paga/tfr/index.html',
   'tasse/come-si-calcola-irpef/index.html',
   'risparmio/bonus-sociale/index.html',
+  'bollette/disdetta-recesso-luce-gas/index.html',
+  'risparmio/truffe-e-costi-nascosti/index.html',
+  'tasse/spese-detraibili-730/index.html',
+  'risparmio/conti-e-carte-senza-costi/index.html',
+  'risparmio/risparmiare-sulla-spesa/index.html',
+  'busta-paga/fondo-pensione/index.html',
+  'risparmio/errori-nei-contratti/index.html',
+  'tasse/agevolazioni-prima-casa/index.html',
+  'busta-paga/certificazione-unica/index.html',
+  'busta-paga/estratto-conto-contributivo-inps/index.html',
+  'calcolatori/bolletta/index.html',
+  'calcolatori/isee/index.html',
+  'trucchi/autolettura-luce-gas/index.html',
 ];
 
 async function htmlFiles(dir) {

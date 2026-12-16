@@ -34,6 +34,19 @@ const pagine = [
   '/risparmio/bonus-sociale/',
   '/risparmio/costi-conto-corrente/',
   '/risparmio/leggere-estratto-conto/',
+  '/bollette/disdetta-recesso-luce-gas/',
+  '/risparmio/truffe-e-costi-nascosti/',
+  '/tasse/spese-detraibili-730/',
+  '/risparmio/conti-e-carte-senza-costi/',
+  '/risparmio/risparmiare-sulla-spesa/',
+  '/busta-paga/fondo-pensione/',
+  '/risparmio/errori-nei-contratti/',
+  '/tasse/agevolazioni-prima-casa/',
+  '/busta-paga/certificazione-unica/',
+  '/busta-paga/estratto-conto-contributivo-inps/',
+  '/calcolatori/bolletta/',
+  '/calcolatori/isee/',
+  '/trucchi/autolettura-luce-gas/',
   '/calcolatori/',
   '/calcolatori/stipendio-netto/',
   '/calcolatori/rata-mutuo/',
@@ -73,7 +86,7 @@ const pagine = [
   '/404.html',
 ];
 
-const larghezze = [360, 390, 768, 1024, 1440];
+const larghezze = [360, 390, 768, 1024, 1280, 1440];
 const pagineLayout = [
   '/',
   '/trucchi/',
@@ -91,7 +104,19 @@ const pagineLayout = [
   '/tasse/come-si-calcola-irpef/',
   '/risparmio/consumi-elettrodomestici/',
   '/busta-paga/stipendio-giusto-checklist/',
-  '/formule-assenti/',
+  '/bollette/disdetta-recesso-luce-gas/',
+  '/risparmio/truffe-e-costi-nascosti/',
+  '/tasse/spese-detraibili-730/',
+  '/risparmio/conti-e-carte-senza-costi/',
+  '/risparmio/risparmiare-sulla-spesa/',
+  '/busta-paga/fondo-pensione/',
+  '/risparmio/errori-nei-contratti/',
+  '/tasse/agevolazioni-prima-casa/',
+  '/busta-paga/certificazione-unica/',
+  '/busta-paga/estratto-conto-contributivo-inps/',
+  '/calcolatori/bolletta/',
+  '/calcolatori/isee/',
+  '/trucchi/autolettura-luce-gas/',
 ];
 
 const server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(PORTA)], {

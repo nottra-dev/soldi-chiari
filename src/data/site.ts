@@ -37,7 +37,7 @@ export const SEZIONI: Sezione[] = [
     descrizione:
       'Come leggere la busta paga: voci del cedolino, conguaglio IRPEF, detrazioni, TFR e controllo dello stipendio netto.',
     sommario:
-      'Il cedolino è scritto per chi lo compila, non per chi lo riceve. Con sei guide diventa leggibile anche per te.',
+      'Il cedolino è scritto per chi lo compila, non per chi lo riceve. Con le guide giuste diventa leggibile anche per te.',
   },
   {
     id: 'tasse',

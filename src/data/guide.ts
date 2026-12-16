@@ -5,8 +5,9 @@ import { bolletteAltre } from './bollette-2';
 import { bustaPaga } from './busta-paga';
 import { tasse } from './tasse';
 import { risparmio } from './risparmio';
+import { guideNuove } from './guide-nuove';
 
-export const guide: Articolo[] = [...bollette, ...bolletteAltre, ...bustaPaga, ...tasse, ...risparmio];
+export const guide: Articolo[] = [...bollette, ...bolletteAltre, ...bustaPaga, ...tasse, ...risparmio, ...guideNuove];
 
 export const perSezione = (sezione: SezioneId) => guide.filter((g) => g.sezione === sezione);
 

@@ -209,10 +209,16 @@ export const elencoCalcolatori = [
     grande: true,
   },
   {
-    href: '/bollette/costo-al-kwh/',
+    href: '/calcolatori/isee/',
+    titolo: 'Stima dell’ISEE',
+    descrizione: 'Nucleo, redditi e patrimoni: il numero che usano le agevolazioni.',
+    grande: true,
+  },
+  {
+    href: '/calcolatori/bolletta/',
     titolo: 'Costo di una bolletta',
-    descrizione: 'kWh e prezzo al kWh: il totale con IVA.',
-    grande: false,
+    descrizione: 'kWh, prezzo al kWh e IVA: quanto arriva davvero in fattura.',
+    grande: true,
   },
   {
     href: '/tasse/come-si-calcola-irpef/',
