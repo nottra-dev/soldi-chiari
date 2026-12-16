@@ -174,6 +174,11 @@ export const bolletteAltre: Articolo[] = [
         testo: 'Quanto costa davvero un kWh',
         perche: 'Per confrontare le offerte sul costo reale.',
       },
+      {
+        href: '/bollette/disdetta-recesso-luce-gas/',
+        testo: 'Disdire luce e gas: recesso e chiusura',
+        perche: 'Per capire chi comunica il recesso e cosa cambia con la cessazione.',
+      },
     ],
     fonti: [
       {
@@ -255,6 +260,11 @@ export const bolletteAltre: Articolo[] = [
         href: '/bollette/come-leggere-bolletta-luce/',
         testo: 'Come leggere la bolletta della luce',
         perche: 'Per trovare le voci e i numeri da controllare.',
+      },
+      {
+        href: '/risparmio/truffe-e-costi-nascosti/',
+        testo: 'Truffe e costi nascosti',
+        perche: 'Per riconoscere un servizio mai richiesto o un’attivazione sospetta.',
       },
     ],
     fonti: [

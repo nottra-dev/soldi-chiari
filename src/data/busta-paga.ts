@@ -114,6 +114,16 @@ export const bustaPaga: Articolo[] = [
         testo: 'Lo stipendio è giusto? La checklist',
         perche: 'Per fare un controllo completo in cinque passi.',
       },
+      {
+        href: '/busta-paga/certificazione-unica/',
+        testo: 'Certificazione Unica',
+        perche: 'Per confrontare il cedolino con il riepilogo annuale del datore.',
+      },
+      {
+        href: '/busta-paga/estratto-conto-contributivo-inps/',
+        testo: 'Estratto conto contributivo INPS',
+        perche: 'Per verificare che i contributi versati siano registrati.',
+      },
     ],
     fonti: [
       {
@@ -296,6 +306,11 @@ export const bustaPaga: Articolo[] = [
         testo: 'Il 730 precompilato',
         perche: 'Per vedere dove finiscono i dati della tua busta paga.',
       },
+      {
+        href: '/busta-paga/certificazione-unica/',
+        testo: 'Certificazione Unica',
+        perche: 'Per trovare redditi e ritenute da confrontare con il conguaglio.',
+      },
     ],
     fonti: [
       {
@@ -452,6 +467,11 @@ export const bustaPaga: Articolo[] = [
         href: '/busta-paga/stipendio-giusto-checklist/',
         testo: 'Lo stipendio è giusto? La checklist',
         perche: 'Per controllare il cedolino completo, TFR compreso.',
+      },
+      {
+        href: '/busta-paga/fondo-pensione/',
+        testo: 'Fondo pensione: contributi e tasse',
+        perche: 'Per capire come funziona il TFR versato al fondo.',
       },
     ],
     fonti: [

@@ -342,6 +342,16 @@ export const risparmio: Articolo[] = [
         testo: 'Il bonus sociale',
         perche: 'Per recuperare parte delle spese fisse domestiche.',
       },
+      {
+        href: '/risparmio/conti-e-carte-senza-costi/',
+        testo: 'Conti e carte senza costi',
+        perche: 'Per sapere quando il conto di base è gratuito e come evitare il bollo.',
+      },
+      {
+        href: '/risparmio/errori-nei-contratti/',
+        testo: 'Errori nei contratti',
+        perche: 'Per leggere clausole, firme e costi accessori.',
+      },
     ],
     fonti: [
       {
@@ -423,6 +433,11 @@ export const risparmio: Articolo[] = [
         href: '/bollette/bolletta-troppo-alta/',
         testo: 'Bolletta troppo alta',
         perche: 'Per applicare lo stesso metodo di controllo a una fattura.',
+      },
+      {
+        href: '/risparmio/risparmiare-sulla-spesa/',
+        testo: 'Risparmiare sulla spesa',
+        perche: 'Per applicare lo stesso controllo a scontrini e prezzi al chilo.',
       },
     ],
     fonti: [

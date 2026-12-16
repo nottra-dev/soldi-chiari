@@ -321,6 +321,16 @@ export const tasse: Articolo[] = [
         testo: 'Le detrazioni',
         perche: 'Per controllare la parte che riduce l’imposta.',
       },
+      {
+        href: '/tasse/spese-detraibili-730/',
+        testo: 'Spese detraibili nel 730',
+        perche: 'Per controllare limiti, franchigie e voci da aggiungere.',
+      },
+      {
+        href: '/tasse/agevolazioni-prima-casa/',
+        testo: 'Agevolazioni prima casa',
+        perche: 'Per le imposte ridotte quando compri l’abitazione.',
+      },
     ],
     fonti: [
       {
