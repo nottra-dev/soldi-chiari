@@ -1,0 +1,287 @@
+---
+import Base from '../../layouts/Base.astro';
+import CalcolatoreGas from '../../components/CalcolatoreGas.astro';
+import { calcolatoreExtraDi, percorsoCalcolatoreExtra } from '../../data/calcolatori-extra';
+
+const calc = calcolatoreExtraDi('gas');
+
+const applicazioneLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Calcolatore del gas: da Smc a euro e da euro a Smc',
+  description: calc.descrizione,
+  url: 'https://soldi-chiari.pages.dev/calcolatori/gas/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'it-IT',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: calc.faq.map((voce) => ({
+    '@type': 'Question',
+    name: voce.domanda,
+    acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
+  })),
+};
+---
+
+<Base
+  title="Bolletta gas: da Smc a euro e da euro a Smc | Soldi Chiari"
+  description={calc.descrizione}
+  breadcrumb={[
+    { nome: 'Calcolatori', path: '/calcolatori/' },
+    { nome: 'Gas', path: percorsoCalcolatoreExtra(calc) },
+  ]}
+  jsonLd={[applicazioneLd, faqLd]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/calcolatori/">Calcolatori</a></li>
+          <li aria-current="page">Gas</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Calcolatore</p>
+      <h1 style="margin-top:12px">Dal gas in bolletta agli euro, e ritorno</h1>
+      <p class="sommario tenue" style="margin-top:16px">{calc.sommario}</p>
+      <p class="meta-riga">
+        <span>Conto della materia gas</span>
+        <span>Verificato il {calc.verificato}</span>
+        <span>Fonti ufficiali</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
+        <h2 id="due-righe">In due righe</h2>
+        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
+          Il prezzo del gas si applica agli Smc, lo standard metro cubo. Per passare agli euro moltiplichi Smc e
+          prezzo. Per tornare indietro dividi.
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="esempio">
+        <h2 id="esempio">Un esempio con numeri</h2>
+        <p class="riquadro" style="margin-top:16px">
+          Usi 120 Smc e paghi 0,50 € per Smc. La materia gas costa 120 × 0,50 = 60,00 €. Con l’IVA (l’imposta sul
+          valore aggiunto) al 10% sulla fornitura di casa sono 66,00 €.
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="parole-semplici">
+        <h2 id="parole-semplici">In parole semplici</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            Il contatore misura il gas in metri cubi. In bolletta il consumo però è scritto in Smc (standard metro
+            cubo). Un metro cubo standard contiene gas a una temperatura e a una pressione fisse.
+          </p>
+          <p>
+            Il fornitore trasforma i metri cubi del contatore in Smc con un numero, il coefficiente correttivo C.
+            ARERA (l’Autorità di regolazione per energia, reti e ambiente) pubblica il metodo. Il valore di C cambia da
+            località a località.
+          </p>
+          <p>
+            Poi il prezzo del gas si applica agli Smc. Se il contratto scrive 0,50 € per Smc, 120 Smc costano 60 €.
+            La bolletta vera aggiunge quote fisse, trasporto, oneri e imposte.
+          </p>
+          <p>
+            Per confrontare due offerte in kWh (chilowattora) serve il potere calorifico. ARERA usa un valore
+            convenzionale P di 0,03852 GJ (gigajoule) per Smc. Un Smc vale così circa 10,7 kWh.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" data-glossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">Le parole difficili</h2>
+        <p class="tenue" style="margin-top:8px">
+          Le sigle del gas, spiegate come a chi non le ha mai sentite.
+        </p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          <div>
+            <dt style="font-weight:600">Smc</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Lo standard metro cubo: il metro cubo di gas misurato a 15 gradi e alla pressione atmosferica standard.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Coefficiente C</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il numero che trasforma i metri cubi letti dal contatore in Smc. Dipende da temperatura e pressione del
+              gas nella tua zona.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Potere calorifico (P)</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Quanta energia contiene un metro cubo di gas. Nei contratti ARERA usa un valore convenzionale: 0,03852 GJ
+              per Smc.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">GJ</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il gigajoule: misura l’energia. Un GJ vale 277,78 kWh, cioè circa il consumo di un forno acceso per 139
+              ore.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">kWh</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il chilowattora: l’altra unità con cui si misura l’energia. Serve per confrontare il gas con la luce.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Materia gas</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              La voce che paga il gas consumato e la parte fissa del contratto. È la voce su cui cambia il fornitore.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">ARERA</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              L’autorità che regola luce, gas e acqua. Fissa le regole della bolletta e i valori usati nei contratti.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">IVA</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              L’imposta sul valore aggiunto. Per il gas di casa è al 10% sui primi 480 Smc dell’anno. Oltre quella
+              soglia e sulle quote fisse è al 22%.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="blocco">
+        <CalcolatoreGas />
+      </div>
+
+      <section class="blocco" aria-labelledby="come">
+        <h2 id="come">Come si calcola, anche senza JavaScript</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>La formula ARERA per il prezzo del gas parte dall’energia:</p>
+          <p><strong>prezzo in €/Smc = prezzo in €/GJ × P</strong></p>
+          <p>
+            Qui P è il potere calorifico convenzionale, uguale a 0,03852 GJ/Smc. Esempio: 13 €/GJ × 0,03852 =
+            0,50076 €/Smc.
+          </p>
+          <p><strong>Da Smc a euro:</strong> euro = Smc × prezzo in €/Smc.</p>
+          <p><strong>Da euro a Smc:</strong> Smc = euro ÷ prezzo in €/Smc.</p>
+          <p>
+            Esempio: 120 Smc × 0,50 €/Smc = 60,00 €. Al contrario, 60,00 € ÷ 0,50 €/Smc = 120 Smc.
+          </p>
+          <p>
+            <strong>Da Smc a kWh:</strong> kWh = Smc × P × 277,78. Con P = 0,03852, 1 Smc vale 10,7 kWh. Quindi 120
+            Smc sono 1.284 kWh.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="bolletta">
+        <h2 id="bolletta">Un esempio di bolletta, passo passo</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p><strong>1. Leggi gli Smc.</strong> Sottrai la lettura di partenza da quella di arrivo. Esempio: 120 Smc nel periodo.</p>
+          <p>
+            <strong>2. Controlla il coefficiente C.</strong> Se il contatore segna metri cubi, il fornitore li
+            trasforma in Smc. L’esempio ARERA: 110 mc × 1,027235 = 112,99585 Smc.
+          </p>
+          <p>
+            <strong>3. Applica il prezzo.</strong> Cerca il prezzo della materia gas nel contratto o in bolletta.
+            Esempio: 0,50 €/Smc. 120 × 0,50 = 60,00 €.
+          </p>
+          <p>
+            <strong>4. Converti in kWh se serve.</strong> 120 Smc × 10,7 = 1.284 kWh. Questo numero serve per
+            confrontare offerte scritte in €/kWh.
+          </p>
+          <p>
+            <strong>5. Aggiungi le imposte.</strong> Per gli usi civili l’IVA è al 10% sui primi 480 Smc dell’anno.
+            Esempio: 10% di 60,00 € fa 6,00 €. Quote fisse, trasporto e oneri restano fuori da questo conto.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="limiti">
+        <h2 id="limiti">Quando non funziona</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li>Calcola la sola spesa per il gas consumato: non è l’importo totale della bolletta.</li>
+          <li>Quote fisse, trasporto, gestione del contatore, oneri di sistema e accisa restano fuori.</li>
+          <li>L’addizionale regionale cambia da regione a regione e qui non è calcolata.</li>
+          <li>
+            L’IVA è al 10% sui primi 480 Smc dell’anno e al 22% sul resto. Il calcolo usa un prezzo unico e non divide
+            le due aliquote.
+          </li>
+          <li>Il valore di P in bolletta può essere quello misurato nella tua zona, non quello convenzionale.</li>
+          <li>Il prezzo in €/Smc va letto nel contratto o in bolletta: qui non si usa un prezzo di mercato.</li>
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="faq">
+        <h2 id="faq">Domande frequenti</h2>
+        <div style="margin-top:20px;display:grid;gap:20px">
+          {
+            calc.faq.map((voce) => (
+              <div>
+                <h3 style="font-size:1.15rem">{voce.domanda}</h3>
+                <p class="tenue" style="margin-top:6px">
+                  {voce.risposta}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">Le guide collegate</h2>
+        <div class="link-utili" style="margin-top:16px">
+          <div class="link-utile">
+            <a href="/calcolatori/bolletta/">
+              <strong>Il calcolatore della bolletta elettrica</strong>
+              <span class="perche">Per lo stesso conto sulla luce, con kWh e IVA.</span>
+            </a>
+          </div>
+          {
+            calc.link.map((link) => (
+              <div class="link-utile">
+                <a href={link.href}>
+                  <strong>{link.testo}</strong>
+                  <span class="perche">{link.perche}</span>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">Le fonti</h2>
+        <p class="tenue" style="margin-top:8px">
+          Ogni numero di questa pagina viene da qui. Se un valore cambia, la fonte è il posto dove controllarlo.
+        </p>
+        <ul class="fonti" style="margin-top:16px">
+          {
+            calc.fonti.map((fonte) => (
+              <li>
+                <a href={fonte.url} rel="noopener">{fonte.nome}</a>
+                <span class="consultato">Consultata il {fonte.consultato}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            Informazione, non consulenza: il prezzo del gas cambia con il contratto e con il mercato. Il conto non
+            sostituisce la bolletta. Per un confronto usa il Portale Offerte di ARERA con i tuoi consumi annui.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>

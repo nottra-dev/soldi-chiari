@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { elencoCalcolatori } from '../../data/calcolatori';
+import { elencoCalcolatoriExtra } from '../../data/calcolatori-extra';
 
-const grandi = elencoCalcolatori.filter((c) => c.grande);
-const piccoli = elencoCalcolatori.filter((c) => !c.grande);
+const elenco = [...elencoCalcolatori, ...elencoCalcolatoriExtra];
+const grandi = elenco.filter((c) => c.grande);
+const piccoli = elenco.filter((c) => !c.grande);
 ---
 
 <Base
@@ -15,7 +17,7 @@ const piccoli = elencoCalcolatori.filter((c) => !c.grande);
     <p class="occhiello">Calcolatori</p>
     <h1 style="margin-top:12px;max-width:24ch">I conti, rifatti davanti a te</h1>
     <p class="sommario tenue" style="margin-top:16px;max-width:54ch">
-      Sei calcolatori: quattro completi, due rapidi. Ogni numero ha la formula scritta e la fonte in fondo. Il calcolo
+      Sette calcolatori: cinque completi, due rapidi. Ogni numero ha la formula scritta e la fonte in fondo. Il calcolo
       resta nel tuo browser.
     </p>
   </section>
@@ -23,7 +25,7 @@ const piccoli = elencoCalcolatori.filter((c) => !c.grande);
   <section class="contenitore sezione" aria-labelledby="grandi-titolo" style="padding-block:40px 0">
     <div class="sezione-riga" style="border-top:0;padding-top:0">
       <div>
-        <h2 id="grandi-titolo" style="font-size:1.6rem">I quattro completi</h2>
+        <h2 id="grandi-titolo" style="font-size:1.6rem">I cinque completi</h2>
       </div>
       <div>
         <div class="griglia-guide">
