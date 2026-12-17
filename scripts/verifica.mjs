@@ -45,6 +45,8 @@ const pagine = [
   '/busta-paga/certificazione-unica/',
   '/busta-paga/estratto-conto-contributivo-inps/',
   '/calcolatori/bolletta/',
+  '/calcolatori/gas/',
+  '/calcolatori/bioraria-monoraria/',
   '/calcolatori/isee/',
   '/trucchi/autolettura-luce-gas/',
   '/calcolatori/',
@@ -76,6 +78,10 @@ const pagine = [
   '/trucchi/conguaglio-irpef-busta-paga/',
   '/trucchi/multa-vecchio-indirizzo/',
   '/trucchi/rateizzare-multa/',
+  '/risparmio/abbonamenti-dimenticati/',
+  '/risparmio/casa-spese-da-controllare/',
+  '/risparmio/trasporti-abbonamenti-e-spese/',
+  '/risparmio/volantini-e-marca-supermercato/',
   '/chi-siamo/',
   '/privacy/',
   '/cookie/',
@@ -115,6 +121,8 @@ const pagineLayout = [
   '/busta-paga/certificazione-unica/',
   '/busta-paga/estratto-conto-contributivo-inps/',
   '/calcolatori/bolletta/',
+  '/calcolatori/gas/',
+  '/calcolatori/bioraria-monoraria/',
   '/calcolatori/isee/',
   '/trucchi/autolettura-luce-gas/',
 ];
@@ -193,6 +201,25 @@ try {
 
   const calcolatori = [
     { percorso: '/bollette/costo-al-kwh/', campi: [['kwh', '250'], ['prezzo', '0,15']], atteso: '41,25' },
+    { percorso: '/calcolatori/gas/', campi: [['smc', '120'], ['prezzo', '0,50']], atteso: '60,00' },
+    { percorso: '/calcolatori/gas/', campi: [['smc', '120'], ['prezzo', '0,50']], selettore: '[data-kwh]', atteso: '1.284' },
+    {
+      percorso: '/calcolatori/bioraria-monoraria/',
+      campi: [['f1', '1200'], ['f23', '1800'], ['mono', '0,20'], ['p1', '0,22'], ['p23', '0,16']],
+      atteso: 'Conviene la bioraria',
+    },
+    {
+      percorso: '/calcolatori/bioraria-monoraria/',
+      campi: [['f1', '1200'], ['f23', '1800'], ['mono', '0,20'], ['p1', '0,22'], ['p23', '0,16']],
+      selettore: '[data-costo-bio]',
+      atteso: '552,00',
+    },
+    {
+      percorso: '/calcolatori/bioraria-monoraria/',
+      campi: [['f1', '1200'], ['f23', '1800'], ['mono', '0,20'], ['p1', '0,22'], ['p23', '0,16']],
+      selettore: '[data-soglia]',
+      atteso: '66,7%',
+    },
     { percorso: '/tasse/come-si-calcola-irpef/', campi: [['reddito', '30000']], atteso: '24.636,36' },
     { percorso: '/risparmio/consumi-elettrodomestici/', campi: [['potenza', '2000'], ['ore', '1'], ['prezzo', '0,15']], atteso: '9,00' },
     {
@@ -248,6 +275,25 @@ try {
   await pagina.keyboard.type('tfr');
   const visibili = await pagina.locator('[data-guida]:not([hidden])').count();
   if (visibili === 0 || visibili > 5) problemi.push(`filtro della home: ${visibili} schede visibili con "tfr"`);
+
+  // Ricerca globale da tastiera
+  await pagina.goto(BASE + '/', { waitUntil: 'load' });
+  await pagina.focus('[data-apri-ricerca]');
+  await pagina.keyboard.press('Enter');
+  await pagina.waitForSelector('[data-ricerca-dialog][open]');
+  await pagina.keyboard.type('bioraria');
+  await pagina.waitForSelector('[data-ricerca-risultati] a');
+  const risultatiRicerca = await pagina.locator('[data-ricerca-risultati] a').allInnerTexts();
+  if (!risultatiRicerca.some((t) => t.toLowerCase().includes('bioraria'))) {
+    problemi.push(`ricerca globale: nessun risultato per bioraria (${risultatiRicerca.length})`);
+  }
+  await pagina.keyboard.press('ArrowDown');
+  const focusRisultato = await pagina.evaluate(() => document.activeElement?.tagName);
+  if (focusRisultato !== 'A') problemi.push('ricerca globale: freccia giù non porta a un risultato');
+  await pagina.keyboard.press('Escape');
+  await pagina.waitForFunction(() => !document.querySelector('[data-ricerca-dialog]')?.hasAttribute('open'));
+  const focusTorna = await pagina.evaluate(() => document.activeElement?.hasAttribute('data-apri-ricerca'));
+  if (!focusTorna) problemi.push('ricerca globale: il focus non torna al pulsante dopo Esc');
 } finally {
   if (browser) await browser.close();
   server.kill();
