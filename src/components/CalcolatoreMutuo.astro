@@ -110,7 +110,12 @@ const { id = 'mutuo' } = Astro.props;
     </div>
   </div>
 
-  <p class="nota-calcolo">
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
     La rata è calcolata con l’ammortamento alla francese: la rata resta quasi uguale, gli interessi scendono e il
     capitale restituito sale. Gli importi sono arrotondati al centesimo: l’ultima rata può cambiare di qualche euro.
     Restano fuori spese di istruttoria, perizia, assicurazioni, imposte e notaio. Per questo il TAEG (il costo totale del
