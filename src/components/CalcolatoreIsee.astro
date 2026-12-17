@@ -76,7 +76,12 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
     </div>
   </div>
 
-  <p class="nota-calcolo">
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
     Il conto segue il DPCM 159/2013, con le franchigie e le maggiorazioni in vigore nel 2026: ISE = ISR + 20% del
     patrimonio, poi ISEE = ISE diviso la scala di equivalenza. È una stima, non un’attestazione: il valore ufficiale lo
     dà solo l’INPS quando elabora la DSU. Franchigie applicate: 20% del lavoro dipendente fino a 3.000 €, oppure 20%

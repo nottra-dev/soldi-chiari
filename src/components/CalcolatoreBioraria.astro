@@ -127,7 +127,12 @@ const { id = 'calc-bioraria' } = Astro.props;
     </div>
   </div>
 
-  <p class="nota-calcolo">
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
     Il conto confronta la materia energia e la quota fissa annua che inserisci. IVA, trasporto, oneri di sistema e
     imposte non entrano: con gli stessi consumi totali pesano uguale su tutte e due le tariffe. Prezzi e fasce sono
     quelli della tua offerta: nel mercato libero il fornitore può usare fasce e prezzi diversi da quelli di ARERA.
