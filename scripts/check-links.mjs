@@ -14,6 +14,8 @@ const attese = [
   'cookie/index.html',
   'contatti/index.html',
   'accessibilita/index.html',
+  'glossario/index.html',
+  'aggiornamenti/index.html',
   'termini/index.html',
   'disclosure/index.html',
   'trucchi/index.html',
@@ -164,7 +166,7 @@ for (const file of ['sitemap-index.xml', 'robots.txt', 'rss.xml', 'favicon.svg',
 
 try {
   const sitemap = await readFile(path.join(DIST, 'sitemap-0.xml'), 'utf8');
-  for (const percorso of ['/calcolatori/gas/', '/calcolatori/bioraria-monoraria/', '/accessibilita/']) {
+  for (const percorso of ['/calcolatori/gas/', '/calcolatori/bioraria-monoraria/', '/accessibilita/', '/glossario/', '/aggiornamenti/']) {
     if (!sitemap.includes(`https://soldi-chiari.pages.dev${percorso}`)) {
       problemi.push(`sitemap senza ${percorso}`);
     }
