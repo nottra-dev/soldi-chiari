@@ -91,6 +91,7 @@ const pagine = [
   '/accessibilita/',
   '/glossario/',
   '/aggiornamenti/',
+  '/offline/',
   '/404.html',
 ];
 

@@ -11,9 +11,11 @@ interface Props {
   breadcrumb?: { nome: string; path: string }[];
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  ultimaModifica?: string;
 }
 
-const { title, description, ogType = 'website', breadcrumb = [], jsonLd = [], noindex = false } = Astro.props;
+const { title, description, ogType = 'website', breadcrumb = [], jsonLd = [], noindex = false, ultimaModifica } = Astro.props;
+const dataUltimaModifica = ultimaModifica || new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const percorso = Astro.url.pathname;
@@ -51,6 +53,9 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="it" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link rel="manifest" href="/manifest.webmanifest" />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:type" content={ogType} />
@@ -171,6 +176,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
       </div>
       <div class="piede-basso">
         <div class="contenitore">
+          <p class="piccolo tenue" style="margin-bottom:8px">Ultima modifica: {dataUltimaModifica}</p>
           <p>
             © {new Date().getFullYear()} Soldi Chiari. Progetto editoriale indipendente. I contenuti spiegano come si leggono
             documenti e calcoli: non sono consulenza fiscale o legale.
@@ -205,6 +211,30 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
       </div>
     </div>
 
+    <script is:inline>
+      document.addEventListener('click', async function (evento) {
+        var bottone = evento.target.closest('[data-copia]');
+        if (!bottone) return;
+        var calcolatore = bottone.closest('.calcolatore');
+        var risultato = calcolatore ? calcolatore.querySelector('[data-risultato]') : null;
+        var testo = risultato ? (risultato.textContent || '').trim() : '';
+        var esito = calcolatore ? calcolatore.querySelector('[data-copia-esito]') : null;
+        try {
+          if (navigator.clipboard) await navigator.clipboard.writeText(testo);
+          if (esito) esito.textContent = 'Copiato';
+        } catch (e) {
+          if (esito) esito.textContent = 'Non copiato';
+        }
+        setTimeout(function () { if (esito) esito.textContent = ''; }, 2000);
+      });
+    </script>
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    </script>
     <script is:inline>
       (function () {
         var GA_ID = 'G-GGCT5RKW4X';

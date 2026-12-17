@@ -1,0 +1,19 @@
+{
+  "name": "Soldi Chiari",
+  "short_name": "Soldi Chiari",
+  "description": "Bollette, busta paga e tasse spiegati in parole semplici.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf9f4",
+  "theme_color": "#0e7c5a",
+  "lang": "it-IT",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

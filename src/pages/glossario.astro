@@ -109,13 +109,44 @@ const slugTermine = (termine: string) =>
         <p class="tenue" style="margin-top:8px">
           Ordine alfabetico. Ogni voce porta alle pagine che usano il termine.
         </p>
+
+        <div style="margin-top:16px;display:grid;gap:12px">
+          <label for="glossario-cerca" class="piccolo" style="font-weight:600">Cerca un termine</label>
+          <input
+            id="glossario-cerca"
+            type="search"
+            placeholder="Esempio: kWh, ISEE, TFR…"
+            autocomplete="off"
+            aria-describedby="glossario-esito"
+            data-glossario-cerca
+            style="width:100%;font:inherit;font-size:1.0625rem;padding:12px 14px;border:1px solid var(--riga);border-radius:var(--r);background:#fff;min-height:44px"
+          />
+          <p class="piccolo tenue" id="glossario-esito" data-glossario-esito role="status" aria-live="polite">
+            {tutte.length} termini su {tutte.length}.
+          </p>
+        </div>
+
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filtra per lettera">
+          <button type="button" class="consenso-btn" data-glossario-lettera="" style="min-height:40px;padding:6px 12px">Tutte</button>
+          {lettere.map((lettera) => (
+            <button type="button" class="consenso-btn" data-glossario-lettera={lettera} style="min-height:40px;padding:6px 12px">
+              {lettera}
+            </button>
+          ))}
+        </div>
+
         {
           lettere.map((lettera) => (
-            <div style="margin-top:32px" aria-labelledby={`lettera-${lettera}`}>
+            <div style="margin-top:32px" data-glossario-gruppo={lettera} aria-labelledby={`lettera-${lettera}`}>
               <h3 id={`lettera-${lettera}`} style="font-size:1.35rem">{lettera}</h3>
               <dl style="margin-top:16px;display:grid;gap:18px">
                 {gruppi.get(lettera)!.map((voce) => (
-                  <div id={slugTermine(voce.termine)}>
+                  <div
+                    id={slugTermine(voce.termine)}
+                    data-glossario-voce
+                    data-lettera={lettera}
+                    data-testo={`${voce.termine} ${voce.spiegazione}`.toLowerCase()}
+                  >
                     <dt style="font-weight:600">{voce.termine}</dt>
                     <dd class="tenue" style="margin-top:4px;max-width:60ch">
                       {voce.spiegazione}
@@ -155,4 +186,53 @@ const slugTermine = (termine: string) =>
       </section>
     </div>
   </article>
+
+  <script is:inline>
+    (function () {
+      var input = document.querySelector('[data-glossario-cerca]');
+      var esito = document.querySelector('[data-glossario-esito]');
+      var voci = Array.from(document.querySelectorAll('[data-glossario-voce]'));
+      var gruppi = Array.from(document.querySelectorAll('[data-glossario-gruppo]'));
+      var totale = voci.length;
+      var letteraAttiva = '';
+
+      function normalizza(v) {
+        return (v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filtra() {
+        var cerca = normalizza(input ? input.value.trim() : '');
+        var visibili = 0;
+        voci.forEach(function (voce) {
+          var testo = normalizza(voce.getAttribute('data-testo') || '');
+          var lettera = voce.getAttribute('data-lettera') || '';
+          var okLettera = letteraAttiva === '' || lettera === letteraAttiva;
+          var okTesto = cerca === '' || testo.indexOf(cerca) !== -1;
+          var mostra = okLettera && okTesto;
+          voce.hidden = !mostra;
+          if (mostra) visibili += 1;
+        });
+        gruppi.forEach(function (gruppo) {
+          var visibiliNelGruppo = gruppo.querySelectorAll('[data-glossario-voce]:not([hidden])').length;
+          gruppo.hidden = visibiliNelGruppo === 0;
+        });
+        if (esito) {
+          esito.textContent = visibili === totale
+            ? totale + ' termini su ' + totale + '.'
+            : visibili + ' termini su ' + totale + '.';
+        }
+      }
+
+      if (input) input.addEventListener('input', filtra);
+
+      document.querySelectorAll('[data-glossario-lettera]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          letteraAttiva = btn.getAttribute('data-glossario-lettera') || '';
+          filtra();
+        });
+      });
+
+      filtra();
+    })();
+  </script>
 </Base>

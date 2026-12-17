@@ -14,6 +14,7 @@ const attese = [
   'cookie/index.html',
   'contatti/index.html',
   'accessibilita/index.html',
+  'offline/index.html',
   'glossario/index.html',
   'aggiornamenti/index.html',
   'termini/index.html',
