@@ -50,6 +50,8 @@ const attese = [
   'busta-paga/certificazione-unica/index.html',
   'busta-paga/estratto-conto-contributivo-inps/index.html',
   'calcolatori/bolletta/index.html',
+  'calcolatori/gas/index.html',
+  'calcolatori/bioraria-monoraria/index.html',
   'calcolatori/isee/index.html',
   'trucchi/autolettura-luce-gas/index.html',
 ];
@@ -142,12 +144,33 @@ for (const pagina of pagine) {
   if (h1 !== 1) seo.push(`${relativo}: ${h1} elementi h1`);
   if (!html.includes('rel="canonical"')) seo.push(`${relativo}: canonical mancante`);
   if (!html.includes('property="og:title"')) seo.push(`${relativo}: og:title mancante`);
+  const ogImage = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? '';
+  const twitterImage = html.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1] ?? '';
+  if (!ogImage) seo.push(`${relativo}: og:image mancante`);
+  else {
+    const nomeOg = ogImage.split('/').pop() ?? '';
+    if (!(await esiste(path.join(DIST, 'og', nomeOg)))) seo.push(`${relativo}: file og:image mancante ${nomeOg}`);
+    if (twitterImage !== ogImage) seo.push(`${relativo}: twitter:image diversa da og:image`);
+  }
+  if (!html.includes('name="twitter:card" content="summary_large_image"'))
+    seo.push(`${relativo}: twitter:card non grande`);
   if (!html.includes('application/ld+json')) seo.push(`${relativo}: JSON-LD mancante`);
   if (!html.includes('<main id="contenuto"')) seo.push(`${relativo}: main mancante`);
 }
 
-for (const file of ['sitemap-index.xml', 'robots.txt', 'rss.xml', 'favicon.svg']) {
+for (const file of ['sitemap-index.xml', 'robots.txt', 'rss.xml', 'favicon.svg', 'ricerca.json']) {
   if (!(await esiste(path.join(DIST, file)))) problemi.push(`file mancante: ${file}`);
+}
+
+try {
+  const sitemap = await readFile(path.join(DIST, 'sitemap-0.xml'), 'utf8');
+  for (const percorso of ['/calcolatori/gas/', '/calcolatori/bioraria-monoraria/', '/accessibilita/']) {
+    if (!sitemap.includes(`https://soldi-chiari.pages.dev${percorso}`)) {
+      problemi.push(`sitemap senza ${percorso}`);
+    }
+  }
+} catch {
+  problemi.push('sitemap-0.xml mancante');
 }
 
 for (const atteso of attese) {
