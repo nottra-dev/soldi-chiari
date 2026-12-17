@@ -2,6 +2,7 @@
 import '../styles/font.css';
 import '../styles/global.css';
 import { SITE, NAV } from '../data/site';
+import RicercaGlobale from '../components/RicercaGlobale.astro';
 
 interface Props {
   title: string;
@@ -72,21 +73,49 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
     <header class="testata">
       <div class="contenitore testata-interna">
         <a class="marchio" href="/">Soldi<span>Chiari</span></a>
-        <nav class="nav" aria-label="Navigazione principale">
-          {
-            NAV.map((voce) => {
-              const pagina = percorso === voce.href;
-              const sezione = !pagina && percorso.startsWith(voce.href);
-              return (
-                <a href={voce.href} aria-current={pagina ? 'page' : sezione ? 'true' : undefined}>
-                  {voce.label}
-                </a>
-              );
-            })
-          }
-        </nav>
+        <div class="testata-destra">
+          <nav class="nav" aria-label="Navigazione principale">
+            {
+              NAV.map((voce) => {
+                const pagina = percorso === voce.href;
+                const sezione = !pagina && percorso.startsWith(voce.href);
+                return (
+                  <a href={voce.href} aria-current={pagina ? 'page' : sezione ? 'true' : undefined}>
+                    {voce.label}
+                  </a>
+                );
+              })
+            }
+          </nav>
+          <RicercaGlobale />
+        </div>
       </div>
     </header>
+
+    <style is:global>
+      .testata-destra {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 24px;
+      }
+
+      @media (max-width: 699px) {
+        .testata-destra {
+          display: contents;
+        }
+
+        .testata-destra .nav {
+          order: 3;
+          flex: 1 1 100%;
+        }
+
+        .testata-interna > [data-apri-ricerca] {
+          order: 2;
+          margin-left: auto;
+        }
+      }
+    </style>
 
     <main id="contenuto">
       <slot />
