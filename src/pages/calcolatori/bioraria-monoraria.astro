@@ -1,0 +1,278 @@
+---
+import Base from '../../layouts/Base.astro';
+import CalcolatoreBioraria from '../../components/CalcolatoreBioraria.astro';
+import { calcolatoreExtraDi, percorsoCalcolatoreExtra } from '../../data/calcolatori-extra';
+
+const calc = calcolatoreExtraDi('bioraria-monoraria');
+
+const applicazioneLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Calcolatore bioraria o monoraria',
+  description: calc.descrizione,
+  url: 'https://soldi-chiari.pages.dev/calcolatori/bioraria-monoraria/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'it-IT',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: calc.faq.map((voce) => ({
+    '@type': 'Question',
+    name: voce.domanda,
+    acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
+  })),
+};
+---
+
+<Base
+  title="Bioraria o monoraria: calcolo convenienza | Soldi Chiari"
+  description={calc.descrizione}
+  breadcrumb={[
+    { nome: 'Calcolatori', path: '/calcolatori/' },
+    { nome: 'Bioraria o monoraria', path: percorsoCalcolatoreExtra(calc) },
+  ]}
+  jsonLd={[applicazioneLd, faqLd]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/calcolatori/">Calcolatori</a></li>
+          <li aria-current="page">Bioraria o monoraria</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Calcolatore</p>
+      <h1 style="margin-top:12px">Bioraria o monoraria: quale ti costa meno</h1>
+      <p class="sommario tenue" style="margin-top:16px">{calc.sommario}</p>
+      <p class="meta-riga">
+        <span>Confronto sulla materia energia</span>
+        <span>Verificato il {calc.verificato}</span>
+        <span>Fonti ufficiali</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
+        <h2 id="due-righe">In due righe</h2>
+        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
+          La bioraria costa meno solo se consumi abbastanza nelle ore in cui il prezzo è più basso. Con i tuoi
+          chilowattora e i due prezzi lo vedi in un minuto.
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="esempio">
+        <h2 id="esempio">Un esempio con numeri</h2>
+        <p class="riquadro" style="margin-top:16px">
+          3.000 kWh all’anno: 1.200 in F1 e 1.800 in F2 e F3. Monoraria a 0,20 €/kWh: 600 €. Bioraria con F1 a 0,22 €
+          e F2-F3 a 0,16 €: 1.200 × 0,22 + 1.800 × 0,16 = 264 + 288 = 552 €. La bioraria risparmia 48 € all’anno.
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="parole-semplici">
+        <h2 id="parole-semplici">In parole semplici</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            Le fasce orarie dividono la settimana in tre parti. F1 è il giorno dei feriali, dalle 8 alle 19. F2 è la
+            sera dei feriali e il sabato diurno. F3 è la notte, la domenica e i festivi.
+          </p>
+          <p>
+            Nelle bollette di casa le fasce F2 e F3 spesso si uniscono in una sola, la F23. ARERA (l’Autorità di
+            regolazione per energia, reti e ambiente) fissa questi orari.
+          </p>
+          <p>
+            Con la monoraria paghi lo stesso prezzo a ogni ora. Con la bioraria paghi un prezzo in F1 e un altro in
+            F23. Di solito la F23 costa meno, ma il prezzo lo decide l’offerta.
+          </p>
+          <p>
+            La domanda vera è una sola: quanta energia usi in F1? Se usi molto di giorno, la bioraria può costare più
+            della monoraria. Se lavatrice, lavastoviglie e ricariche vanno la sera, può risparmiare.
+          </p>
+          <p>
+            Conta anche la quota fissa annua. Due offerte con prezzi simili possono cambiare ordine se una ha una
+            quota fissa più alta. Per questo il calcolatore chiede anche quella, se c’è.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" data-glossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">Le parole difficili</h2>
+        <p class="tenue" style="margin-top:8px">
+          Le sigle della bolletta della luce, spiegate come a chi non le ha mai sentite.
+        </p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          <div>
+            <dt style="font-weight:600">F1</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              La fascia diurna: dal lunedì al venerdì, dalle 8 alle 19, escluse le festività nazionali.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">F2</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              La fascia intermedia: nei feriali dalle 7 alle 8 e dalle 19 alle 23, il sabato dalle 7 alle 23.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">F3</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              La fascia fuori punta: dalle 23 alle 7, la domenica e i festivi tutto il giorno.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">F23</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              F2 e F3 messe insieme. È la fascia che molte offerte biorarie usano per il secondo prezzo.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Monoraria</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Una tariffa con un solo prezzo per kWh, uguale di giorno, di sera e nei festivi.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Bioraria</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Una tariffa con due prezzi: uno per F1 e uno per F2 e F3.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">kWh</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il chilowattora: misura l’energia consumata. In bolletta lo trovi per ogni fascia.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">ARERA</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              L’autorità che regola luce, gas e acqua. Fissa le fasce orarie e le regole delle offerte.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">IVA</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              L’imposta sul valore aggiunto. Per la casa è al 10% e pesa allo stesso modo sulle due tariffe.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="blocco">
+        <CalcolatoreBioraria />
+      </div>
+
+      <section class="blocco" aria-labelledby="come">
+        <h2 id="come">Come si calcola, anche senza JavaScript</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p><strong>Monoraria:</strong> kWh totali × prezzo monoraria + quota fissa.</p>
+          <p><strong>Bioraria:</strong> kWh F1 × prezzo F1 + kWh F23 × prezzo F23 + quota fissa.</p>
+          <p>
+            Esempio con 3.000 kWh: 1.200 in F1 e 1.800 in F23. Monoraria: 3.000 × 0,20 = 600 €. Bioraria: 1.200 ×
+            0,22 + 1.800 × 0,16 = 552 €. Differenza: 552 − 600 = −48 €, quindi conviene la bioraria.
+          </p>
+          <p>
+            La soglia di indifferenza dice quando le due tariffe costano uguale. Con quote fisse uguali: quota F1
+            = (prezzo monoraria − prezzo F23) ÷ (prezzo F1 − prezzo F23). Con i prezzi di esempio: (0,20 − 0,16) ÷
+            (0,22 − 0,16) = 0,6667, cioè 66,7%.
+          </p>
+          <p>
+            Sopra quella quota conviene la monoraria. Sotto quella quota conviene la bioraria. Se le quote fisse
+            sono diverse, la soglia si sposta e il calcolatore la ricalcola con i tuoi numeri.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="quando">
+        <h2 id="quando">Quando conviene una o l’altra</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            <strong>La bioraria conviene</strong> se puoi spostare i consumi grandi in F2 e F3. Pensa a lavatrice,
+            lavastoviglie, asciugatrice, boiler e ricarica dell’auto.
+          </p>
+          <p>
+            <strong>La monoraria conviene</strong> se consumi soprattutto di giorno. Vale per chi lavora da casa o
+            per una casa con riscaldamento elettrico acceso nelle ore diurne.
+          </p>
+          <p>
+            Se non puoi spostare i consumi, la bioraria resta una scommessa sul prezzo. Misura prima la quota di
+            energia che usi davvero in F1.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="limiti">
+        <h2 id="limiti">Quando non funziona</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li>Confronta solo materia energia e quota fissa annua: non è il totale della bolletta.</li>
+          <li>Nel mercato libero il fornitore può usare fasce diverse da F1, F2 e F3.</li>
+          <li>I prezzi indicizzati cambiano ogni mese: il confronto vale per i prezzi che scrivi oggi.</li>
+          <li>Sconti una tantum, bonus e servizi extra restano fuori dal conto.</li>
+          <li>Il calcolatore non conosce i consumi veri: devi leggere i kWh per fascia in bolletta.</li>
+          <li>Se la quota fissa è diversa fra le due offerte, il risultato cambia: inseriscila.</li>
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="faq">
+        <h2 id="faq">Domande frequenti</h2>
+        <div style="margin-top:20px;display:grid;gap:20px">
+          {
+            calc.faq.map((voce) => (
+              <div>
+                <h3 style="font-size:1.15rem">{voce.domanda}</h3>
+                <p class="tenue" style="margin-top:6px">
+                  {voce.risposta}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">Le guide collegate</h2>
+        <div class="link-utili" style="margin-top:16px">
+          {
+            calc.link.map((link) => (
+              <div class="link-utile">
+                <a href={link.href}>
+                  <strong>{link.testo}</strong>
+                  <span class="perche">{link.perche}</span>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">Le fonti</h2>
+        <p class="tenue" style="margin-top:8px">
+          Ogni numero di questa pagina viene da qui. Se un valore cambia, la fonte è il posto dove controllarlo.
+        </p>
+        <ul class="fonti" style="margin-top:16px">
+          {
+            calc.fonti.map((fonte) => (
+              <li>
+                <a href={fonte.url} rel="noopener">{fonte.nome}</a>
+                <span class="consultato">Consultata il {fonte.consultato}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            Informazione, non consulenza: i prezzi e le condizioni cambiano con il contratto. Per il confronto ufficiale
+            usa il Portale Offerte di ARERA con i tuoi consumi annui.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
