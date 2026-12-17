@@ -5,18 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/og-images.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "links": "node scripts/check-links.mjs",
     "verifica": "node scripts/verifica.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "verify": "npm run build && npm run links && npm run verifica"
+    "verify": "npm run build && npm run links && npm run verifica",
+    "og": "node scripts/og-images.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",
     "@astrojs/sitemap": "^3.6.0",
-    "astro": "^5.14.1"
+    "astro": "^5.14.1",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.5",
