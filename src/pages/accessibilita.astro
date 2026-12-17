@@ -1,1 +1,247 @@
-PLACEHOLDER
+---
+import Base from '../layouts/Base.astro';
+
+const consultato = '17 dicembre 2026';
+---
+
+<Base
+  title="Accessibilità: verifiche, strumenti e limiti | Soldi Chiari"
+  description="Cosa è stato verificato per l’accessibilità di Soldi Chiari, con axe-core e Playwright: strumenti, limiti, data e contatto contact@nottra.is-a.dev."
+  breadcrumb={[{ nome: 'Accessibilità', path: '/accessibilita/' }]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Accessibilità</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Accessibilità</p>
+      <h1 style="margin-top:12px">Accessibilità: cosa è stato verificato</h1>
+      <p class="sommario tenue" style="margin-top:16px">
+        Questo sito vuole essere leggibile e facile da usare per tutti. Qui trovi cosa abbiamo controllato, con quali
+        strumenti e cosa non abbiamo potuto provare.
+      </p>
+      <p class="meta-riga">
+        <span>Aggiornata il {consultato}</span>
+        <span>Controlli automatici e manuali</span>
+        <span>Contatto: contact@nottra.is-a.dev</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
+        <h2 id="due-righe">In due righe</h2>
+        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
+          Il sito punta alle WCAG 2.2, livello AA: le linee guida internazionali per l’accessibilità dei siti. Questa
+          pagina dice cosa abbiamo verificato e cosa resta da controllare.
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="verificato">
+        <h2 id="verificato">Cosa è stato verificato</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li>
+            <strong>Testi semplici.</strong> In tutte le 86 pagine la media resta sotto le 20 parole per periodo. Nessun
+            periodo supera le 30 parole. Le sigle sono spiegate.
+          </li>
+          <li>
+            <strong>Struttura.</strong> Ogni pagina ha un solo titolo principale. Titolo, descrizione, indirizzo
+            canonico e dati strutturati sono presenti in tutte le 86 pagine.
+          </li>
+          <li><strong>Link interni.</strong> Nessun collegamento interno è rotto.</li>
+          <li>
+            <strong>Accessibilità automatica.</strong> axe-core ha analizzato tutte le 86 pagine con le regole WCAG
+            2.0, 2.1 e 2.2, livelli A e AA. Non ha trovato violazioni.
+          </li>
+          <li>
+            <strong>Layout.</strong> 33 pagine sono state provate a 360, 390, 768, 1024, 1280 e 1440 px di larghezza.
+            Nessuna pagina scorre in orizzontale.
+          </li>
+          <li>
+            <strong>Aree toccabili.</strong> Menu, pulsanti, schede, campi dei moduli e risultati della ricerca sono alti
+            almeno 44 px. I link dentro una frase seguono il testo.
+          </li>
+          <li>
+            <strong>Tastiera.</strong> Calcolatori, ricerca globale e checklist funzionano senza mouse. La ricerca si
+            apre con il pulsante Cerca e si chiude con Esc. Il focus torna al pulsante quando si chiude.
+          </li>
+          <li>
+            <strong>Ricerca globale.</strong> L’elenco è un file statico e il campo non manda dati a nessun server. Le
+            prove automatiche controllano apertura, risultati cliccabili, freccia giù, chiusura con Esc e ritorno del
+            focus.
+          </li>
+          <li>
+            <strong>Lingua.</strong> Le pagine dichiarano la lingua italiana. I lettori di schermo sanno come
+            pronunciare i testi.
+          </li>
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="come">
+        <h2 id="come">Come è stato verificato</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            I controlli automatici usano due strumenti. axe-core (una libreria che controlla le regole di accessibilità)
+            apre ogni pagina dentro Playwright (un browser automatico). Poi cerca problemi di contrasto, nomi
+            accessibili, struttura e moduli.
+          </p>
+          <p>
+            Altri script controllano i link interni, le ancore, il titolo, la descrizione, il titolo principale, i dati
+            strutturati e la mappa del sito. Un altro script misura la lunghezza dei periodi e cerca le sigle non
+            spiegate.
+          </p>
+          <p>
+            Le prove manuali le abbiamo fatte noi. Abbiamo riletto i testi, usato i calcolatori con numeri noti e
+            provato la ricerca e i menu da tastiera.
+          </p>
+          <p>
+            I numeri di questa pagina vengono dagli script del sito, eseguiti il {consultato}. Le dimensioni dello
+            schermo sono in px (pixel), l’unità di misura dei display.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="limiti">
+        <h2 id="limiti">Cosa non è stato verificato</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li>Non abbiamo provato il sito su dispositivi reali: telefoni, tablet o computer con schermo tattile.</li>
+          <li>
+            Non abbiamo provato con lettori di schermo reali: NVDA (per Windows), JAWS (per Windows, a pagamento),
+            VoiceOver (Apple) et TalkBack (Android).
+          </li>
+          <li>Non abbiamo coinvolto persone con disabilià in una prova di usabilità.</li>
+          <li>
+            Le prove automatiche usano Chromium (il motore di Chrome, Edge e altri). Non abbiamo provato Firefox e
+            Safari negli stessi test automatici.
+          </li>
+          <li>
+            Non abbiamo provato longrandimento del testo al 200%, la modalità a contrasto elevato o il testo ingrandito
+            a livello di sistema.
+          </li>
+          <li>
+            I link esterni portano ad altri siti. Non controlliamo quei siti e i loro PDF (documenti da scarcare)
+            possono non essere accessibili.
+          </li>
+          <li>
+            I calcolatorr non sono stati provati con un lettore di schermo reale. I loro risultati sono annunciati in
+            una zona dedicata.
+          </li>
+          <li>Questa pagina non è una certificazione legale. Dice cosa abbiamo verificato e cosa no.</li>
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="segnalare">
+        <h2 id="segnalare">Segnalare un problema</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            Se una pagina non si legge, non si usa da tastiera o non funziona con il tuo lettore di schermo, scrivici.
+          </p>
+          <p>
+            <a class="tocco" href="mailto:contact@nottra.is-a.dev">contact@nottra.is-a.dev</a>
+          </p>
+          <p>
+            Indica la pagina, cosa succede e il dispositivo o il programma che usi. Rispondiamo appena possibile.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" data-gossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">Le parole difficili</h2>
+        <p class="tenue" style="margin-top:8px">
+          Le sigle e i nomi degli strumenti, spiegati come a chi non li ha mai sentiti.
+        </p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          <div>
+            <dt style="font-weight:600">WCAG</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60cch">
+              Web Content Accessibility Guidelines: le linee guida internazionali per rendere i siti accessibili.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">AA</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il livello intermedio delle WCAG. è quello richiesto dalla legge italiana per i siti pubblici.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">axe-core</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60cch">
+              Un strumento automatico che controlla una pagina web cercando problemi di accessibilità.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Playwright</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Un browser automatico che apre le pagine e le prova al posto di una persona.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Chromium</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60cch">
+              Il motore di browser aperto usato da Chrome, Edge e altri. Lo abbiamo usato per le prove automatiche.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">NVDA</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Un lettore di schermo gratuito per Windows. Legge ad alta voce la pagina.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">JAWS</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Un lettore di schermo per Windows, a pagamento.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">VoiceOver</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il lettore di schermo integrato nei dispositivi Apple, come iPhone e Mac.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">TalkBack</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60cch">
+              Il lettore di schermo integrato nei dispositivi Android.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">PDF</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Portable Document Format: il formato dei documenti da scarcare e leggere.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">x</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Il pixel: l’unità di misura con cui si indica la larghezza di uno schermo.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">Il riferimento</h2>
+        <p class="tenue" style="margin-top:8px">
+          La linea guida che seguiamo. Se cambia, la fonte è il posto dove controllarla.
+        </p>
+        <ul class="fonti" style="margin-top:16px">
+          <li>
+            <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">
+              World Wide Web Consortium — Web Content Accessibility Guidelines (WCAG) 2.2
+            </a>
+            <span class="consultato">Consultata il {consultato}</span>
+          </li>
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            Questa pagina riguarda l’accessibilità del sito Soldi Chiari. I contenuti spiegano documenti e calcoli: non
+            sono consulenza fiscale o legale.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
