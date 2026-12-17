@@ -89,6 +89,8 @@ const pagine = [
   '/disclosure/',
   '/contatti/',
   '/accessibilita/',
+  '/glossario/',
+  '/aggiornamenti/',
   '/404.html',
 ];
 
@@ -125,6 +127,8 @@ const pagineLayout = [
   '/calcolatori/bioraria-monoraria/',
   '/calcolatori/isee/',
   '/trucchi/autolettura-luce-gas/',
+  '/glossario/',
+  '/aggiornamenti/',
 ];
 
 const server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(PORTA)], {
