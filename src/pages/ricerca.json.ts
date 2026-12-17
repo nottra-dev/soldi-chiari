@@ -103,6 +103,18 @@ const statiche: VoceRicerca[] = [
     testo: 'Accessibilità del sito: verifiche fatte, strumenti automatici, limiti e contatto.',
   },
   {
+    titolo: 'Glossario',
+    url: '/glossario/',
+    categoria: 'Il sito',
+    testo: 'Tutti i termini usati nelle guide e nei calcolatori, spiegati in una frase.',
+  },
+  {
+    titolo: 'Aggiornamenti dei contenuti',
+    url: '/aggiornamenti/',
+    categoria: 'Il sito',
+    testo: 'Quando ogni guida e ogni calcolatore è stato aggiornato l’ultima volta.',
+  },
+  {
     titolo: 'Privacy',
     url: '/privacy/',
     categoria: 'Legale',
