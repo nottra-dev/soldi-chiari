@@ -51,7 +51,12 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
     <ul class="lista-pulita" data-scaglioni style="margin-top:16px;display:grid;gap:6px;font-size:0.9375rem"></ul>
   </div>
 
-  <p class="nota-calcolo">
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
     Scaglioni dal 1° gennaio 2026: 23% fino a 28.000 €, 33% da 28.000 a 50.000 €, 43% oltre 50.000 €. La seconda aliquota
     è scesa dal 35% al 33% con la legge di bilancio 2026 (legge n. 199/2025). Il conto non include i contributi INPS (i
     versamenti per la pensione), le addizionali regionali e comunali e altre detrazioni. Il netto in busta paga è

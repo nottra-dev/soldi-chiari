@@ -80,7 +80,12 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
     </div>
   </div>
 
-  <p class="nota-calcolo">
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
     Il conto moltiplica watt, ore, giorni e prezzo. Un forno o un ferro da stiro consumano quanto dichiarano. Un
     frigorifero invece si accende e si spegne: guarda i kWh all’anno sull’etichetta energetica, non i watt.
   </p>
