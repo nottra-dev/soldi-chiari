@@ -61,7 +61,12 @@ const { id = 'calc-bolletta' } = Astro.props;
     </div>
   </div>
 
-  <p class="nota-calcolo">
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
     Il conto copre solo l’energia e l’IVA. In bolletta ci sono anche trasporto, gestione del contatore, oneri e imposte.
     Per questo il totale vero è più alto. Per l’aliquota del 10% sulle forniture domestiche vedi le
     <a href="https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/norme-generali-e-aliquote"

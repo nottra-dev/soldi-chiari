@@ -84,7 +84,12 @@ const kwhPerSmc = Number((convenzionale * 277.7777778).toFixed(2));
     </div>
   </div>
 
-  <p class="nota-calcolo">
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
     Il conto usa la formula ARERA (Autorità di regolazione per energia, reti e ambiente): kWh = Smc × 0,03852 × 277,78.
     Un Smc vale circa 10,7 kWh. Restano fuori quote fisse, trasporto, oneri e imposte. Il prezzo in €/Smc è quello della
     voce materia gas del tuo contratto.
