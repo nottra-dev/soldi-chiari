@@ -17,6 +17,8 @@ const { title, description, ogType = 'website', breadcrumb = [], jsonLd = [], no
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const percorso = Astro.url.pathname;
+const ogSlug = percorso === '/' ? 'home' : percorso.replace(/^\/+|\/+$/g, '').replace(/\//g, '-');
+const ogImage = new URL(`/og/${ogSlug}.jpg`, SITE.url).href;
 const briciole = [{ nome: 'Home', path: '/' }, ...breadcrumb];
 
 const bricioleLd = {
@@ -57,7 +59,13 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={title} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="google-site-verification" content="pNNS9TwSpEq3CVz6ePCIgVPK-9Lorn6atsCFsKOTxQk" />
