@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import { guide, percorso } from '../data/guide';
+import { spiegazioneDi } from '../data/spiegazioni';
+import { trucchi, percorsoTrucco } from '../data/trucchi';
+import calcolatoriGlossario from '../data/glossario-calcolatori.json';
+
+const consultato = '17 dicembre 2026';
+
+type VoceGlossario = {
+  termine: string;
+  spiegazione: string;
+  link: { href: string; titolo: string }[];
+};
+
+const mappa = new Map<string, VoceGlossario>();
+
+const aggiungi = (termine: string, spiegazione: string, href: string, titolo: string) => {
+  const chiave = termine.trim().toLowerCase();
+  if (!mappa.has(chiave)) {
+    mappa.set(chiave, { termine: termine.trim(), spiegazione: spiegazione.trim(), link: [] });
+  }
+  const voce = mappa.get(chiave)!;
+  if (!voce.spiegazione && spiegazione.trim()) voce.spiegazione = spiegazione.trim();
+  if (!voce.link.some((l) => l.href === href)) voce.link.push({ href, titolo });
+};
+
+for (const guida of guide) {
+  const spiegazione = spiegazioneDi(guida.slug);
+  for (const voce of spiegazione.glossario) {
+    aggiungi(voce.termine, voce.spiegazione, percorso(guida), guida.titolo);
+  }
+}
+
+for (const trucco of trucchi) {
+  for (const voce of trucco.glossario ?? []) {
+    aggiungi(voce.termine, voce.spiegazione, percorsoTrucco(trucco), trucco.titolo);
+  }
+}
+
+for (const calcolatore of calcolatoriGlossario) {
+  for (const voce of calcolatore.voci) {
+    aggiungi(voce.termine, voce.spiegazione, calcolatore.href, calcolatore.titolo);
+  }
+}
+
+const tutte = [...mappa.values()].sort((a, b) =>
+  a.termine.localeCompare(b.termine, 'it', { sensitivity: 'base' })
+);
+
+const gruppi = new Map<string, VoceGlossario[]>();
+for (const voce of tutte) {
+  const prima = voce.termine.charAt(0).toUpperCase();
+  const lettera = /[A-ZÀ-ÖØ-Þ]/.test(prima) ? prima : '#';
+  if (!gruppi.has(lettera)) gruppi.set(lettera, []);
+  gruppi.get(lettera)!.push(voce);
+}
+
+const lettere = [...gruppi.keys()].sort((a, b) => {
+  if (a === '#') return 1;
+  if (b === '#') return -1;
+  return a.localeCompare(b, 'it', { sensitivity: 'base' });
+});
+
+const slugTermine = (termine: string) =>
+  termine.toLowerCase().replace(/[^a-z0-9à-öø-ÿ]+/g, '-').replace(/^-|-$/g, '');
+---
+
+<Base
+  title="Glossario: le parole dei soldi e delle bollette | Soldi Chiari"
+  description="Tutti i termini usati nelle guide e nei calcolatori di Soldi Chiari, spiegati in una frase e con il link alle pagine che li usano."
+  breadcrumb={[{ nome: 'Glossario', path: '/glossario/' }]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Glossario</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Glossario</p>
+      <h1 style="margin-top:12px">Le parole dei soldi, spiegate</h1>
+      <p class="sommario tenue" style="margin-top:16px">
+        {tutte.length} termini usati nelle guide e nei calcolatori. Ogni parola ha una definizione breve e il link alle
+        pagine che la usano. Le definizioni complete restano nelle pagine delle guide.
+      </p>
+      <p class="meta-riga">
+        <span>Aggiornato al {consultato}</span>
+        <span>{tutte.length} termini</span>
+        <span>Fonti nelle guide</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="come-usarlo">
+        <h2 id="come-usarlo">Come usare questa pagina</h2>
+        <div class="prosa" style="margin-top:12px">
+          <p>
+            Questa pagina raccoglie i termini che tornano più spesso. Ogni termine ha una definizione di una frase e i
+            link alle guide o ai calcolatori che lo usano. Se un termine ha senso diverso in un contesto, la guida lo
+            spiega nel suo glossario.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" data-glossario aria-labelledby="termini">
+        <h2 id="termini">Tutti i termini</h2>
+        <p class="tenue" style="margin-top:8px">
+          Ordine alfabetico. Ogni voce porta alle pagine che usano il termine.
+        </p>
+        {
+          lettere.map((lettera) => (
+            <div style="margin-top:32px" aria-labelledby={`lettera-${lettera}`}>
+              <h3 id={`lettera-${lettera}`} style="font-size:1.35rem">{lettera}</h3>
+              <dl style="margin-top:16px;display:grid;gap:18px">
+                {gruppi.get(lettera)!.map((voce) => (
+                  <div id={slugTermine(voce.termine)}>
+                    <dt style="font-weight:600">{voce.termine}</dt>
+                    <dd class="tenue" style="margin-top:4px;max-width:60ch">
+                      {voce.spiegazione}
+                      {voce.link.length > 0 && (
+                        <span class="piccolo tenue" style="display:block;margin-top:6px">
+                          Usato in:{' '}
+                          {voce.link.map((link, i) => (
+                            <Fragment>
+                              {i > 0 && ', '}
+                              <a href={link.href}>{link.titolo}</a>
+                            </Fragment>
+                          ))}
+                          .
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">Le fonti</h2>
+        <p class="tenue" style="margin-top:8px">
+          Le definizioni vengono dai glossari delle guide e dei calcolatori. Le fonti ufficiali sono in fondo a ogni
+          pagina collegata.
+        </p>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            Questa pagina è informazione generale, non consulenza personalizzata. Soldi Chiari non conosce la tua
+            situazione.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>

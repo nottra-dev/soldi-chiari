@@ -1,0 +1,198 @@
+[
+  {
+    "href": "/calcolatori/isee/",
+    "titolo": "Stima dell’ISEE",
+    "voci": [
+      {
+        "termine": "DSU",
+        "spiegazione": "La dichiarazione che presenti all’INPS per ottenere l’ISEE. Si compila online o con un CAF ed è gratuita."
+      },
+      {
+        "termine": "ISR",
+        "spiegazione": "La parte di reddito: stipendi, pensioni, altri redditi, al netto delle franchigie."
+      },
+      {
+        "termine": "ISP",
+        "spiegazione": "La parte di patrimonio: conti, titoli, casa. Nel conto finale pesa per il 20%."
+      },
+      {
+        "termine": "Scala di equivalenza",
+        "spiegazione": "Il numero per cui si divide tutto. Cresce con le persone del nucleo e con alcune situazioni: più è alto, più l’ISEE è basso."
+      },
+      {
+        "termine": "Franchigia",
+        "spiegazione": "La parte che non si conta. Sui conti correnti, per esempio, i primi 6.000 € non entrano nel patrimonio."
+      },
+      {
+        "termine": "Nucleo familiare",
+        "spiegazione": "Le persone che vivono con te e quelle sposate, anche se vivono altrove. Non è solo chi sta in casa."
+      },
+      {
+        "termine": "IMU",
+        "spiegazione": "L’imposta municipale propria, che si paga sulle case di proprietà. Nell’ISEE conta il valore dell’immobile ai fini IMU."
+      }
+    ]
+  },
+  {
+    "href": "/calcolatori/rata-mutuo/",
+    "titolo": "Rata e costo del mutuo",
+    "voci": [
+      {
+        "termine": "Ammortamento alla francese",
+        "spiegazione": "Il modo più diffuso di calcolare un mutuo: rata costante, interessi che scendono e capitale che sale."
+      },
+      {
+        "termine": "TAN",
+        "spiegazione": "Il tasso annuo nominale: è il prezzo del mutuo, senza le spese. È il numero che inserisci nel calcolatore."
+      },
+      {
+        "termine": "TAEG",
+        "spiegazione": "Il costo totale del credito, spese comprese. Per confrontare due preventivi serve questo, non la sola rata."
+      },
+      {
+        "termine": "IRPEF",
+        "spiegazione": "L’imposta sul reddito. Serve per capire la detrazione degli interessi della prima casa."
+      },
+      {
+        "termine": "Surroga",
+        "spiegazione": "Il passaggio del mutuo a un’altra banca, senza aprire un nuovo contratto. È gratuita per legge."
+      }
+    ]
+  },
+  {
+    "href": "/calcolatori/bioraria-monoraria/",
+    "titolo": "Bioraria o monoraria: calcolo convenienza",
+    "voci": [
+      {
+        "termine": "F1",
+        "spiegazione": "La fascia diurna: dal lunedì al venerdì, dalle 8 alle 19, escluse le festività nazionali."
+      },
+      {
+        "termine": "F2",
+        "spiegazione": "La fascia intermedia: nei feriali dalle 7 alle 8 e dalle 19 alle 23, il sabato dalle 7 alle 23."
+      },
+      {
+        "termine": "F3",
+        "spiegazione": "La fascia fuori punta: dalle 23 alle 7, la domenica e i festivi tutto il giorno."
+      },
+      {
+        "termine": "F23",
+        "spiegazione": "F2 e F3 messe insieme. È la fascia che molte offerte biorarie usano per il secondo prezzo."
+      },
+      {
+        "termine": "Monoraria",
+        "spiegazione": "Una tariffa con un solo prezzo per kWh, uguale di giorno, di sera e nei festivi."
+      },
+      {
+        "termine": "Bioraria",
+        "spiegazione": "Una tariffa con due prezzi: uno per F1 e uno per F2 e F3."
+      },
+      {
+        "termine": "kWh",
+        "spiegazione": "Il chilowattora: misura l’energia consumata. In bolletta lo trovi per ogni fascia."
+      },
+      {
+        "termine": "ARERA",
+        "spiegazione": "L’autorità che regola luce, gas e acqua. Fissa le fasce orarie e le regole delle offerte."
+      },
+      {
+        "termine": "IVA",
+        "spiegazione": "L’imposta sul valore aggiunto. Per la casa è al 10% e pesa allo stesso modo sulle due tariffe."
+      }
+    ]
+  },
+  {
+    "href": "/calcolatori/stipendio-netto/",
+    "titolo": "Stipendio netto dalla RAL",
+    "voci": [
+      {
+        "termine": "RAL",
+        "spiegazione": "La retribuzione annua lorda: lo stipendio di dodici mesi prima di tasse e contributi. Le mensilità in più si aggiungono a parte."
+      },
+      {
+        "termine": "IRPEF",
+        "spiegazione": "L’imposta sul reddito delle persone fisiche. Si paga a scaglioni e si versa in busta paga ogni mese."
+      },
+      {
+        "termine": "INPS",
+        "spiegazione": "L’istituto che gestisce la pensione. I contributi che vedi tolti in busta sono la tua parte."
+      },
+      {
+        "termine": "CIGS",
+        "spiegazione": "La cassa integrazione guadagni straordinaria. Dove è prevista, aggiunge lo 0,30% ai contributi. Il calcolatore non la applica."
+      },
+      {
+        "termine": "Addizionale",
+        "spiegazione": "Un’imposta locale che si aggiunge all’IRPEF. Una la decide la Regione, una il Comune."
+      }
+    ]
+  },
+  {
+    "href": "/calcolatori/gas/",
+    "titolo": "Bolletta gas: da Smc a euro e da euro a Smc",
+    "voci": [
+      {
+        "termine": "Smc",
+        "spiegazione": "Lo standard metro cubo: il metro cubo di gas misurato a 15 gradi e alla pressione atmosferica standard."
+      },
+      {
+        "termine": "Coefficiente C",
+        "spiegazione": "Il numero che trasforma i metri cubi letti dal contatore in Smc. Dipende da temperatura e pressione del gas nella tua zona."
+      },
+      {
+        "termine": "Potere calorifico (P)",
+        "spiegazione": "Quanta energia contiene un metro cubo di gas. Nei contratti ARERA usa un valore convenzionale: 0,03852 GJ per Smc."
+      },
+      {
+        "termine": "GJ",
+        "spiegazione": "Il gigajoule: misura l’energia. Un GJ vale 277,78 kWh, cioè circa il consumo di un forno acceso per 139 ore."
+      },
+      {
+        "termine": "kWh",
+        "spiegazione": "Il chilowattora: l’altra unità con cui si misura l’energia. Serve per confrontare il gas con la luce."
+      },
+      {
+        "termine": "Materia gas",
+        "spiegazione": "La voce che paga il gas consumato e la parte fissa del contratto. È la voce su cui cambia il fornitore."
+      },
+      {
+        "termine": "ARERA",
+        "spiegazione": "L’autorità che regola luce, gas e acqua. Fissa le regole della bolletta e i valori usati nei contratti."
+      },
+      {
+        "termine": "IVA",
+        "spiegazione": "L’imposta sul valore aggiunto. Per il gas di casa è al 10% sui primi 480 Smc dell’anno. Oltre quella soglia e sulle quote fisse è al 22%."
+      }
+    ]
+  },
+  {
+    "href": "/calcolatori/bolletta/",
+    "titolo": "Costo di una bolletta",
+    "voci": [
+      {
+        "termine": "kWh",
+        "spiegazione": "L’unità con cui si misura l’energia consumata. Un frigorifero consuma circa 250 kWh all’anno."
+      },
+      {
+        "termine": "Materia energia",
+        "spiegazione": "La voce che paga il fornitore: è l’unica che dipende dal tuo contratto e dal prezzo del mercato."
+      },
+      {
+        "termine": "Oneri di sistema",
+        "spiegazione": "Voci fisse decise dallo Stato, uguali per tutti i fornitori. Non cambiano se cambi compagnia."
+      },
+      {
+        "termine": "Bioraria",
+        "spiegazione": "Una tariffa con due prezzi: uno di giorno, uno più basso la sera e nel fine settimana."
+      },
+      {
+        "termine": "IVA",
+        "spiegazione": "L’imposta sul valore aggiunto. In bolletta si applica al 10% per la casa e al 22% per gli altri usi."
+      },
+      {
+        "termine": "Smc",
+        "spiegazione": "Lo standard metro cubo, l’unità di misura del gas usata nelle bollette."
+      }
+    ]
+  }
+]
