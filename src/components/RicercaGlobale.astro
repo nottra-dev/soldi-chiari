@@ -1,0 +1,381 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'ricerca-globale' } = Astro.props;
+---
+
+<button
+  type="button"
+  class="apri-ricerca"
+  data-apri-ricerca
+  aria-haspopup="dialog"
+  aria-controls={`${id}-dialog`}
+>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+    <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+    <path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+  </svg>
+  <span>Cerca</span>
+</button>
+
+<dialog id={`${id}-dialog`} class="ricerca-dialog" data-ricerca-dialog aria-labelledby={`${id}-titolo`}>
+  <div class="ricerca-interno">
+    <div class="ricerca-testa">
+      <h2 id={`${id}-titolo`} class="ricerca-titolo">Cerca nel sito</h2>
+      <button type="button" class="ricerca-chiudi" data-chiudi-ricerca aria-label="Chiudi la ricerca">×</button>
+    </div>
+    <label class="ricerca-etichetta" for={id}>Cosa cerchi?</label>
+    <input
+      id={id}
+      class="ricerca-campo"
+      type="search"
+      placeholder="Esempio: bolletta, conguaglio, risparmio"
+      autocomplete="off"
+      spellcheck="false"
+      aria-describedby={`${id}-stato`}
+      aria-controls={`${id}-risultati`}
+      data-ricerca-campo
+    />
+    <p class="ricerca-stato" id={`${id}-stato`} role="status" aria-live="polite" data-ricerca-stato>
+      Scrivi almeno 2 lettere. Prova con bolletta, conguaglio o risparmio.
+    </p>
+    <ul class="ricerca-risultati" id={`${id}-risultati`} data-ricerca-risultati></ul>
+    <p class="ricerca-nota piccolo tenue">
+      La ricerca usa un elenco salvato nel sito. Nessun dato lascia il tuo browser.
+    </p>
+  </div>
+</dialog>
+
+<style>
+  .apri-ricerca {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--riga);
+    border-radius: var(--r);
+    cursor: pointer;
+  }
+
+  .apri-ricerca:hover {
+    color: var(--verde);
+    border-color: var(--verde);
+  }
+
+  .ricerca-dialog {
+    width: calc(100vw - 24px);
+    max-width: 620px;
+    max-height: 86vh;
+    margin: max(20px, 8vh) auto auto;
+    padding: 0;
+    color: var(--ink);
+    background: var(--carta);
+    border: 1px solid var(--riga);
+    border-radius: var(--r);
+    box-shadow: 0 18px 50px rgba(14, 17, 22, 0.25);
+  }
+
+  .ricerca-dialog::backdrop {
+    background: rgba(14, 17, 22, 0.55);
+  }
+
+  .ricerca-interno {
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 20px;
+  }
+
+  .ricerca-testa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ricerca-titolo {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .ricerca-chiudi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--riga);
+    border-radius: var(--r);
+    cursor: pointer;
+  }
+
+  .ricerca-chiudi:hover {
+    color: var(--verde);
+    border-color: var(--verde);
+  }
+
+  .ricerca-etichetta {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 12px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--verde);
+  }
+
+  .ricerca-campo {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 1.0625rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--tenue);
+    border-radius: var(--r);
+  }
+
+  .ricerca-campo::placeholder {
+    color: var(--tenue);
+  }
+
+  .ricerca-stato {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    color: var(--tenue);
+  }
+
+  .ricerca-risultati {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--riga);
+  }
+
+  .ricerca-risultati :global(li) {
+    border-bottom: 1px solid var(--riga);
+  }
+
+  .ricerca-risultati :global(a) {
+    display: block;
+    min-height: 44px;
+    padding: 10px 8px;
+    text-decoration: none;
+  }
+
+  .ricerca-risultati :global(a:hover) {
+    background: var(--velo);
+  }
+
+  .ricerca-risultati :global(.ris-cat) {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--verde);
+  }
+
+  .ricerca-risultati :global(.ris-tit) {
+    display: block;
+    margin-top: 2px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .ricerca-nota {
+    margin-top: 14px;
+  }
+</style>
+
+<script>
+  type Voce = {
+    titolo: string;
+    url: string;
+    categoria: string;
+    testo: string;
+  };
+
+  const pulsante = document.querySelector<HTMLButtonElement>('[data-apri-ricerca]');
+  const dialogo = document.querySelector<HTMLDialogElement>('[data-ricerca-dialog]');
+  const campo = document.querySelector<HTMLInputElement>('[data-ricerca-campo]');
+  const stato = document.querySelector<HTMLElement>('[data-ricerca-stato]');
+  const lista = document.querySelector<HTMLUListElement>('[data-ricerca-risultati]');
+  const chiudi = document.querySelector<HTMLButtonElement>('[data-chiudi-ricerca]');
+
+  if (pulsante && dialogo && campo && stato && lista) {
+    let indice: Voce[] | null = null;
+    let caricamento: Promise<void> | null = null;
+
+    const normalizza = (valore: string) =>
+      valore
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const carica = () => {
+      if (indice) return Promise.resolve();
+      if (!caricamento) {
+        caricamento = fetch('/ricerca.json')
+          .then((risposta) => {
+            if (!risposta.ok) throw new Error('Ricerca non disponibile');
+            return risposta.json();
+          })
+          .then((dati) => {
+            indice = Array.isArray(dati) ? (dati as Voce[]) : [];
+          })
+          .finally(() => {
+            caricamento = null;
+          });
+      }
+      return caricamento;
+    };
+
+    const prefetch = () => {
+      carica().catch(() => {});
+    };
+
+    pulsante.addEventListener('pointerenter', prefetch, { once: true });
+    pulsante.addEventListener('focus', prefetch, { once: true });
+
+    const svuota = () => {
+      lista.replaceChildren();
+    };
+
+    const mostra = (q: string) => {
+      svuota();
+      const parole = normalizza(q).split(/\s+/).filter(Boolean);
+      if (parole.length === 0 || !indice) return;
+
+      const trovate = indice
+        .map((voce) => {
+          const titolo = normalizza(voce.titolo);
+          const categoria = normalizza(voce.categoria);
+          const testo = normalizza(voce.testo);
+          const tutto = `${titolo} ${categoria} ${testo}`;
+          if (!parole.every((parola) => tutto.includes(parola))) return null;
+          let punteggio = 0;
+          if (titolo.includes(normalizza(q))) punteggio += 10;
+          for (const parola of parole) {
+            if (titolo.includes(parola)) punteggio += 4;
+            if (categoria.includes(parola)) punteggio += 2;
+            if (testo.includes(parola)) punteggio += 1;
+          }
+          return { voce, punteggio };
+        })
+        .filter((risultato): risultato is { voce: Voce; punteggio: number } => risultato !== null)
+        .sort((a, b) => b.punteggio - a.punteggio || a.voce.titolo.localeCompare(b.voce.titolo, 'it'));
+
+      if (trovate.length === 0) {
+        stato.textContent = `Nessun risultato per “${q}”. Prova con un’altra parola.`;
+        return;
+      }
+
+      const mostrate = trovate.slice(0, 10);
+      stato.textContent =
+        trovate.length === 1
+          ? '1 risultato.'
+          : trovate.length > mostrate.length
+            ? `${trovate.length} risultati: mostro i primi ${mostrate.length}.`
+            : `${trovate.length} risultati.`;
+
+      for (const { voce } of mostrate) {
+        const elemento = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = voce.url;
+        const categoria = document.createElement('span');
+        categoria.className = 'ris-cat';
+        categoria.textContent = voce.categoria;
+        const titolo = document.createElement('span');
+        titolo.className = 'ris-tit';
+        titolo.textContent = voce.titolo;
+        link.append(categoria, titolo);
+        elemento.append(link);
+        lista.append(elemento);
+      }
+    };
+
+    const cerca = () => {
+      const q = campo.value.trim();
+      if (q.length < 2) {
+        svuota();
+        stato.textContent = 'Scrivi almeno 2 lettere. Prova con bolletta, conguaglio o risparmio.';
+        return;
+      }
+      if (indice) {
+        mostra(q);
+        return;
+      }
+      stato.textContent = 'Carico la ricerca…';
+      carica()
+        .then(() => {
+          if (campo.value.trim() === q) mostra(q);
+        })
+        .catch(() => {
+          stato.textContent = 'Ricerca non disponibile. Usa il menu per andare nelle sezioni.';
+        });
+    };
+
+    campo.addEventListener('input', cerca);
+    campo.addEventListener('keydown', (evento) => {
+      if (evento.key === 'ArrowDown') {
+        const primo = lista.querySelector<HTMLAnchorElement>('a');
+        if (primo) {
+          evento.preventDefault();
+          primo.focus();
+        }
+      }
+    });
+
+    const apri = () => {
+      if (!dialogo.open) dialogo.showModal();
+      campo.value = '';
+      svuota();
+      stato.textContent = 'Scrivi almeno 2 lettere. Prova con bolletta, conguaglio o risparmio.';
+      campo.focus();
+      carica().catch(() => {
+        stato.textContent = 'Ricerca non disponibile. Usa il menu per andare nelle sezioni.';
+      });
+    };
+
+    pulsante.addEventListener('click', apri);
+
+    if (chiudi) {
+      chiudi.addEventListener('click', () => dialogo.close());
+    }
+
+    dialogo.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape') {
+        evento.preventDefault();
+        dialogo.close();
+      }
+    });
+
+    dialogo.addEventListener('click', (evento) => {
+      if (evento.target === dialogo) dialogo.close();
+    });
+
+    dialogo.addEventListener('close', () => {
+      pulsante.focus();
+    });
+  }
+</script>
