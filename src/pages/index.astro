@@ -26,6 +26,11 @@ const calcolatori = [
     perche: 'Consumo e prezzo dell’energia: il totale con l’imposta.',
   },
   {
+    href: '/calcolatori/gas/',
+    testo: 'Bolletta del gas: da Smc a euro',
+    perche: 'Smc, prezzo, kWh e IVA con la formula ARERA.',
+  },
+  {
     href: '/tasse/come-si-calcola-irpef/',
     testo: 'Imposta sul reddito',
     perche: 'Scaglioni, detrazioni e netto: il conto a mano.',
@@ -163,7 +168,7 @@ const calcolatori = [
 
   <section class="sezione contenitore" aria-labelledby="calcolatori-titolo" style="border-top:1px solid var(--riga)">
     <p class="occhiello">Calcolatori</p>
-    <h2 id="calcolatori-titolo" style="margin-top:8px">Cinque conti che servono davvero</h2>
+    <h2 id="calcolatori-titolo" style="margin-top:8px">Sei conti che servono davvero</h2>
     <div class="griglia-guide" style="margin-top:24px">
       {
         calcolatori.map((calcolatore) => (
