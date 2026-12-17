@@ -83,6 +83,76 @@ export const calcolatoriExtra: Calcolatore[] = [
       },
     ],
   },
+  {
+    slug: 'bioraria-monoraria',
+    titolo: 'Bioraria o monoraria: calcolo convenienza',
+    descrizione:
+      'Scrivi i consumi in F1 e F2/F3 e i prezzi delle due offerte: vedi quale tariffa costa meno all’anno e quando conviene la bioraria.',
+    sommario:
+      'Inserisci i tuoi consumi in F1 e in F2/F3 e i prezzi della monoraria e della bioraria. Vedi subito quale costa meno e con quale quota di consumi conviene.',
+    verificato: consultato,
+    faq: [
+      {
+        domanda: 'Quale tariffa conviene?',
+        risposta:
+          'Dipende da quanta energia usi in F1 e dalla differenza fra i prezzi. Con l’esempio della pagina, 1.200 kWh in F1 su 3.000 conviene la bioraria. Se la quota in F1 supera il 66,7%, con quegli stessi prezzi conviene la monoraria.',
+      },
+      {
+        domanda: 'Come trovo i consumi in F1 e in F2/F3?',
+        risposta:
+          'Sono scritti in bolletta, di solito in una tabella con i kWh per fascia. Se non li trovi, guarda nell’area clienti del fornitore o chiedili al servizio clienti.',
+      },
+      {
+        domanda: 'La bioraria costa sempre meno di sera?',
+        risposta:
+          'No. La fascia F23 costa meno solo se l’offerta ha un prezzo più basso per quella fascia. Nel mercato libero il fornitore decide i prezzi, quindi controlla la scheda sintetica.',
+      },
+      {
+        domanda: 'Devo cambiare fornitore per scegliere?',
+        risposta:
+          'No. Puoi chiedere il cambio di tariffa al tuo fornitore attuale. Prima confronta la scheda sintetica, che riporta prezzi, quota fissa e durata del contratto.',
+      },
+    ],
+    link: [
+      {
+        href: '/trucchi/bioraria-o-monoraria/',
+        testo: 'Bioraria o monoraria: il trucco delle fasce',
+        perche: 'Le fasce orarie spiegate con esempi e la fonte ARERA.',
+      },
+      {
+        href: '/calcolatori/bolletta/',
+        testo: 'Il calcolatore della bolletta elettrica',
+        perche: 'Per il totale della bolletta, con IVA e voci di spesa.',
+      },
+      {
+        href: '/risparmio/consumi-elettrodomestici/',
+        testo: 'Quanto consuma un elettrodomestico',
+        perche: 'Per sapere quanti kWh sposti davvero in F2 e F3.',
+      },
+      {
+        href: '/bollette/costo-al-kwh/',
+        testo: 'Quanto costa davvero un kWh',
+        perche: 'Per leggere il prezzo in €/kWh senza gergo.',
+      },
+    ],
+    fonti: [
+      {
+        nome: 'ARERA — Cosa sono i prezzi per fasce',
+        url: 'https://www.arera.it/atlante-per-il-consumatore/elettricita/il-mercato-dellenergia/le-offerte-commerciali/cosa-sono-i-prezzi-per-fasce',
+        consultato,
+      },
+      {
+        nome: 'ARERA — Glossario: fasce orarie (F1, F2, F3)',
+        url: 'https://www.arera.it/bolletta/glossario-dei-termini/dettaglio/fasce-orarie',
+        consultato,
+      },
+      {
+        nome: 'ARERA — TIV, delibera 362/2023/R/eel, Tabella 6: fasce orarie (aggiornato 1 ottobre 2026)',
+        url: 'https://www.arera.it/fileadmin/allegati/docs/23/Allegato_A_TIV_Aggiornato_1_ottobre.pdf',
+        consultato,
+      },
+    ],
+  },
 ];
 
 export const calcolatoreExtraDi = (slug: string) => calcolatoriExtra.find((c) => c.slug === slug)!;
@@ -94,6 +164,12 @@ export const elencoCalcolatoriExtra = [
     href: '/calcolatori/gas/',
     titolo: 'Bolletta gas: da Smc a euro e ritorno',
     descrizione: 'Smc, prezzo, kWh e IVA: la formula ARERA con un esempio di bolletta.',
+    grande: true,
+  },
+  {
+    href: '/calcolatori/bioraria-monoraria/',
+    titolo: 'Bioraria o monoraria: quale costa meno',
+    descrizione: 'Inserisci consumi F1 e F2/F3 e prezzi: vedi la tariffa più conveniente e la soglia.',
     grande: true,
   },
 ];

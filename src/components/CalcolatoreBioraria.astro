@@ -1,0 +1,263 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'calc-bioraria' } = Astro.props;
+---
+
+<section class="calcolatore" data-calcolatore-bioraria aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calcolatore</p>
+  <h2 id={`${id}-titolo`}>Bioraria o monoraria: quale costa meno</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Scrivi i tuoi consumi annui in F1 e in F2-F3. Poi scrivi i prezzi della monoraria e della bioraria. Il sito dice
+    quale tariffa costa meno. Il calcolo resta nel tuo browser e non salva dati.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-f1`}>Consumo annuo in F1, in kWh</label>
+      <span class="aiuto" id={`${id}-f1-aiuto`}>Lunedì-venerdì 8-19. Esempio: 1200</span>
+      <input
+        id={`${id}-f1`}
+        name="f1"
+        type="text"
+        inputmode="decimal"
+        placeholder="1200"
+        aria-describedby={`${id}-f1-aiuto ${id}-f1-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-f1-errore`} data-errore="f1" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-f23`}>Consumo annuo in F2 e F3, in kWh</label>
+      <span class="aiuto" id={`${id}-f23-aiuto`}>Sera, notte, sabato, domenica e festivi. Esempio: 1800</span>
+      <input
+        id={`${id}-f23`}
+        name="f23"
+        type="text"
+        inputmode="decimal"
+        placeholder="1800"
+        aria-describedby={`${id}-f23-aiuto ${id}-f23-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-f23-errore`} data-errore="f23" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-mono`}>Prezzo monoraria, in €/kWh</label>
+      <span class="aiuto" id={`${id}-mono-aiuto`}>Lo trovi nella scheda sintetica dell’offerta. Esempio: 0,20</span>
+      <input
+        id={`${id}-mono`}
+        name="mono"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,20"
+        aria-describedby={`${id}-mono-aiuto ${id}-mono-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-mono-errore`} data-errore="mono" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-p1`}>Prezzo bioraria in F1, in €/kWh</label>
+      <span class="aiuto" id={`${id}-p1-aiuto`}>La fascia diurna della bioraria. Esempio: 0,22</span>
+      <input
+        id={`${id}-p1`}
+        name="p1"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,22"
+        aria-describedby={`${id}-p1-aiuto ${id}-p1-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-p1-errore`} data-errore="p1" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-p23`}>Prezzo bioraria in F2 e F3, in €/kWh</label>
+      <span class="aiuto" id={`${id}-p23-aiuto`}>La fascia di sera, notte e festivi. Esempio: 0,16</span>
+      <input
+        id={`${id}-p23`}
+        name="p23"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,16"
+        aria-describedby={`${id}-p23-aiuto ${id}-p23-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-p23-errore`} data-errore="p23" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-fissam`}>Quota fissa annua monoraria, in euro (facoltativa)</label>
+      <span class="aiuto" id={`${id}-fissam-aiuto`}>Se l’offerta la prevede. Lascia vuoto se è zero</span>
+      <input
+        id={`${id}-fissam`}
+        name="fissam"
+        type="text"
+        inputmode="decimal"
+        placeholder="0"
+        aria-describedby={`${id}-fissam-aiuto ${id}-fissam-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-fissam-errore`} data-errore="fissam" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-fissab`}>Quota fissa annua bioraria, in euro (facoltativa)</label>
+      <span class="aiuto" id={`${id}-fissab-aiuto`}>Se l’offerta la prevede. Lascia vuoto se è zero</span>
+      <input
+        id={`${id}-fissab`}
+        name="fissab"
+        type="text"
+        inputmode="decimal"
+        placeholder="0"
+        aria-describedby={`${id}-fissab-aiuto ${id}-fissab-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-fissab-errore`} data-errore="fissab" role="alert" hidden></span>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-risultato>—</span>
+      <span class="piccolo tenue" data-etichetta>scegli i consumi e i prezzi</span>
+    </div>
+    <div class="dettaglio">
+      <div><span>Costo monoraria, materia energia e quota fissa</span><span data-costo-mono>—</span></div>
+      <div><span>Costo bioraria, materia energia e quota fissa</span><span data-costo-bio>—</span></div>
+      <div><span>Differenza (bioraria meno monoraria)</span><span data-differenza>—</span></div>
+      <div><span>Quota di consumi in F1</span><span data-quota-f1>—</span></div>
+      <div><span>Soglia di indifferenza</span><span data-soglia>—</span></div>
+    </div>
+  </div>
+
+  <p class="nota-calcolo">
+    Il conto confronta la materia energia e la quota fissa annua che inserisci. IVA, trasporto, oneri di sistema e
+    imposte non entrano: con gli stessi consumi totali pesano uguale su tutte e due le tariffe. Prezzi e fasce sono
+    quelli della tua offerta: nel mercato libero il fornitore può usare fasce e prezzi diversi da quelli di ARERA.
+  </p>
+</section>
+
+<script>
+  import { numeroItaliano } from '../lib/numero';
+
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-bioraria]');
+  if (radice) {
+    const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+    const cella = (nome: string) => radice.querySelector<HTMLElement>(`[data-${nome}]`);
+
+    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+    const percentuale = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 });
+
+    const errore = (nome: string, testo: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const input = campo(nome);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (input) {
+        if (testo) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+    };
+
+    const svuota = () => {
+      const uscita = cella('risultato');
+      if (uscita) uscita.textContent = '—';
+      for (const nome of ['etichetta', 'costo-mono', 'costo-bio', 'differenza', 'quota-f1', 'soglia']) {
+        const nodo = cella(nome);
+        if (nodo) nodo.textContent = nome === 'etichetta' ? 'scegli i consumi e i prezzi' : '—';
+      }
+    };
+
+    const scrivi = (nome: string, testo: string) => {
+      const nodo = cella(nome);
+      if (nodo) nodo.textContent = testo;
+    };
+
+    const REGOLE: [string, number, number, string][] = [
+      ['f1', 0, 1000000, 'Inserisci un consumo tra 0 e 1.000.000 di kWh.'],
+      ['f23', 0, 1000000, 'Inserisci un consumo tra 0 e 1.000.000 di kWh.'],
+      ['mono', 0, 10, 'Inserisci un prezzo tra 0 e 10 €/kWh.'],
+      ['p1', 0, 10, 'Inserisci un prezzo tra 0 e 10 €/kWh.'],
+      ['p23', 0, 10, 'Inserisci un prezzo tra 0 e 10 €/kWh.'],
+    ];
+
+    const calcola = () => {
+      const valori: Record<string, number> = {};
+      let validi = true;
+
+      for (const nome of ['f1', 'f23', 'mono', 'p1', 'p23']) {
+        const grezzo = campo(nome)?.value.trim() ?? '';
+        const valore = numeroItaliano(grezzo);
+        valori[nome] = valore;
+        const regola = REGOLE.find((r) => r[0] === nome)!;
+        const valido = Number.isFinite(valore) && valore >= regola[1] && valore <= regola[2];
+        errore(nome, grezzo !== '' && !valido ? regola[3] : '');
+        if (!valido) validi = false;
+      }
+
+      for (const nome of ['fissam', 'fissab']) {
+        const grezzo = campo(nome)?.value.trim() ?? '';
+        const valore = grezzo === '' ? 0 : numeroItaliano(grezzo);
+        valori[nome] = valore;
+        const valido = Number.isFinite(valore) && valore >= 0 && valore <= 100000;
+        errore(nome, grezzo !== '' && !valido ? 'Inserisci una quota tra 0 e 100.000 €.' : '');
+        if (!valido) validi = false;
+      }
+
+      if (!validi) {
+        svuota();
+        return;
+      }
+
+      const f1 = valori.f1;
+      const f23 = valori.f23;
+      const totale = f1 + f23;
+      const mono = valori.mono;
+      const p1 = valori.p1;
+      const p23 = valori.p23;
+      const fissam = valori.fissam;
+      const fissab = valori.fissab;
+
+      const costoMono = totale * mono + fissam;
+      const costoBio = f1 * p1 + f23 * p23 + fissab;
+      const differenza = costoBio - costoMono;
+      const quotaF1 = totale > 0 ? (f1 / totale) * 100 : 0;
+
+      if (differenza < -0.005) {
+        scrivi('risultato', 'Conviene la bioraria');
+        scrivi('etichetta', `risparmi ${euro.format(Math.abs(differenza))} all’anno`);
+      } else if (differenza > 0.005) {
+        scrivi('risultato', 'Conviene la monoraria');
+        scrivi('etichetta', `risparmi ${euro.format(differenza)} all’anno`);
+      } else {
+        scrivi('risultato', 'Le due tariffe costano uguale');
+        scrivi('etichetta', 'stesso costo annuo');
+      }
+
+      scrivi('costo-mono', euro.format(costoMono));
+      scrivi('costo-bio', euro.format(costoBio));
+      scrivi('differenza', `${differenza > 0 ? '+' : ''}${euro.format(differenza)}`);
+      scrivi('quota-f1', `${percentuale.format(quotaF1)}%`);
+
+      if (totale > 0 && Math.abs(p1 - p23) > 0.000001) {
+        const soglia = (mono - p23 - (fissab - fissam) / totale) / (p1 - p23);
+        if (soglia >= 0 && soglia <= 1) {
+          const testo = `${percentuale.format(soglia * 100)}% di consumi in F1`;
+          scrivi('soglia', p1 > p23 ? `La bioraria conviene sotto il ${testo}` : `La bioraria conviene sopra il ${testo}`);
+        } else if (soglia < 0) {
+          scrivi('soglia', 'La monoraria conviene con qualsiasi quota in F1');
+        } else {
+          scrivi('soglia', 'La bioraria conviene con qualsiasi quota in F1');
+        }
+      } else if (totale > 0) {
+        scrivi('soglia', 'I prezzi per fascia sono uguali: decide la quota fissa');
+      } else {
+        scrivi('soglia', '—');
+      }
+    };
+
+    ['f1', 'f23', 'mono', 'p1', 'p23', 'fissam', 'fissab'].forEach((nome) =>
+      campo(nome)?.addEventListener('input', calcola)
+    );
+    calcola();
+  }
+</script>
