@@ -344,6 +344,13 @@ const { id = 'ricerca-globale' } = Astro.props;
           primo.focus();
         }
       }
+      if (evento.key === 'Enter') {
+        const q = campo.value.trim();
+        if (q.length >= 2) {
+          const w = window as Window & { nottraTrack?: (name: string, params?: Record<string, string | number>) => void };
+          w.nottraTrack?.('ricerca', { search_term: q.slice(0, 100) });
+        }
+      }
     });
 
     const apri = () => {

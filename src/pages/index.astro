@@ -251,6 +251,13 @@ const calcolatori = [
         if (vuoto) vuoto.hidden = visibili !== 0;
       };
       campo.addEventListener('input', filtra);
+      campo.addEventListener('keydown', (evento) => {
+        if (evento.key !== 'Enter') return;
+        const q = campo.value.trim();
+        if (q.length < 2) return;
+        const w = window as Window & { nottraTrack?: (name: string, params?: Record<string, string | number>) => void };
+        w.nottraTrack?.('ricerca', { search_term: q.slice(0, 100) });
+      });
       filtra();
     }
   </script>

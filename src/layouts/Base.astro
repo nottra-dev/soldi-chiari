@@ -219,11 +219,21 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
         var risultato = calcolatore ? calcolatore.querySelector('[data-risultato]') : null;
         var testo = risultato ? (risultato.textContent || '').trim() : '';
         var esito = calcolatore ? calcolatore.querySelector('[data-copia-esito]') : null;
+        var nomiCalcolatori = { bolletta: 'bolletta', gas: 'gas', bioraria: 'bioraria', isee: 'isee', mutuo: 'mutuo', stipendio: 'stipendio', irpef: 'irpef', elettrodomestico: 'elettrodomestici' };
+        var nomeCalcolatore = '';
+        if (calcolatore) {
+          for (var chiave in nomiCalcolatori) {
+            if (calcolatore.hasAttribute('data-calcolatore-' + chiave)) { nomeCalcolatore = nomiCalcolatori[chiave]; break; }
+          }
+        }
         try {
           if (navigator.clipboard) await navigator.clipboard.writeText(testo);
           if (esito) esito.textContent = 'Copiato';
         } catch (e) {
           if (esito) esito.textContent = 'Non copiato';
+        }
+        if (nomeCalcolatore && testo && testo !== '—' && typeof window.nottraTrack === 'function') {
+          window.nottraTrack('copia_risultato', { calcolatore: nomeCalcolatore });
         }
         setTimeout(function () { if (esito) esito.textContent = ''; }, 2000);
       });
@@ -241,6 +251,11 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
         var CHIAVE = 'nottra-consent';
         var banner = document.getElementById('consenso');
         var caricato = false;
+        window.nottraTrack = function (nome, parametri) {
+          if (window.__nottraAnalyticsLoaded !== true) return;
+          if (typeof window.gtag !== 'function') return;
+          window.gtag('event', nome, parametri || {});
+        };
 
         function leggi() {
           try {
@@ -296,6 +311,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
             analytics_storage: 'granted',
           });
           window.gtag('config', GA_ID, { anonymize_ip: true });
+          window.__nottraAnalyticsLoaded = true;
         }
 
         function pulisciCookieGa() {
@@ -313,6 +329,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
         }
 
         function fermaGa() {
+          window.__nottraAnalyticsLoaded = false;
           if (typeof window.gtag === 'function') {
             window.gtag('consent', 'update', {
               ad_storage: 'denied',
@@ -372,6 +389,47 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
           avvia();
         }
       })();
+    </script>
+    <script is:inline>
+      (function () {
+        var nomi = { bolletta: 'bolletta', gas: 'gas', bioraria: 'bioraria', isee: 'isee', mutuo: 'mutuo', stipendio: 'stipendio', irpef: 'irpef', elettrodomestico: 'elettrodomestici' };
+        function nomeDi(calcolatore) {
+          for (var chiave in nomi) {
+            if (calcolatore.hasAttribute('data-calcolatore-' + chiave)) return nomi[chiave];
+          }
+          return '';
+        }
+        function avvia() {
+          var calcolatori = document.querySelectorAll('.calcolatore');
+          for (var i = 0; i < calcolatori.length; i += 1) {
+            (function (calcolatore) {
+              var nome = nomeDi(calcolatore);
+              var uscita = calcolatore.querySelector('[data-risultato]');
+              if (!nome || !uscita) return;
+              var inviato = false;
+              function controlla() {
+                if (inviato) return;
+                var testo = (uscita.textContent || '').trim();
+                if (!testo || testo === '—' || testo === '-') return;
+                inviato = true;
+                if (typeof window.nottraTrack === 'function') window.nottraTrack('calcolatore_uso', { calcolatore: nome });
+              }
+              new MutationObserver(controlla).observe(uscita, { childList: true, characterData: true, subtree: true });
+              controlla();
+            })(calcolatori[i]);
+          }
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia);
+        else avvia();
+      })();
+    </script>
+    <script is:inline>
+      document.addEventListener('click', function (evento) {
+        var stampa = evento.target.closest('[data-stampa-guida]');
+        if (!stampa) return;
+        if (typeof window.nottraTrack === 'function') window.nottraTrack('stampa_guida');
+        window.print();
+      });
     </script>
   </body>
 </html>
