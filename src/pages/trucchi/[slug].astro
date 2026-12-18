@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TabellaImporti from '../../components/TabellaImporti.astro';
+import IndiceLaterale from '../../components/IndiceLaterale.astro';
 import { GRUPPI, trucchi, percorsoTrucco } from '../../data/trucchi';
 import { frasiCorte } from '../../lib/frasi';
 import { sempliciTrucchi } from '../../data/semplice';
@@ -19,6 +20,19 @@ const passi = trucco.passi.map((passo) => (typeof passo === 'string' ? { titolo:
 const glossario = trucco.glossario ?? [];
 const semplice = sempliciTrucchi[trucco.slug];
 const sommario = semplice?.sommario ?? trucco.sommario;
+
+const indice = [
+  ...(semplice ? [{ id: 'esempio', label: 'Un esempio con numeri' }] : []),
+  { id: 'parole-semplici', label: 'In parole semplici' },
+  ...(glossario.length > 0 ? [{ id: 'parole-difficili', label: 'Le parole difficili' }] : []),
+  { id: 'passi', label: 'Cosa fare in pratica' },
+  { id: 'quanto-vale', label: 'Quanto ci vuole e quanto vale' },
+  { id: 'limiti', label: 'Quando non funziona' },
+  ...(trucco.seSbagli && trucco.seSbagli.length > 0 ? [{ id: 'se-sbagli', label: 'Se sbagli' }] : []),
+  ...(trucco.quantoVale.tabella ? [{ id: 'tabella-titolo', label: 'I numeri, in tabella' }] : []),
+  { id: 'link-titolo', label: 'Due passi avanti' },
+  { id: 'fonti', label: 'Le fonti ufficiali' },
+];
 
 const articoloLd = {
   '@context': 'https://schema.org',
@@ -68,10 +82,17 @@ const articoloLd = {
       </div>
     </header>
 
-    <div class="contenitore-stretto" style="padding-block:40px">
-      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
-        <h2 id="due-righe">In due righe</h2>
-        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">{frasiCorte(sommario)}</p>
+    <div class="contenitore articolo-griglia">
+      <div class="articolo-corpo">
+      <section class="blocco" style="margin-top:0" aria-labelledby="in-breve">
+        <h2 id="in-breve">In breve</h2>
+        <div class="in-breve-box" style="margin-top:12px">
+          <p class="in-breve-lead">{frasiCorte(sommario)}</p>
+          <ul class="lista-punti">
+            <li><strong>La regola:</strong> {frasiCorte(trucco.regola)}</li>
+            <li><strong>Attenzione:</strong> {frasiCorte(trucco.limiti[0])}</li>
+          </ul>
+        </div>
       </section>
 
       {
@@ -228,6 +249,9 @@ const articoloLd = {
           </p>
         </div>
       </section>
+      </div>
+
+      <IndiceLaterale voci={indice} />
     </div>
   </article>
 </Base>
