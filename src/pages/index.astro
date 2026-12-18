@@ -9,10 +9,33 @@ const inEvidenza = trucchi.filter((t) =>
   ['indennizzo-automatico-bolletta', 'surroga-gratuita', 'sconto-30-per-cento'].includes(t.slug)
 );
 
+const scorciatoie = [
+  {
+    href: '/calcolatori/stipendio-netto/',
+    nome: 'Stipendio netto',
+    nota: 'dalla RAL',
+  },
+  {
+    href: '/calcolatori/bolletta/',
+    nome: 'Bolletta luce',
+    nota: 'costo al kWh',
+  },
+  {
+    href: '/calcolatori/rata-mutuo/',
+    nome: 'Rata mutuo',
+    nota: 'interessi e durata',
+  },
+  {
+    href: '/calcolatori/isee/',
+    nome: 'ISEE',
+    nota: 'stima in 2 minuti',
+  },
+];
+
 const calcolatori = [
   {
     href: '/calcolatori/stipendio-netto/',
-    testo: 'Stipendio netto dalla retribuzione lorda',
+    testo: 'Stipendio netto dalla RAL',
     perche: 'Contributi, imposte, addizionali e detrazioni, voce per voce.',
   },
   {
@@ -21,7 +44,7 @@ const calcolatori = [
     perche: 'Rata, interessi totali e tabella anno per anno.',
   },
   {
-    href: '/bollette/costo-al-kwh/',
+    href: '/calcolatori/bolletta/',
     testo: 'Costo di una bolletta',
     perche: 'Consumo e prezzo dell’energia: il totale con l’imposta.',
   },
@@ -36,9 +59,19 @@ const calcolatori = [
     perche: 'Consumi F1 e F2/F3, prezzi a confronto e soglia di convenienza.',
   },
   {
+    href: '/calcolatori/isee/',
+    testo: 'Stima dell’ISEE',
+    perche: 'Nucleo, redditi e patrimoni: il numero che usano le agevolazioni.',
+  },
+  {
     href: '/tasse/come-si-calcola-irpef/',
-    testo: 'Imposta sul reddito',
+    testo: 'IRPEF a scaglioni',
     perche: 'Scaglioni, detrazioni e netto: il conto a mano.',
+  },
+  {
+    href: '/busta-paga/tfr/',
+    testo: 'TFR: quanto vale il trattamento di fine rapporto',
+    perche: 'Come cresce ogni anno e come si legge nel cedolino.',
   },
   {
     href: '/risparmio/consumi-elettrodomestici/',
@@ -70,6 +103,22 @@ const calcolatori = [
           <p class="cerca-esito" id="cerca-esito" data-filtro-esito role="status" aria-live="polite">
             {guide.length} guide su bollette, stipendio, tasse e risparmio.
           </p>
+        </div>
+        <div class="scorciatoie" aria-labelledby="scorciatoie-titolo">
+          <p id="scorciatoie-titolo" class="scorciatoie-titolo">I calcoli più cercati</p>
+          <div class="scorciatoie-griglia">
+            {
+              scorciatoie.map((voce) => (
+                <a class="scorciatoia" href={voce.href}>
+                  <span class="scorciatoia-nome">{voce.nome}</span>
+                  <span class="scorciatoia-nota">{voce.nota}</span>
+                </a>
+              ))
+            }
+          </div>
+          <a class="scorciatoie-tutte" href="/calcolatori/">
+            Tutti i calcolatori <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
       <div>
@@ -105,12 +154,15 @@ const calcolatori = [
               <p class="tenue" style="margin-top:8px;max-width:52ch">
                 {sezione.sommario}
               </p>
-              <ul class="lista-frecce" style="margin-top:16px">
+              <ul class="lista-frecce" style="margin-top:12px;gap:4px">
                 {perSezione(sezione.id)
                   .slice(0, 3)
                   .map((guida) => (
                     <li>
                       <a href={percorso(guida)}>{guida.titolo}</a>
+                      <span class="meta-voce">
+                        {guida.minuti} min · Aggiornato al {guida.aggiornato}
+                      </span>
                     </li>
                   ))}
               </ul>
@@ -121,32 +173,32 @@ const calcolatori = [
     </div>
   </section>
 
-  <section class="sezione contenitore" aria-labelledby="trucchi-titolo" style="border-top:1px solid var(--riga)">
+  <section class="sezione contenitore" aria-labelledby="calcolatori-titolo" style="border-top:1px solid var(--riga)">
     <div class="sezione-riga" style="border-top:0;padding-top:0">
       <div>
-        <p class="occhiello"><a href="/trucchi/" style="text-decoration:none">Trucchi</a></p>
+        <p class="occhiello"><a href="/calcolatori/" style="text-decoration:none">Calcolatori</a></p>
       </div>
       <div>
-        <h2 id="trucchi-titolo" style="max-width:26ch">Le cose che quasi nessuno sa</h2>
+        <h2 id="calcolatori-titolo" style="max-width:26ch">I conti più utili, rifatti davanti a te</h2>
         <p class="tenue" style="margin-top:8px;max-width:52ch">
-          Sono regole che esistono e restano nascoste. Un indennizzo che nessuno chiede. Una surroga gratis per legge. Un
-          prezzo sbagliato alla cassa. {trucchi.length + 1} pagine, ognuna con la fonte in fondo.
+          Scrivi i tuoi numeri e vedi il risultato mentre digiti. Ogni calcolo mostra formula e fonte. Resta nel tuo
+          browser.
         </p>
-        <div class="griglia-guide" style="margin-top:24px">
+        <div class="griglia-guide griglia-indice" style="margin-top:24px">
           {
-            inEvidenza.map((trucco) => (
+            calcolatori.map((calcolatore) => (
               <article class="scheda-guida">
                 <h3>
-                  <a href={percorsoTrucco(trucco)}>{trucco.titolo}</a>
+                  <a href={calcolatore.href}>{calcolatore.testo}</a>
                 </h3>
-                <p class="piccolo tenue">{trucco.sommario}</p>
-                <p class="tempo">3 min</p>
+                <p class="piccolo tenue">{calcolatore.perche}</p>
+                <p class="tempo">Si aggiorna mentre scrivi</p>
               </article>
             ))
           }
         </div>
         <p style="margin-top:24px">
-          <a class="tocco" href="/trucchi/">Tutti i trucchi, divisi in {GRUPPI.length} gruppi</a>
+          <a class="tocco" href="/calcolatori/">Tutti i calcolatori</a>
         </p>
       </div>
     </div>
@@ -155,7 +207,7 @@ const calcolatori = [
   <section class="sezione contenitore" aria-labelledby="guide-titolo" style="border-top:1px solid var(--riga)">
     <p class="occhiello">Tutte le guide</p>
     <h2 id="guide-titolo" style="margin-top:8px">Da dove vuoi partire?</h2>
-    <div class="griglia-guide" style="margin-top:24px">
+    <div class="griglia-guide griglia-indice" style="margin-top:24px">
       {
         guide.map((guida) => (
           <SchedaGuida
@@ -171,25 +223,35 @@ const calcolatori = [
     </p>
   </section>
 
-  <section class="sezione contenitore" aria-labelledby="calcolatori-titolo" style="border-top:1px solid var(--riga)">
-    <p class="occhiello">Calcolatori</p>
-    <h2 id="calcolatori-titolo" style="margin-top:8px">Sette conti che servono davvero</h2>
-    <div class="griglia-guide" style="margin-top:24px">
-      {
-        calcolatori.map((calcolatore) => (
-          <article class="scheda-guida">
-            <h3>
-              <a href={calcolatore.href}>{calcolatore.testo}</a>
-            </h3>
-            <p class="piccolo tenue">{calcolatore.perche}</p>
-            <p class="tempo">Si aggiorna mentre scrivi</p>
-          </article>
-        ))
-      }
+  <section class="sezione contenitore" aria-labelledby="trucchi-titolo" style="border-top:1px solid var(--riga)">
+    <div class="sezione-riga" style="border-top:0;padding-top:0">
+      <div>
+        <p class="occhiello"><a href="/trucchi/" style="text-decoration:none">Trucchi</a></p>
+      </div>
+      <div>
+        <h2 id="trucchi-titolo" style="max-width:26ch">Le cose che quasi nessuno sa</h2>
+        <p class="tenue" style="margin-top:8px;max-width:52ch">
+          Sono regole che esistono e restano nascoste. Un indennizzo che nessuno chiede. Una surroga gratis per legge. Un
+          prezzo sbagliato alla cassa. {trucchi.length + 1} pagine, ognuna con la fonte in fondo.
+        </p>
+        <div class="griglia-guide griglia-indice" style="margin-top:24px">
+          {
+            inEvidenza.map((trucco) => (
+              <article class="scheda-guida">
+                <h3>
+                  <a href={percorsoTrucco(trucco)}>{trucco.titolo}</a>
+                </h3>
+                <p class="piccolo tenue">{trucco.sommario}</p>
+                <p class="tempo">3 min · Verificato il {trucco.verificato}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p style="margin-top:24px">
+          <a class="tocco" href="/trucchi/">Tutti i trucchi, divisi in {GRUPPI.length} gruppi</a>
+        </p>
+      </div>
     </div>
-    <p style="margin-top:24px">
-                <a class="tocco" href="/calcolatori/">Tutti i calcolatori</a>
-    </p>
   </section>
 
   <section class="sezione contenitore" aria-labelledby="metodo-titolo" style="border-top:1px solid var(--riga)">
