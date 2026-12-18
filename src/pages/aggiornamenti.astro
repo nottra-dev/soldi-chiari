@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { guide, percorso } from '../data/guide';
 import { trucchi, percorsoTrucco } from '../data/trucchi';
-import { calcolatoriGrandi, calcolatoreDi, percorsoCalcolatore } from '../data/calcolatori';
-import { calcolatoriExtra, calcolatoreExtraDi, percorsoCalcolatoreExtra } from '../data/calcolatori-extra';
+import { calcolatoriGrandi, percorsoCalcolatore } from '../data/calcolatori';
+import { calcolatoriExtra, percorsoCalcolatoreExtra } from '../data/calcolatori-extra';
 
 const consultato = '17 dicembre 2026';
 
@@ -81,6 +81,8 @@ voci.sort((a, b) => {
   if (a.dataIso !== b.dataIso) return b.dataIso.localeCompare(a.dataIso);
   return a.titolo.localeCompare(b.titolo, 'it', { sensitivity: 'base' });
 });
+
+const PrimoBlocco = 20;
 ---
 
 <Base
@@ -113,19 +115,55 @@ voci.sort((a, b) => {
       <section class="blocco" style="margin-top:0" aria-labelledby="elenco">
         <h2 id="elenco">Storico</h2>
         <p class="tenue" style="margin-top:8px">
-          Ogni riga è una pagina. Il tipo dice se è una guida, un trucco o un calcolatore.
+          Ogni riga è una pagina. Il tipo dice se è una guida, un trucco o un calcolatore. Cerca un titolo o filtra per
+          tipo.
         </p>
-        <ol class="lista-pulita" style="margin-top:20px;display:grid;gap:12px">
+
+        <div style="margin-top:16px;display:grid;gap:8px">
+          <label for="agg-cerca" class="piccolo" style="font-weight:600">Cerca una pagina</label>
+          <input
+            id="agg-cerca"
+            type="search"
+            placeholder="Esempio: bolletta, TFR, mutuo…"
+            autocomplete="off"
+            aria-describedby="agg-esito"
+            data-agg-cerca
+            style="width:100%;font:inherit;font-size:1.0625rem;padding:12px 14px;border:1px solid var(--riga);border-radius:var(--r);background:#fff;min-height:48px"
+          />
+          <p class="piccolo tenue" id="agg-esito" data-agg-esito role="status" aria-live="polite">
+            {PrimoBlocco} pagine mostrate su {voci.length}.
+          </p>
+        </div>
+
+        <div class="barra-filtri" role="group" aria-label="Filtra per tipo di pagina">
+          <button type="button" class="filtro-bottone" data-agg-tipo="" aria-pressed="true">Tutte</button>
+          <button type="button" class="filtro-bottone" data-agg-tipo="Guida" aria-pressed="false">Guide</button>
+          <button type="button" class="filtro-bottone" data-agg-tipo="Trucco" aria-pressed="false">Trucchi</button>
+          <button type="button" class="filtro-bottone" data-agg-tipo="Calcolatore" aria-pressed="false">Calcolatori</button>
+        </div>
+
+        <ol class="lista-aggiornamenti">
           {
-            voci.map((voce) => (
-              <li style="display:grid;grid-template-columns:1fr;gap:2px">
-                <span class="piccolo tenue">{voce.tipo}</span>
+            voci.map((voce, i) => (
+              <li
+                data-aggiornamento
+                data-tipo={voce.tipo}
+                data-testo={`${voce.titolo} ${voce.tipo}`.toLowerCase()}
+                data-ordine={i}
+                hidden={i >= PrimoBlocco}
+              >
+                <span class="agg-tipo">{voce.tipo}</span>
                 <a href={voce.href}>{voce.titolo}</a>
                 <span class="piccolo tenue">Aggiornato al {voce.data}</span>
               </li>
             ))
           }
         </ol>
+
+        <div class="mostra-altri" data-agg-altri>
+          <button type="button" class="filtro-bottone" data-agg-altri-bottone>Mostra altre 20 pagine</button>
+          <span class="piccolo tenue" data-agg-resta></span>
+        </div>
       </section>
 
       <section class="blocco" aria-labelledby="come">
@@ -162,4 +200,87 @@ voci.sort((a, b) => {
       </section>
     </div>
   </article>
+
+  <script is:inline>
+    (function () {
+      var input = document.querySelector('[data-agg-cerca]');
+      var esito = document.querySelector('[data-agg-esito]');
+      var righe = Array.from(document.querySelectorAll('[data-aggiornamento]'));
+      var bottoniTipo = Array.from(document.querySelectorAll('[data-agg-tipo]'));
+      var bloccoAltri = document.querySelector('[data-agg-altri]');
+      var bottoneAltri = document.querySelector('[data-agg-altri-bottone]');
+      var testoResta = document.querySelector('[data-agg-resta]');
+      var totale = righe.length;
+      var passo = 20;
+      var limite = passo;
+      var tipoAttivo = '';
+
+      function normalizza(v) {
+        return (v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filtra() {
+        var cerca = normalizza(input ? input.value.trim() : '');
+        var filtrato = cerca !== '' || tipoAttivo !== '';
+        var mostrati = 0;
+        var passati = 0;
+
+        righe.forEach(function (riga) {
+          var testo = normalizza(riga.getAttribute('data-testo') || '');
+          var tipo = riga.getAttribute('data-tipo') || '';
+          var ok = (tipoAttivo === '' || tipo === tipoAttivo) && (cerca === '' || testo.indexOf(cerca) !== -1);
+          if (ok) {
+            passati += 1;
+            if (filtrato || mostrati < limite) {
+              riga.hidden = false;
+              mostrati += 1;
+            } else {
+              riga.hidden = true;
+            }
+          } else {
+            riga.hidden = true;
+          }
+        });
+
+        bottoniTipo.forEach(function (btn) {
+          var attivo = (btn.getAttribute('data-agg-tipo') || '') === tipoAttivo;
+          btn.setAttribute('aria-pressed', attivo ? 'true' : 'false');
+        });
+
+        if (esito) {
+          esito.textContent = filtrato
+            ? passati + (passati === 1 ? ' pagina trovata su ' : ' pagine trovate su ') + totale + '.'
+            : mostrati + ' pagine mostrate su ' + totale + '.';
+        }
+
+        if (bloccoAltri) {
+          var restano = passati - mostrati;
+          bloccoAltri.hidden = filtrato || restano <= 0;
+          if (testoResta) testoResta.textContent = restano > 0 ? 'Restano ' + restano + ' pagine.' : '';
+        }
+      }
+
+      if (input) input.addEventListener('input', filtra);
+
+      bottoniTipo.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tipoAttivo = btn.getAttribute('data-agg-tipo') || '';
+          limite = passo;
+          filtra();
+        });
+      });
+
+      if (bottoneAltri) {
+        bottoneAltri.addEventListener('click', function () {
+          limite += passo;
+          filtra();
+          var prime = righe.filter(function (riga) { return !riga.hidden; });
+          var primaNuova = prime[limite - passo];
+          if (primaNuova && primaNuova.scrollIntoView) primaNuova.scrollIntoView({ block: 'start' });
+        });
+      }
+
+      filtra();
+    })();
+  </script>
 </Base>
