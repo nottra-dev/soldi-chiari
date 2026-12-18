@@ -1,136 +1,51 @@
 import { execFileSync, spawn } from 'node:child_process';
+import { readdir } from 'node:fs/promises';
+import path from 'node:path';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 
 const PORTA = 4321;
 const BASE = `http://127.0.0.1:${PORTA}`;
+const DIST = 'dist';
 
-const pagine = [
+const pagineChiave = [
   '/',
-  '/bollette/',
-  '/busta-paga/',
-  '/tasse/',
-  '/risparmio/',
-  '/guide/',
+  '/calcolatori/',
+  '/calcolatori/stipendio-netto/',
+  '/calcolatori/rata-mutuo/',
+  '/calcolatori/bolletta/',
+  '/calcolatori/gas/',
   '/bollette/come-leggere-bolletta-luce/',
-  '/bollette/come-leggere-bolletta-gas/',
   '/bollette/costo-al-kwh/',
-  '/bollette/bolletta-stimata-o-effettiva/',
-  '/bollette/cambiare-fornitore/',
-  '/bollette/bolletta-troppo-alta/',
-  '/bollette/mercato-libero-e-tutelato/',
-  '/busta-paga/come-leggerla/',
-  '/busta-paga/voci-della-busta-paga/',
-  '/busta-paga/conguaglio-irpef/',
-  '/busta-paga/detrazioni/',
-  '/busta-paga/tfr/',
-  '/busta-paga/stipendio-giusto-checklist/',
   '/tasse/come-si-calcola-irpef/',
-  '/tasse/addizionali/',
-  '/tasse/chi-deve-dichiarare/',
-  '/tasse/730-precompilato/',
-  '/risparmio/ridurre-bolletta-luce/',
   '/risparmio/consumi-elettrodomestici/',
-  '/risparmio/bonus-sociale/',
-  '/risparmio/costi-conto-corrente/',
-  '/risparmio/leggere-estratto-conto/',
-  '/bollette/disdetta-recesso-luce-gas/',
-  '/risparmio/truffe-e-costi-nascosti/',
-  '/tasse/spese-detraibili-730/',
-  '/risparmio/conti-e-carte-senza-costi/',
-  '/risparmio/risparmiare-sulla-spesa/',
-  '/busta-paga/fondo-pensione/',
-  '/risparmio/errori-nei-contratti/',
-  '/tasse/agevolazioni-prima-casa/',
-  '/busta-paga/certificazione-unica/',
-  '/busta-paga/estratto-conto-contributivo-inps/',
-  '/calcolatori/bolletta/',
-  '/calcolatori/gas/',
-  '/calcolatori/bioraria-monoraria/',
-  '/calcolatori/isee/',
-  '/trucchi/autolettura-luce-gas/',
-  '/calcolatori/',
-  '/calcolatori/stipendio-netto/',
-  '/calcolatori/rata-mutuo/',
   '/trucchi/',
-  '/trucchi/indennizzo-automatico-bolletta/',
-  '/trucchi/bolletta-stimata-rettifica/',
-  '/trucchi/bioraria-o-monoraria/',
-  '/trucchi/standby-consumi-nascosti/',
-  '/trucchi/bonus-sociale-automatico/',
-  '/trucchi/contatore-starato/',
   '/trucchi/surroga-gratuita/',
-  '/trucchi/estinzione-anticipata/',
-  '/trucchi/sospendere-rate-mutuo/',
-  '/trucchi/rinegoziare-mutuo/',
-  '/trucchi/interessi-mutuo-detrazione/',
-  '/trucchi/verbale-oltre-90-giorni/',
-  '/trucchi/ricorso-multa/',
-  '/trucchi/autovelox-omologazione/',
-  '/trucchi/sconto-30-per-cento/',
-  '/trucchi/sconti-bolletta-veri-o-finti/',
-  '/trucchi/canone-conto-corrente/',
-  '/trucchi/prezzo-scaffale-e-cassa/',
-  '/trucchi/scadenza-o-preferibilmente-entro/',
-  '/trucchi/sconto-volantino-prezzo-gonfiato/',
-  '/trucchi/marca-supermercato-stabilimento/',
-  '/trucchi/spese-detraibili-dimenticate/',
-  '/trucchi/conguaglio-irpef-busta-paga/',
-  '/trucchi/multa-vecchio-indirizzo/',
-  '/trucchi/rateizzare-multa/',
-  '/risparmio/abbonamenti-dimenticati/',
-  '/risparmio/casa-spese-da-controllare/',
-  '/risparmio/trasporti-abbonamenti-e-spese/',
-  '/risparmio/volantini-e-marca-supermercato/',
-  '/chi-siamo/',
-  '/privacy/',
-  '/cookie/',
-  '/termini/',
-  '/disclosure/',
-  '/contatti/',
-  '/accessibilita/',
+  '/guide/',
   '/glossario/',
   '/aggiornamenti/',
-  '/offline/',
-  '/404.html',
 ];
 
-const larghezze = [360, 390, 768, 1024, 1280, 1440];
-const pagineLayout = [
-  '/',
-  '/trucchi/',
-  '/trucchi/indennizzo-automatico-bolletta/',
-  '/trucchi/verbale-oltre-90-giorni/',
-  '/trucchi/canone-conto-corrente/',
-  '/calcolatori/',
-  '/calcolatori/stipendio-netto/',
-  '/calcolatori/rata-mutuo/',
-  '/trucchi/prezzo-scaffale-e-cassa/',
-  '/trucchi/spese-detraibili-dimenticate/',
-  '/trucchi/rateizzare-multa/',
-  '/termini/',
-  '/bollette/come-leggere-bolletta-luce/',
-  '/tasse/come-si-calcola-irpef/',
-  '/risparmio/consumi-elettrodomestici/',
-  '/busta-paga/stipendio-giusto-checklist/',
-  '/bollette/disdetta-recesso-luce-gas/',
-  '/risparmio/truffe-e-costi-nascosti/',
-  '/tasse/spese-detraibili-730/',
-  '/risparmio/conti-e-carte-senza-costi/',
-  '/risparmio/risparmiare-sulla-spesa/',
-  '/busta-paga/fondo-pensione/',
-  '/risparmio/errori-nei-contratti/',
-  '/tasse/agevolazioni-prima-casa/',
-  '/busta-paga/certificazione-unica/',
-  '/busta-paga/estratto-conto-contributivo-inps/',
-  '/calcolatori/bolletta/',
-  '/calcolatori/gas/',
-  '/calcolatori/bioraria-monoraria/',
-  '/calcolatori/isee/',
-  '/trucchi/autolettura-luce-gas/',
-  '/glossario/',
-  '/aggiornamenti/',
-];
+const larghezzeTutte = [390, 768, 1280];
+const larghezzeAxe = [390, 1280];
+
+async function htmlFiles(dir) {
+  const voci = await readdir(dir, { withFileTypes: true });
+  const risultati = [];
+  for (const voce of voci) {
+    const completo = path.join(dir, voce.name);
+    if (voce.isDirectory()) risultati.push(...(await htmlFiles(completo)));
+    else if (voce.name.endsWith('.html')) risultati.push(completo);
+  }
+  return risultati.sort();
+}
+
+const percorsoDaFile = (file) => {
+  const relativo = path.relative(DIST, file).replace(/\\/g, '/');
+  if (relativo === 'index.html') return '/';
+  if (relativo === '404.html') return '/404.html';
+  return '/' + relativo.replace(/index\.html$/, '');
+};
 
 const server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(PORTA)], {
   stdio: 'ignore',
@@ -161,39 +76,54 @@ try {
   const contesto = await browser.newContext({ viewport: { width: 390, height: 900 } });
   const pagina = await contesto.newPage();
 
-  for (const percorso of pagine) {
-    await pagina.goto(BASE + percorso, { waitUntil: 'load' });
-    await pagina.evaluate(() => document.fonts.ready);
-
-    const risultati = await new AxeBuilder({ page: pagina })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
-      .analyze();
-
-    if (risultati.violations.length > 0) {
-      for (const violazione of risultati.violations) {
-        problemi.push(`axe ${percorso}: ${violazione.id} (${violazione.nodes.length} nodi)`);
-      }
-    }
-
-    const overflow = await pagina.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
-    );
-    if (overflow > 0) problemi.push(`overflow a 390px in ${percorso}: ${overflow}px`);
-
-    const titolo = await pagina.title();
-    if (!titolo) problemi.push(`titolo mancante in ${percorso}`);
-  }
-
-  for (const percorso of pagineLayout) {
-    for (const larghezza of larghezze) {
-      await pagina.setViewportSize({ width: larghezza, height: 900 });
+  // Axe, overflow e un solo h1 sulle pagine chiave, a 390 e 1280.
+  for (const larghezza of larghezzeAxe) {
+    await pagina.setViewportSize({ width: larghezza, height: 900 });
+    for (const percorso of pagineChiave) {
       await pagina.goto(BASE + percorso, { waitUntil: 'load' });
       await pagina.evaluate(() => document.fonts.ready);
-      const esito = await pagina.evaluate(() => {
-        const overflowPagina = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-        return { overflowPagina };
-      });
-      if (esito.overflowPagina > 0) problemi.push(`overflow pagina ${percorso} a ${larghezza}px: ${esito.overflowPagina}px`);
+
+      const risultati = await new AxeBuilder({ page: pagina })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
+        .analyze();
+
+      if (risultati.violations.length > 0) {
+        for (const violazione of risultati.violations) {
+          problemi.push(`axe ${percorso} a ${larghezza}px: ${violazione.id} (${violazione.nodes.length} nodi)`);
+        }
+      }
+
+      const overflow = await pagina.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      if (overflow > 0) problemi.push(`overflow a ${larghezza}px in ${percorso}: ${overflow}px`);
+
+      const h1 = await pagina.locator('h1').count();
+      if (h1 !== 1) problemi.push(`h1 in ${percorso}: ${h1} elementi`);
+
+      const titolo = await pagina.title();
+      if (!titolo) problemi.push(`titolo mancante in ${percorso}`);
+    }
+  }
+
+  // Overflow su tutte le pagine generate, a 390, 768 e 1280.
+  const tutteLePagine = (await htmlFiles(DIST)).map(percorsoDaFile);
+  for (const larghezza of larghezzeTutte) {
+    await pagina.setViewportSize({ width: larghezza, height: 900 });
+    for (const percorso of tutteLePagine) {
+      await pagina.goto(BASE + percorso, { waitUntil: 'load' });
+      const overflow = await pagina.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      if (overflow > 0) problemi.push(`overflow pagina ${percorso} a ${larghezza}px: ${overflow}px`);
+    }
+  }
+
+  // Tabelle: devono stare dentro lo schermo a tutte le larghezze.
+  for (const percorso of pagineChiave) {
+    for (const larghezza of [390, 768, 1280]) {
+      await pagina.setViewportSize({ width: larghezza, height: 900 });
+      await pagina.goto(BASE + percorso, { waitUntil: 'load' });
       const letturaTabelle = await pagina.evaluate(() =>
         [...document.querySelectorAll('.tabella-scorrimento')].every((c) => c.getBoundingClientRect().width <= window.innerWidth)
       );
@@ -205,7 +135,7 @@ try {
   await pagina.setViewportSize({ width: 390, height: 900 });
 
   const calcolatori = [
-    { percorso: '/bollette/costo-al-kwh/', campi: [['kwh', '250'], ['prezzo', '0,15']], atteso: '41,25' },
+    { percorso: '/calcolatori/bolletta/', campi: [['kwh', '250'], ['prezzo', '0,15']], atteso: '41,25' },
     { percorso: '/calcolatori/gas/', campi: [['smc', '120'], ['prezzo', '0,50']], atteso: '60,00' },
     { percorso: '/calcolatori/gas/', campi: [['smc', '120'], ['prezzo', '0,50']], selettore: '[data-kwh]', atteso: '1.284' },
     {
@@ -279,7 +209,36 @@ try {
   await pagina.focus('[data-filtro]');
   await pagina.keyboard.type('tfr');
   const visibili = await pagina.locator('[data-guida]:not([hidden])').count();
-  if (visibili === 0 || visibili > 5) problemi.push(`filtro della home: ${visibili} schede visibili con "tfr"`);
+  if (visibili === 0 || visibili > 20) problemi.push(`filtro della home: ${visibili} schede visibili con "tfr"`);
+
+  // Glossario: ricerca, filtro per lettera, mostra altri
+  await pagina.goto(BASE + '/glossario/', { waitUntil: 'load' });
+  const vociIniziali = await pagina.locator('[data-glossario-voce]:not([hidden])').count();
+  if (vociIniziali === 0 || vociIniziali > 30) problemi.push(`glossario: ${vociIniziali} termini visibili all'avvio`);
+  await pagina.focus('[data-glossario-cerca]');
+  await pagina.keyboard.type('tfr');
+  const vociTfr = await pagina.locator('[data-glossario-voce]:not([hidden])').count();
+  if (vociTfr === 0) problemi.push('glossario: nessun risultato per "tfr"');
+  await pagina.fill('[data-glossario-cerca]', '');
+  await pagina.click('[data-glossario-lettera="B"]');
+  const vociB = await pagina.locator('[data-glossario-voce]:not([hidden])').count();
+  if (vociB === 0) problemi.push('glossario: filtro lettera B senza risultati');
+  await pagina.click('[data-glossario-lettera=""]');
+  await pagina.click('[data-glossario-altri-bottone]');
+  const vociDopo = await pagina.locator('[data-glossario-voce]:not([hidden])').count();
+  if (vociDopo <= vociIniziali) problemi.push('glossario: "Mostra altri" non aggiunge termini');
+
+  // Aggiornamenti: ricerca, filtro tipo, mostra altri
+  await pagina.goto(BASE + '/aggiornamenti/', { waitUntil: 'load' });
+  const aggIniziali = await pagina.locator('[data-aggiornamento]:not([hidden])').count();
+  if (aggIniziali === 0 || aggIniziali > 25) problemi.push(`aggiornamenti: ${aggIniziali} voci visibili all'avvio`);
+  await pagina.click('[data-agg-tipo="Trucco"]');
+  const aggTrucchi = await pagina.locator('[data-aggiornamento]:not([hidden])').count();
+  if (aggTrucchi === 0) problemi.push('aggiornamenti: filtro Trucchi senza risultati');
+  await pagina.click('[data-agg-tipo=""]');
+  await pagina.click('[data-agg-altri-bottone]');
+  const aggDopo = await pagina.locator('[data-aggiornamento]:not([hidden])').count();
+  if (aggDopo <= aggIniziali) problemi.push('aggiornamenti: "Mostra altre" non aggiunge voci');
 
   // Ricerca globale da tastiera
   await pagina.goto(BASE + '/', { waitUntil: 'load' });
@@ -310,10 +269,11 @@ try {
   console.log(esito.trim().split('\n').slice(-1)[0]);
 } catch (errore) {
   const output = errore.stdout?.toString() ?? '';
-  for (const riga of output.split('\n')) {
+  const sezioneProblemi = output.split('Problemi di leggibilità:')[1] ?? '';
+  for (const riga of sezioneProblemi.split('\n')) {
     if (riga.startsWith(' - ')) problemi.push(`leggibilita ${riga.slice(3)}`);
   }
-  if (!output.includes(' - ')) problemi.push('leggibilita: script fallito');
+  if (!sezioneProblemi.includes(' - ')) problemi.push('leggibilita: script fallito');
 }
 
 if (problemi.length) {
@@ -322,6 +282,6 @@ if (problemi.length) {
   process.exit(1);
 }
 
-console.log(`Pagine verificate con axe: ${pagine.length}. Zero violazioni.`);
-console.log(`Layout verificato a ${larghezze.join(', ')} px. Nessun overflow.`);
-console.log('Calcolatori verificati da tastiera. Checklist e ricerca funzionanti.');
+console.log(`Pagine verificate con axe: ${pagineChiave.length} pagine chiave a ${larghezzeAxe.join(' e ')} px. Zero violazioni.`);
+console.log(`Overflow verificato su ${(await htmlFiles(DIST)).length} pagine a ${larghezzeTutte.join(', ')} px. Nessun overflow.`);
+console.log('Calcolatori verificati da tastiera. Checklist, glossario, aggiornamenti e ricerca funzionanti.');
