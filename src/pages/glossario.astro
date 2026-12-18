@@ -64,6 +64,8 @@ const lettere = [...gruppi.keys()].sort((a, b) => {
 
 const slugTermine = (termine: string) =>
   termine.toLowerCase().replace(/[^a-z0-9à-öø-ÿ]+/g, '-').replace(/^-|-$/g, '');
+
+const PrimoBlocco = 24;
 ---
 
 <Base
@@ -107,10 +109,10 @@ const slugTermine = (termine: string) =>
       <section class="blocco" data-glossario aria-labelledby="termini">
         <h2 id="termini">Tutti i termini</h2>
         <p class="tenue" style="margin-top:8px">
-          Ordine alfabetico. Ogni voce porta alle pagine che usano il termine.
+          Cerca una parola, oppure filtra per lettera con l’indice qui sotto.
         </p>
 
-        <div style="margin-top:16px;display:grid;gap:12px">
+        <div style="margin-top:16px;display:grid;gap:8px">
           <label for="glossario-cerca" class="piccolo" style="font-weight:600">Cerca un termine</label>
           <input
             id="glossario-cerca"
@@ -119,17 +121,17 @@ const slugTermine = (termine: string) =>
             autocomplete="off"
             aria-describedby="glossario-esito"
             data-glossario-cerca
-            style="width:100%;font:inherit;font-size:1.0625rem;padding:12px 14px;border:1px solid var(--riga);border-radius:var(--r);background:#fff;min-height:44px"
+            style="width:100%;font:inherit;font-size:1.0625rem;padding:12px 14px;border:1px solid var(--riga);border-radius:var(--r);background:#fff;min-height:48px"
           />
           <p class="piccolo tenue" id="glossario-esito" data-glossario-esito role="status" aria-live="polite">
-            {tutte.length} termini su {tutte.length}.
+            {PrimoBlocco} termini mostrati su {tutte.length}.
           </p>
         </div>
 
-        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filtra per lettera">
-          <button type="button" class="consenso-btn" data-glossario-lettera="" style="min-height:40px;padding:6px 12px">Tutte</button>
+        <div class="barra-filtri" role="group" aria-label="Indice alfabetico: filtra per lettera">
+          <button type="button" class="filtro-bottone" data-glossario-lettera="" aria-pressed="true">Tutte</button>
           {lettere.map((lettera) => (
-            <button type="button" class="consenso-btn" data-glossario-lettera={lettera} style="min-height:40px;padding:6px 12px">
+            <button type="button" class="filtro-bottone" data-glossario-lettera={lettera} aria-pressed="false">
               {lettera}
             </button>
           ))}
@@ -139,7 +141,7 @@ const slugTermine = (termine: string) =>
           lettere.map((lettera) => (
             <div style="margin-top:32px" data-glossario-gruppo={lettera} aria-labelledby={`lettera-${lettera}`}>
               <h3 id={`lettera-${lettera}`} style="font-size:1.35rem">{lettera}</h3>
-              <dl style="margin-top:16px;display:grid;gap:18px">
+              <dl class="lista-glossario">
                 {gruppi.get(lettera)!.map((voce) => (
                   <div
                     id={slugTermine(voce.termine)}
@@ -169,6 +171,11 @@ const slugTermine = (termine: string) =>
             </div>
           ))
         }
+
+        <div class="mostra-altri" data-glossario-altri>
+          <button type="button" class="filtro-bottone" data-glossario-altri-bottone>Mostra altri 24 termini</button>
+          <span class="piccolo tenue" data-glossario-resta></span>
+        </div>
       </section>
 
       <section class="blocco" aria-labelledby="fonti">
@@ -193,7 +200,13 @@ const slugTermine = (termine: string) =>
       var esito = document.querySelector('[data-glossario-esito]');
       var voci = Array.from(document.querySelectorAll('[data-glossario-voce]'));
       var gruppi = Array.from(document.querySelectorAll('[data-glossario-gruppo]'));
+      var bottoniLettera = Array.from(document.querySelectorAll('[data-glossario-lettera]'));
+      var bloccoAltri = document.querySelector('[data-glossario-altri]');
+      var bottoneAltri = document.querySelector('[data-glossario-altri-bottone]');
+      var testoResta = document.querySelector('[data-glossario-resta]');
       var totale = voci.length;
+      var passo = 24;
+      var limite = passo;
       var letteraAttiva = '';
 
       function normalizza(v) {
@@ -202,35 +215,72 @@ const slugTermine = (termine: string) =>
 
       function filtra() {
         var cerca = normalizza(input ? input.value.trim() : '');
-        var visibili = 0;
+        var filtrato = cerca !== '' || letteraAttiva !== '';
+        var mostrati = 0;
+        var passati = 0;
+
         voci.forEach(function (voce) {
           var testo = normalizza(voce.getAttribute('data-testo') || '');
           var lettera = voce.getAttribute('data-lettera') || '';
           var okLettera = letteraAttiva === '' || lettera === letteraAttiva;
           var okTesto = cerca === '' || testo.indexOf(cerca) !== -1;
-          var mostra = okLettera && okTesto;
-          voce.hidden = !mostra;
-          if (mostra) visibili += 1;
+          var ok = okLettera && okTesto;
+          if (ok) {
+            passati += 1;
+            if (filtrato || mostrati < limite) {
+              voce.hidden = false;
+              mostrati += 1;
+            } else {
+              voce.hidden = true;
+            }
+          } else {
+            voce.hidden = true;
+          }
         });
+
         gruppi.forEach(function (gruppo) {
           var visibiliNelGruppo = gruppo.querySelectorAll('[data-glossario-voce]:not([hidden])').length;
           gruppo.hidden = visibiliNelGruppo === 0;
         });
+
+        bottoniLettera.forEach(function (btn) {
+          var attiva = (btn.getAttribute('data-glossario-lettera') || '') === letteraAttiva;
+          btn.setAttribute('aria-pressed', attiva ? 'true' : 'false');
+        });
+
         if (esito) {
-          esito.textContent = visibili === totale
-            ? totale + ' termini su ' + totale + '.'
-            : visibili + ' termini su ' + totale + '.';
+          esito.textContent = filtrato
+            ? passati + (passati === 1 ? ' termine trovato su ' : ' termini trovati su ') + totale + '.'
+            : mostrati + ' termini mostrati su ' + totale + '.';
+        }
+
+        if (bloccoAltri) {
+          var restano = passati - mostrati;
+          bloccoAltri.hidden = filtrato || restano <= 0;
+          if (testoResta) testoResta.textContent = restano > 0 ? 'Restano ' + restano + ' termini.' : '';
         }
       }
 
       if (input) input.addEventListener('input', filtra);
 
-      document.querySelectorAll('[data-glossario-lettera]').forEach(function (btn) {
+      bottoniLettera.forEach(function (btn) {
         btn.addEventListener('click', function () {
           letteraAttiva = btn.getAttribute('data-glossario-lettera') || '';
+          limite = passo;
           filtra();
         });
       });
+
+      if (bottoneAltri) {
+        bottoneAltri.addEventListener('click', function () {
+          limite += passo;
+          filtra();
+          var primoVisibile = voci.filter(function (voce) { return !voce.hidden; })[limite - passo];
+          if (primoVisibile && primoVisibile.scrollIntoView) {
+            primoVisibile.scrollIntoView({ block: 'start' });
+          }
+        });
+      }
 
       filtra();
     })();
