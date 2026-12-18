@@ -1,0 +1,16 @@
+---
+interface Props {
+  voci: { id: string; label: string }[];
+}
+
+const { voci } = Astro.props;
+---
+
+<aside class="indice-laterale" aria-label="Indice della pagina">
+  <p class="indice-titolo">In questa pagina</p>
+  <nav aria-label="Indice dei paragrafi">
+    <ol>
+      {voci.map((voce) => <li><a href={`#${voce.id}`}>{voce.label}</a></li>)}
+    </ol>
+  </nav>
+</aside>

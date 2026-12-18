@@ -16,5 +16,5 @@ const sezione = sezioneDi(guida.sezione);
   {mostraSezione && <p class="occhiello">{sezione.nome}</p>}
   <h3><a href={percorso(guida)}>{guida.titolo}</a></h3>
   <p class="piccolo tenue">{guida.sommario}</p>
-  <p class="tempo">{guida.minuti} min</p>
+  <p class="tempo">{guida.minuti} min · Aggiornato al {guida.aggiornato}</p>
 </article>

@@ -53,6 +53,7 @@ import { GRUPPI, perGruppo, percorsoTrucco, trucchi } from '../../data/trucchi';
                   <p class="piccolo tenue" style="margin-top:6px" data-teaser>
                     {trucco.sommario}
                   </p>
+                  <p class="meta-voce" style="margin-top:4px">3 min · Verificato il {trucco.verificato}</p>
                 </li>
               ))}
               {gruppo.id === 'bollette' && (
@@ -66,6 +67,7 @@ import { GRUPPI, perGruppo, percorsoTrucco, trucchi } from '../../data/trucchi';
                     Se il contatore non manda i dati da solo, la bolletta può nascere da una stima. L’autolettura la
                     sostituisce, ma va inviata nella finestra scritta in bolletta.
                   </p>
+                  <p class="meta-voce" style="margin-top:4px">3 min · Verificato il 11 dicembre 2026</p>
                 </li>
               )}
             </ul>
