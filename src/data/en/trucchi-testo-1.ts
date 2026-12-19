@@ -1,3 +1,4 @@
+// English glossary and common-mistakes texts for the tips (part 1).
 import type { TestoTrucco } from '../trucchi-testo-tipi';
 
 export const testoTrucchi1: Record<string, TestoTrucco> = {
