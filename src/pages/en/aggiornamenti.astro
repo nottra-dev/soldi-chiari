@@ -91,8 +91,7 @@ const PrimoBlocco = 20;
       <p class="occhiello">Updates</p>
       <h1 style="margin-top:12px">When we checked every page</h1>
       <p class="sommario tenue" style="margin-top:16px">
-        {voci.length} pages with a verification date. The order is from the most recent. The date is the one we read
-        the official sources and checked the numbers.
+        {voci.length} pages with a check date. Newest first. The date is the day we read the official sources and checked the numbers.
       </p>
       <p class="meta-riga">
         <span>Last general check: {consultato}</span>
@@ -103,10 +102,9 @@ const PrimoBlocco = 20;
 
     <div class="contenitore-stretto" style="padding-block:40px">
       <section class="blocco" style="margin-top:0" aria-labelledby="elenco">
-        <h2 id="elenco">Historic</h2>
+        <h2 id="elenco">History</h2>
         <p class="tenue" style="margin-top:8px">
-          Each row is a page. The guy says if it's a guide, a trick or a calculator. Search for a title or filter by
-          type.
+          Each row is a page. The type shows if it is a guide, a tip or a calculator. Search by title or filter by type.
         </p>
 
         <div style="margin-top:16px;display:grid;gap:8px">
@@ -144,7 +142,7 @@ const PrimoBlocco = 20;
               >
                 <span class="agg-tipo">{voce.tipo}</span>
                 <a href={voce.href}>{voce.titolo}</a>
-                <span class="piccolo tenue">Updated to {voce.data}</span>
+                <span class="piccolo tenue">Updated {voce.data}</span>
               </li>
             ))
           }
@@ -157,18 +155,17 @@ const PrimoBlocco = 20;
       </section>
 
       <section class="blocco" aria-labelledby="come">
-        <h2 id="come">How we update content</h2>
+        <h2 id="come">How we keep pages up to date</h2>
         <div class="prosa" style="margin-top:12px">
           <p>
-            The numbers come from public bodies: the energy authority, the Agenzia delle Entrate (Italian tax agency), the social security institute.
-            At the bottom of each page you will find the link and the day we read the source.
+            The numbers come from public bodies: the energy regulator, the Agenzia delle Entrate (Italian tax agency) and the social security institute.
+            At the bottom of each page you find the link and the day we read the source.
           </p>
           <p>
-            When a source changes, we reread the page and update the date. When a value depends on your case,
-            we write it down and don't invent a number that we can't know.
+            When a source changes, we read the page again and update the date. When a value depends on your case, we say so. We never invent a number we cannot check.
           </p>
           <p>
-            If you find an error or an old date, write to us: we will check and correct it.
+            If you find an error or an old date, write to us. We will check it and correct it.
           </p>
         </div>
         <p style="margin-top:16px">
@@ -179,11 +176,11 @@ const PrimoBlocco = 20;
       <section class="blocco" aria-labelledby="fonti">
         <h2 id="fonti">The reference</h2>
         <p class="tenue" style="margin-top:8px">
-          The dates on this page come from the site data, updated during the revision phase.
+          The dates on this page come from the site data, updated at each revision.
         </p>
         <div class="avviso" style="margin-top:24px">
           <p class="piccolo">
-            This page is general information, not personalized advice. Soldi Chiari doesn't know your situation.
+            This page gives general information, not personal advice. Soldi Chiari does not know your situation.
           </p>
         </div>
       </section>

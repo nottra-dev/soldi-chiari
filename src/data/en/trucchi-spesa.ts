@@ -95,10 +95,10 @@ export const trucchiSpesa: Trucco[] = [
   {
     slug: 'scadenza-o-preferibilmente-entro',
     gruppo: 'spesa',
-    titolo: 'Deadline or “preferably by”: the difference',
+    titolo: 'Use-by date or “best before”: the difference',
     descrizione: 'A date written as “preferably by” or “to be consumed by” does not have the same meaning. What changes for food and for refunds.',
     sommario:
-      '“Best before” speaks of safety. “Best before” speaks of quality. The difference decides whether you can still eat it.',
+      '“Use by” speaks of safety. “Best before” speaks of quality. The difference decides whether you can still eat it.',
     verificato: 'December 11, 2026',
     cosa: [
       '“Best before” is the expiry date: it concerns very perishable foods. After that date the food is considered at risk by law (art. 24, EU Reg. 1169/2011).',

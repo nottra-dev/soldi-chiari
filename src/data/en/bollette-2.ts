@@ -10,7 +10,7 @@ export const bolletteAltre: Articolo[] = [
     descrizione:
       'How to recognize an estimated bill from an actual one, how the adjustment works and how to do the self-reading to avoid incorrect amounts.',
     sommario:
-      'If the reading is estimated, you are paying a guess. The compensation comes later, and sometimes with a surprising amount.',
+      'If the reading is estimated, you are paying for a guess. The adjustment comes later, and sometimes it is a surprise.',
     minuti: 3,
     aggiornato: 'December 10, 2026',
     aCosaServe: [
@@ -282,7 +282,7 @@ export const bolletteAltre: Articolo[] = [
     descrizione:
       'Electricity and gas protection is over for non-vulnerable customers. Here\'s what the Gradual Protection Service is, who is vulnerable and what happens next.',
     sommario:
-      'The protected market is no longer the rule. If you have not chosen an offer, you are on a temporary service with an expiration date.',
+      'The protected market is no longer the rule. If you have not chosen an offer, you are on a temporary service with an end date.',
     minuti: 3,
     aggiornato: 'December 10, 2026',
     aCosaServe: [

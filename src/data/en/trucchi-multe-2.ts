@@ -9,7 +9,7 @@ export const trucchiMulte2: Trucco[] = [
     titolo: 'Speed cameras: approval is not enough',
     descrizione: 'A speed camera must be approved, not only approved in principle, to issue fines. What the rules say and how to check the record.',
     sommario:
-      'For the Supreme Court, approval is not enough: approval is needed. Many reports have been canceled for this reason.',
+      'For the Supreme Court, approval is not enough: a speed camera also needs type approval. Many fines have been cancelled for this reason.',
     verificato: 'December 10, 2026',
     cosa: [
       'A speed camera must be approved, not just approved. They are two different procedures, with different purposes.',

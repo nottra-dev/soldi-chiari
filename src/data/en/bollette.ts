@@ -132,7 +132,7 @@ export const bollette: Articolo[] = [
     sezione: 'bollette',
     titolo: 'How to read your gas bill',
     descrizione: 'How to read your gas bill: Smc (standard cubic metres), meter reading, fixed fees and taxes, with a concrete example in euros.',
-    sommario: 'Gas is measured in cubic meters, not kWh. The rest of the bill starts from there.',
+    sommario: 'Gas is measured in cubic metres, not kWh. The rest of the bill starts from there.',
     minuti: 3,
     aggiornato: 'December 10, 2026',
     aCosaServe: [

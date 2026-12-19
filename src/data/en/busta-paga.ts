@@ -139,7 +139,7 @@ export const bustaPaga: Articolo[] = [
     titolo: 'Payslip items, one by one',
     descrizione: 'Every item on an Italian payslip explained in plain words: gross pay, INPS contributions, IRPEF, local surtaxes, deductions and TFR (severance pay).',
     sommario:
-      'Each line of the payslip has a specific name. Once you know it, the number ultimately stops being a mystery.',
+      'Each line of the payslip has its own name. Once you know them, the numbers finally stop being a mystery.',
     minuti: 3,
     aggiornato: 'December 10, 2026',
     aCosaServe: [
@@ -237,7 +237,7 @@ export const bustaPaga: Articolo[] = [
     titolo: 'IRPEF adjustment on your payslip',
     descrizione: 'Why does net pay change in December? The IRPEF (Italian income tax) adjustment, how to read credit and debit, and what to check.',
     sommario:
-      'During the year the company withholds an estimated tax. At the end of the year he does the real math. The difference is the balance.',
+      'During the year your employer withholds an estimate of the tax. At the end of the year it does the real sum. The difference is the year-end adjustment.',
     minuti: 3,
     aggiornato: 'December 10, 2026',
     aCosaServe: [
@@ -323,7 +323,7 @@ export const bustaPaga: Articolo[] = [
     titolo: 'Tax deductions: what they are worth',
     descrizione: 'How tax deductions work in Italy: how they reduce IRPEF (personal income tax), which documents you need and common mistakes.',
     sommario:
-      'A deduction is not a salary discount. It is a tax reduction, and is only valid if the tax exists.',
+      'A deduction is not a discount on your pay. It is a reduction in tax, and it only counts if you have tax to pay.',
     minuti: 3,
     aggiornato: 'December 10, 2026',
     aCosaServe: [

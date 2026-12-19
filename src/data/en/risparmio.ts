@@ -363,7 +363,7 @@ export const risparmio: Articolo[] = [
     titolo: 'Read your bank statement',
     descrizione: 'How to read a bank account statement without mistakes: booking date, value date, fees, interest and direct debits to check.',
     sommario:
-      'Two sales, two dates, many lines. Once you understand the order of the columns, the statement can be read in two minutes.',
+      'Two columns, two dates, many lines. Once you understand the order of the columns, a statement takes two minutes to read.',
     minuti: 3,
     aggiornato: 'December 10, 2026',
     aCosaServe: [

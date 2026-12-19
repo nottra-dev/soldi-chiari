@@ -135,9 +135,9 @@ export const sempliciGuide: Record<string, TestoSemplice> = {
       'Card with €0 fee, but €2 withdrawals. If you withdraw 4 times a month, you pay €8 per month, i.e. €96 per year. Always read the information sheet.',
   },
   'risparmiare-sulla-spesa': {
-    sommario: 'Two packs do not compare in total price. They are compared by price per kilo or per litre.',
+    sommario: 'Two packs are not compared on their total price. Compare the price per kilo or per litre.',
     esempio:
-      'Pasta from 1 kg to €1.50 costs €1.50 per kg. 2kg pasta for €2.60 costs €1.30 per kg. You save €0.20 per kg. On a spend of €60 per week, €4 is approximately 7%.',
+      'Pasta at €1.50 for 1 kg costs €1.50 per kg. Pasta at €2.60 for 2 kg costs €1.30 per kg. You save €0.20 per kg. On €60 of shopping a week, a 7% saving is about €4.',
   },
   'fondo-pensione': {
     sommario: 'The pension fund is a savings for the future that can be deducted from your income. In 2026 the annual cap is €5,300.',

@@ -44,7 +44,7 @@ export const spiegazioniExtra: Record<string, Spiegazione> = {
     quantoCiVuole: [
       'Comparing two packs takes a few seconds.',
       'Reading a flyer takes five minutes.',
-      'On a spend of €60 per week, 10% savings are €6 per week, i.e. approximately €24 per month.',
+      'On €60 of shopping a week, a 10% saving is €6 a week, about €24 a month.',
     ],
     quandoNo: [
       'The price per kg is not written and you do not have the exact weight of the package.',
