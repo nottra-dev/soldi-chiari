@@ -5,134 +5,134 @@ export type TestoSemplice = {
 
 export const sempliciGuide: Record<string, TestoSemplice> = {
   'come-leggere-bolletta-luce': {
-    sommario: 'In an electricity bill you always find five pieces of information. If you look for them in order, you understand why you pay that amount.',
+    sommario: 'Every electricity bill has the same five pieces of information. Look for them in order and you will understand why you pay that amount.',
     esempio:
-      'The meter ranges from 10,500 to 10,750. You used 250 kWh. At €0.15 per kWh, energy costs €37.50. With the VAT (IVA, value added tax) (value added tax) at 10% it is €41.25. The actual bill adds transportation and taxes.',
+      'The meter goes from 10,500 to 10,750. You used 250 kWh. At €0.15 per kWh, the energy costs €37.50. With VAT (IVA, value added tax) at 10%, that is €41.25. The real bill adds transport and taxes.',
   },
   'come-leggere-bolletta-gas': {
-    sommario: 'Gas is read in cubic metres, but on the bill it becomes energy. Here are the numbers to check.',
+    sommario: 'The meter counts gas in cubic metres, but your bill is written in energy. Here are the numbers to check.',
     esempio:
-      'Uses 100 Smc of gas. They become approximately 1,050 kWh. With gas at €0.50 per Smc, the raw material costs €50. Then you add fixed fees, transport and taxes.',
+      'You use 100 Smc of gas. That is about 1,050 kWh. With gas at €0.50 per Smc, the gas itself costs €50. Then you add fixed fees, transport and taxes.',
   },
   'costo-al-kwh': {
-    sommario: 'The price written in the offer is not the final cost. To find out, divide the total bill by the kWh used.',
+    sommario: 'The price in your offer is only part of the story. To find the real cost, divide the whole bill by the kWh you used.',
     esempio:
-      'The bill is €90 and you have used 300 kWh. 90 divided by 300 is €0.30. Each kWh cost you €0.30, including all items.',
+      'The bill is €90 and you used 300 kWh. 90 divided by 300 is €0.30. Each kWh cost you €0.30, all items included.',
   },
   'bolletta-stimata-o-effettiva': {
-    sommario: 'If the reading is missing, the supplier estimates consumption. The adjustment corrects the bill afterwards.',
+    sommario: 'When the meter reading is missing, the supplier estimates how much you used. The adjustment settles the difference later.',
     esempio:
-      'The supplier estimates 300 kWh, but the meter reads 220 kWh. The estimate is 80 kWh too high: about €13 more with the VAT (IVA, value added tax) (the value added tax). The adjustment returns the difference.',
+      'The supplier estimates 300 kWh, but your meter shows 220 kWh. The estimate is 80 kWh too high: about €13 too much, VAT (IVA, value added tax) included. The adjustment gives the difference back.',
   },
   'cambiare-fornitore': {
-    sommario: 'Changing supplier of electricity or gas does not change the meter. It only changes who sends you the bill and at what price.',
+    sommario: 'Changing electricity or gas supplier does not touch your meter. It only changes who sends the bill, and at what price.',
     esempio:
-      'You have a €90 bill with the old supplier. You can find one for €80 new. The POD (electricity supply point code) remains the same and the light does not stop.',
+      'Your bill with the old supplier is €90. You find an offer from a new one at €80. The POD (electricity supply point code) stays the same and the lights stay on.',
   },
   'bolletta-troppo-alta': {
-    sommario: 'Before calling the supplier, check the consumption, the reading and the items extras. Often the answer is already in the bill.',
+    sommario: 'Before you call the supplier, check the consumption, the meter reading and the extra items. Often the answer is already on the bill.',
     esempio:
-      'The bill is €90 and shows 300 kWh (kilowatt hours). In the same month last year you used 220. The difference is 80 kWh, around €13 more.',
+      'The bill is €90 and shows 300 kWh (kilowatt hours). In the same month last year you used 220. The gap is 80 kWh, about €13 more.',
   },
   'mercato-libero-e-tutelato': {
-    sommario: 'In the free market you choose the supplier. If you don\'t choose, you can end up in temporary service with an expiration date.',
+    sommario: 'In the free market you pick your supplier. If you never pick one, you can end up on a temporary service with an end date.',
     esempio:
-      'You have never chosen an offer. supplier writes to you that the gradual protection service will end. From that day on you must have an offer from the free market.',
+      'You have never chosen an offer. Your supplier writes to say the gradual protection service is ending. From that day you need an offer on the free market.',
   },
   'come-leggerla': {
-    sommario: 'The pay slip is read from the bottom: first the net, then the deductions, then the items that created them.',
+    sommario: 'Read a payslip from the bottom up: first the net pay, then the deductions, then the items that created them.',
     esempio:
-      'On the contract you have €1,500 gross. On your pay slip you will find €300 in deductions and €1,200 net. If the net is very different, check the items one by one.',
+      'Your contract says €1,500 gross. On the payslip you find €300 of deductions and €1,200 net. If the net looks very different, check the items one by one.',
   },
   'voci-della-busta-paga': {
-    sommario: 'Each payslip line has a name. If you understand it, the final number is no longer a mystery.',
+    sommario: 'Each line of the payslip has a name. Once you know the names, the final number stops being a mystery.',
     esempio:
-      'Gross €1,500. Contributions €138. IRPEF (Italian personal income tax) (income tax) €90. Other deductions €72. Net: €1,200. Each item explains a part of the missing €300.',
+      'Gross €1,500. Contributions €138. IRPEF (Italian personal income tax) €90. Other deductions €72. Net: €1,200. Each item explains a piece of the missing €300.',
   },
   'conguaglio-irpef': {
-    sommario: 'During the year the employer withholds an estimated tax. At the end of the year he does the actual calculation and corrects the difference.',
+    sommario: 'During the year your employer holds back an estimate of the tax. At the end of the year it does the real sum and fixes the difference.',
     esempio:
-      'You paid €100 per month, i.e. €1,200. The real tax is €1,100. A refund of €100 arrives in the paycheck. If the real tax was €1,300, you would pay €100 more.',
+      'You paid €100 a month, so €1,200 in all. The real tax is €1,100. You get €100 back in your pay. If the real tax was €1,300, you would pay €100 more.',
   },
   detrazioni: {
-    sommario: 'A deduction reduces the taxes you owe, not your paycheck. It is only needed if you have enough tax to pay.',
+    sommario: 'A deduction lowers the tax you owe. It does not lower your pay. And it only helps if you have tax to pay.',
     esempio:
-      'You pay €1,000 for your child\'s school. The deduction is 19%: €190 less in taxes. If your IRPEF (Italian personal income tax) is zero, you get nothing back.',
+      'You pay €1,000 for your child\'s school. The deduction is 19%: €190 less tax. If your IRPEF (Italian personal income tax) is zero, you get nothing back.',
   },
   tfr: {
-    sommario: 'The TFR (end-of-service severance pay) is money set aside by the employer. You see them at the end of the employment relationship.',
+    sommario: 'The TFR (end-of-service severance pay) is money your employer sets aside for you. You see it when your job ends.',
     esempio:
-      'With €1,500 of gross salary you can set aside around €110 of TFR (end-of-service severance pay) per month. After 5 years it is approximately €6,600, plus interest.',
+      'On €1,500 of gross pay, about €110 a month goes into your TFR (end-of-service severance pay). After 5 years that is around €6,600, plus interest.',
   },
   'stipendio-giusto-checklist': {
-    sommario: 'To understand if the salary is right you don\'t need an accountant. Five checks are needed, always done in the same way.',
+    sommario: 'You do not need an accountant to see if your pay is right. You need five checks, always done the same way.',
     esempio:
-      'The contract says €1,500 gross. The pay slip says €1,380 gross. A item of €120 is missing: check the hours, deductions and the item "skills".',
+      'The contract says €1,500 gross. The payslip says €1,380 gross. €120 is missing: check the hours, the deductions and the “competenze” line (pay owed for other reasons).',
   },
   'come-si-calcola-irpef': {
-    sommario: 'The IRPEF (Italian personal income tax) does not have a single rate. The income is divided into three pieces and each piece pays a different percentage.',
+    sommario: 'IRPEF (Italian personal income tax) does not have one single rate. Your income is split into three parts, and each part pays a different percentage.',
     esempio:
-      'With €30,000 of income: the first €28,000 pays 23%, i.e. €6,440. The last €2,000 pay 33%, i.e. €660. IRPEF (Italian personal income tax) gross: €7,100.',
+      'With €30,000 of income: the first €28,000 pays 23%, which is €6,440. The last €2,000 pay 33%, which is €660. Gross IRPEF (Italian personal income tax): €7,100.',
   },
   addizionali: {
-    sommario: 'In addition to the IRPEF (Italian personal income tax) there are the regional and municipal surcharges. Each region and each municipality decides its own rates.',
+    sommario: 'On top of IRPEF (Italian personal income tax) come the regional and municipal surtaxes. Each region and each municipality sets its own rates.',
     esempio:
-      'Taxable income €25,000. Regional surcharge at 1.23%: €307.50. Municipal surcharge at 0.8%: €200. In total about €508 per year.',
+      'Taxable income €25,000. Regional surtax at 1.23%: €307.50. Municipal surtax at 0.8%: €200. About €508 a year in total.',
   },
   'chi-deve-dichiarare': {
-    sommario: 'With only one employer and no other income you often don\'t have to declare. With two incomes there may be a duty.',
+    sommario: 'With one employer and no other income, you often do not need to file a return. With two incomes, you may have to.',
     esempio:
-      'You work all year with just one employer and have no other income: usually the pay slip is enough. If you add a second job worth €2,000, check if you have to do 730.',
+      'You work all year for one employer and have no other income: your payslip is usually enough. If you add a second job worth €2,000, check whether you need a 730 (Italian annual tax return).',
   },
   '730-precompilato': {
-    sommario: 'The Agenzia delle Entrate (Italian tax agency) prepares the declaration with the data it already has. You have to check and add what is missing.',
+    sommario: 'The Agenzia delle Entrate (Italian tax agency) fills in the return with the data it already has. Your job is to check it and add what is missing.',
     esempio:
-      'In the pre-compiled form there are doctor\'s expenses, but the €1,000 school fee is missing. Add the expense and the 19% deduction gets you back €190.',
+      'The pre-filled return shows your doctor\'s bills, but not the €1,000 school fee. Add it, and the 19% deduction gives you €190 back.',
   },
   'ridurre-bolletta-luce': {
-    sommario: 'Part of the bill doesn\'t depend on you. The other depends on three or four habits that you can change.',
+    sommario: 'Part of the bill is out of your hands. The rest depends on three or four habits you can change.',
     esempio:
-      'Uses 3,000 kWh per year. If you save 10%, that\'s 300 kWh less. At €0.15 per kWh it is €45, i.e. €49.50 with the VAT (IVA, value added tax).',
+      'You use 3,000 kWh a year. If you save 10%, that is 300 kWh less. At €0.15 per kWh that is €45, or €49.50 with VAT (IVA, value added tax).',
   },
   'consumi-elettrodomestici': {
-    sommario: 'Watts are not consumption. Consumption is power multiplied by time, and is paid in kWh.',
+    sommario: 'Watts are not consumption. Consumption is power multiplied by time, and you pay for it in kWh.',
     esempio:
-      'A 2,000 W oven turned on 1 hour a day, for 30 days, uses 60 kWh. At €0.15 per kWh it costs €9 per month.',
+      'A 2,000 W oven on for 1 hour a day, 30 days a month, uses 60 kWh. At €0.15 per kWh it costs €9 a month.',
   },
   'bonus-sociale': {
-    sommario: 'You don\'t ask with a form. You need a valid ISEE (means-tested income indicator) and a supply registered to a person in your household.',
+    sommario: 'You do not apply with a form. You need a valid ISEE (means-tested income indicator) and a bill in the name of someone in your household.',
     esempio:
-      'You have a ISEE (means-tested income indicator) of €9,000 and the electricity bill is made out to you. If you are below the threshold, the discount appears on your bill without asking.',
+      'Your ISEE (means-tested income indicator) is €9,000 and the electricity bill is in your name. If you are under the threshold, the discount shows up on your bill without asking.',
   },
   'costi-conto-corrente': {
-    sommario: 'An account is only cheap if you know the price of each transaction. The fee is only part of the expense.',
+    sommario: 'A bank account is only cheap if you know the price of each transaction. The monthly fee is just one part of the cost.',
     esempio:
-      'Fee €6 per month: €72 per year. Plus 20 transfers at €1: €20. Total €92. A “free” account with €2 withdrawals can cost more.',
+      'Fee €6 a month: €72 a year. Plus 20 transfers at €1 each: €20. Total €92. A “free” account with €2 withdrawals can cost more.',
   },
   'leggere-estratto-conto': {
-    sommario: 'Two sales, two dates and many lines. If you follow the order of the columns, the statement can be read in two minutes.',
+    sommario: 'Two columns, two dates, many lines. Follow the order of the columns and a bank statement takes two minutes to read.',
     esempio:
-      'Starting balance €1,000. The salary of €1,200 comes in, €900 in expenses comes out. The final balance is €1,300. If it doesn\'t return, look for the missing line.',
+      'Opening balance €1,000. Your €1,200 salary comes in, €900 of spending goes out. Closing balance: €1,300. If it does not match, look for the missing line.',
   },
   'disdetta-recesso-luce-gas': {
-    sommario: 'Changing supplier and closing the supply are different things. To close, written communication is required.',
+    sommario: 'Changing supplier and closing your supply are two different things. To close it, you must write to the supplier.',
     esempio:
-      'You leave the house and want to turn off the lights. Write to the supplier with the POD (electricity supply point code), the meter reading and the release date. Keep your confirmation and your latest bill.',
+      'You are leaving the house and want the lights off for good. Write to the supplier with the POD (electricity supply point code), the meter reading and the date. Keep the confirmation and your last bill.',
   },
   'truffe-e-costi-nascosti': {
-    sommario: 'A scam doesn\'t always ask for money. Sometimes he just asks for a “yes” on the phone and then an unwanted contract arrives.',
+    sommario: 'A scam does not always ask for money. Sometimes it just wants a “yes” on the phone, and then a contract you never wanted arrives.',
     esempio:
-      'On the phone they offer you a 30% discount. On your bill you will discover a fee of €8 per month, i.e. €96 per year. The real discount is measured on the annual expense.',
+      'On the phone they offer you 30% off. On your bill you find a fee of €8 a month, which is €96 a year. A real discount is measured on the yearly spend.',
   },
   'spese-detraibili-730': {
-    sommario: 'A deductible expense is not a refund: it reduces your taxes. For many items it is 19% with a maximum ceiling.',
+    sommario: 'A deductible expense is not a refund: it lowers your tax. For many items the rate is 19%, up to a ceiling.',
     esempio:
-      'The bus pass costs €300. The deduction is only valid on €250: 19% of €250 is €47.50. Your child\'s gym, €210, gives €39.90.',
+      'The bus pass costs €300. The deduction only counts on €250: 19% of €250 is €47.50. Your child\'s gym at €210 gives €39.90.',
   },
   'conti-e-carte-senza-costi': {
-    sommario: 'A no-fee account isn\'t always free. A free card can be expensive if you use it often.',
+    sommario: 'A “no-fee” account is not always free. A free card can get expensive if you use it often.',
     esempio:
-      'Card with €0 fee, but €2 withdrawals. If you withdraw 4 times a month, you pay €8 per month, i.e. €96 per year. Always read the information sheet.',
+      'A card with no fee, but €2 per withdrawal. If you withdraw 4 times a month, you pay €8 a month, which is €96 a year. Always read the information sheet.',
   },
   'risparmiare-sulla-spesa': {
     sommario: 'Two packs are not compared on their total price. Compare the price per kilo or per litre.',
@@ -140,156 +140,156 @@ export const sempliciGuide: Record<string, TestoSemplice> = {
       'Pasta at €1.50 for 1 kg costs €1.50 per kg. Pasta at €2.60 for 2 kg costs €1.30 per kg. You save €0.20 per kg. On €60 of shopping a week, a 7% saving is about €4.',
   },
   'fondo-pensione': {
-    sommario: 'The pension fund is a savings for the future that can be deducted from your income. In 2026 the annual cap is €5,300.',
+    sommario: 'A pension fund is savings for later that you can deduct from your income. In 2026 the yearly cap is €5,300.',
     esempio:
-      'You earn €30,000 gross and pay €3,000 into the fund. Those €3,000 don\'t pay taxes immediately. Always check the fund\'s costs and performance.',
+      'You earn €30,000 gross and pay €3,000 into the fund. That €3,000 is not taxed straight away. Always check the fund\'s costs and results.',
   },
   'errori-nei-contratti': {
-    sommario: 'A contract is signed in two minutes and lasts years. Before signing, read the total price, duration and strange clauses.',
+    sommario: 'A contract takes two minutes to sign and years to get out of. Before you sign, read the total price, the length and any strange clauses.',
     esempio:
-      'Telephone offer: €20 per month for 24 months, plus €30 activation fee. The true price is 20 × 24 + 30 = €510. Compare this to a no-strings-attached contract.',
+      'Phone offer: €20 a month for 24 months, plus a €30 activation fee. The real price is 20 × 24 + 30 = €510. Compare it with a contract that has no strings.',
   },
   'agevolazioni-prima-casa': {
-    sommario: 'With the first home requirements, the registration tax drops from 9% to 2%. Residence and absence of other subsidized homes are required.',
+    sommario: 'If you meet the first-home rules, the registration tax drops from 9% to 2%. You need to live there and own no other home bought with the same benefit.',
     esempio:
-      'House from €150,000. Tax at 9%: €13,500. First home tax at 2%: €3,000. You save €10,500, if you qualify.',
+      'A house at €150,000. Tax at 9%: €13,500. First-home tax at 2%: €3,000. You save €10,500, if you qualify.',
   },
   'certificazione-unica': {
-    sommario: 'The CU (single tax certificate) summarizes what the employer paid and withheld. It is used to check the pay slip and do the 730.',
+    sommario: 'The CU (single tax certificate) sums up what your employer paid you and held back. Use it to check your payslips and fill in the 730.',
     esempio:
-      'The CU says €18,000 gross and €2,500 deductions. Add up the gross paychecks: they must give €18,000. If he doesn\'t come back, ask for an explanation.',
+      'The CU says €18,000 gross and €2,500 of deductions. Add up your gross payslips: they must come to €18,000. If they do not, ask for an explanation.',
   },
   'estratto-conto-contributivo-inps': {
-    sommario: 'The INPS (Italian social security institute) account statement lists the credited contributions. Checking it helps you find missing periods before retirement.',
+    sommario: 'The INPS (Italian social security institute) statement lists the contributions credited to you. Checking it helps you find missing periods before you retire.',
     esempio:
-      'You worked for 10 years, but the extract shows 9. A whole year is missing. Collect your pay stubs or CUs and ask for correction.',
+      'You worked for 10 years, but the statement shows 9. A whole year is missing. Collect your payslips or CUs and ask for a correction.',
   },
 };
 
 export const sempliciTrucchi: Record<string, TestoSemplice> = {
   'indennizzo-automatico-bolletta': {
-    sommario: 'If the supplier is delayed beyond the expected time, the compensation arrives in the bill without request.',
+    sommario: 'If the supplier takes too long, the compensation arrives on your bill without you asking.',
     esempio:
-      'You wait for a response to a complaint and the supplier exceeds the quality times. Check your next bill: the compensation must appear as item cancellation.',
+      'You wait for a reply to a complaint and the supplier misses the deadline. Check your next bill: the compensation must be there, as a credit line.',
   },
   'bolletta-stimata-rettifica': {
-    sommario: 'The estimate is a hypothesis written on the bill. With the true reading you can ask for a recalculation.',
+    sommario: 'An estimate is a guess written on the bill. With a real meter reading you can ask for a new calculation.',
     esempio:
-      'The bill estimates 300 kWh, but the meter shows 220 kWh. Ask for rectification with the reading: 80 kWh less is worth around €13 with the VAT (IVA, value added tax) (the value added tax).',
+      'The bill estimates 300 kWh, but the meter shows 220 kWh. Ask for a correction with the reading: 80 kWh less is worth about €13, VAT (IVA, value added tax) included.',
   },
   'bioraria-o-monoraria': {
-    sommario: 'The two-time schedule is only worthwhile if you really shift consumption to the hours when it costs less.',
+    sommario: 'A two-rate plan pays off only if you really move consumption to the hours when power costs less.',
     esempio:
-      'You move 200 kWh per month to the evening slot. If the kWh costs €0.02 less there, you save €4 per month. If you consume during the day, almost nothing changes.',
+      'You move 200 kWh a month to the evening band. If a kWh costs €0.02 less there, you save €4 a month. If you use power in the day, almost nothing changes.',
   },
   'standby-consumi-nascosti': {
-    sommario: 'The little red light also consumes power at night. Three devices on standby can cost around ten euros a year.',
+    sommario: 'That little red light uses power all night too. Three devices on standby can cost around ten euros a year.',
     esempio:
-      'Three appliances at 2W for 24 hours a day use approximately 53 kWh per year. At €0.15 per kWh that\'s around €8 per year. Peel them off with a slipper.',
+      'Three appliances at 2W, 24 hours a day, use about 53 kWh a year. At €0.15 per kWh that is around €8 a year. Switch them off at the socket.',
   },
   'bonus-sociale-automatico': {
-    sommario: 'There is no form for the social bonus. A valid ISEE (means-tested income indicator) below the threshold is enough: INPS (Italian social security institute) and supplier will take care of it.',
+    sommario: 'There is no form for the social bonus. A valid ISEE (means-tested income indicator) under the threshold is enough: INPS (Italian social security institute) and your supplier do the rest.',
     esempio:
-      'Do the DSU (single self-declaration for ISEE) and get a ISEE (means-tested income indicator) of €8,500. If the supply is registered in the name of a person in your household, the discount arrives on the bill without asking.',
+      'You file the DSU (single self-declaration for ISEE) and get an ISEE (means-tested income indicator) of €8,500. If the bill is in the name of someone in your household, the discount arrives without asking.',
   },
   'contatore-starato': {
-    sommario: 'The meter can be checked. If it\'s broken the test is free; If it works you pay for it.',
+    sommario: 'You can have your meter tested. If it is faulty, the test is free. If it works, you pay.',
     esempio:
-      'The bill doubles for no reason. Ask for meter verification. If the proof says it\'s broken you pay nothing; if it is regular you pay the fixed expense.',
+      'The bill doubles for no reason. Ask for a meter test. If the test finds a fault, you pay nothing. If the meter is fine, you pay the fixed fee.',
   },
   'prezzo-scaffale-e-cassa': {
-    sommario: 'The price tag is an offer. If you pay a different price at the checkout, you can ask for the difference.',
+    sommario: 'The price tag is an offer. If the till asks for a different price, you can ask for the difference.',
     esempio:
-      'On the shelf the detergent costs €1.99. At the checkout you pay €2.49. Ask for verification immediately: the difference is €0.50. Keep the receipt in case you notice it later.',
+      'On the shelf the detergent costs €1.99. At the till you pay €2.49. Ask straight away: the difference is €0.50. Keep the receipt in case you spot it later.',
   },
   'scadenza-o-preferibilmente-entro': {
-    sommario: '“Best before” says when the food is no longer safe. “Preferably I come in” he says when he loses quality.',
+    sommario: '“Use by” tells you when food stops being safe. “Best before” tells you when it starts to lose quality.',
     esempio:
-      'The yogurt says “preferably by December 20th.” If it has been stored in the fridge, you can eat it later too. If it says “use by”, don\'t eat it after that date.',
+      'The yogurt says “best before 20 December”. If it stayed in the fridge, you can eat it later too. If it says “use by”, do not eat it after that date.',
   },
   'sconto-volantino-prezzo-gonfiato': {
-    sommario: 'The discount is compared to the lowest price in the last 30 days. Not with the old list price.',
+    sommario: 'A discount is measured against the lowest price of the last 30 days. Not against an old list price.',
     esempio:
-      'The product cost €10 for the whole month. Today the flyer says "from €15 to €10.50, 30% discount". The discount is fake: in the 30 days before the lowest price was €10.',
+      'The product cost €10 all month. Today the flyer says “from €15 to €10.50, 30% off”. The discount is fake: in the previous 30 days the lowest price was €10.',
   },
   'marca-supermercato-stabilimento': {
-    sommario: 'Two products can come out of the same factory but have different recipes. Look at the ingredients, not just the code.',
+    sommario: 'Two products can leave the same factory with different recipes. Read the ingredients, not just the factory code.',
     esempio:
-      'Two juices have the same establishment code. One costs €1.50, the other €0.99. Read the label: the first may have more fruit and the second more water and sugar.',
+      'Two juices share the same factory code. One costs €1.50, the other €0.99. Read the label: the first may have more fruit, the second more water and sugar.',
   },
   'spese-detraibili-dimenticate': {
-    sommario: 'Season tickets, children\'s sports and veterinary services often do not arrive in the pre-compiled form. You can add them and get 19% back.',
+    sommario: 'Season tickets, kids\' sport and vet bills often do not show up in the pre-filled return. You can add them and get 19% back.',
     esempio:
-      'Bus €300: deduction on €250, i.e. €47.50. Son\'s gym €210: €39.90. Veterinary €400: deductible €129.11, deduction on €270.89, i.e. €51.47.',
+      'Bus pass €300: deduction on €250, which is €47.50. Your child\'s gym €210: €39.90. Vet €400: €129.11 is deductible, so the deduction is on €270.89, which is €51.47.',
   },
   'conguaglio-irpef-busta-paga': {
-    sommario: 'The adjustment is not an error. It is the final tax bill that the employer makes at the end of the year.',
+    sommario: 'The adjustment is not a mistake. It is the final tax bill your employer works out at the end of the year.',
     esempio:
-      'During the year you paid €1,200 of IRPEF (Italian personal income tax) (income tax). The real bill says €1,100. In the December payslip you will find €100 more. If the number does not add up, it is corrected with 730.',
+      'During the year you paid €1,200 of IRPEF (Italian personal income tax). The real bill says €1,100. In your December pay you find €100 more. If the number still looks wrong, the 730 (Italian annual tax return) fixes it.',
   },
   'surroga-gratuita': {
-    sommario: 'Mortgage mortgage transfer (surroga) is free by law. No penalties or motivations are needed.',
+    sommario: 'Switching your mortgage to another bank (surroga, mortgage switch) is free by law. You do not need to give a reason.',
     esempio:
-      'You have a mortgage of €150,000 at 4%. You find a bank at 3%. Ask for mortgage transfer (surroga): the mortgage passes to the new bank without mortgage transfer (surroga) costs. Always compare installment and APR (the total cost of the credit).',
+      'You have a €150,000 mortgage at 4%. You find a bank at 3%. Ask for a surroga (mortgage switch): the loan moves to the new bank with no switch costs. Compare the payment and the APR (total cost of the credit).',
   },
   'estinzione-anticipata': {
-    sommario: 'There is no penalty for early repayment on home loans. You can ask for two documents.',
+    sommario: 'On home loans there is no penalty for paying back early. You only need to ask for two documents.',
     esempio:
-      'You have a first home mortgage and want to close it with an inheritance. The bank cannot ask you for a penalty. Ask for the repayment statement and the document to cancel the mortgage.',
+      'You have a first-home mortgage and want to close it with an inheritance. The bank cannot charge you a penalty. Ask for the repayment statement and the document that cancels the mortgage.',
   },
   'sospendere-rate-mutuo': {
-    sommario: 'If you lose your job or work fewer hours, you can ask to stop the payments. The Gasparrini Fund is made for this.',
+    sommario: 'If you lose your job or work fewer hours, you can ask to pause the payments. The Gasparrini Fund is there for this.',
     esempio:
-      'You lose your job and the installment is €600 per month. Ask the Gasparrini Fund for suspension: you do not pay the installment for the agreed period. Interest and duration move forward.',
+      'You lose your job and your payment is €600 a month. Ask the Gasparrini Fund to suspend it: you pay nothing for the agreed period. Interest and term stretch forward.',
   },
   'rinegoziare-mutuo': {
-    sommario: 'Renegotiating your mortgage with your bank costs little. But the bank must agree.',
+    sommario: 'Renegotiating your mortgage with your own bank costs little. But the bank has to agree.',
     esempio:
-      'You have €120,000 left and 20 years at 4%. Ask your bank to increase them to 3%. If he accepts, you pay less interest without going to the notary. If he refuses, you can contact another bank for mortgage transfer (surroga).',
+      'You still owe €120,000 over 20 years at 4%. Ask your bank to move it to 3%. If it agrees, you pay less interest without a notary. If it says no, you can talk to another bank about a surroga (mortgage switch).',
   },
   'interessi-mutuo-detrazione': {
-    sommario: 'The interest on the first home loan gives a 19% deduction. The maximum is €760 per year.',
+    sommario: 'Interest on your first-home loan gives you a 19% deduction. The most you can get back is €760 a year.',
     esempio:
-      'In 2025 you paid €3,000 in interest. 19% is €570 less in taxes. If you pay €4,000 in interest, the maximum deduction is €760.',
+      'In 2025 you paid €3,000 in interest. 19% is €570 less tax. If you pay €4,000 in interest, the deduction tops out at €760.',
   },
   'verbale-oltre-90-giorni': {
-    sommario: 'The fine must arrive within 90 days. If it arrives later, you can ask for it to be cancelled.',
+    sommario: 'A fine must reach you within 90 days. If it arrives later, you can ask to have it cancelled.',
     esempio:
-      'Infringement on March 1st, report notified on June 10th. It\'s been more than 90 days. Keep the envelope and ask for cancellation due to lateness.',
+      'Offence on 1 March, notice delivered on 10 June. More than 90 days have passed. Keep the envelope and ask for cancellation because it came too late.',
   },
   'ricorso-multa': {
-    sommario: 'You can appeal to the Prefect, which is free, or to the Justice of the Peace, which costs €43. You can\'t do both.',
+    sommario: 'You can appeal to the Prefect, which is free, or to the Justice of the Peace, which costs €43. You cannot do both.',
     esempio:
-      '€100 fine without valid speed camera. The appeal is free to the Prefect. You pay €43 to the Justice of the Peace, but a judge decides. Choose only one path.',
+      'A €100 fine from a speed camera with no valid approval. The appeal to the Prefect is free. At the Justice of the Peace you pay €43, but a judge decides. Pick one route only.',
   },
   'autovelox-omologazione': {
-    sommario: 'For the Court of Cassation, it is not enough that the speed camera is approved: it must also be approved.',
+    sommario: 'For the Court of Cassation, it is not enough for a speed camera to be approved. It must also be type-approved.',
     esempio:
-      'Receive a fine from a speed camera. Check the report: does it only mention “approved” or also “approved”? If the approval is missing, you can assert the reason in the appeal.',
+      'You get a fine from a speed camera. Check the notice: does it say only “approved” or also “type-approved”? If the type approval is missing, you can raise it in your appeal.',
   },
   'sconto-30-per-cento': {
-    sommario: 'You have five days to pay 30% less. After sixty days the fine becomes more expensive.',
+    sommario: 'You have five days to pay 30% less. After sixty days the fine gets more expensive.',
     esempio:
-      'Fine of €100. Within 5 days you pay €70. After 60 days the report becomes enforceable for half the maximum: it can cost €200.',
+      'A €100 fine. Within 5 days you pay €70. After 60 days it becomes enforceable for half the maximum, so it can cost €200.',
   },
   'multa-vecchio-indirizzo': {
-    sommario: 'The fine arrives at the address listed in the registers. If you have moved house without updating your residence, the report remains valid.',
+    sommario: 'Fines go to the address on the official register. If you move without updating it, the notice is still valid.',
     esempio:
-      'You change your residence in September but you don\'t update the Municipality. In November a fine arrives at the old address. If the registry was old, check the notification and update the residence immediately.',
+      'You move in September but do not update your residence at the town hall. In November a fine arrives at the old address. If the register was out of date, check the notice and update your address at once.',
   },
   'rateizzare-multa': {
-    sommario: 'Paying a fine in installments is not a negotiation. The law provides for a maximum number of installments and income thresholds.',
+    sommario: 'Paying a fine in instalments is not a deal. The law sets a maximum number of instalments and income limits.',
     esempio:
-      'Fine of €300. Ask for installments within the payment deadline. Bring your income documentation: the installments change based on what you declare.',
+      'A €300 fine. Ask for instalments before the payment deadline. Bring proof of your income: the number of instalments depends on what you declare.',
   },
   'sconti-bolletta-veri-o-finti': {
-    sommario: 'A real discount is measured on the annual expense. The percentage written in large letters can only apply to a part of the bill.',
+    sommario: 'A real discount is measured on your yearly spend. The big percentage in the advert may only apply to a piece of the bill.',
     esempio:
-      'Bill €90: €45 is energy supply, €45 is other items. A 20% discount on energy alone is worth €9, not €18.',
+      'Bill €90: €45 is the energy supply, €45 is everything else. A 20% discount on energy alone is worth €9, not €18.',
   },
   'canone-conto-corrente': {
-    sommario: 'The only cost imposed by law is the bollo (tax stamp or car tax). The fee and other items are bank prices.',
+    sommario: 'Only one charge is set by law: the bollo (tax stamp on the account). The monthly fee and the rest are just the bank\'s prices.',
     esempio:
-      'Fee €6 per month: €72 per year. If another account costs €3 per month, you save €36 per year. Also compare bank transfers, withdrawals and cards.',
+      'Fee €6 a month: €72 a year. If another account costs €3 a month, you save €36 a year. Compare transfers, withdrawals and cards too.',
   },
 };
