@@ -7,7 +7,7 @@ export const SITE = {
   locale: 'en_US',
 };
 
-export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio' | 'segreti' | 'mondo';
+export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio' | 'secrets' | 'world';
 
 export type Sezione = {
   id: SezioneId;
@@ -58,7 +58,7 @@ export const SEZIONI: Sezione[] = [
     sommario: 'Saving does not mean spending less at random. It means knowing where the money goes.',
   },
   {
-    id: 'segreti',
+    id: 'secrets',
     nome: "The system's secrets", 
     path: '/en/secrets/',
     titolo: "The system's secrets: evasion, assessment and collection", 
@@ -68,7 +68,7 @@ export const SEZIONI: Sezione[] = [
       "Understanding how the system works is the first step to not ending up inside it. Here we explain the mechanisms, not how to get around them.",
   },
   {
-    id: 'mondo',
+    id: 'world',
     nome: 'In the world',
     path: '/en/world/',
     titolo: "Buying property abroad: taxes and costs by country", 
