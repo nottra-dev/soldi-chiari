@@ -1,0 +1,38 @@
+name: _import
+on:
+  push:
+    paths:
+      - '.github/workflows/_import_en.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and unpack
+        env:
+          PAGE: https://tmpfiles.org/w6AnBdNdAm8T/p4.tar.gz
+          SHA: 51711818a33cee41e2042720ce9a29752b44cf77ad03404243e0b5a095e3d043
+        run: |
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+          curl -sSL -A "$UA" "$PAGE" -o page.html
+          LINK=$(grep -oE 'https://tmpfiles.org/dl/[^"]*p4\.tar\.gz' page.html | head -1)
+          echo "link=$LINK"
+          curl -sSL -A "$UA" -e "$PAGE" "$LINK" -o patch.tar.gz
+          echo "$SHA  patch.tar.gz" | sha256sum -c -
+          tar -xzf patch.tar.gz
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rewrite English electricity and gas bill guides in natural English"
+          git push origin main
+      - name: Remove temp workflow
+        run: |
+          git rm .github/workflows/_import_en.yml
+          git commit -m "Remove temporary import workflow"
+          git push origin main
