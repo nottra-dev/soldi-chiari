@@ -7,7 +7,7 @@ export const SITE = {
   locale: 'it_IT',
 };
 
-export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio' | 'segreti';
+export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio' | 'segreti' | 'mondo';
 
 export type Sezione = {
   id: SezioneId;
@@ -36,8 +36,7 @@ export const SEZIONI: Sezione[] = [
     titolo: 'Busta paga: come leggerla senza essere un commercialista',
     descrizione:
       'Come leggere la busta paga: voci del cedolino, conguaglio IRPEF, detrazioni, TFR e controllo dello stipendio netto.',
-    sommario:
-      'Il cedolino è scritto per chi lo compila, non per chi lo riceve. Con le guide giuste diventa leggibile anche per te.',
+    sommario: 'Il cedolino è scritto per chi lo compila, non per chi lo riceve. Con le guide giuste diventa leggibile anche per te.',
   },
   {
     id: 'tasse',
@@ -67,6 +66,16 @@ export const SEZIONI: Sezione[] = [
     sommario:
       'Capire come funziona il sistema è il primo passo per non finirci dentro. Qui spieghiamo i meccanismi, non come aggirarli.',
   },
+  {
+    id: 'mondo',
+    nome: 'Nel mondo',
+    path: '/mondo/',
+    titolo: "Comprare casa all'estero: tasse e costi per paese",
+    descrizione:
+      "Guide per comprare casa all'estero: costi di acquisto, imposte, mutuo, residenza fiscale e trappole per 10 paesi. Più 12 guide pratiche trasversali.",
+    sommario:
+      "Comprare casa fuori dall'Italia è possibile. Ma le regole, le tasse e i costi cambiano. Qui trovi paese per paese cosa aspettarti.",
+  },
 ];
 
 export const NAV = [
@@ -75,6 +84,7 @@ export const NAV = [
   { href: '/tasse/', label: 'Tasse' },
   { href: '/risparmio/', label: 'Risparmio' },
   { href: '/segreti/', label: 'I segreti del sistema' },
+  { href: '/mondo/', label: 'Nel mondo' },
   { href: '/trucchi/', label: 'Trucchi' },
   { href: '/calcolatori/', label: 'Calcolatori' },
   { href: '/guide/', label: 'Tutte le guide' },

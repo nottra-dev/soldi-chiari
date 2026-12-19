@@ -2,12 +2,12 @@ export const SITE = {
   nome: 'Soldi Chiari',
   dominio: 'soldi-chiari.pages.dev',
   url: 'https://soldi-chiari.pages.dev',
-  tagline: 'Bills, payslips and taxes explained in plain words.',
-  promessa: 'On every page you understand one thing you did not understand before, in less than 3 minutes.',
-  locale: 'en_GB',
+  tagline: 'Money, bills and taxes explained in plain words.',
+  promessa: 'On every page you understand one thing you did not understand before, in under 3 minutes.',
+  locale: 'en_US',
 };
 
-export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio' | 'secrets';
+export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio' | 'segreti' | 'mondo';
 
 export type Sezione = {
   id: SezioneId;
@@ -25,8 +25,9 @@ export const SEZIONI: Sezione[] = [
     path: '/en/bollette/',
     titolo: 'Electricity and gas bills: how to read them',
     descrizione:
-      'How to read electricity and gas bills: the items on them, the cost per kWh, estimated readings, switching supplier and the free market.',
-    sommario: 'A bill is a sum of items. Each item has its own rule. Here you learn to recognise them and check them.',
+      'Guides to electricity and gas bills: bill items, cost per kWh, estimated readings, switching supplier and the free market.',
+    sommario:
+      'A bill is a sum of items. Each item has its own rule. Here you learn to recognise and check them.',
   },
   {
     id: 'busta-paga',
@@ -34,37 +35,47 @@ export const SEZIONI: Sezione[] = [
     path: '/en/busta-paga/',
     titolo: 'Payslip: how to read it without being an accountant',
     descrizione:
-      'How to read an Italian payslip: the items on it, IRPEF (Italian income tax) adjustments, deductions, TFR (end-of-service severance pay) and checking your net pay.',
+      'How to read your payslip: payslip items, IRPEF reconciliation, deductions, TFR and checking your net pay.',
     sommario:
-      'Payslips are written for the person who prepares them, not for the person who receives them. These guides make them readable for you too.',
+      'The payslip is written for those who compile it, not those who receive it. With the right guides it becomes readable for you too.',
   },
   {
     id: 'tasse',
     nome: 'Taxes',
     path: '/en/tasse/',
-    titolo: 'Taxes on work: income tax, local surtaxes and tax returns',
+    titolo: 'Taxes on work: income tax, surcharges and filing',
     descrizione:
-      'How IRPEF (Italian personal income tax) works in bands, what local surtaxes are, who files a return and how the pre-filled Form 730 works.',
-    sommario: 'Tax follows a few rules. Once you understand the bands, you understand almost everything else.',
+      'How IRPEF is calculated in brackets, what surcharges are, who must file and how the pre-filled 730 works.',
+    sommario: 'Taxes follow a few rules. If you understand the brackets, you understand almost everything else.',
   },
   {
     id: 'risparmio',
     nome: 'Saving',
     path: '/en/risparmio/',
-    titolo: 'Saving: bills, bank accounts and benefits',
+    titolo: 'Saving: bill, bank account and help',
     descrizione:
-      'How to cut your electricity bill, measure how much your appliances use, read your bank statement and claim the social bonus (bonus sociale).',
-    sommario: 'Saving money is not about spending less at random. It is about knowing where your money goes.',
+      'How to cut your electricity bill, measure appliance consumption, read your bank statement and use the social bonus.',
+    sommario: 'Saving does not mean spending less at random. It means knowing where the money goes.',
   },
   {
-    id: 'secrets',
-    nome: 'The system\'s secrets',
+    id: 'segreti',
+    nome: "The system's secrets", 
     path: '/en/secrets/',
-    titolo: 'The system\'s secrets: tax evasion, checks and collection',
+    titolo: "The system's secrets: evasion, assessment and collection", 
     descrizione:
-      'How tax evasion works, how it is found, what you risk, and the path from the Agency\'s letter to the collection notice. Explained in plain words.',
+      "How tax evasion works, how it is discovered, what you risk, and the path from the Agency letter to the collection notice. Explained in plain words.",
     sommario:
-      'Understanding how the system works is the first step to staying out of it. Here we explain the mechanisms, not how to get around them.',
+      "Understanding how the system works is the first step to not ending up inside it. Here we explain the mechanisms, not how to get around them.",
+  },
+  {
+    id: 'mondo',
+    nome: 'In the world',
+    path: '/en/world/',
+    titolo: "Buying property abroad: taxes and costs by country", 
+    descrizione:
+      "Guides to buying property abroad: purchase costs, taxes, mortgage, tax residence and pitfalls for 10 countries. Plus 12 practical cross-cutting guides.",
+    sommario:
+      "Buying property outside Italy is possible. But the rules, taxes and costs change. Here you find what to expect country by country.",
   },
 ];
 
@@ -73,7 +84,8 @@ export const NAV = [
   { href: '/en/busta-paga/', label: 'Payslip' },
   { href: '/en/tasse/', label: 'Taxes' },
   { href: '/en/risparmio/', label: 'Saving' },
-  { href: '/en/secrets/', label: 'The system\'s secrets' },
+  { href: '/en/secrets/', label: "The system's secrets" },
+  { href: '/en/world/', label: 'In the world' },
   { href: '/en/trucchi/', label: 'Tips' },
   { href: '/en/calcolatori/', label: 'Calculators' },
   { href: '/en/guide/', label: 'All guides' },
