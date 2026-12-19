@@ -45,7 +45,7 @@ export const SEZIONI: Sezione[] = [
     path: '/en/tasse/',
     titolo: 'Taxes on work: income tax, surcharges and filing',
     descrizione:
-      'How IRPEF is calculated in brackets, what surcharges are, who must file and how the pre-filled 730 tax form works.'
+      'How IRPEF is calculated in brackets, what surcharges are, who must file and how the pre-filled 730 tax form works.',
     sommario: 'Taxes follow a few rules. If you understand the brackets, you understand almost everything else.',
   },
   {
