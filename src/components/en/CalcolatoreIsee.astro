@@ -1,0 +1,249 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'isee' } = Astro.props;
+
+const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; inputmode: 'numeric' | 'decimal' }[] = [
+  { nome: 'componenti', etichetta: 'Members of the family unit', aiuto: 'How many people, including you. Example: 3', esempio: '3', inputmode: 'numeric' },
+  { nome: 'figli', etichetta: 'Cohabiting children', aiuto: 'Only those who live with you. Example: 2', esempio: '2', inputmode: 'numeric' },
+  { nome: 'disabili', etichetta: 'Members with medium, severe or non-self-sufficient disabilities', aiuto: 'They count towards a scale increase. Example: 0', esempio: '0', inputmode: 'numeric' },
+  { nome: 'lavoro', etichetta: 'Income from employment or similar work, in euros', aiuto: 'The gross annual income of those who work. Example: 28000', esempio: '28000', inputmode: 'decimal' },
+  { nome: 'pensione', etichetta: 'Pension income, in euros', aiuto: 'Leave blank if it is not there. Example: 0', esempio: '0', inputmode: 'decimal' },
+  { nome: 'altro', etichetta: 'Other household income, in euros', aiuto: 'Self-employed, rent, allowances, other. Example: 0', esempio: '0', inputmode: 'decimal' },
+  { nome: 'mobiliare', etichetta: 'Movable assets, in euros', aiuto: 'Accounts, securities, funds, policies. Example: 12000', esempio: '12000', inputmode: 'decimal' },
+  { nome: 'immobiliare', etichetta: 'Real estate assets, in euros', aiuto: 'Value for purposes IMU (municipal property tax) of houses and land. Example: 180000', esempio: '180000', inputmode: 'decimal' },
+  { nome: 'mutuo', etichetta: 'Residual mortgage on the house, in euros', aiuto: 'The debt remaining as of December 31st. Example: 90000', esempio: '90000', inputmode: 'decimal' },
+  { nome: 'affitto', etichetta: 'Annual rent, in euros', aiuto: 'Only if you live in rent with a registered contract. Example: 7200', esempio: '7200', inputmode: 'decimal' },
+];
+---
+
+<section class="calcolatore" data-calcolatore-isee aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>The estimate of the ordinary ISEE (means-tested income indicator)</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Write down how many people live with you, their incomes and savings. The site calculates an estimate of the ISEE
+    (means-tested income indicator), the indicator that measures family income and assets. The official value is given
+    only by INPS (Italian social security institute), when it approves the DSU (single self-declaration for ISEE), the
+    form you use to request the ISEE. Everything stays in your browser.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    {
+      campi.map((campo) => (
+        <div class="campo">
+          <label for={`${id}-${campo.nome}`}>{campo.etichetta}</label>
+          <span class="aiuto" id={`${id}-${campo.nome}-aiuto`}>{campo.aiuto}</span>
+          <input
+            id={`${id}-${campo.nome}`}
+            name={campo.nome}
+            type="text"
+            inputmode={campo.inputmode}
+            placeholder={campo.esempio}
+            aria-describedby={`${id}-${campo.nome}-aiuto ${id}-${campo.nome}-errore`}
+          />
+          <span class="piccolo errore" id={`${id}-${campo.nome}-errore`} data-errore={campo.nome} role="alert" hidden></span>
+        </div>
+      ))
+    }
+    <div class="campo">
+      <span class="aiuto">Three boxes that change the account</span>
+      <label class="casella">
+        <input id={`${id}-proprieta`} name="proprieta" type="checkbox" />
+        <span>I live in my own house</span>
+      </label>
+      <label class="casella">
+        <input id={`${id}-genitori`} name="genitori" type="checkbox" />
+        <span>Both parents (or the only one present) worked at least 6 months in the year</span>
+      </label>
+      <label class="casella">
+        <input id={`${id}-bimbo`} name="bimbo" type="checkbox" />
+        <span>There is at least one child under 3 years old in the household</span>
+      </label>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-isee>—</span>
+      <span class="piccolo tenue">ISEE (means-tested income indicator) estimated, per year</span>
+    </div>
+    <div class="dettaglio">
+      <div><span>Equivalent income (ISR, i.e. income after deductibles)</span><span data-isr>—</span></div>
+      <div><span>Equity equivalent (ISP, i.e. the part of assets that counts)</span><span data-isp>—</span></div>
+      <div><span>Economic indicator (ISE, i.e. income plus assets)</span><span data-ise>—</span></div>
+      <div><span>Equivalence scale (the number by which the ISE is divided)</span><span data-scala>—</span></div>
+    </div>
+  </div>
+
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copy result</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
+    The account follows Prime Ministerial Decree 159/2013, with the deductibles and surcharges in force in 2026: ISE = ISR + 20% of
+    assets, then ISEE (means-tested income indicator) = ISE divided by the equivalence scale. It is an estimate, not a certification: the official value is
+    only gives the INPS (Italian social security institute) when processing the DSU (single self-declaration for ISEE). Deductibles applied: 20% of employee work up to €3,000, or 20%
+    of the pension up to €1,000 (the two are alternatives); rent up to €7,000 plus €500 for each child
+    after the second; movable assets €6,000 plus €2,000 for each member after the first, up to €10,000, plus
+    €1,000 for each child after the second. The house you live in does not cost less than €52,500 (plus €2,500 for
+    each child after the second) and above counts for two-thirds of the surplus. The following are left out of the account, for simplicity's sake:
+    exemption for income from self-employment, notional income from movable assets, medical expenses and
+    maintenance allowances, treatments for disabilities, families with members in a structure or in cohabitation, e
+    the ISEE for family benefits and inclusion, which has its own rules and thresholds. No data is saved either
+    sent to a server: the calculation remains in the browser.
+  </p>
+</section>
+
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-isee]');
+  if (radice) {
+    const formatoValuta = new Intl.NumberFormat('en-IE', {
+      style: 'currency',
+      currency: 'EUR',
+      useGrouping: 'always',
+      maximumFractionDigits: 0,
+    });
+    const formatoScala = new Intl.NumberFormat('en-IE', { maximumFractionDigits: 2 });
+    const nomi = ['componenti', 'figli', 'disabili', 'lavoro', 'pensione', 'altro', 'mobiliare', 'immobiliare', 'mutuo', 'affitto'];
+    let attivo = false;
+
+    const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+    const cella = (nome: string) => radice.querySelector<HTMLElement>(`[data-${nome}]`);
+
+    const errore = (nome: string, testo: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const input = campo(nome);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (input) {
+        if (testo) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+    };
+
+    const haErrore = (nome: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      return Boolean(nodo && !nodo.hidden && nodo.textContent?.trim());
+    };
+
+    const scrivi = (nome: string, testo: string) => {
+      const nodo = cella(nome);
+      if (nodo) nodo.textContent = testo;
+    };
+
+    const svuota = () => {
+      for (const nome of ['isee', 'isr', 'isp', 'ise', 'scala']) scrivi(nome, '—');
+    };
+
+    const scalaDi = (componenti: number) => {
+      const base = [0, 1, 1.57, 2.04, 2.46, 2.85];
+      return componenti <= 5 ? base[componenti] : 2.85 + 0.35 * (componenti - 5);
+    };
+
+    const calcola = () => {
+      const valori: Record<string, number> = {};
+      for (const nome of nomi) {
+        const grezzo = campo(nome)?.value.trim() ?? '';
+        valori[nome] = grezzo === '' ? 0 : numeroItaliano(grezzo);
+        let testo = '';
+        if (grezzo !== '') {
+          if (Number.isNaN(valori[nome])) testo = 'Write a number, without letters.';
+          else if (valori[nome] < 0) testo = 'The number cannot be negative.';
+        }
+        errore(nome, attivo ? testo : '');
+      }
+
+      const componenti = valori.componenti;
+      const figli = valori.figli;
+      const disabili = valori.disabili;
+      const componentiValidi = Number.isInteger(componenti) && componenti >= 1 && componenti <= 15;
+      const figliValidi = Number.isInteger(figli) && figli >= 0 && componentiValidi && figli <= componenti - 1;
+      const disabiliValidi = Number.isInteger(disabili) && disabili >= 0 && componentiValidi && disabili <= componenti;
+
+      if (attivo) {
+        if (!componentiValidi && !haErrore('componenti')) {
+          errore('componenti', 'Enter an integer number of components between 1 and 15.');
+        }
+        if (componentiValidi && !figliValidi && !haErrore('figli')) {
+          errore('figli', 'Enter an integer number of children between 0 and the components minus one.');
+        }
+        if (componentiValidi && !disabiliValidi && !haErrore('disabili')) {
+          errore('disabili', 'Enter an integer between 0 and the core components.');
+        }
+      }
+
+      const importiValidi = ['lavoro', 'pensione', 'altro', 'mobiliare', 'immobiliare', 'mutuo', 'affitto'].every(
+        (nome) => Number.isFinite(valori[nome]) && valori[nome] >= 0
+      );
+
+      if (!componentiValidi || !figliValidi || !disabiliValidi || !importiValidi) {
+        svuota();
+        return;
+      }
+
+      const lavoro = valori.lavoro;
+      const pensione = valori.pensione;
+      const altro = valori.altro;
+      const mobiliare = valori.mobiliare;
+      const immobiliare = valori.immobiliare;
+      const mutuo = valori.mutuo;
+      const affitto = valori.affitto;
+
+      const franchigiaLavoro = Math.min(lavoro * 0.2, 3000);
+      const franchigiaPensione = franchigiaLavoro > 0 ? 0 : Math.min(pensione * 0.2, 1000);
+      const redditi = lavoro + pensione + altro;
+      const figliOltreDue = Math.max(0, figli - 2);
+      const franchigiaAffitto = affitto > 0 ? Math.min(affitto, 7000 + 500 * figliOltreDue) : 0;
+      const isr = Math.max(0, redditi - franchigiaLavoro - franchigiaPensione - franchigiaAffitto);
+
+      const franchigiaMobiliare = Math.min(6000 + 2000 * (componenti - 1), 10000) + 1000 * figliOltreDue;
+      const mobiliareNetto = Math.max(0, mobiliare - franchigiaMobiliare);
+      const casaProprieta = campo('proprieta')?.checked ?? false;
+      const immobiliareNetto = Math.max(0, immobiliare - mutuo);
+      let immobiliareIsee = immobiliareNetto;
+      if (casaProprieta && immobiliare > 0) {
+        const sogliaCasa = 52500 + 2500 * figliOltreDue;
+        immobiliareIsee = immobiliareNetto > sogliaCasa ? (immobiliareNetto - sogliaCasa) * (2 / 3) : 0;
+      }
+      const isp = mobiliareNetto + immobiliareIsee;
+      const ise = isr + isp * 0.2;
+
+      let scala = scalaDi(componenti);
+      if (figli >= 5) scala += 0.5;
+      else if (figli === 4) scala += 0.35;
+      else if (figli === 3) scala += 0.2;
+
+      const genitori = campo('genitori')?.checked ?? false;
+      const bimbo = campo('bimbo')?.checked ?? false;
+      if (genitori && figli > 0) scala += bimbo ? 0.3 : 0.2;
+      scala += 0.5 * disabili;
+
+      const isee = ise / scala;
+      scrivi('isee', formatoValuta.format(isee));
+      scrivi('isr', formatoValuta.format(isr));
+      scrivi('isp', formatoValuta.format(isp));
+      scrivi('ise', formatoValuta.format(ise));
+      scrivi('scala', formatoScala.format(scala));
+    };
+
+    nomi.forEach((nome) =>
+      campo(nome)?.addEventListener('input', () => {
+        attivo = true;
+        calcola();
+      })
+    );
+    ['proprieta', 'genitori', 'bimbo'].forEach((nome) =>
+      campo(nome)?.addEventListener('change', () => {
+        attivo = true;
+        calcola();
+      })
+    );
+    calcola();
+  }
+</script>

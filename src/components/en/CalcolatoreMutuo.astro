@@ -1,0 +1,282 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'mutuo' } = Astro.props;
+---
+
+<section class="calcolatore" data-calcolatore-mutuo aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>The mortgage payment and how much it costs</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Write down how much you ask the bank, for how many years and at what rate. The site calculates the installment, the total interest and the
+    cost of the mortgage. All the calculation remains in your browser.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-importo`}>Mortgage amount, in euros</label>
+      <span class="aiuto" id={`${id}-importo-aiuto`}>The amount you ask the bank for. Example: 150000</span>
+      <input
+        id={`${id}-importo`}
+        name="importo"
+        type="text"
+        inputmode="decimal"
+        placeholder="150000"
+        aria-describedby={`${id}-importo-aiuto ${id}-importo-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-importo-errore`} data-errore="importo" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-anni`}>Duration, in years</label>
+      <span class="aiuto" id={`${id}-anni-aiuto`}>From 1 to 40 years. Example: 30</span>
+      <input
+        id={`${id}-anni`}
+        name="anni"
+        type="text"
+        inputmode="numeric"
+        placeholder="30"
+        aria-describedby={`${id}-anni-aiuto ${id}-anni-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-anni-errore`} data-errore="anni" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-tasso`}>Nominal annual rate (TAN), in percentage</label>
+      <span class="aiuto" id={`${id}-tasso-aiuto`}>The rate written in the estimate. Example: 3</span>
+      <input
+        id={`${id}-tasso`}
+        name="tasso"
+        type="text"
+        inputmode="decimal"
+        placeholder="3"
+        aria-describedby={`${id}-tasso-aiuto ${id}-tasso-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-tasso-errore`} data-errore="tasso" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-tipo`}>Type of rate</label>
+      <span class="aiuto" id={`${id}-tipo-aiuto`}>With variable the calculation uses the same rate for all years</span>
+      <select id={`${id}-tipo`} name="tipo" aria-describedby={`${id}-tipo-aiuto`}>
+        <option value="fisso" selected>Fixed</option>
+        <option value="variabile">Variable, simulated at constant rate</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-stipendio`}>Monthly net salary, in euros (optional)</label>
+      <span class="aiuto" id={`${id}-stipendio-aiuto`}>It is only used for the weight of the instalment. Example: 1900</span>
+      <input
+        id={`${id}-stipendio`}
+        name="stipendio"
+        type="text"
+        inputmode="decimal"
+        placeholder="1900"
+        aria-describedby={`${id}-stipendio-aiuto ${id}-stipendio-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-stipendio-errore`} data-errore="stipendio" role="alert" hidden></span>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-rata>—</span>
+      <span class="piccolo tenue">monthly installment (French-style amortisation (constant monthly instalments))</span>
+    </div>
+    <div class="dettaglio">
+      <div><span>Total interest</span><span data-interessi>—</span></div>
+      <div><span>Total cost of the mortgage</span><span data-costo>—</span></div>
+      <div><span>First year, installment with 19% deduction</span><span data-rata-netta>—</span></div>
+      <div><span>Weight on net salary</span><span data-peso>—</span></div>
+    </div>
+  </div>
+
+  <div hidden data-contenitore-tabella style="margin-top:24px">
+    <div class="tabella-scorrimento" role="region" aria-labelledby={`${id}-tabella-titolo`} tabindex="0">
+      <table>
+        <caption id={`${id}-tabella-titolo`}>Year by year: principal, interest and residual debt</caption>
+        <thead>
+          <tr>
+            <th scope="col">Year</th>
+            <th scope="col" class="num">Capital share</th>
+            <th scope="col" class="num">Interest rate</th>
+            <th scope="col" class="num">Residual debt</th>
+          </tr>
+        </thead>
+        <tbody data-tabella></tbody>
+      </table>
+    </div>
+  </div>
+
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copy result</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
+    The installment is calculated with French-style amortisation (constant monthly instalments): the installment remains almost the same, the interest decreases and the
+    capital returned rises. The amounts are rounded to the nearest cent: the last installment may change by a few euros.
+    Investigation, appraisal, insurance, taxes and notary costs are excluded. For this reason the APR (the total cost of the
+    credit) is higher than the sum of the installments. The 19% deduction only applies to your first home and if you have enough
+    IRPEF (Italian personal income tax) (income tax): applies to a maximum of €4,000 of interest per year. No data is saved either
+    sent to a server: the calculation remains in the browser.
+  </p>
+</section>
+
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-mutuo]');
+  if (radice) {
+    const opzioni: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', useGrouping: 'always' };
+    const euro = new Intl.NumberFormat('en-IE', { ...opzioni, maximumFractionDigits: 0 });
+    const euroCentesimi = new Intl.NumberFormat('en-IE', opzioni);
+
+    const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+    const cella = (nome: string) => radice.querySelector<HTMLElement>(`[data-${nome}]`);
+
+    const importoInput = campo('importo');
+    const anniInput = campo('anni');
+    const tassoInput = campo('tasso');
+    const stipendioInput = campo('stipendio');
+    const tipoSelect = radice.querySelector<HTMLSelectElement>('[name="tipo"]');
+
+    const tabella = radice.querySelector<HTMLElement>('[data-tabella]');
+    const contenitoreTabella = radice.querySelector<HTMLElement>('[data-contenitore-tabella]');
+
+    const errore = (nome: string, testo: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const input = campo(nome);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (input) {
+        if (testo) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+    };
+
+    const scrivi = (nome: string, testo: string) => {
+      const nodo = cella(nome);
+      if (nodo) nodo.textContent = testo;
+    };
+
+    const svuota = () => {
+      for (const nome of ['rata', 'interessi', 'costo', 'rata-netta', 'peso']) scrivi(nome, '—');
+      if (tabella) tabella.replaceChildren();
+      if (contenitoreTabella) contenitoreTabella.hidden = true;
+    };
+
+    const calcola = () => {
+      const importo = numeroItaliano(importoInput?.value ?? '');
+      const anni = numeroItaliano(anniInput?.value ?? '');
+      const tasso = numeroItaliano(tassoInput?.value ?? '');
+      const stipendioGrezzo = stipendioInput?.value.trim() === '' ? NaN : numeroItaliano(stipendioInput?.value ?? '');
+
+      errore('importo', '');
+      errore('anni', '');
+      errore('tasso', '');
+      errore('stipendio', '');
+
+      const importoValido = Number.isFinite(importo) && importo >= 1000 && importo <= 2000000;
+      const anniValido = Number.isInteger(anni) && anni >= 1 && anni <= 40;
+      const tassoValido = Number.isFinite(tasso) && tasso >= 0 && tasso <= 20;
+      const stipendioVuoto = stipendioInput?.value.trim() === '';
+      const stipendioValido = stipendioVuoto || (Number.isFinite(stipendioGrezzo) && stipendioGrezzo >= 0 && stipendioGrezzo <= 100000);
+
+      if (importoInput?.value.trim() !== '' && !importoValido) {
+        errore('importo', 'Enter an amount between 1,000 and 2,000,000 euros.');
+      }
+      if (anniInput?.value.trim() !== '' && !anniValido) {
+        errore('anni', 'Enter a whole number of years between 1 and 40.');
+      }
+      if (tassoInput?.value.trim() !== '' && !tassoValido) {
+        errore('tasso', 'Enter a rate between 0 and 20%.');
+      }
+      if (stipendioInput?.value.trim() !== '' && !stipendioValido) {
+        errore('stipendio', 'Enter a salary between 0 and €100,000 per month.');
+      }
+
+      if (!importoValido || !anniValido || !tassoValido) {
+        svuota();
+        return;
+      }
+
+      const rate = anni * 12;
+      const tassoMensile = tasso / 100 / 12;
+      const rata =
+        tassoMensile === 0 ? importo / rate : (importo * tassoMensile) / (1 - Math.pow(1 + tassoMensile, -rate));
+
+      let saldo = importo;
+      let interessiTotali = 0;
+      let interessiPrimoAnno = 0;
+      const dettaglio: string[][] = [];
+      let interessiAnno = 0;
+      let capitaleAnno = 0;
+
+      for (let mese = 1; mese <= rate; mese += 1) {
+        const interessiMese = saldo * tassoMensile;
+        const capitaleMese = Math.min(rata - interessiMese, saldo);
+        saldo = Math.max(saldo - capitaleMese, 0);
+        interessiTotali += interessiMese;
+        interessiAnno += interessiMese;
+        capitaleAnno += capitaleMese;
+        if (mese <= 12) interessiPrimoAnno += interessiMese;
+
+        if (mese % 12 === 0) {
+          dettaglio.push([
+            String(mese / 12),
+            euro.format(capitaleAnno),
+            euro.format(interessiAnno),
+            euro.format(saldo),
+          ]);
+          interessiAnno = 0;
+          capitaleAnno = 0;
+        }
+      }
+
+      scrivi('rata', euroCentesimi.format(rata));
+      scrivi('interessi', euro.format(interessiTotali));
+      scrivi('costo', euro.format(importo + interessiTotali));
+
+      const detrazione = Math.min(interessiPrimoAnno, 4000) * 0.19;
+      scrivi('rata-netta', euroCentesimi.format(rata - detrazione / 12));
+
+      if (Number.isFinite(stipendioGrezzo) && stipendioGrezzo > 0 && stipendioValido) {
+        const peso = (rata / stipendioGrezzo) * 100;
+        scrivi('peso', `${peso.toLocaleString('en-IE', { maximumFractionDigits: 1 })}% of net salary`);
+      } else if (stipendioVuoto) {
+        scrivi('peso', 'Enter your net salary');
+      } else {
+        scrivi('peso', '—');
+      }
+
+      if (tabella && contenitoreTabella) {
+        tabella.replaceChildren(
+          ...dettaglio.map((celle) => {
+            const tr = document.createElement('tr');
+            celle.forEach((testo, i) => {
+              const nodo = document.createElement(i === 0 ? 'th' : 'td');
+              if (i === 0) nodo.setAttribute('scope', 'row');
+              else nodo.className = 'num';
+              nodo.textContent = testo;
+              tr.append(nodo);
+            });
+            return tr;
+          })
+        );
+        contenitoreTabella.hidden = false;
+      }
+
+      // Il tipo di tasso non cambia il conto: cambia solo la spiegazione.
+      if (tipoSelect) tipoSelect.setAttribute('data-tipo', tipoSelect.value);
+    };
+
+    [importoInput, anniInput, tassoInput, stipendioInput].forEach((input) => input?.addEventListener('input', calcola));
+    tipoSelect?.addEventListener('change', calcola);
+    calcola();
+  }
+</script>

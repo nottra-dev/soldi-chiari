@@ -57,6 +57,35 @@ const attese = [
   'calcolatori/bioraria-monoraria/index.html',
   'calcolatori/isee/index.html',
   'trucchi/autolettura-luce-gas/index.html',
+  'en/index.html',
+  'en/bollette/index.html',
+  'en/busta-paga/index.html',
+  'en/tasse/index.html',
+  'en/risparmio/index.html',
+  'en/guide/index.html',
+  'en/trucchi/index.html',
+  'en/trucchi/indennizzo-automatico-bolletta/index.html',
+  'en/calcolatori/index.html',
+  'en/calcolatori/stipendio-netto/index.html',
+  'en/calcolatori/rata-mutuo/index.html',
+  'en/calcolatori/bolletta/index.html',
+  'en/calcolatori/gas/index.html',
+  'en/calcolatori/bioraria-monoraria/index.html',
+  'en/calcolatori/isee/index.html',
+  'en/bollette/come-leggere-bolletta-luce/index.html',
+  'en/busta-paga/tfr/index.html',
+  'en/tasse/come-si-calcola-irpef/index.html',
+  'en/risparmio/consumi-elettrodomestici/index.html',
+  'en/glossario/index.html',
+  'en/aggiornamenti/index.html',
+  'en/privacy/index.html',
+  'en/cookie/index.html',
+  'en/termini/index.html',
+  'en/disclosure/index.html',
+  'en/chi-siamo/index.html',
+  'en/contatti/index.html',
+  'en/accessibilita/index.html',
+  'en/offline/index.html',
 ];
 
 async function htmlFiles(dir) {
@@ -82,6 +111,8 @@ const esiste = async (filePath) => {
 const pagine = await htmlFiles(DIST);
 const problemi = [];
 const seo = [];
+
+const percorsiHtml = new Set(pagine.map((pg) => '/' + path.relative(DIST, pg).replace(/index\.html$/, '').replace(/\\/g, '/')));
 
 const idsPerPagina = new Map();
 for (const pagina of pagine) {
@@ -135,6 +166,25 @@ for (const pagina of pagine) {
     }
   }
 
+  // hreflang reciproci e cambio lingua su ogni pagina (tranne 404)
+  if (!relativo.includes('404')) {
+    const hreflang = Object.fromEntries(
+      [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]])
+    );
+    const attesoIt = relativo.startsWith('/en/') ? relativo.slice(3) : relativo;
+    const attesoEn = relativo.startsWith('/en/') ? relativo : relativo === '/' ? '/en/' : '/en' + relativo;
+    const urlIt = 'https://soldi-chiari.pages.dev' + attesoIt;
+    const urlEn = 'https://soldi-chiari.pages.dev' + attesoEn;
+    if (hreflang.it !== urlIt) problemi.push(`${relativo} hreflang it errato: ${hreflang.it ?? 'mancante'}`);
+    if (hreflang.en !== urlEn) problemi.push(`${relativo} hreflang en errato: ${hreflang.en ?? 'mancante'}`);
+    if (hreflang['x-default'] !== urlIt) problemi.push(`${relativo} hreflang x-default errato: ${hreflang['x-default'] ?? 'mancante'}`);
+    if (!percorsiHtml.has(attesoIt) || !percorsiHtml.has(attesoEn)) problemi.push(`${relativo} manca la pagina gemella`);
+    const linguaHeader = html.match(/<a class="lingua" href="([^"]+)"/)?.[1];
+    const linguaFooter = html.match(/<a class="lingua-piede" href="([^"]+)"/)?.[1];
+    const attesoLink = relativo.startsWith('/en/') ? attesoIt : attesoEn;
+    if (linguaHeader !== attesoLink) problemi.push(`${relativo} cambio lingua header errato: ${linguaHeader ?? 'mancante'}`);
+    if (linguaFooter !== attesoLink) problemi.push(`${relativo} cambio lingua footer errato: ${linguaFooter ?? 'mancante'}`);
+  }
   const titolo = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   const descrizione = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const h1 = [...html.matchAll(/<h1[\s>]/g)].length;
@@ -167,7 +217,13 @@ for (const file of ['sitemap-index.xml', 'robots.txt', 'rss.xml', 'favicon.svg',
 
 try {
   const sitemap = await readFile(path.join(DIST, 'sitemap-0.xml'), 'utf8');
-  for (const percorso of ['/calcolatori/gas/', '/calcolatori/bioraria-monoraria/', '/accessibilita/', '/glossario/', '/aggiornamenti/']) {
+  for (const percorso of ['/calcolatori/gas/', '/calcolatori/bioraria-monoraria/', '/accessibilita/', '/glossario/', '/aggiornamenti/', '/en/', '/en/calcolatori/gas/', '/en/glossario/', '/en/aggiornamenti/', '/en/privacy/', '/en/trucchi/surroga-gratuita/']) {
+    if (!sitemap.includes(`https://soldi-chiari.pages.dev${percorso}`)) {
+      problemi.push(`sitemap senza ${percorso}`);
+    }
+  }
+  for (const percorso of percorsiHtml) {
+    if (percorso.includes('404')) continue;
     if (!sitemap.includes(`https://soldi-chiari.pages.dev${percorso}`)) {
       problemi.push(`sitemap senza ${percorso}`);
     }

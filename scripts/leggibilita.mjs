@@ -93,7 +93,7 @@ for (const pagina of pagine) {
     if (glossario.includes(sigla.toLowerCase())) return false;
     const primo = testo.indexOf(sigla);
     const intorno = testo.slice(Math.max(0, primo - 90), primo + sigla.length + 90);
-    return !/cioè|significa|vuol dire|\(/.test(intorno);
+    return !/cioè|significa|vuol dire|means|that is|\(/.test(intorno);
   });
 
   risultati.push({

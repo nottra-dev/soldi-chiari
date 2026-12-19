@@ -1,0 +1,94 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { GRUPPI, perGruppo, percorsoTrucco, trucchi } from '../../../data/en/trucchi';
+---
+
+<Base
+  title="Tips: money and bill rules few people know | Soldi Chiari"
+  description="Compensation you never claim, a wrong price at the till, fine deadlines and forgotten deductions: 26 facts with sources and dates, in 3 minutes."
+  breadcrumb={[{ nome: 'Tips', path: '/en/trucchi/' }]}
+>
+  <section class="contenitore" style="padding-block:48px 40px;border-bottom:1px solid var(--riga)">
+    <p class="occhiello">Tips</p>
+    <h1 style="margin-top:12px;max-width:24ch">Things almost no one knows about money</h1>
+    <p class="sommario tenue" style="margin-top:16px;max-width:54ch">
+      {trucchi.length + 1} rules that exist, work and remain hidden: automatic compensation, mortgage protection,
+      terms of the fines, items which you can remove. Each has the official source and date of verification.
+    </p>
+    <p class="piccolo tenue num" style="margin-top:24px">
+      {trucchi.length + 1} pages, about 3 minutes each, {GRUPPI.length} groups
+    </p>
+  </section>
+
+  <section class="contenitore" style="padding-block:40px 0">
+    <div class="avviso">
+      <p class="piccolo">
+        Fines, mortgage and deductions change with the rules and sentences. At the top of each page you will find the date
+        verify: before taking action, check the official source and your case.
+      </p>
+    </div>
+  </section>
+
+  {
+    GRUPPI.map((gruppo) => (
+      <section class="contenitore sezione" aria-labelledby={`gruppo-${gruppo.id}`} style="padding-block:32px">
+        <div class="sezione-riga" style="border-top:1px solid var(--riga);padding-block:32px">
+          <div>
+            <h2 id={`gruppo-${gruppo.id}`} style="font-size:1.6rem">
+              {gruppo.nome}
+            </h2>
+            <p class="piccolo tenue" style="margin-top:8px;max-width:22ch">
+              {gruppo.descrizione}
+            </p>
+          </div>
+          <div>
+            <ul class="lista-pulita" style="display:grid;gap:0">
+              {perGruppo(gruppo.id).map((trucco) => (
+                <li style="border-top:1px solid var(--riga);padding-block:16px">
+                  <a href={percorsoTrucco(trucco)} style="text-decoration:none">
+                    <span style="font-family:var(--serif);font-size:1.35rem;line-height:1.2;display:block">
+                      {trucco.titolo}
+                    </span>
+                  </a>
+                  <p class="piccolo tenue" style="margin-top:6px" data-teaser>
+                    {trucco.sommario}
+                  </p>
+                  <p class="meta-voce" style="margin-top:4px">3 min · Verified on {trucco.verificato}</p>
+                </li>
+              ))}
+              {gruppo.id === 'bollette' && (
+                <li style="border-top:1px solid var(--riga);padding-block:16px">
+                  <a href="/en/trucchi/autolettura-luce-gas/" style="text-decoration:none">
+                    <span style="font-family:var(--serif);font-size:1.35rem;line-height:1.2;display:block">
+                      Meter self-reading: how to do it
+                    </span>
+                  </a>
+                  <p class="piccolo tenue" style="margin-top:6px" data-teaser>
+                    If the meter does not send the data on its own, the bill may arise from an estimate. Self-reading the
+                    replaces, but must be sent in the window written on the bill.
+                  </p>
+                  <p class="meta-voce" style="margin-top:4px">3 min · Verified December 11, 2026</p>
+                </li>
+              )}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="contenitore" style="padding-block:24px 64px">
+    <div class="sezione-riga">
+      <div><p class="occhiello">Continues</p></div>
+      <div>
+        <h2 style="max-width:28ch">The guides, if you want the full picture</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li><a href="/en/bollette/">Bills: how to read them</a></li>
+          <li><a href="/en/busta-paga/">Pay slip: items and adjustments</a></li>
+          <li><a href="/en/tasse/">Taxes: IRPEF (Italian personal income tax) and declaration</a></li>
+          <li><a href="/en/risparmio/">Savings: consumption and accounts</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,45 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SchedaGuida from '../../../components/en/SchedaGuida.astro';
+import { SEZIONI } from '../../../data/en/site';
+import { guide, perSezione } from '../../../data/en/guide';
+---
+
+<Base
+  title="All guides | Soldi Chiari"
+  description="The complete list of Soldi Chiari guides: bills, payslips, taxes and saving. Every guide explains one thing in less than 3 minutes."
+  breadcrumb={[{ nome: 'All guides', path: '/en/guide/' }]}
+>
+  <section class="contenitore" style="padding-block:48px 40px;border-bottom:1px solid var(--riga)">
+    <p class="occhiello">Index</p>
+    <h1 style="margin-top:12px">All guides</h1>
+    <p class="sommario tenue" style="margin-top:16px;max-width:52ch">
+      {guide.length} guides, divided by topic. Each one answers in two lines, explains the difficult words and says what
+      do. At the bottom you will find the cases in which the rule does not apply and the sources.
+    </p>
+    <p style="margin-top:12px">
+      <a class="tocco" href="/en/glossario/">Glossary of all words used</a> ·
+      <a class="tocco" href="/en/aggiornamenti/">When we updated each page</a>
+    </p>
+  </section>
+
+  {
+    SEZIONI.map((sezione) => (
+      <section class="contenitore sezione" aria-labelledby={`sezione-${sezione.id}`} style="padding-block:40px">
+        <h2 id={`sezione-${sezione.id}`} style="font-size:1.6rem">
+          <a href={sezione.path} style="text-decoration:none">
+            {sezione.nome}
+          </a>
+        </h2>
+        <p class="piccolo tenue" style="margin-top:6px" data-teaser>
+          {sezione.descrizione}
+        </p>
+        <div class="griglia-guide" style="margin-top:20px">
+          {perSezione(sezione.id).map((guida) => (
+            <SchedaGuida guida={guida} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</Base>

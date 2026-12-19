@@ -1,0 +1,247 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const consultato = 'December 17, 2026';
+---
+
+<Base
+  title="Accessibility statement | Soldi Chiari"
+  description="What Soldi Chiari checks for accessibility, with axe-core and Playwright: tools, limits, date and contact contact@nottra.is-a.dev."
+  breadcrumb={[{ nome: 'Accessibility', path: '/en/accessibilita/' }]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Path" class="briciole">
+        <ol>
+          <li><a href="/en/">Home</a></li>
+          <li aria-current="page">Accessibility</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Accessibility</p>
+      <h1 style="margin-top:12px">Accessibility: what has been verified</h1>
+      <p class="sommario tenue" style="margin-top:16px">
+        This site is intended to be readable and easy to use for everyone. Here you will find what we checked, with which ones
+        tools and what we couldn't try.
+      </p>
+      <p class="meta-riga">
+        <span>Updated on {consultato}</span>
+        <span>Automatic and manual controls</span>
+        <span>Contact: contact@nottra.is-a.dev</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
+        <h2 id="due-righe">In two lines</h2>
+        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
+          The site aims at WCAG 2.2, level AA: the international guidelines for site accessibility. This one
+          page says what we have checked and what remains to be checked.
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="verificato">
+        <h2 id="verificato">What was verified</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li>
+            <strong>Simple texts.</strong> In all 87 pages the average remains under 20 words per period. None
+            period exceeds 30 words. The acronyms are explained.
+          </li>
+          <li>
+            <strong>Structure.</strong> Each page has only one main title. Title, description, address
+            canonical and structured data are present in all 87 pages.
+          </li>
+          <li><strong>Internal links.</strong> No internal links are broken.</li>
+          <li>
+            <strong>Automatic accessibility.</strong> axe-core analyzed 15 key pages at 390 and 1280 px with le
+            WCAG rules 2.0, 2.1 and 2.2, levels A and AA. He found no violations.
+          </li>
+          <li>
+            <strong>Layout.</strong> All 87 pages were tested at 390, 768 and 1280 px wide. None
+            page scrolls horizontally.
+          </li>
+          <li>
+            <strong>Touchable areas.</strong> Menus, buttons, tabs, form fields, and search results are tall
+            at least 44 px. Links within a sentence follow the text.
+          </li>
+          <li>
+            <strong>Keyboard.</strong> Calculators, global search and checklists work without a mouse. Research yes
+            opens with the Search button and closes with Esc. Focus returns to the button when it closes.
+          </li>
+          <li>
+            <strong>Global search.</strong> The list is a static file and the field does not send data to any server. Le
+            automatic tests check opening, clickable results, down arrow, closing with Esc and returning the
+            focus.
+          </li>
+          <li>
+            <strong>Tongue.</strong> The pages declare the Italian language. Screen readers know how
+            pronounce the lyrics.
+          </li>
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="come">
+        <h2 id="come">How it was verified</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            Automatic checks use two tools. axe-core (a library that checks accessibility rules)
+            opens each page within Playwright (an automatic browser). Then look for contrast problems, names
+            accessible, structure and modules.
+          </p>
+          <p>
+            Other scripts check internal links, anchors, title, description, main title, data
+            structures and the site map. Another script measures the length of the periods and looks for non-acronyms
+            explain.
+          </p>
+          <p>
+            We did the manual tests ourselves. We reread the texts, used calculators with known numbers and
+            tried search and keyboard menus.
+          </p>
+          <p>
+            The numbers on this page come from site scripts, executed on {consultato}. The dimensions of the
+            screen are in px (pixels), the unit of measurement for displays.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="limiti">
+        <h2 id="limiti">What has not been verified</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li>We haven't tested the site on real devices: phones, tablets, or touchscreen computers.</li>
+          <li>
+            We have not tested with real screen readers: NVDA (for Windows), JAWS (for Windows, paid),
+            VoiceOver (Apple) and TalkBack (Android).
+          </li>
+          <li>We did not involve people with disabilities in a usability test.</li>
+          <li>
+            Automated testing uses Chromium (the engine behind Chrome, Edge, and others). We haven't tried Firefox e.g
+            Safari in the same automatic tests.
+          </li>
+          <li>
+            We did not test 200% text magnification, high contrast mode, or enlarged text
+            at the system level.
+          </li>
+          <li>
+            External links lead to other sites. We do not control those sites and their PDFs (documents for download)
+            may not be accessible.
+          </li>
+          <li>
+            The calculators have not been tested with a real screen reader. Their results are announced in
+            a dedicated area.
+          </li>
+          <li>This page is not a legal certification. It says what we have checked and what we haven't.</li>
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="segnalare">
+        <h2 id="segnalare">Report a problem</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            If a page doesn't read, doesn't work on your keyboard, or doesn't work with your screen reader, write to us.
+          </p>
+          <p>
+            <a class="tocco" href="mailto:contact@nottra.is-a.dev">contact@nottra.is-a.dev</a>
+          </p>
+          <p>
+            Indicate the page, what happens and the device or program you use. We respond as soon as possible.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" data-glossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">The difficult words</h2>
+        <p class="tenue" style="margin-top:8px">
+          The acronyms and names of the instruments, explained as if to those who have never heard them.
+        </p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          <div>
+            <dt style="font-weight:600">WCAG</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Web Content Accessibility Guidelines: international guidelines for making sites accessible.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">AA</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The intermediate level of the WCAG, the one required by Italian law for public sites.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">axe-core</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              An automatic tool that checks a web page for accessibility issues.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Playwright</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              An automatic browser that opens pages and tests them for a person.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Chromium</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The open browser engine used by Chrome, Edge, and others. We used it for automatic tests.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">NVDA</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              A free screen reader for Windows. Reads the page aloud item
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">JAWS</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              A paid screen reader for Windows.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">VoiceOver</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The screen reader built into Apple devices, such as iPhone and Mac.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">TalkBack</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The screen reader built into Android devices.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">PDF</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Portable Document Format: the format of documents to download and read.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">x</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The pixel: the unit of measurement used to indicate the width of a screen.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">The reference</h2>
+        <p class="tenue" style="margin-top:8px">
+          The guideline we follow. If it changes, the source is the place to check it.
+        </p>
+        <ul class="fonti" style="margin-top:16px">
+          <li>
+            <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">
+              World Wide Web Consortium — Web Content Accessibility Guidelines (WCAG) 2.2
+            </a>
+            <span class="consultato">Consult the {consultato}</span>
+          </li>
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            This page concerns the accessibility of the site Soldi Chiari. Contents explain documents and calculations: not
+            they are tax or legal advice.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>

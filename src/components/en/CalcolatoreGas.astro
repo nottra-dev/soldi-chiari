@@ -1,0 +1,219 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'calc-gas' } = Astro.props;
+const convenzionale = 0.03852;
+const kwhPerSmc = Number((convenzionale * 277.7777778).toFixed(2));
+---
+
+<section class="calcolatore" data-calcolatore-gas data-kwh-per-smc={String(kwhPerSmc)} aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>From Smc to euro and from euro to Smc</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Choose the direction of the bill, write the consumption or expense and the price of gas. The site also converts to kWh
+    (kilowatt hours). The calculation remains in your browser and does not save data.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <fieldset class="campo" style="border:0;padding:0;margin:0;grid-column:1/-1">
+      <legend style="font-size:0.875rem;font-weight:600;padding:0">What do you want to calculate</legend>
+      <div style="display:flex;flex-wrap:wrap;gap:0 24px">
+        <label class="scelta" for={`${id}-modo-smc`}>
+          <input id={`${id}-modo-smc`} type="radio" name="modo" value="smc-euro" checked />
+          <span>From Smc to euro</span>
+        </label>
+        <label class="scelta" for={`${id}-modo-euro`}>
+          <input id={`${id}-modo-euro`} type="radio" name="modo" value="euro-smc" />
+          <span>From euro to Smc</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="campo" data-campo="smc">
+      <label for={`${id}-smc`}>Gas consumption in Smc</label>
+      <span class="aiuto" id={`${id}-smc-aiuto`}>You can find it on your bill, in the consumption line. Example: 120</span>
+      <input
+        id={`${id}-smc`}
+        name="smc"
+        type="text"
+        inputmode="decimal"
+        placeholder="120"
+        aria-describedby={`${id}-smc-aiuto ${id}-smc-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-smc-errore`} data-errore="smc" role="alert" hidden></span>
+    </div>
+
+    <div class="campo" data-campo="euro" hidden>
+      <label for={`${id}-euro`}>Expenditure on gas in euros</label>
+      <span class="aiuto" id={`${id}-euro-aiuto`}>The item gas supply, without VAT (IVA, value added tax). Example: 60</span>
+      <input
+        id={`${id}-euro`}
+        name="euro"
+        type="text"
+        inputmode="decimal"
+        placeholder="60"
+        aria-describedby={`${id}-euro-aiuto ${id}-euro-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-euro-errore`} data-errore="euro" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-prezzo`}>Gas price in €/Smc</label>
+      <span class="aiuto" id={`${id}-prezzo-aiuto`}>The item gas supply of the contract. Example: 0.50</span>
+      <input
+        id={`${id}-prezzo`}
+        name="prezzo"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,50"
+        aria-describedby={`${id}-prezzo-aiuto ${id}-prezzo-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-prezzo-errore`} data-errore="prezzo" role="alert" hidden></span>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-risultato>—</span>
+      <span class="piccolo tenue" data-etichetta>cost of gas consumed, VAT (IVA, value added tax) excluded</span>
+    </div>
+    <div class="dettaglio">
+      <div><span>Corresponding energy</span><span data-kwh>—</span></div>
+      <div><span>Equivalent price in €/kWh</span><span data-prezzo-kwh>—</span></div>
+    </div>
+  </div>
+
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copy result</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
+    The account uses the formula ARERA (Italian energy regulator) (Regulatory Authority for Energy, Networks and the Environment): kWh = Smc × 0.03852 × 277.78.
+    One Smc is worth approximately 10.7 kWh. Fixed quotas, transport, charges and taxes are excluded. The price in €/Smc is that of
+    item gas supply of your contract.
+  </p>
+</section>
+
+<style>
+  .campo[hidden] {
+    display: none !important;
+  }
+
+  .campo .scelta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .campo .scelta input[type='radio'] {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--verde);
+  }
+</style>
+
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-gas]');
+  if (radice) {
+    const kwhPerSmc = Number(radice.dataset.kwhPerSmc ?? '10.7') || 10.7;
+
+    const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+    const radioModo = Array.from(radice.querySelectorAll<HTMLInputElement>('input[name="modo"]'));
+    const bloccoSmc = radice.querySelector<HTMLElement>('[data-campo="smc"]');
+    const bloccoEuro = radice.querySelector<HTMLElement>('[data-campo="euro"]');
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const etichetta = radice.querySelector<HTMLElement>('[data-etichetta]');
+    const cellaKwh = radice.querySelector<HTMLElement>('[data-kwh]');
+    const cellaPrezzoKwh = radice.querySelector<HTMLElement>('[data-prezzo-kwh]');
+
+    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+    const numero2 = new Intl.NumberFormat('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' });
+    const numero1 = new Intl.NumberFormat('en-IE', { maximumFractionDigits: 1, useGrouping: 'always' });
+    const numero4 = new Intl.NumberFormat('en-IE', { maximumFractionDigits: 4, useGrouping: 'always' });
+
+    const errore = (nome: string, testo: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const input = campo(nome);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (input) {
+        if (testo) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+    };
+
+    const svuota = () => {
+      if (uscita) uscita.textContent = '—';
+      if (cellaKwh) cellaKwh.textContent = '—';
+      if (cellaPrezzoKwh) cellaPrezzoKwh.textContent = '—';
+    };
+
+    const modoScelto = () => radioModo.find((r) => r.checked)?.value ?? 'smc-euro';
+
+    const aggiornaModo = () => {
+      const modo = modoScelto();
+      if (bloccoSmc) bloccoSmc.hidden = modo !== 'smc-euro';
+      if (bloccoEuro) bloccoEuro.hidden = modo !== 'euro-smc';
+      errore('smc', '');
+      errore('euro', '');
+      if (etichetta) {
+        etichetta.textContent =
+          modo === 'smc-euro' ? 'cost of gas consumed, VAT excluded' : 'Corresponding gas smc';
+      }
+      calcola();
+    };
+
+    const calcola = () => {
+      const modo = modoScelto();
+      const prezzo = numeroItaliano(campo('prezzo')?.value ?? '');
+      const quantita = numeroItaliano(campo(modo === 'smc-euro' ? 'smc' : 'euro')?.value ?? '');
+      const grezzoPrezzo = campo('prezzo')?.value.trim() ?? '';
+      const grezzoQuantita = campo(modo === 'smc-euro' ? 'smc' : 'euro')?.value.trim() ?? '';
+
+      errore(modo === 'smc-euro' ? 'smc' : 'euro', '');
+      errore('prezzo', '');
+
+      const prezzoValido = Number.isFinite(prezzo) && prezzo > 0 && prezzo <= 100;
+      const quantitaValida = Number.isFinite(quantita) && quantita >= 0 && quantita <= 10000000;
+
+      if (grezzoPrezzo !== '' && !prezzoValido) {
+        errore('prezzo', 'Enter a price between 0 and 100 €/Smc.');
+      }
+      if (grezzoQuantita !== '' && !quantitaValida) {
+        errore(modo === 'smc-euro' ? 'smc' : 'euro', 'Enter a number between 0 and 10,000,000.');
+      }
+
+      if (!prezzoValido || !quantitaValida) {
+        svuota();
+        return;
+      }
+
+      const smc = modo === 'smc-euro' ? quantita : quantita / prezzo;
+      const costo = modo === 'smc-euro' ? quantita * prezzo : quantita;
+      const kwh = smc * kwhPerSmc;
+
+      if (uscita) {
+        uscita.textContent = modo === 'smc-euro' ? euro.format(costo) : `${numero2.format(smc)}Smc`;
+      }
+      if (cellaKwh) cellaKwh.textContent = `${numero1.format(kwh)} kWh`;
+      if (cellaPrezzoKwh) cellaPrezzoKwh.textContent = `${numero4.format(prezzo / kwhPerSmc)} €/kWh`;
+    };
+
+    radioModo.forEach((radio) => radio.addEventListener('change', aggiornaModo));
+    ['smc', 'euro', 'prezzo'].forEach((nome) => campo(nome)?.addEventListener('input', calcola));
+    aggiornaModo();
+  }
+</script>

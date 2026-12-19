@@ -1,0 +1,149 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'calc-bolletta' } = Astro.props;
+---
+
+<section class="calcolatore" data-calcolatore-bolletta aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>How much does your bill cost</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Write the kWh you used and the price per kWh. The site calculates the cost of energy and adds the VAT (IVA, value added tax) (the tax
+    on added value). It is not the total of the bill: transport, charges and taxes are missing.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-kwh`}>kWh (kilowatt hours) consumed in the period</label>
+      <span class="aiuto" id={`${id}-kwh-aiuto`}>You can find them on your bill, under "consumption". Example: 250</span>
+      <input
+        id={`${id}-kwh`}
+        name="kwh"
+        type="text"
+        inputmode="decimal"
+        placeholder="250"
+        aria-describedby={`${id}-kwh-aiuto ${id}-kwh-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-kwh-errore`} data-errore="kwh" role="alert" hidden></span>
+    </div>
+    <div class="campo">
+      <label for={`${id}-prezzo`}>Energy price in €/kWh</label>
+      <span class="aiuto" id={`${id}-prezzo-aiuto`}>It is the item “energy supply charges”. Example: 0.15</span>
+      <input
+        id={`${id}-prezzo`}
+        name="prezzo"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,15"
+        aria-describedby={`${id}-prezzo-aiuto ${id}-prezzo-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-prezzo-errore`} data-errore="prezzo" role="alert" hidden></span>
+    </div>
+    <div class="campo">
+      <label for={`${id}-uso`}>Use of the supply</label>
+      <span class="aiuto" id={`${id}-uso-aiuto`}>The VAT (IVA, value added tax) depends on the use, not on the supplier</span>
+      <select id={`${id}-uso`} name="uso" aria-describedby={`${id}-uso-aiuto`}>
+        <option value="10" selected>Home (VAT (IVA, value added tax) 10%)</option>
+        <option value="22">Other uses, such as office or shop (VAT (IVA, value added tax) 22%)</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-risultato>—</span>
+      <span class="piccolo tenue">energy cost with VAT (IVA, value added tax)</span>
+    </div>
+    <div class="dettaglio" data-dettaglio>
+      <div><span></span><span data-energia>—</span></div>
+      <div><span>VAT (IVA, value added tax)</span><span data-iva>—</span></div>
+    </div>
+  </div>
+
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copy result</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
+    The bill only covers energy and VAT (IVA, value added tax). The bill also includes transport, meter management, charges and taxes.
+    This is why the true total is higher. For the 10% rate on domestic supplies see
+    <a href="https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/norme-generali-e-aliquote"
+      >VAT (IVA, value added tax) rates of Agenzia delle Entrate (Italian tax agency)</a
+    >.
+  </p>
+</section>
+
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-bolletta]');
+  if (radice) {
+    const campoKwh = radice.querySelector<HTMLInputElement>('[name="kwh"]');
+    const campoPrezzo = radice.querySelector<HTMLInputElement>('[name="prezzo"]');
+    const campoUso = radice.querySelector<HTMLSelectElement>('[name="uso"]');
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const cellaEnergia = radice.querySelector<HTMLElement>('[data-energia]');
+    const cellaIva = radice.querySelector<HTMLElement>('[data-iva]');
+
+    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+
+    const errore = (nome: string, testo: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const campo = radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (campo) {
+        if (testo) campo.setAttribute('aria-invalid', 'true');
+        else campo.removeAttribute('aria-invalid');
+      }
+    };
+
+    const svuota = () => {
+      if (uscita) uscita.textContent = '—';
+      if (cellaEnergia) cellaEnergia.textContent = '—';
+      if (cellaIva) cellaIva.textContent = '—';
+    };
+
+    const calcola = () => {
+      if (!campoKwh || !campoPrezzo || !campoUso) return;
+      const grezzoKwh = campoKwh.value.trim();
+      const grezzoPrezzo = campoPrezzo.value.trim();
+      const kwh = numeroItaliano(campoKwh.value);
+      const prezzo = numeroItaliano(campoPrezzo.value);
+
+      errore('kwh', '');
+      errore('prezzo', '');
+
+      const kwhValido = Number.isFinite(kwh) && kwh >= 0 && kwh <= 1000000;
+      const prezzoValido = Number.isFinite(prezzo) && prezzo >= 0 && prezzo <= 100;
+
+      if (grezzoKwh !== '' && !kwhValido) {
+        errore('kwh', 'Enter a consumption between 0 and 1,000,000 kWh.');
+      }
+      if (grezzoPrezzo !== '' && !prezzoValido) {
+        errore('prezzo', 'Enter a price between 0 and 100 €/kWh.');
+      }
+
+      if (!kwhValido || !prezzoValido) {
+        svuota();
+        return;
+      }
+
+      const energia = kwh * prezzo;
+      const aliquota = Number(campoUso.value) / 100;
+      const iva = energia * aliquota;
+
+      if (uscita) uscita.textContent = euro.format(energia + iva);
+      if (cellaEnergia) cellaEnergia.textContent = euro.format(energia);
+      if (cellaIva) cellaIva.textContent = `${euro.format(iva)} (${Math.round(aliquota * 100)}%)`;
+    };
+
+    [campoKwh, campoPrezzo].forEach((campo) => campo?.addEventListener('input', calcola));
+    campoUso?.addEventListener('change', calcola);
+    calcola();
+  }
+</script>

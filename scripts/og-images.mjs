@@ -164,7 +164,7 @@ const impagina = (titolo) => {
   return { dimensione, righe, interlinea: Math.round(dimensione * 1.08) };
 };
 
-const immagineSvg = (titolo) => {
+const immagineSvg = (titolo, inInglese = false) => {
   const { dimensione, righe, interlinea } = impagina(titolo);
   const altezzaBlocco = righe.length * interlinea;
   const alto = 220 + Math.max(0, (305 - altezzaBlocco) / 2);
@@ -186,7 +186,7 @@ const immagineSvg = (titolo) => {
   <rect x="72" y="188" width="1056" height="1" fill="#2b3038"/>
   ${titoloSvg}
   <rect x="72" y="578" width="10" height="10" fill="#e8a33d"/>
-  <text x="98" y="590" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="20" fill="#c9c7bd">Bollette, busta paga, tasse e risparmio in parole semplici</text>
+  <text x="98" y="590" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="20" fill="#c9c7bd">${inInglese ? 'Bills, payslips, taxes and saving in plain words' : 'Bollette, busta paga, tasse e risparmio in parole semplici'}</text>
 </svg>`;
 };
 
@@ -210,7 +210,7 @@ try {
     if (usati.has(slug)) throw new Error(`Slug og duplicato: ${slug}`);
     usati.add(slug);
 
-    const jpg = await sharp(Buffer.from(immagineSvg(titolo)))
+    const jpg = await sharp(Buffer.from(immagineSvg(titolo, slug === 'en' || slug.startsWith('en-'))))
       .jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: '4:4:4' })
       .toBuffer();
     await writeFile(path.join(CARTELLA_OG, `${slug}.jpg`), jpg);

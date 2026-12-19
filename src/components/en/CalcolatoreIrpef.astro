@@ -1,0 +1,166 @@
+---
+interface Props {
+  id?: string;
+  aggiornato: string;
+}
+const { id = 'calc-irpef', aggiornato } = Astro.props;
+---
+
+<section class="calcolatore" data-calcolatore-irpef aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>IRPEF (Italian personal income tax) 2026 in instalments</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Write your gross annual income. The site divides the income into three pieces. Each piece pays a different percentage: 23%,
+    33% or 43%. The account is for an employee with no other income.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-reddito`}>Gross annual income in euros</label>
+      <span class="aiuto" id={`${id}-reddito-aiuto`}>Your total income before taxes. Example: 30000</span>
+      <input
+        id={`${id}-reddito`}
+        name="reddito"
+        type="text"
+        inputmode="decimal"
+        placeholder="30000"
+        aria-describedby={`${id}-reddito-aiuto ${id}-reddito-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-reddito-errore`} data-errore="reddito" role="alert" hidden></span>
+    </div>
+    <div class="campo">
+      <label for={`${id}-tipo`}>Type of income</label>
+      <span class="aiuto" id={`${id}-tipo-aiuto`}>Only the deduction changes, not the brackets</span>
+      <select id={`${id}-tipo`} name="tipo" aria-describedby={`${id}-tipo-aiuto`}>
+        <option value="dipendente" selected>Dependent work</option>
+        <option value="nessuna">No deductions (e.g. other income)</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-risultato>—</span>
+      <span class="piccolo tenue">indicative net in one year</span>
+    </div>
+    <div class="dettaglio" data-dettaglio>
+      <div><span>Gross tax</span><span data-lorda>—</span></div>
+      <div><span>Deduction</span><span data-detrazione>—</span></div>
+      <div><span>Average rate</span><span data-media>—</span></div>
+    </div>
+    <ul class="lista-pulita" data-scaglioni style="margin-top:16px;display:grid;gap:6px;font-size:0.9375rem"></ul>
+  </div>
+
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copy result</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
+    Staggers from 1 January 2026: 23% up to €28,000, 33% from €28,000 to €50,000, 43% over €50,000. The second rate
+    it fell from 35% to 33% with the 2026 budget law (law no. 199/2025). The account does not include contributions INPS (Italian social security institute) (i
+    pension payments), regional and municipal surcharges and other deductions. The net paycheck is
+    different. Above €200,000 of income a rule reduces the advantage of the second rate: it is not calculated here.
+    Updated to {aggiornato}.
+  </p>
+</section>
+
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+
+  const blocco = document.querySelector<HTMLElement>('[data-calcolatore-irpef]');
+  if (blocco) {
+    const campoReddito = blocco.querySelector<HTMLInputElement>('[name="reddito"]');
+    const campoTipo = blocco.querySelector<HTMLSelectElement>('[name="tipo"]');
+    const uscita = blocco.querySelector<HTMLElement>('[data-risultato]');
+    const cellaLorda = blocco.querySelector<HTMLElement>('[data-lorda]');
+    const cellaDetrazione = blocco.querySelector<HTMLElement>('[data-detrazione]');
+    const cellaMedia = blocco.querySelector<HTMLElement>('[data-media]');
+    const listaScaglioni = blocco.querySelector<HTMLElement>('[data-scaglioni]');
+    const nodoErrore = blocco.querySelector<HTMLElement>('[data-errore="reddito"]');
+
+    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    const percento = new Intl.NumberFormat('en-IE', { style: 'percent', maximumFractionDigits: 1 });
+
+    const impostaLorda = (reddito: number) => {
+      const primo = Math.min(reddito, 28000);
+      const secondo = Math.min(Math.max(reddito - 28000, 0), 22000);
+      const terzo = Math.max(reddito - 50000, 0);
+      return { primo, secondo, terzo, totale: primo * 0.23 + secondo * 0.33 + terzo * 0.43 };
+    };
+
+    const detrazioneLavoro = (reddito: number) => {
+      if (reddito <= 15000) return 1955;
+      if (reddito <= 28000) return 1910 + (1190 * (28000 - reddito)) / 13000;
+      if (reddito <= 50000) return (1910 * (50000 - reddito)) / 22000;
+      return 0;
+    };
+
+    const riga = (nome: string, valore: string) => {
+      const li = document.createElement('li');
+      li.style.display = 'flex';
+      li.style.justifyContent = 'space-between';
+      li.style.gap = '16px';
+      li.style.borderBottom = '1px dotted #e2dfd6';
+      li.style.paddingBottom = '4px';
+      const a = document.createElement('span');
+      a.textContent = nome;
+      a.style.color = '#565851';
+      const b = document.createElement('span');
+      b.textContent = valore;
+      b.style.fontFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      b.style.whiteSpace = 'nowrap';
+      li.append(a, b);
+      return li;
+    };
+
+    const svuota = () => {
+      if (uscita) uscita.textContent = '—';
+      if (cellaLorda) cellaLorda.textContent = '—';
+      if (cellaDetrazione) cellaDetrazione.textContent = '—';
+      if (cellaMedia) cellaMedia.textContent = '—';
+      if (listaScaglioni) listaScaglioni.replaceChildren();
+    };
+
+    const calcola = () => {
+      if (!campoReddito || !campoTipo) return;
+      const grezzo = campoReddito.value.trim();
+      const reddito = numeroItaliano(campoReddito.value);
+      const valido = Number.isFinite(reddito) && reddito >= 0 && reddito <= 10000000;
+
+      if (nodoErrore) {
+        const messaggio = grezzo !== '' && !valido ? 'Enter an income between 0 and 10,000,000 euros.' : '';
+        nodoErrore.textContent = messaggio;
+        nodoErrore.hidden = messaggio === '';
+      }
+      if (grezzo !== '' && !valido) campoReddito.setAttribute('aria-invalid', 'true');
+      else campoReddito.removeAttribute('aria-invalid');
+
+      if (!valido) {
+        svuota();
+        return;
+      }
+
+      const lorda = impostaLorda(reddito);
+      const detrazione = campoTipo.value === 'dipendente' ? Math.min(detrazioneLavoro(reddito), lorda.totale) : 0;
+      const netto = lorda.totale - detrazione;
+
+      if (uscita) uscita.textContent = euro.format(reddito - netto);
+      if (cellaLorda) cellaLorda.textContent = euro.format(lorda.totale);
+      if (cellaDetrazione) cellaDetrazione.textContent = euro.format(detrazione);
+      if (cellaMedia) cellaMedia.textContent = reddito > 0 ? percento.format(lorda.totale / reddito) : '—';
+
+      if (listaScaglioni) {
+        listaScaglioni.replaceChildren(
+          riga('Up to €28,000 at 23%', euro.format(lorda.primo * 0.23)),
+          riga('From €28,000 to €50,000 at 33%', euro.format(lorda.secondo * 0.33)),
+          riga('Over €50,000 at 43%', euro.format(lorda.terzo * 0.43))
+        );
+      }
+    };
+
+    campoReddito?.addEventListener('input', calcola);
+    campoTipo?.addEventListener('change', calcola);
+    calcola();
+  }
+</script>

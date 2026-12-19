@@ -1,0 +1,73 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { elencoCalcolatori } from '../../../data/en/calcolatori';
+import { elencoCalcolatoriExtra } from '../../../data/en/calcolatori-extra';
+
+const elenco = [...elencoCalcolatori, ...elencoCalcolatoriExtra];
+const grandi = elenco.filter((c) => c.grande);
+const piccoli = elenco.filter((c) => !c.grande);
+---
+
+<Base
+  title="Calculators: net pay, mortgage, ISEE | Soldi Chiari"
+  description="Calculators for net pay, mortgage payments, energy bills, IRPEF (income tax) and appliance use: every step, with formulas and official sources."
+  breadcrumb={[{ nome: 'Calculators', path: '/en/calcolatori/' }]}
+>
+  <section class="contenitore" style="padding-block:48px 40px;border-bottom:1px solid var(--riga)">
+    <p class="occhiello">Calculators</p>
+    <h1 style="margin-top:12px;max-width:24ch">The accounts, redone in front of you</h1>
+    <p class="sommario tenue" style="margin-top:16px;max-width:54ch">
+      Eight calculators: six full, two quick. Each number has the written formula and source at the bottom. The calculation
+      stays in your browser.
+    </p>
+  </section>
+
+  <section class="contenitore sezione" aria-labelledby="grandi-titolo" style="padding-block:40px 0">
+    <div class="sezione-riga" style="border-top:0;padding-top:0">
+      <div>
+        <h2 id="grandi-titolo" style="font-size:1.6rem">The complete six</h2>
+      </div>
+      <div>
+        <div class="griglia-guide">
+          {
+            grandi.map((calcolatore) => (
+              <article class="scheda-guida">
+                <h3>
+                  <a href={calcolatore.href}>{calcolatore.titolo}</a>
+                </h3>
+                <p class="piccolo tenue">{calcolatore.descrizione}</p>
+                <p class="tempo">Detail item for item</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenitore sezione" aria-labelledby="piccoli-titolo" style="padding-block:32px 64px">
+    <div class="sezione-riga">
+      <div>
+        <h2 id="piccoli-titolo" style="font-size:1.6rem">The two quick ones</h2>
+        <p class="piccolo tenue" style="margin-top:8px;max-width:24ch">
+          Only one account, inside the guides that explain it.
+        </p>
+      </div>
+      <div>
+        <div class="griglia-guide">
+          {
+            piccoli.map((calcolatore) => (
+              <article class="scheda-guida">
+                <h3>
+                  <a href={calcolatore.href}>{calcolatore.titolo}</a>
+                </h3>
+                <p class="piccolo tenue">{calcolatore.descrizione}</p>
+                <p class="tempo">Inside the guide</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

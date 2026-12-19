@@ -24,6 +24,15 @@ const pagineChiave = [
   '/guide/',
   '/glossario/',
   '/aggiornamenti/',
+  '/en/',
+  '/en/calcolatori/',
+  '/en/calcolatori/stipendio-netto/',
+  '/en/trucchi/',
+  '/en/trucchi/surroga-gratuita/',
+  '/en/bollette/come-leggere-bolletta-luce/',
+  '/en/glossario/',
+  '/en/aggiornamenti/',
+  '/en/privacy/',
 ];
 
 const larghezzeTutte = [390, 768, 1280];
@@ -176,6 +185,34 @@ try {
       selettore: '[data-rata]',
       atteso: '632,41',
     },
+    { percorso: '/en/calcolatori/bolletta/', campi: [['kwh', '250'], ['prezzo', '0.15']], atteso: '€41.25' },
+    { percorso: '/en/calcolatori/gas/', campi: [['smc', '120'], ['prezzo', '0.50']], atteso: '€60.00' },
+    { percorso: '/en/calcolatori/gas/', campi: [['smc', '120'], ['prezzo', '0.50']], selettore: '[data-kwh]', atteso: '1,284' },
+    {
+      percorso: '/en/calcolatori/bioraria-monoraria/',
+      campi: [['f1', '1200'], ['f23', '1800'], ['mono', '0.20'], ['p1', '0.22'], ['p23', '0.16']],
+      atteso: 'The two-rate plan is cheaper',
+    },
+    {
+      percorso: '/en/calcolatori/bioraria-monoraria/',
+      campi: [['f1', '1200'], ['f23', '1800'], ['mono', '0.20'], ['p1', '0.22'], ['p23', '0.16']],
+      selettore: '[data-costo-bio]',
+      atteso: '552.00',
+    },
+    { percorso: '/en/tasse/come-si-calcola-irpef/', campi: [['reddito', '30000']], atteso: '24,636.36' },
+    { percorso: '/en/risparmio/consumi-elettrodomestici/', campi: [['potenza', '2000'], ['ore', '1'], ['prezzo', '0.15']], atteso: '9.00' },
+    {
+      percorso: '/en/calcolatori/stipendio-netto/',
+      campi: [['ral', '30000']],
+      seleziona: [['regione', 'lombardia']],
+      atteso: '23,426',
+    },
+    {
+      percorso: '/en/calcolatori/rata-mutuo/',
+      campi: [['importo', '150000'], ['anni', '30'], ['tasso', '3'], ['stipendio', '1900']],
+      selettore: '[data-rata]',
+      atteso: '632.41',
+    },
   ];
 
   for (const calcolatore of calcolatori) {
@@ -258,6 +295,51 @@ try {
   await pagina.waitForFunction(() => !document.querySelector('[data-ricerca-dialog]')?.hasAttribute('open'));
   const focusTorna = await pagina.evaluate(() => document.activeElement?.hasAttribute('data-apri-ricerca'));
   if (!focusTorna) problemi.push('ricerca globale: il focus non torna al pulsante dopo Esc');
+  // Ricerca globale in inglese
+  await pagina.goto(BASE + '/en/', { waitUntil: 'load' });
+  await pagina.focus('[data-apri-ricerca]');
+  await pagina.keyboard.press('Enter');
+  await pagina.waitForSelector('[data-ricerca-dialog][open]');
+  await pagina.keyboard.type('electricity');
+  await pagina.waitForSelector('[data-ricerca-risultati] a');
+  const risultatiRicercaEn = await pagina.locator('[data-ricerca-risultati] a').allInnerTexts();
+  if (!risultatiRicercaEn.some((t) => t.toLowerCase().includes('electricity') || t.toLowerCase().includes('bill'))) {
+    problemi.push(`ricerca globale EN: nessun risultato utile per electricity (${risultatiRicercaEn.length})`);
+  }
+  await pagina.keyboard.press('Escape');
+
+  // Filtro della home inglese
+  await pagina.goto(BASE + '/en/', { waitUntil: 'load' });
+  await pagina.focus('[data-filtro]');
+  await pagina.keyboard.type('tfr');
+  const visibiliEn = await pagina.locator('[data-guida]:not([hidden])').count();
+  if (visibiliEn === 0 || visibiliEn > 20) problemi.push(`filtro home EN: ${visibiliEn} schede visibili con "tfr"`);
+
+  // Glossario in inglese: ricerca e filtro
+  await pagina.goto(BASE + '/en/glossario/', { waitUntil: 'load' });
+  const vociGlEn = await pagina.locator('[data-glossario-voce]:not([hidden])').count();
+  if (vociGlEn === 0) problemi.push('glossario EN: nessun termine visibile all\'avvio');
+  await pagina.focus('[data-glossario-cerca]');
+  await pagina.keyboard.type('tfr');
+  const vociTfrEn = await pagina.locator('[data-glossario-voce]:not([hidden])').count();
+  if (vociTfrEn === 0) problemi.push('glossario EN: nessun risultato per "tfr"');
+
+  // Aggiornamenti in inglese: filtro tipo
+  await pagina.goto(BASE + '/en/aggiornamenti/', { waitUntil: 'load' });
+  const aggEn = await pagina.locator('[data-aggiornamento]:not([hidden])').count();
+  if (aggEn === 0) problemi.push('aggiornamenti EN: nessuna voce visibile all\'avvio');
+
+  // Cambio lingua: dal italiano all'inglese e ritorno
+  await pagina.goto(BASE + '/bollette/', { waitUntil: 'load' });
+  const linguaHeader = await pagina.locator('header a.lingua').getAttribute('href');
+  if (linguaHeader !== '/en/bollette/') problemi.push(`cambio lingua header IT: ${linguaHeader}`);
+  const linguaFooter = await pagina.locator('footer a.lingua-piede').getAttribute('href');
+  if (linguaFooter !== '/en/bollette/') problemi.push(`cambio lingua footer IT: ${linguaFooter}`);
+  await pagina.goto(BASE + '/en/bollette/', { waitUntil: 'load' });
+  const linguaHeaderEn = await pagina.locator('header a.lingua').getAttribute('href');
+  if (linguaHeaderEn !== '/bollette/') problemi.push(`cambio lingua header EN: ${linguaHeaderEn}`);
+  const linguaFooterEn = await pagina.locator('footer a.lingua-piede').getAttribute('href');
+  if (linguaFooterEn !== '/bollette/') problemi.push(`cambio lingua footer EN: ${linguaFooterEn}`);
 } finally {
   if (browser) await browser.close();
   server.kill();

@@ -1,0 +1,323 @@
+---
+import Base from '../../layouts/Base.astro';
+import SchedaGuida from '../../components/en/SchedaGuida.astro';
+import { SEZIONI } from '../../data/en/site';
+import { guide, perSezione, percorso } from '../../data/en/guide';
+import { GRUPPI, trucchi, percorsoTrucco } from '../../data/en/trucchi';
+
+const inEvidenza = trucchi.filter((t) =>
+  ['indennizzo-automatico-bolletta', 'surroga-gratuita', 'sconto-30-per-cento'].includes(t.slug)
+);
+
+const scorciatoie = [
+  {
+    href: '/en/calcolatori/stipendio-netto/',
+    nome: 'Net salary',
+    nota: 'from RAL (gross annual salary)',
+  },
+  {
+    href: '/en/calcolatori/bolletta/',
+    nome: 'Electricity bill',
+    nota: 'cost per kWh',
+  },
+  {
+    href: '/en/calcolatori/rata-mutuo/',
+    nome: 'Mortgage installment',
+    nota: 'interests and duration',
+  },
+  {
+    href: '/en/calcolatori/isee/',
+    nome: 'ISEE',
+    nota: 'estimated at 2 minutes',
+  },
+];
+
+const calcolatori = [
+  {
+    href: '/en/calcolatori/stipendio-netto/',
+    testo: 'Net salary from RAL (gross annual salary)',
+    perche: 'Contributions, taxes, additions and deductions, item for item.',
+  },
+  {
+    href: '/en/calcolatori/rata-mutuo/',
+    testo: 'Mortgage installment and cost',
+    perche: 'Installment, total interest and year-by-year table.',
+  },
+  {
+    href: '/en/calcolatori/bolletta/',
+    testo: 'Cost of a bill',
+    perche: 'Energy consumption and price: the total with the tax.',
+  },
+  {
+    href: '/en/calcolatori/gas/',
+    testo: 'Gas bill: from Smc to euro',
+    perche: 'Smc, price, kWh and VAT (IVA, value added tax) with the formula ARERA (Italian energy regulator).',
+  },
+  {
+    href: '/en/calcolatori/bioraria-monoraria/',
+    testo: 'Two-hourly or single-hourly: which costs less',
+    perche: 'F1 and F2/F3 consumption, comparison of prices and convenience threshold.',
+  },
+  {
+    href: '/en/calcolatori/isee/',
+    testo: 'Estimate of ISEE (means-tested income indicator)',
+    perche: 'Core, income and assets: the number who use the benefits.',
+  },
+  {
+    href: '/en/tasse/come-si-calcola-irpef/',
+    testo: 'IRPEF (Italian personal income tax) in stages',
+    perche: 'Brackets, deductions and net: the hand account.',
+  },
+  {
+    href: '/en/busta-paga/tfr/',
+    testo: 'TFR (end-of-service severance pay): how much is the TFR (end-of-service severance pay) worth',
+    perche: 'How it grows every year and how it says on the payslip.',
+  },
+  {
+    href: '/en/risparmio/consumi-elettrodomestici/',
+    testo: 'Consumption of a household appliance',
+    perche: 'Watts, hours and price: cost per month and per year.',
+  },
+];
+---
+
+<Base
+  title="Soldi Chiari — bills, payslips and taxes in plain words"
+  description="Understand bills, payslips and taxes without jargon. Short guides, official sources and calculators: every page teaches you one thing in under 3 minutes."
+>
+  <section class="hero">
+    <div class="contenitore hero-griglia">
+      <div>
+        <p class="occhiello occhiello-chiaro">Soldi Chiari</p>
+        <h1>Understanding a bill, a paycheck, a tax</h1>
+        <div class="cerca">
+          <label for="cerca-guide">Seek guidance</label>
+          <input
+            id="cerca-guide"
+            type="search"
+            placeholder="Example: adjustment, kWh, TFR (end-of-service severance pay)…"
+            autocomplete="off"
+            aria-describedby="cerca-esito"
+            data-filtro
+          />
+          <p class="cerca-esito" id="cerca-esito" data-filtro-esito role="status" aria-live="polite">
+            {guide.length} guides on bills, salary, taxes and savings.
+          </p>
+        </div>
+        <div class="scorciatoie" aria-labelledby="scorciatoie-titolo">
+          <p id="scorciatoie-titolo" class="scorciatoie-titolo">The most searched calculations</p>
+          <div class="scorciatoie-griglia">
+            {
+              scorciatoie.map((voce) => (
+                <a class="scorciatoia" href={voce.href}>
+                  <span class="scorciatoia-nome">{voce.nome}</span>
+                  <span class="scorciatoia-nota">{voce.nota}</span>
+                </a>
+              ))
+            }
+          </div>
+          <a class="scorciatoie-tutte" href="/en/calcolatori/">
+            All calculators <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <span class="numero-grande">3</span>
+        <span class="numero-etichetta">minutes to understand one more thing</span>
+        <p class="piccolo" style="margin-top:24px;max-width:34ch;color:#c9c7bd">
+          Each guide explains only one thing. You learn to read a document and check a number. No advice
+          personal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione contenitore" aria-labelledby="sezioni-titolo">
+    <h2 id="sezioni-titolo" class="sr-solo">The four sections</h2>
+    <div class="sezione-riga" style="border-top:0;padding-top:0">
+      {
+        SEZIONI.map((sezione) => (
+          <div style="display:contents">
+            <div>
+              <p class="occhiello">
+                <a href={sezione.path} style="text-decoration:none">
+                  {sezione.nome}
+                </a>
+              </p>
+            </div>
+            <div>
+              <h3 style="max-width:26ch">
+                <a href={sezione.path} style="text-decoration:none">
+                  {sezione.titolo}
+                </a>
+              </h3>
+              <p class="tenue" style="margin-top:8px;max-width:52ch">
+                {sezione.sommario}
+              </p>
+              <ul class="lista-frecce" style="margin-top:12px;gap:4px">
+                {perSezione(sezione.id)
+                  .slice(0, 3)
+                  .map((guida) => (
+                    <li>
+                      <a href={percorso(guida)}>{guida.titolo}</a>
+                      <span class="meta-voce">
+                        {guida.minuti} min · Updated on {guida.aggiornato}
+                      </span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sezione contenitore" aria-labelledby="calcolatori-titolo" style="border-top:1px solid var(--riga)">
+    <div class="sezione-riga" style="border-top:0;padding-top:0">
+      <div>
+        <p class="occhiello"><a href="/en/calcolatori/" style="text-decoration:none">Calculators</a></p>
+      </div>
+      <div>
+        <h2 id="calcolatori-titolo" style="max-width:26ch">The most useful calculations, worked out in front of you</h2>
+        <p class="tenue" style="margin-top:8px;max-width:52ch">
+          Write your numbers and see the result as you type. Each calculation shows its formula and source. Everything stays in your browser.
+        </p>
+        <div class="griglia-guide griglia-indice" style="margin-top:24px">
+          {
+            calcolatori.map((calcolatore) => (
+              <article class="scheda-guida">
+                <h3>
+                  <a href={calcolatore.href}>{calcolatore.testo}</a>
+                </h3>
+                <p class="piccolo tenue">{calcolatore.perche}</p>
+                <p class="tempo">It updates as you write</p>
+              </article>
+            ))
+          }
+        </div>
+        <p style="margin-top:24px">
+          <a class="tocco" href="/en/calcolatori/">All calculators</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione contenitore" aria-labelledby="guide-titolo" style="border-top:1px solid var(--riga)">
+    <p class="occhiello">All guides</p>
+    <h2 id="guide-titolo" style="margin-top:8px">Where do you want to start from?</h2>
+    <div class="griglia-guide griglia-indice" style="margin-top:24px">
+      {
+        guide.map((guida) => (
+          <SchedaGuida
+            guida={guida}
+            mostraSezione
+            ricerca={`${guida.titolo} ${guida.sommario} ${guida.sezione} ${guida.aCosaServe.join(' ')}`.toLowerCase()}
+          />
+        ))
+      }
+    </div>
+    <p data-filtro-vuoto hidden class="tenue" style="margin-top:24px">
+      No guide matches this word. Try “bill”, “salary” or “tax”.
+    </p>
+  </section>
+
+  <section class="sezione contenitore" aria-labelledby="trucchi-titolo" style="border-top:1px solid var(--riga)">
+    <div class="sezione-riga" style="border-top:0;padding-top:0">
+      <div>
+        <p class="occhiello"><a href="/en/trucchi/" style="text-decoration:none">Tips</a></p>
+      </div>
+      <div>
+        <h2 id="trucchi-titolo" style="max-width:26ch">Things that almost no one knows</h2>
+        <p class="tenue" style="margin-top:8px;max-width:52ch">
+          These are rules that exist and remain hidden. A compensation that no one asks for. A free mortgage transfer (surroga) by law. A
+          wrong price at checkout. {trucchi.length + 1} pages, each with the source at the bottom.
+        </p>
+        <div class="griglia-guide griglia-indice" style="margin-top:24px">
+          {
+            inEvidenza.map((trucco) => (
+              <article class="scheda-guida">
+                <h3>
+                  <a href={percorsoTrucco(trucco)}>{trucco.titolo}</a>
+                </h3>
+                <p class="piccolo tenue">{trucco.sommario}</p>
+                <p class="tempo">3 min · Verified on {trucco.verificato}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p style="margin-top:24px">
+          <a class="tocco" href="/en/trucchi/">All the tips, divided into {GRUPPI.length} groups</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione contenitore" aria-labelledby="metodo-titolo" style="border-top:1px solid var(--riga)">
+    <div class="sezione-riga">
+      <div><p class="occhiello">Method</p></div>
+      <div>
+        <h2 id="metodo-titolo" style="max-width:30ch">Numbers with the source, never with imagination</h2>
+        <div class="prosa" style="margin-top:16px;max-width:56ch">
+          <p>
+            Every amount and every threshold comes from a public body. The sources are the energy regulator, the Italian tax agency and the social security institute.
+          </p>
+          <p>
+            At the bottom of each page you will find the link and the day we read it. So you can check it yourself.
+          </p>
+          <p>
+            When a value changes every year, we write it down. When an account depends on your case, we explain how to do it.
+            We do not invent a number that we cannot know.
+          </p>
+          <p class="piccolo tenue">
+            {guide.length} guides, {guide.length} verifiable sources. No personal advice: we are not accountants.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const campo = document.querySelector<HTMLInputElement>('[data-filtro]');
+    const schede = Array.from(document.querySelectorAll<HTMLElement>('[data-guida]'));
+    const esito = document.querySelector<HTMLElement>('[data-filtro-esito]');
+    const vuoto = document.querySelector<HTMLElement>('[data-filtro-vuoto]');
+
+    const normalizza = (valore: string) =>
+      valore
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    if (campo && schede.length > 0) {
+      const filtra = () => {
+        const cerca = normalizza(campo.value.trim());
+        let visibili = 0;
+        for (const scheda of schede) {
+          const testo = normalizza(scheda.dataset.cerca ?? '');
+          const corrisponde = cerca === '' || testo.includes(cerca);
+          scheda.hidden = !corrisponde;
+          if (corrisponde) visibili += 1;
+        }
+        if (esito) {
+          esito.textContent =
+            cerca === ''
+              ? `${schede.length} guides on bills, salary, taxes and savings.`
+              : visibili === 1
+                ? '1 guide found.'
+                : `${visibili} guides found.`;
+        }
+        if (vuoto) vuoto.hidden = visibili !== 0;
+      };
+      campo.addEventListener('input', filtra);
+      campo.addEventListener('keydown', (evento) => {
+        if (evento.key !== 'Enter') return;
+        const q = campo.value.trim();
+        if (q.length < 2) return;
+        const w = window as Window & { nottraTrack?: (name: string, params?: Record<string, string | number>) => void };
+        w.nottraTrack?.('ricerca', { search_term: q.slice(0, 100) });
+      });
+      filtra();
+    }
+  </script>
+</Base>

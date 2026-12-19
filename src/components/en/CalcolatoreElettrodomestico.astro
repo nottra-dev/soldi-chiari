@@ -1,0 +1,169 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'calc-elettrodomestico' } = Astro.props;
+---
+
+<section class="calcolatore" data-calcolatore-elettrodomestico aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>How much does an appliance cost you</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Write the power of the appliance in watts. Then write down how many hours you use it per day. The site calculates how much it costs
+    per month.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-potenza`}>Power in watts</label>
+      <span class="aiuto" id={`${id}-potenza-aiuto`}>Example: a 2,000W oven</span>
+      <input
+        id={`${id}-potenza`}
+        name="potenza"
+        type="text"
+        inputmode="decimal"
+        placeholder="2000"
+        aria-describedby={`${id}-potenza-aiuto ${id}-potenza-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-potenza-errore`} data-errore="potenza" role="alert" hidden></span>
+    </div>
+    <div class="campo">
+      <label for={`${id}-ore`}>Hours of use per day</label>
+      <span class="aiuto" id={`${id}-ore-aiuto`}>Also decimals: 0.5 per half hour</span>
+      <input
+        id={`${id}-ore`}
+        name="ore"
+        type="text"
+        inputmode="decimal"
+        placeholder="1"
+        aria-describedby={`${id}-ore-aiuto ${id}-ore-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-ore-errore`} data-errore="ore" role="alert" hidden></span>
+    </div>
+    <div class="campo">
+      <label for={`${id}-prezzo`}>Energy price in €/kWh</label>
+      <span class="aiuto" id={`${id}-prezzo-aiuto`}>You can find it in item energy supply, example 0.15</span>
+      <input
+        id={`${id}-prezzo`}
+        name="prezzo"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,15"
+        aria-describedby={`${id}-prezzo-aiuto ${id}-prezzo-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-prezzo-errore`} data-errore="prezzo" role="alert" hidden></span>
+    </div>
+    <div class="campo">
+      <label for={`${id}-giorni`}>Days of use per month</label>
+      <span class="aiuto" id={`${id}-giorni-aiuto`}>30 if you use it every day</span>
+      <input
+        id={`${id}-giorni`}
+        name="giorni"
+        type="text"
+        inputmode="decimal"
+        value="30"
+        aria-describedby={`${id}-giorni-aiuto ${id}-giorni-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-giorni-errore`} data-errore="giorni" role="alert" hidden></span>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-risultato>—</span>
+      <span class="piccolo tenue">cost per month</span>
+    </div>
+    <div class="dettaglio" data-dettaglio>
+      <div><span>Per day</span><span data-giorno>—</span></div>
+      <div><span>In a year</span><span data-anno>—</span></div>
+      <div><span>kWh (kilowatt hours) per month</span><span data-kwh>—</span></div>
+    </div>
+  </div>
+
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copy result</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
+    The bill multiplies watts, hours, days and price. An oven or an iron consumes as much as they say. A
+    refrigerator instead turns on and off: look at the kWh per year on the energy label, not the watts.
+  </p>
+</section>
+
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+
+  const pannello = document.querySelector<HTMLElement>('[data-calcolatore-elettrodomestico]');
+  if (pannello) {
+    const campi = Array.from(pannello.querySelectorAll<HTMLInputElement>('input[name]'));
+    const uscita = pannello.querySelector<HTMLElement>('[data-risultato]');
+    const cellaGiorno = pannello.querySelector<HTMLElement>('[data-giorno]');
+    const cellaAnno = pannello.querySelector<HTMLElement>('[data-anno]');
+    const cellaKwh = pannello.querySelector<HTMLElement>('[data-kwh]');
+    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+
+    const campo = (nome: string) => pannello.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+
+    const errore = (nome: string, testo: string) => {
+      const nodo = pannello.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const input = campo(nome);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (input) {
+        if (testo) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+    };
+
+    const svuota = () => {
+      if (uscita) uscita.textContent = '—';
+      if (cellaGiorno) cellaGiorno.textContent = '—';
+      if (cellaAnno) cellaAnno.textContent = '—';
+      if (cellaKwh) cellaKwh.textContent = '—';
+    };
+
+    const calcola = () => {
+      const potenza = numeroItaliano(campo('potenza')?.value ?? '');
+      const ore = numeroItaliano(campo('ore')?.value ?? '');
+      const prezzo = numeroItaliano(campo('prezzo')?.value ?? '');
+      const giorni = numeroItaliano(campo('giorni')?.value ?? '');
+
+      const regole: [string, number, number, number, string][] = [
+        ['potenza', potenza, 0, 10000, 'Enter a power between 0 and 10,000 W.'],
+        ['ore', ore, 0, 24, 'Enter a number of hours between 0 and 24.'],
+        ['prezzo', prezzo, 0, 100, 'Enter a price between 0 and 100 €/kWh.'],
+        ['giorni', giorni, 0, 31, 'Enter a number of days between 0 and 31.'],
+      ];
+      const validi: Record<string, boolean> = {};
+      for (const [nome, valore, min, max, messaggio] of regole) {
+        const grezzo = campo(nome)?.value.trim() ?? '';
+        const valido = Number.isFinite(valore) && valore >= min && valore <= max;
+        validi[nome] = valido;
+        errore(nome, grezzo !== '' && !valido ? messaggio : '');
+      }
+
+      if (!validi.potenza || !validi.ore || !validi.prezzo || !validi.giorni) {
+        svuota();
+        return;
+      }
+
+      const kwhGiorno = (potenza / 1000) * ore;
+      const costoGiorno = kwhGiorno * prezzo;
+      const costoMese = costoGiorno * giorni;
+      const kwhMese = kwhGiorno * giorni;
+
+      if (uscita) uscita.textContent = euro.format(costoMese);
+      if (cellaGiorno) cellaGiorno.textContent = euro.format(costoGiorno);
+      if (cellaAnno) cellaAnno.textContent = euro.format(costoGiorno * 365);
+      if (cellaKwh) {
+        cellaKwh.textContent = `${new Intl.NumberFormat('en-IE', { maximumFractionDigits: 1 }).format(kwhMese)} kWh`;
+      }
+    };
+
+    campi.forEach((c) => c.addEventListener('input', calcola));
+    calcola();
+  }
+</script>

@@ -1,0 +1,175 @@
+---
+import Base from '../../../layouts/Base.astro';
+
+const title = 'Meter self-reading: how to do it | Soldi Chiari';
+const description = 'When the self-reading is needed, by when it must be communicated, what the supplier must write on the bill and what happens if the number is wrong or arrives late.';
+const breadcrumb = [
+  { nome: 'Tips', path: '/en/trucchi/' },
+  { nome: 'Bills', path: '/en/trucchi/#gruppo-bollette' },
+  { nome: 'Meter self-reading: how to do it', path: '/en/trucchi/autolettura-luce-gas/' },
+];
+const jsonLd = [{"@context": "https://schema.org", "@type": "Article", "headline": "Meter self-reading: how to do it", "description": "When the self-reading is needed, by when it must be communicated, what the supplier must write on the bill and what happens if the number is wrong or arrives late.", "inLanguage": "en", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "Soldi Chiari"}, "publisher": {"@type": "Organization", "name": "Soldi Chiari"}, "mainEntityOfPage": "https://soldi-chiari.pages.dev/en/trucchi/autolettura-luce-gas/"}];
+---
+
+<Base title={title} description={description} ogType='article' breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class='contenitore-stretto articolo-testata'>
+      <nav aria-label='Path' class='briciole'>
+        <ol>
+          <li><a href='/en/'>Home</a></li>
+          <li><a href='/en/trucchi/'>Tips</a></li>
+          <li><a href='/en/trucchi/#gruppo-bollette'>Bills</a></li>
+          <li aria-current='page'>Meter self-reading: how to do it</li>
+        </ol>
+      </nav>
+      <h1>Meter self-reading: how to do it</h1>
+      <p class='sommario tenue' style='margin-top:16px'>If the meter does not send the data on its own, the bill may arise from an estimate. The self-reading replaces it, but must be sent in the window written on the bill.</p>
+      <p class='meta-riga'>
+        <span>3 minute read</span>
+        <span>Verified on December 11, 2026</span>
+        <span>Official sources</span>
+      </p>
+      <div class='avviso' style='margin-top:24px'>
+        <p class='piccolo'>Rules and amounts change. This page is verified as of December 11, 2026: before taking action, check the official source at the bottom and your case.</p>
+      </div>
+    </header>
+
+    <div class='contenitore-stretto' style='padding-block:40px'>
+      <section class='blocco' style='margin-top:0' aria-labelledby='due-righe'>
+        <h2 id='due-righe'>In two lines</h2>
+        <p class='prosa' style='margin-top:12px;font-size:1.15rem;max-width:52ch'>If the meter does not send the data on its own, the bill may arise from an estimate. The self-reading corrects the number, but must be sent in the window written on the bill.</p>
+      </section>
+
+      <section class='blocco' aria-labelledby='esempio'>
+        <h2 id='esempio'>An example with numbers</h2>
+        <p class='riquadro' style='margin-top:16px'>The bill estimates 300 kWh (kilowatt hours), but the meter shows 220 kWh. Communicate the true number with the self-reading. The adjustment corrects approximately 80 kWh, i.e. €13 with the VAT (IVA, value added tax) (the value added tax).</p>
+      </section>
+
+      <section class='blocco' aria-labelledby='parole-semplici'>
+        <h2 id='parole-semplici'>In simple words</h2>
+        <div class='prosa' style='margin-top:16px'>
+          <p>Anyone who has a smart meter doesn't have to do anything: the meter communicates consumption on its own. Self-reading is useful when the meter is not remotely read, or when remote reading is not available.</p>
+          <p>The supplier must provide at least one channel to communicate the self-reading and must indicate in each bill the time window in which to send it.</p>
+          <p>The reading you communicate is taken into account, unless it is clearly wrong. ARERA (Italian energy regulator) (the Regulatory Authority for Energy, Networks and the Environment) speaks of a value different by at least one order of magnitude from the latest real data.</p>
+        </div>
+        <p class='riquadro' style='margin-top:20px'>
+          <span class='occhiello' style='display:block;margin-bottom:6px'>The rule</span>
+          Self-reading does not save money on its own: it replaces estimated consumption with real consumption. It helps to avoid paying incorrect advances and not having to find a large balance months later.
+        </p>
+        <div class='prosa' style='margin-top:16px'>
+          <p>ARERA (Italian energy regulator). In the consumer guide. He writes that for meters without smart meters the seller must offer a way to communicate the self-reading "within a time window indicated on the bill".</p>
+          <p>The same guide says that the self-reading data is taken into account. It must not be clearly incorrect, i.e. different by at least one order of magnitude from the last actual data available. The data is transmitted to the distributor within 4 working days.</p>
+          <p>Always ARERA (Italian energy regulator). If the distributor misses a reading on an accessible meter, the customer receives an automatic compensation of €35 for each missed reading, via the seller.</p>
+        </div>
+      </section>
+
+      <section class='blocco' aria-labelledby='passi'>
+        <h2 id='passi'>What to do in practice</h2>
+        <ol class='lista-pulita' style='margin-top:20px;display:grid;gap:24px'>
+          <li style='display:grid;grid-template-columns:2.5rem 1fr;gap:12px;align-items:start'>
+            <span class='num' style='color:var(--verde);font-size:0.875rem;padding-top:5px'>01</span>
+            <div><p class='tenue' style='padding-top:2px'>Open your latest bill and look for the date or window in which you can communicate the self-reading: it is usually indicated next to the estimated consumption.</p></div>
+          </li>
+          <li style='display:grid;grid-template-columns:2.5rem 1fr;gap:12px;align-items:start'>
+            <span class='num' style='color:var(--verde);font-size:0.875rem;padding-top:5px'>02</span>
+            <div><p class='tenue' style='padding-top:2px'>Read the meter. For electricity, take the number before the decimal point of the meter in kWh (kilowatt hours). For gas read cubic meters and ignore the digits after the decimal point.</p></div>
+          </li>
+          <li style='display:grid;grid-template-columns:2.5rem 1fr;gap:12px;align-items:start'>
+            <span class='num' style='color:var(--verde);font-size:0.875rem;padding-top:5px'>03</span>
+            <div><p class='tenue' style='padding-top:2px'>Write the number in a note next to the date you read it: if there is a dispute, you need it.</p></div>
+          </li>
+          <li style='display:grid;grid-template-columns:2.5rem 1fr;gap:12px;align-items:start'>
+            <span class='num' style='color:var(--verde);font-size:0.875rem;padding-top:5px'>04</span>
+            <div><p class='tenue' style='padding-top:2px'>Communicate the reading from the channel that supplier makes available: customer area, app or toll-free number. Before sending, reread the number digit by digit.</p></div>
+          </li>
+          <li style='display:grid;grid-template-columns:2.5rem 1fr;gap:12px;align-items:start'>
+            <span class='num' style='color:var(--verde);font-size:0.875rem;padding-top:5px'>05</span>
+            <div><p class='tenue' style='padding-top:2px'>Check the bill afterwards: if the consumption is still estimated, call supplier and ask why the self-reading was not taken care of.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class='blocco' aria-labelledby='quanto-vale'>
+        <h2 id='quanto-vale'>How much does it take and how much is it worth</h2>
+        <div class='prosa' style='margin-top:12px'>
+          <p>There is no guaranteed saving: the self-reading does not change the price, only the number on which you pay it changes. The advantage is not paying advance payments based on estimates.</p>
+          <p>The documented data is the compensation: €35 for each missed reading on an accessible meter. With the smart meter not read for six consecutive months (consumption up to 500 Smc) or for three months (from 500 to 5,000 Smc). The automatic compensation is €10.</p>
+        </div>
+      </section>
+
+      <section class='blocco' aria-labelledby='limiti'>
+        <h2 id='limiti'>When it doesn't work</h2>
+        <ul class='lista-frecce' style='margin-top:16px'>
+          <li>If the meter is remote-read, the self-reading is not necessary:  the data arrives on its own.</li>
+          <li>The channels and dates are decided by supplier within the rules ARERA (Italian energy regulator): here there is no valid list for everyone.</li>
+          <li>An incorrect self-reading does not cancel the debt: the next bill corrects it, and the balance arrives anyway.</li>
+          <li>The self-reading is not valid as a complaint: if the consumption seems wrong to you, a separate verification or rectification request is needed.</li>
+        </ul>
+      </section>
+
+      <section class='blocco' aria-labelledby='se-sbagli'>
+        <h2 id='se-sbagli'>If you're wrong</h2>
+        <div style='margin-top:16px;display:grid;gap:20px'>
+          <div>
+            <h3 style='font-size:1.15rem'>Enter the number after the window</h3>
+            <p class='tenue' style='margin-top:4px'>The reading can be used for the following period or not be considered: the bill remains on the estimate. Check the date written on the invoice.</p>
+          </div>
+          <div>
+            <h3 style='font-size:1.15rem'>Enter an additional digit</h3>
+            <p class='tenue' style='margin-top:4px'>A number one order of magnitude larger is "clearly wrong": the supplier discards it and returns to the estimate. Always proofread before sending.</p>
+          </div>
+          <div>
+            <h3 style='font-size:1.15rem'>Confuse electricity and gas</h3>
+            <p class='tenue' style='margin-top:4px'>The two meters are read in different units: kWh for electricity, cubic meters for gas. Inserting one into the other throws both bills out of place.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class='blocco' aria-labelledby='link-titolo'>
+        <h2 id='link-titolo'>Two steps forward</h2>
+        <div class='link-utili' style='margin-top:16px'>
+          <div class='link-utile'>
+            <a href='/en/calcolatori/bolletta/'>
+              <strong>How much does the energy you consume cost</strong>
+              <span class='perche'>To give a consumer price that you read on the meter.</span>
+            </a>
+          </div>
+          <div class='link-utile'>
+            <a href='/en/trucchi/bolletta-stimata-rettifica/'>
+              <strong>Estimated bill: how to request a correction</strong>
+              <span class='perche'>For when the reading doesn't arrive or the balance doesn't add up.</span>
+            </a>
+          </div>
+          <div class='link-utile'>
+            <a href='/en/trucchi/contatore-starato/'>
+              <strong>The calibrated meter</strong>
+              <span class='perche'>To understand if the problem is the reading or the meter.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class='blocco' aria-labelledby='fonti'>
+        <h2 id='fonti'>The official sources</h2>
+        <p class='tenue' style='margin-top:8px'>Every issue of this page comes from here. If an amount changes, the source is the place to check it.</p>
+        <ul class='fonti' style='margin-top:16px'>
+          <li>
+            <a href='https://www.arera.it/atlante-per-il-consumatore/elettricita/la-bolletta/letture-e-consumi/e-consentita-lautolettura-del-contatore' rel='noopener'>ARERA — È consentita l’autolettura del contatore? (energia elettrica)</a>
+            <span class='consultato'>Accessed 11 December 2026</span>
+          </li>
+          <li>
+            <a href='https://www.arera.it/atlante-per-il-consumatore/gas/la-bolletta/letture-e-consumi/e-consentita-lautolettura-del-contatore' rel='noopener'>ARERA — È consentita l’autolettura del contatore? (gas)</a>
+            <span class='consultato'>Accessed 11 December 2026</span>
+          </li>
+          <li>
+            <a href='https://www.arera.it/atlante-per-il-consumatore/gas/la-bolletta/letture-e-consumi/che-cosa-succede-se-non-viene-effettuata-la-lettura-del-contatore' rel='noopener'>ARERA (Italian energy regulator) — What happens if the meter is not read?</a>
+            <span class='consultato'>Accessed 11 December 2026</span>
+          </li>
+        </ul>
+        <div class='avviso' style='margin-top:24px'>
+          <p class='piccolo'>Information, not advice: check the official source and your case before acting. Soldi Chiari doesn't know your situation and doesn't give personalized advice.</p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>

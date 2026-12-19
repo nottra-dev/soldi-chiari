@@ -1,0 +1,252 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CalcolatoreMutuo from '../../../components/en/CalcolatoreMutuo.astro';
+import { calcolatoreDi, percorsoCalcolatore } from '../../../data/en/calcolatori';
+
+const calc = calcolatoreDi('rata-mutuo');
+
+const applicazioneLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Mortgage Payment Calculator',
+  description: calc.descrizione,
+  url: 'https://soldi-chiari.pages.dev/en/calcolatori/rata-mutuo/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: calc.faq.map((voce) => ({
+    '@type': 'Question',
+    name: voce.domanda,
+    acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
+  })),
+};
+---
+
+<Base
+  title="Mortgage installment: calculation and total cost | Soldi Chiari"
+  description={calc.descrizione}
+  breadcrumb={[
+    { nome: 'Calculators', path: '/en/calcolatori/' },
+    { nome: 'Rata del mutuo', path: percorsoCalcolatore(calc) },
+  ]}
+  jsonLd={[applicazioneLd, faqLd]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Path" class="briciole">
+        <ol>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/calcolatori/">Calculators</a></li>
+          <li aria-current="page">Mortgage installment</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Calculator</p>
+      <h1 style="margin-top:12px">How much does a mortgage really cost</h1>
+      <p class="sommario tenue" style="margin-top:16px">{calc.sommario}</p>
+      <p class="meta-riga">
+        <span>Simulation, not offered</span>
+        <span>Verified on{calc.verificato}</span>
+        <span>Official sources</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
+        <h2 id="due-righe">In two lines</h2>
+        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
+          The installment depends on three numbers: how much you ask for, for how many years and at what rate. The duration changes the cost more than
+          as much as you imagine.
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="parole-semplici">
+        <h2 id="parole-semplici">In simple words</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            Every month you pay a principal amount and an interest amount. At the beginning, interests weigh heavily
+            almost nothing.
+          </p>
+          <p>
+            Example: €150,000 over 30 years at 3% gives an installment of €632.41. The total interest is €77,666, so the
+            mortgage costs €227,666.
+          </p>
+          <p>
+            The same amount over 20 years has a higher payment and much lower interest. The convenient installment is not always there
+            cheaper choice.
+          </p>
+          <p>
+            The calculator also shows how much the installment weighs on the salary. With €1,900 net per month, €632 is a
+            third of income.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" data-glossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">The difficult words</h2>
+        <p class="tenue" style="margin-top:8px">
+          The mortgage acronyms, explained as if to those who have never heard them.
+        </p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          <div>
+            <dt style="font-weight:600">French depreciation</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The most common way of calculating a mortgage: constant installment, interest that goes down and capital that goes up.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">TAN</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The nominal annual rate: This is the price of the mortgage, without fees. It's the number you enter into the calculator.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">APR</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The total cost of the credit, including expenses. To compare two quotes you need this, not the installment alone.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">IRPEF (Italian personal income tax)</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Income tax. It is used to understand the interest deduction on the first home.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Surrogacy</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The transfer of the mortgage to another bank, without opening a new contract. It is free by law.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="blocco">
+        <CalcolatoreMutuo />
+      </div>
+
+      <section class="blocco" aria-labelledby="formula">
+        <h2 id="formula">How to calculate it, even without JavaScript</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            The calculator uses French-style amortisation (constant monthly instalments), that of most fixed rate mortgages. The installment
+            is constant and is calculated like this:
+          </p>
+          <p>
+            <strong>installment = amount × i ÷ (1 − (1 + i)<sup>−n</sup>)</strong>
+          </p>
+          <p>
+            Here <strong>i</strong> is the annual rate divided by 12. <strong>n</strong> is the number of installments, i.e. the years per
+            twelve.
+          </p>
+          <p>
+            Example: €150,000 in 30 years at 3%. The monthly rate is 0.25%, the installments are 360. The installment is €632.41. The
+            total interest is €77,666, so the total cost is €227,666.
+          </p>
+          <p>
+            Each month the interest is calculated on the remaining debt. At the beginning they are high and the principal amount is
+            small. Over the years the opposite happens.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="limiti">
+        <h2 id="limiti">When it doesn't work</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li>Investigation costs, appraisals, compulsory or recommended insurance and notary fees are excluded.</li>
+          <li>The substitute tax and other fiscal charges of the mortgage are not included.</li>
+          <li>The APR is not obtained from the installment alone:  to compare two quotes you need the information sheet.</li>
+          <li>Changes in the variable rate are not simulated: the calculation keeps the rate fixed for all years.</li>
+          <li>
+            The installment with deduction is valid only for the first home, if you have IRPEF (Italian personal income tax) sufficient and within €4,000 of interest
+            per year.
+          </li>
+          <li>The calculator does not know your creditworthiness or the bank's conditions.</li>
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="se-sbagli">
+        <h2 id="se-sbagli">If you're wrong</h2>
+        <div style="margin-top:16px;display:grid;gap:20px">
+          <div>
+            <h3 style="font-size:1.15rem">Enter the wrong rate</h3>
+            <p class="tenue" style="margin-top:4px">
+              The TAN is an annual number, not a monthly one. If you put 0.3 instead of 3, the installment collapses and the account is not valid.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem">Forget the duration</h3>
+            <p class="tenue" style="margin-top:4px">
+              The same amount in 20 or 30 years changes the installment and the interest. Duration is the variable that weighs most.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem">You only compare the installment</h3>
+            <p class="tenue" style="margin-top:4px">
+              Two offers with the same installment may have different costs. Compare the APR of the quote.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="faq">
+        <h2 id="faq">Frequently asked questions</h2>
+        <div style="margin-top:20px;display:grid;gap:20px">
+          {
+            calc.faq.map((voce) => (
+              <div>
+                <h3 style="font-size:1.15rem">{voce.domanda}</h3>
+                <p class="tenue" style="margin-top:6px">
+                  {voce.risposta}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">The linked guides</h2>
+        <div class="link-utili" style="margin-top:16px">
+          {
+            calc.link.map((link) => (
+              <div class="link-utile">
+                <a href={link.href}>
+                  <strong>{link.testo}</strong>
+                  <span class="perche">{link.perche}</span>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">The sources</h2>
+        <ul class="fonti" style="margin-top:16px">
+          {
+            calc.fonti.map((fonte) => (
+              <li>
+                <a href={fonte.url} rel="noopener">{fonte.nome}</a>
+                <span class="consultato">Consult the {fonte.consultato}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            Information, not advice: the simulation is not an offer and does not take your creditworthiness into account.
+            For the actual conditions, read the bank's information sheet and standardized European quote.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>

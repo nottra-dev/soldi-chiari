@@ -1,8 +1,41 @@
 ---
 interface Props {
   id?: string;
+  lingua?: 'it' | 'en';
 }
-const { id = 'ricerca-globale' } = Astro.props;
+const { id = 'ricerca-globale', lingua = 'it' } = Astro.props;
+const en = lingua === 'en';
+const T = en
+  ? {
+      apri: 'Search',
+      titolo: 'Search the site',
+      chiudi: 'Close search',
+      etichetta: 'What are you looking for?',
+      placeholder: 'Example: bill, payslip, saving',
+      stato: 'Type at least 2 letters. Try bill, payslip or saving.',
+      nota: 'Search uses a list saved in the site. No data leaves your browser.',
+      nostato: (q: string) => `No results for “${q}”. Try another word.`,
+      uno: '1 result.',
+      molti: (n: number, m: number) => `${n} results: showing the first ${m}.`,
+      alcuni: (n: number) => `${n} results.`,
+      carico: 'Loading search…',
+      errore: 'Search is not available. Use the menu to go to the sections.',
+    }
+  : {
+      apri: 'Cerca',
+      titolo: 'Cerca nel sito',
+      chiudi: 'Chiudi la ricerca',
+      etichetta: 'Cosa cerchi?',
+      placeholder: 'Esempio: bolletta, conguaglio, risparmio',
+      stato: 'Scrivi almeno 2 lettere. Prova con bolletta, conguaglio o risparmio.',
+      nota: 'La ricerca usa un elenco salvato nel sito. Nessun dato lascia il tuo browser.',
+      nostato: (q: string) => `Nessun risultato per “${q}”. Prova con un’altra parola.`,
+      uno: '1 risultato.',
+      molti: (n: number, m: number) => `${n} risultati: mostro i primi ${m}.`,
+      alcuni: (n: number) => `${n} risultati.`,
+      carico: 'Carico la ricerca…',
+      errore: 'Ricerca non disponibile. Usa il menu per andare nelle sezioni.',
+    };
 ---
 
 <button
@@ -16,21 +49,21 @@ const { id = 'ricerca-globale' } = Astro.props;
     <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
     <path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
   </svg>
-  <span>Cerca</span>
+  <span>{T.apri}</span>
 </button>
 
-<dialog id={`${id}-dialog`} class="ricerca-dialog" data-ricerca-dialog aria-labelledby={`${id}-titolo`}>
+<dialog id={`${id}-dialog`} class="ricerca-dialog" data-ricerca-dialog data-lingua={lingua} aria-labelledby={`${id}-titolo`}>
   <div class="ricerca-interno">
     <div class="ricerca-testa">
-      <h2 id={`${id}-titolo`} class="ricerca-titolo">Cerca nel sito</h2>
-      <button type="button" class="ricerca-chiudi" data-chiudi-ricerca aria-label="Chiudi la ricerca">×</button>
+      <h2 id={`${id}-titolo`} class="ricerca-titolo">{T.titolo}</h2>
+      <button type="button" class="ricerca-chiudi" data-chiudi-ricerca aria-label={T.chiudi}>×</button>
     </div>
-    <label class="ricerca-etichetta" for={id}>Cosa cerchi?</label>
+    <label class="ricerca-etichetta" for={id}>{T.etichetta}</label>
     <input
       id={id}
       class="ricerca-campo"
       type="search"
-      placeholder="Esempio: bolletta, conguaglio, risparmio"
+      placeholder={T.placeholder}
       autocomplete="off"
       spellcheck="false"
       aria-describedby={`${id}-stato`}
@@ -38,11 +71,11 @@ const { id = 'ricerca-globale' } = Astro.props;
       data-ricerca-campo
     />
     <p class="ricerca-stato" id={`${id}-stato`} role="status" aria-live="polite" data-ricerca-stato>
-      Scrivi almeno 2 lettere. Prova con bolletta, conguaglio o risparmio.
+      {T.stato}
     </p>
     <ul class="ricerca-risultati" id={`${id}-risultati`} data-ricerca-risultati></ul>
     <p class="ricerca-nota piccolo tenue">
-      La ricerca usa un elenco salvato nel sito. Nessun dato lascia il tuo browser.
+      {T.nota}
     </p>
   </div>
 </dialog>
@@ -221,6 +254,26 @@ const { id = 'ricerca-globale' } = Astro.props;
   const stato = document.querySelector<HTMLElement>('[data-ricerca-stato]');
   const lista = document.querySelector<HTMLUListElement>('[data-ricerca-risultati]');
   const chiudi = document.querySelector<HTMLButtonElement>('[data-chiudi-ricerca]');
+  const inInglese = dialogo?.getAttribute('data-lingua') === 'en';
+  const testi = inInglese
+    ? {
+        stato: 'Type at least 2 letters. Try bill, payslip or saving.',
+        carico: 'Loading search…',
+        errore: 'Search is not available. Use the menu to go to the sections.',
+        nessun: (q: string) => `No results for “${q}”. Try another word.`,
+        uno: '1 result.',
+        molti: (n: number, m: number) => `${n} results: showing the first ${m}.`,
+        alcuni: (n: number) => `${n} results.`,
+      }
+    : {
+        stato: 'Scrivi almeno 2 lettere. Prova con bolletta, conguaglio o risparmio.',
+        carico: 'Carico la ricerca…',
+        errore: 'Ricerca non disponibile. Usa il menu per andare nelle sezioni.',
+        nessun: (q: string) => `Nessun risultato per “${q}”. Prova con un’altra parola.`,
+        uno: '1 risultato.',
+        molti: (n: number, m: number) => `${n} risultati: mostro i primi ${m}.`,
+        alcuni: (n: number) => `${n} risultati.`,
+      };
 
   if (pulsante && dialogo && campo && stato && lista) {
     let indice: Voce[] | null = null;
@@ -235,7 +288,7 @@ const { id = 'ricerca-globale' } = Astro.props;
     const carica = () => {
       if (indice) return Promise.resolve();
       if (!caricamento) {
-        caricamento = fetch('/ricerca.json')
+        caricamento = fetch(inInglese ? '/en/ricerca.json' : '/ricerca.json')
           .then((risposta) => {
             if (!risposta.ok) throw new Error('Ricerca non disponibile');
             return risposta.json();
@@ -283,20 +336,20 @@ const { id = 'ricerca-globale' } = Astro.props;
           return { voce, punteggio };
         })
         .filter((risultato): risultato is { voce: Voce; punteggio: number } => risultato !== null)
-        .sort((a, b) => b.punteggio - a.punteggio || a.voce.titolo.localeCompare(b.voce.titolo, 'it'));
+        .sort((a, b) => b.punteggio - a.punteggio || a.voce.titolo.localeCompare(b.voce.titolo, inInglese ? 'en' : 'it'));
 
       if (trovate.length === 0) {
-        stato.textContent = `Nessun risultato per “${q}”. Prova con un’altra parola.`;
+        stato.textContent = testi.nessun(q);
         return;
       }
 
       const mostrate = trovate.slice(0, 10);
       stato.textContent =
         trovate.length === 1
-          ? '1 risultato.'
+          ? testi.uno
           : trovate.length > mostrate.length
-            ? `${trovate.length} risultati: mostro i primi ${mostrate.length}.`
-            : `${trovate.length} risultati.`;
+            ? testi.molti(trovate.length, mostrate.length)
+            : testi.alcuni(trovate.length);
 
       for (const { voce } of mostrate) {
         const elemento = document.createElement('li');
@@ -318,20 +371,20 @@ const { id = 'ricerca-globale' } = Astro.props;
       const q = campo.value.trim();
       if (q.length < 2) {
         svuota();
-        stato.textContent = 'Scrivi almeno 2 lettere. Prova con bolletta, conguaglio o risparmio.';
+        stato.textContent = testi.stato;
         return;
       }
       if (indice) {
         mostra(q);
         return;
       }
-      stato.textContent = 'Carico la ricerca…';
+      stato.textContent = testi.carico;
       carica()
         .then(() => {
           if (campo.value.trim() === q) mostra(q);
         })
         .catch(() => {
-          stato.textContent = 'Ricerca non disponibile. Usa il menu per andare nelle sezioni.';
+          stato.textContent = testi.errore;
         });
     };
 
@@ -357,10 +410,10 @@ const { id = 'ricerca-globale' } = Astro.props;
       if (!dialogo.open) dialogo.showModal();
       campo.value = '';
       svuota();
-      stato.textContent = 'Scrivi almeno 2 lettere. Prova con bolletta, conguaglio o risparmio.';
+      stato.textContent = testi.stato;
       campo.focus();
       carica().catch(() => {
-        stato.textContent = 'Ricerca non disponibile. Usa il menu per andare nelle sezioni.';
+        stato.textContent = testi.errore;
       });
     };
 

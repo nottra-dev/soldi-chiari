@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Contact | Soldi Chiari"
+  description="How to report an error in a Soldi Chiari guide, and who to contact for a personal question about bills, payslips or taxes."
+  breadcrumb={[{ nome: 'Contact', path: '/en/contatti/' }]}
+>
+  <div class="contenitore-stretto" style="padding-block:48px">
+    <h1>Contacts</h1>
+    <p class="sommario tenue" style="margin-top:16px">
+      Soldi Chiari does not respond to personal cases. Responds to reports of guide errors. Here you will find how to do it
+      and, above all, where to go for your case.
+    </p>
+
+    <section class="blocco">
+      <h2>Report an error in a guide</h2>
+      <p style="margin-top:12px">
+        If an amount, threshold, or link is no longer valid, open a report in the project's public repository:
+        <a href="https://github.com/nottra-dev/soldi-chiari">github.com/nottra-dev/soldi-chiari</a>. Indicates the page and the
+        source you consulted. Each report leads to rechecking the data at the source.
+      </p>
+      <p class="piccolo tenue" style="margin-top:12px">
+        Do not include personal data in the report: they are not needed and are not processed.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>For your case: the right channels</h2>
+      <ul class="lista-frecce" style="margin-top:12px">
+        <li>
+          <strong>Bills.</strong> First on supplier, with a written complaint. Then it
+          <a href="https://www.arera.it/consumatori">Help desk for the consumer of ARERA (Italian energy regulator)</a>.
+        </li>
+        <li>
+          <strong>Pay slip.</strong> The personnel office for the payslip, a tax assistance center or a
+          labor consultant for accounts.
+        </li>
+        <li>
+          <strong>Taxes.</strong> L’<a href="https://www.agenziaentrate.gov.it/portale/contatta">Agenzia delle Entrate (Italian tax agency)</a>,
+          a tax assistance center or an accountant.
+        </li>
+        <li>
+          <strong>Bonus and ISEE (means-tested income indicator).</strong> The bonus is based on this value. To obtain it you need the substitutive declaration (DSU, single self-declaration for ISEE). You file it at a tax assistance centre (CAF) or at an INPS office (Italian social security institute).
+        </li>
+      </ul>
+    </section>
+
+    <section class="blocco">
+      <h2>What we don't do</h2>
+      <p style="margin-top:12px">
+        We don't read bills or payslips, we don't calculate refunds, we don't recommend contracts. The guides explain how
+        reads a document and how to check a calculation: the decision remains yours, with a professional if necessary.
+      </p>
+    </section>
+  </div>
+</Base>

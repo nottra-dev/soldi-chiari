@@ -1,0 +1,268 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'calc-bioraria' } = Astro.props;
+---
+
+<section class="calcolatore" data-calcolatore-bioraria aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>Two-rate or flat rate: which costs less</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Write your annual consumption in F1 and F2-F3. Then write the prices of the flat rate and the two-rate plan. The site says
+    which plan costs less. The calculation stays in your browser and saves no data.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-f1`}>Annual consumption in F1, in kWh</label>
+      <span class="aiuto" id={`${id}-f1-aiuto`}>Monday-Friday 8am-7pm. Example: 1200</span>
+      <input
+        id={`${id}-f1`}
+        name="f1"
+        type="text"
+        inputmode="decimal"
+        placeholder="1200"
+        aria-describedby={`${id}-f1-aiuto ${id}-f1-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-f1-errore`} data-errore="f1" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-f23`}>Annual consumption in F2 and F3, in kWh</label>
+      <span class="aiuto" id={`${id}-f23-aiuto`}>Evening, night, Saturday, Sunday and holidays. Example: 1800</span>
+      <input
+        id={`${id}-f23`}
+        name="f23"
+        type="text"
+        inputmode="decimal"
+        placeholder="1800"
+        aria-describedby={`${id}-f23-aiuto ${id}-f23-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-f23-errore`} data-errore="f23" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-mono`}>Flat-rate price, in €/kWh</label>
+      <span class="aiuto" id={`${id}-mono-aiuto`}>You can find it in the offer summary sheet. Example: 0.20</span>
+      <input
+        id={`${id}-mono`}
+        name="mono"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,20"
+        aria-describedby={`${id}-mono-aiuto ${id}-mono-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-mono-errore`} data-errore="mono" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-p1`}>Two-rate price in F1, in €/kWh</label>
+      <span class="aiuto" id={`${id}-p1-aiuto`}>The daytime band of the two-rate plan. Example: 0.22</span>
+      <input
+        id={`${id}-p1`}
+        name="p1"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,22"
+        aria-describedby={`${id}-p1-aiuto ${id}-p1-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-p1-errore`} data-errore="p1" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-p23`}>Two-rate price in F2 and F3, in €/kWh</label>
+      <span class="aiuto" id={`${id}-p23-aiuto`}>The evening, night and holiday band. Example: 0.16</span>
+      <input
+        id={`${id}-p23`}
+        name="p23"
+        type="text"
+        inputmode="decimal"
+        placeholder="0,16"
+        aria-describedby={`${id}-p23-aiuto ${id}-p23-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-p23-errore`} data-errore="p23" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-fissam`}>Fixed annual fee, in euros (optional)</label>
+      <span class="aiuto" id={`${id}-fissam-aiuto`}>If the offer requires it. Leave blank if it is zero</span>
+      <input
+        id={`${id}-fissam`}
+        name="fissam"
+        type="text"
+        inputmode="decimal"
+        placeholder="0"
+        aria-describedby={`${id}-fissam-aiuto ${id}-fissam-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-fissam-errore`} data-errore="fissam" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-fissab`}>Fixed annual fee for the two-rate plan, in euros (optional)</label>
+      <span class="aiuto" id={`${id}-fissab-aiuto`}>If the offer requires it. Leave blank if it is zero</span>
+      <input
+        id={`${id}-fissab`}
+        name="fissab"
+        type="text"
+        inputmode="decimal"
+        placeholder="0"
+        aria-describedby={`${id}-fissab-aiuto ${id}-fissab-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-fissab-errore`} data-errore="fissab" role="alert" hidden></span>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-risultato>—</span>
+      <span class="piccolo tenue" data-etichetta>choose consumption and prices</span>
+    </div>
+    <div class="dettaglio">
+      <div><span>Flat-rate cost, energy supply and fixed fee</span><span data-costo-mono>—</span></div>
+      <div><span>Two-rate cost, energy supply and fixed fee</span><span data-costo-bio>—</span></div>
+      <div><span>Difference (two-rate minus flat rate)</span><span data-differenza>—</span></div>
+      <div><span>Share of consumption in F1</span><span data-quota-f1>—</span></div>
+      <div><span>Indifference threshold</span><span data-soglia>—</span></div>
+    </div>
+  </div>
+
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copy result</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
+    The account compares the energy supply and the fixed annual fee you enter. VAT (IVA, value added tax), transportation, system charges e
+    taxes do not enter: with the same total consumption they weigh equally on both tariffs. Prices and ranges are
+    those of your offer: in the free market the supplier can use different ranges and prices from those of ARERA (Italian energy regulator).
+  </p>
+</section>
+
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-bioraria]');
+  if (radice) {
+    const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+    const cella = (nome: string) => radice.querySelector<HTMLElement>(`[data-${nome}]`);
+
+    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+    const percentuale = new Intl.NumberFormat('en-IE', { maximumFractionDigits: 1 });
+
+    const errore = (nome: string, testo: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const input = campo(nome);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (input) {
+        if (testo) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+    };
+
+    const svuota = () => {
+      const uscita = cella('risultato');
+      if (uscita) uscita.textContent = '—';
+      for (const nome of ['etichetta', 'costo-mono', 'costo-bio', 'differenza', 'quota-f1', 'soglia']) {
+        const nodo = cella(nome);
+        if (nodo) nodo.textContent = nome === 'etichetta' ? 'choose consumption and prices' : '—';
+      }
+    };
+
+    const scrivi = (nome: string, testo: string) => {
+      const nodo = cella(nome);
+      if (nodo) nodo.textContent = testo;
+    };
+
+    const REGOLE: [string, number, number, string][] = [
+      ['f1', 0, 1000000, 'Enter a consumption between 0 and 1,000,000 kWh.'],
+      ['f23', 0, 1000000, 'Enter a consumption between 0 and 1,000,000 kWh.'],
+      ['mono', 0, 10, 'Enter a price between 0 and 10 €/kWh.'],
+      ['p1', 0, 10, 'Enter a price between 0 and 10 €/kWh.'],
+      ['p23', 0, 10, 'Enter a price between 0 and 10 €/kWh.'],
+    ];
+
+    const calcola = () => {
+      const valori: Record<string, number> = {};
+      let validi = true;
+
+      for (const nome of ['f1', 'f23', 'mono', 'p1', 'p23']) {
+        const grezzo = campo(nome)?.value.trim() ?? '';
+        const valore = numeroItaliano(grezzo);
+        valori[nome] = valore;
+        const regola = REGOLE.find((r) => r[0] === nome)!;
+        const valido = Number.isFinite(valore) && valore >= regola[1] && valore <= regola[2];
+        errore(nome, grezzo !== '' && !valido ? regola[3] : '');
+        if (!valido) validi = false;
+      }
+
+      for (const nome of ['fissam', 'fissab']) {
+        const grezzo = campo(nome)?.value.trim() ?? '';
+        const valore = grezzo === '' ? 0 : numeroItaliano(grezzo);
+        valori[nome] = valore;
+        const valido = Number.isFinite(valore) && valore >= 0 && valore <= 100000;
+        errore(nome, grezzo !== '' && !valido ? 'Enter an amount between 0 and €100,000.' : '');
+        if (!valido) validi = false;
+      }
+
+      if (!validi) {
+        svuota();
+        return;
+      }
+
+      const f1 = valori.f1;
+      const f23 = valori.f23;
+      const totale = f1 + f23;
+      const mono = valori.mono;
+      const p1 = valori.p1;
+      const p23 = valori.p23;
+      const fissam = valori.fissam;
+      const fissab = valori.fissab;
+
+      const costoMono = totale * mono + fissam;
+      const costoBio = f1 * p1 + f23 * p23 + fissab;
+      const differenza = costoBio - costoMono;
+      const quotaF1 = totale > 0 ? (f1 / totale) * 100 : 0;
+
+      if (differenza < -0.005) {
+        scrivi('risultato', 'The two-rate plan is cheaper');
+        scrivi('etichetta', `you save ${euro.format(Math.abs(differenza))} a year`);
+      } else if (differenza > 0.005) {
+        scrivi('risultato', 'The flat rate is cheaper');
+        scrivi('etichetta', `you save ${euro.format(differenza)} a year`);
+      } else {
+        scrivi('risultato', 'Both plans cost the same');
+        scrivi('etichetta', 'same yearly cost');
+      }
+
+      scrivi('costo-mono', euro.format(costoMono));
+      scrivi('costo-bio', euro.format(costoBio));
+      scrivi('differenza', `${differenza > 0 ? '+' : ''}${euro.format(differenza)}`);
+      scrivi('quota-f1', `${percentuale.format(quotaF1)}%`);
+
+      if (totale > 0 && Math.abs(p1 - p23) > 0.000001) {
+        const soglia = (mono - p23 - (fissab - fissam) / totale) / (p1 - p23);
+        if (soglia >= 0 && soglia <= 1) {
+          const testo = `${percentuale.format(soglia * 100)}% of consumption in F1`;
+          scrivi('soglia', p1 > p23 ? `The two-rate plan is cheaper below ${testo}.` : `The two-rate plan is cheaper above ${testo}.`);
+        } else if (soglia < 0) {
+          scrivi('soglia', 'The flat rate is cheaper whatever your share in F1');
+        } else {
+          scrivi('soglia', 'The two-rate plan is cheaper whatever your share in F1');
+        }
+      } else if (totale > 0) {
+        scrivi('soglia', 'The time-band prices are the same: the fixed fee decides');
+      } else {
+        scrivi('soglia', '—');
+      }
+    };
+
+    ['f1', 'f23', 'mono', 'p1', 'p23', 'fissam', 'fissab'].forEach((nome) =>
+      campo(nome)?.addEventListener('input', calcola)
+    );
+    calcola();
+  }
+</script>

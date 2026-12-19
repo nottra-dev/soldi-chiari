@@ -1,0 +1,198 @@
+[
+  {
+    "href": "/en/calcolatori/isee/",
+    "titolo": "Estimate of ISEE (means-tested income indicator)",
+    "voci": [
+      {
+        "termine": "DSU",
+        "spiegazione": "The declaration you submit to the INPS (Italian social security institute) to obtain the ISEE (means-tested income indicator). It can be completed online or with a CAF (tax assistance centre) and is free."
+      },
+      {
+        "termine": "ISR",
+        "spiegazione": "The income portion: salaries, pensions, other income, net of deductibles."
+      },
+      {
+        "termine": "ISP",
+        "spiegazione": "The equity part: accounts, securities, house. In the final bill it accounts for 20%."
+      },
+      {
+        "termine": "Equivalence scale",
+        "spiegazione": "The number by which everything is divided. It grows with the people in the nucleus and with some situations: the higher it is, the lower the ISEE (means-tested income indicator) is."
+      },
+      {
+        "termine": "Deductible",
+        "spiegazione": "The part that doesn't count. On current accounts, for example, the first €6,000 does not enter the assets."
+      },
+      {
+        "termine": "Family unit",
+        "spiegazione": "The people who live with you and those who are married, even if they live elsewhere. It's not just those who stay at home."
+      },
+      {
+        "termine": "IMU",
+        "spiegazione": "The own municipal tax, which is paid on owned homes. In ISEE (means-tested income indicator) the value of the property counts for IMU (municipal property tax) purposes."
+      }
+    ]
+  },
+  {
+    "href": "/en/calcolatori/rata-mutuo/",
+    "titolo": "Mortgage installment and cost",
+    "voci": [
+      {
+        "termine": "French depreciation",
+        "spiegazione": "The most common way of calculating a mortgage: constant installment, interest that goes down and capital that goes up."
+      },
+      {
+        "termine": "TAN",
+        "spiegazione": "The nominal annual rate: This is the price of the mortgage, without fees. It's the number you enter into the calculator."
+      },
+      {
+        "termine": "TAEG",
+        "spiegazione": "The total cost of the credit, including expenses. To compare two quotes you need this, not the installment alone."
+      },
+      {
+        "termine": "IRPEF",
+        "spiegazione": "Income tax. It is used to understand the interest deduction on the first home."
+      },
+      {
+        "termine": "Surrogacy",
+        "spiegazione": "The transfer of the mortgage to another bank, without opening a new contract. It is free by law."
+      }
+    ]
+  },
+  {
+    "href": "/en/calcolatori/bioraria-monoraria/",
+    "titolo": "Two-rate or flat rate: convenience calculation",
+    "voci": [
+      {
+        "termine": "F1",
+        "spiegazione": "The daytime band: Monday to Friday, from 8am to 7pm, excluding national holidays."
+      },
+      {
+        "termine": "F2",
+        "spiegazione": "The middle band: on weekdays from 7am to 8am and from 7pm to 11pm, on Saturdays from 7am to 11pm."
+      },
+      {
+        "termine": "F3",
+        "spiegazione": "The off-peak band: from 11pm to 7am, and all day on Sundays and public holidays."
+      },
+      {
+        "termine": "F23",
+        "spiegazione": "F2 and F3 together. It is the band that many two-rate offers use for the second price."
+      },
+      {
+        "termine": "Flat rate (monoraria)",
+        "spiegazione": "A tariff with a single price per kWh, the same during the day, in the evening and on holidays."
+      },
+      {
+        "termine": "Two-rate plan (bioraria)",
+        "spiegazione": "A tariff with two prices: one for F1 and one for F2 and F3."
+      },
+      {
+        "termine": "kWh",
+        "spiegazione": "The kilowatt hour: measures the energy consumed. You can find it on your bill for each band."
+      },
+      {
+        "termine": "ARERA",
+        "spiegazione": "The authority that regulates electricity, gas and water. Set time slots and offer rules."
+      },
+      {
+        "termine": "IVA",
+        "spiegazione": "Value added tax. For the house it is 10% and weighs equally on the two tariffs."
+      }
+    ]
+  },
+  {
+    "href": "/en/calcolatori/stipendio-netto/",
+    "titolo": "Net salary from RAL (gross annual salary)",
+    "voci": [
+      {
+        "termine": "RAL",
+        "spiegazione": "Gross annual salary: twelve months' salary before taxes and contributions. The extra monthly payments are added separately."
+      },
+      {
+        "termine": "IRPEF",
+        "spiegazione": "Personal income tax. It is paid in installments and is paid into the paycheck every month."
+      },
+      {
+        "termine": "INPS",
+        "spiegazione": "The institution that manages the pension. The contributions you see removed from the envelope are your share."
+      },
+      {
+        "termine": "CIGS",
+        "spiegazione": "The extraordinary redundancy fund. Where it is foreseen, it adds 0.30% to the contributions. The calculator does not apply it."
+      },
+      {
+        "termine": "Additional",
+        "spiegazione": "A local tax that is added to the IRPEF (Italian personal income tax). One is decided by the Region, one by the Municipality."
+      }
+    ]
+  },
+  {
+    "href": "/en/calcolatori/gas/",
+    "titolo": "Gas bill: from Smc to euro and from euro to Smc",
+    "voci": [
+      {
+        "termine": "Smc",
+        "spiegazione": "The standard cubic meter: The cubic meter of gas measured at 15 degrees and standard atmospheric pressure."
+      },
+      {
+        "termine": "C coefficient",
+        "spiegazione": "The number that transforms the cubic meters read by the meter into Smc. It depends on the temperature and gas pressure in your area."
+      },
+      {
+        "termine": "Calorific value (P)",
+        "spiegazione": "How much energy does one cubic meter of gas contain. In contracts ARERA (Italian energy regulator) use a conventional value: 0.03852 GJ per Smc."
+      },
+      {
+        "termine": "GJ",
+        "spiegazione": "The gigajoule: measures energy. One GJ is worth 277.78 kWh, which is approximately the consumption of an oven turned on for 139 hours."
+      },
+      {
+        "termine": "kWh",
+        "spiegazione": "The kilowatt hour: the other unit with which energy is measured. It is used to compare gas with light."
+      },
+      {
+        "termine": "gas supply",
+        "spiegazione": "The item that pays for the gas consumed and the fixed part of the contract. It is the item on which the supplier changes."
+      },
+      {
+        "termine": "ARERA",
+        "spiegazione": "The authority that regulates electricity, gas and water. Sets bill rules and values  used in contracts."
+      },
+      {
+        "termine": "IVA",
+        "spiegazione": "Value added tax. For home gas it is 10% on the first 480 Scm of the year. Above that threshold and on fixed quotas it is 22%."
+      }
+    ]
+  },
+  {
+    "href": "/en/calcolatori/bolletta/",
+    "titolo": "Cost of a bill",
+    "voci": [
+      {
+        "termine": "kWh",
+        "spiegazione": "The unit with which energy consumed is measured. A refrigerator consumes around 250 kWh per year."
+      },
+      {
+        "termine": "energy supply",
+        "spiegazione": "The item that pays the supplier: is the only one that depends on your contract and the market price."
+      },
+      {
+        "termine": "system charges",
+        "spiegazione": "items fixed rates decided by the State, equal for all suppliers. They don't change if you change company."
+      },
+      {
+        "termine": "Two-rate plan (bioraria)",
+        "spiegazione": "A rate with two prices: one during the day, a lower one in the evening and at the weekend."
+      },
+      {
+        "termine": "IVA",
+        "spiegazione": "Value added tax. On the bill it applies 10% for the home and 22% for other uses."
+      },
+      {
+        "termine": "Smc",
+        "spiegazione": "The standard cubic meter, the unit of measurement of gas used in bills."
+      }
+    ]
+  }
+]
