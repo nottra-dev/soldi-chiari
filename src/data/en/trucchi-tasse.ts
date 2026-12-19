@@ -89,7 +89,7 @@ export const trucchiTasse: Trucco[] = [
       },
       {
         nome: 'Agenzia delle Entrate (Italian tax agency) — reorganization of deductions',
-        url: 'https://infoprecompilata.agenziaentrate.gov.it/portale/riordino-detrazioni3',
+        url: 'https://infoprecompilata.agenziaentrate.gov.it/portale/it/riordino-detrazioni3',
         consultato,
       },
       {
@@ -123,7 +123,7 @@ export const trucchiTasse: Trucco[] = [
     ],
     passi: [
       'Take the December envelope and look for the item “adjustment IRPEF (Italian personal income tax)” or “balance withholding”.',
-      'Look at the sign: positive is a refund, negative is a debt. Search for the item among the skills and deductions.',
+      'Look at the sign: positive is a refund, negative is a debt. Search for the item among the earnings and deductions.',
       'Compare with the total wages for the year and with the deductions you are entitled to: employment, family members, other deductions.',
       'If the debt seems wrong to you, ask the payroll office for the details of the calculation.',
       'If a deduction is missing, present the 730 or the Income form: the benefit returns as a credit or lower debt.',
@@ -153,7 +153,7 @@ export const trucchiTasse: Trucco[] = [
       {
         href: '/en/busta-paga/conguaglio-irpef/',
         testo: 'The adjustment IRPEF (Italian personal income tax), complete guide',
-        perche: 'For an overview of how the adjustment works.',
+        perche: 'To understand how the adjustment works.',
       },
       {
         href: '/en/trucchi/spese-detraibili-dimenticate/',
