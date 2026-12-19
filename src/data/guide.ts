@@ -1,15 +1,31 @@
+import type { Articolo } from './tipi';
+import { SEZIONI, type SezioneId } from './site';
+import { bollette } from './bollette';
+import { bolletteAltre } from './bollette-2';
+import { bustaPaga } from './busta-paga';
+import { tasse } from './tasse';
+import { risparmio } from './risparmio';
 import { guideNuove } from './guide-nuove';
-import { guideNuoveEn } from './en/guide-nuove';
-import { guideSegreti } from './guide-segreti';
-import { guideSegretiEn } from './en/guide-segreti';
+import { guideExtra } from './guide-extra';
+import { segreti } from './segreti';
 import { mondo } from './mondo';
-import { world } from './en/world';
 
-const tutte: Record<string, Guida> = {
+export const guide: Articolo[] = [
+  ...bollette,
+  ...bolletteAltre,
+  ...bustaPaga,
+  ...tasse,
+  ...risparmio,
   ...guideNuove,
-  ...guideNuoveEn,
-  ...guideSegreti,
-  ...guideSegretiEn,
+  ...guideExtra,
+  ...segreti,
   ...mondo,
-  ...world,
-};
+];
+
+export const perSezione = (sezione: SezioneId) => guide.filter((g) => g.sezione === sezione);
+
+export const sezioneDi = (id: SezioneId) => SEZIONI.find((s) => s.id === id)!;
+
+export const percorso = (guida: Articolo) => `/${guida.sezione}/${guida.slug}/`;
+
+export const conCalcolatore = guide.filter((g) => g.widget !== undefined);
