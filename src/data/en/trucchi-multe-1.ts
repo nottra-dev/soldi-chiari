@@ -110,7 +110,7 @@ export const trucchiMulte1: Trucco[] = [
       ],
       tabella: {
         titolo: 'The two roads compared',
-        colonne: ['item', 'Prefect', 'Justice of the Peace'],
+        colonne: ['Item', 'Prefect', 'Justice of the Peace'],
         righe: [
           ['Term', '60 days', '30 days (60 if abroad)'],
           ['Cost', 'Nobody', 'Single contribution of €43'],
