@@ -7,7 +7,7 @@ export const SITE = {
   locale: 'it_IT',
 };
 
-export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio';
+export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio' | 'segreti';
 
 export type Sezione = {
   id: SezioneId;
@@ -45,7 +45,7 @@ export const SEZIONI: Sezione[] = [
     path: '/tasse/',
     titolo: 'Tasse sul lavoro: imposte, addizionali e dichiarazione',
     descrizione:
-      'Come si calcola l’IRPEF a scaglioni, cosa sono le addizionali, chi deve dichiarare e come funziona il 730 precompilato.',
+      'Come si calcola l\'IRPEF a scaglioni, cosa sono le addizionali, chi deve dichiarare e come funziona il 730 precompilato.',
     sommario: 'Le tasse seguono poche regole. Se capisci gli scaglioni, capisci quasi tutto il resto.',
   },
   {
@@ -54,8 +54,18 @@ export const SEZIONI: Sezione[] = [
     path: '/risparmio/',
     titolo: 'Risparmio: bolletta, conto corrente e aiuti',
     descrizione:
-      'Come ridurre la bolletta della luce, misurare i consumi degli elettrodomestici, leggere l’estratto conto e usare il bonus sociale.',
+      'Come ridurre la bolletta della luce, misurare i consumi degli elettrodomestici, leggere l\'estratto conto e usare il bonus sociale.',
     sommario: 'Risparmiare non vuol dire spendere meno a caso. Vuol dire sapere dove finiscono i soldi.',
+  },
+  {
+    id: 'segreti',
+    nome: 'I segreti del sistema',
+    path: '/segreti/',
+    titolo: 'I segreti del sistema: evasione, accertamento e cartella',
+    descrizione:
+      'Come funziona l\'evasione fiscale, come viene scoperta, cosa rischi, e il percorso dalla lettera dell\'Agenzia alla cartella. Spiegato in parole semplici.',
+    sommario:
+      'Capire come funziona il sistema è il primo passo per non finirci dentro. Qui spieghiamo i meccanismi, non come aggirarli.',
   },
 ];
 
@@ -64,6 +74,7 @@ export const NAV = [
   { href: '/busta-paga/', label: 'Busta paga' },
   { href: '/tasse/', label: 'Tasse' },
   { href: '/risparmio/', label: 'Risparmio' },
+  { href: '/segreti/', label: 'I segreti del sistema' },
   { href: '/trucchi/', label: 'Trucchi' },
   { href: '/calcolatori/', label: 'Calcolatori' },
   { href: '/guide/', label: 'Tutte le guide' },

@@ -171,8 +171,11 @@ for (const pagina of pagine) {
     const hreflang = Object.fromEntries(
       [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]])
     );
-    const attesoIt = relativo.startsWith('/en/') ? relativo.slice(3) : relativo;
-    const attesoEn = relativo.startsWith('/en/') ? relativo : relativo === '/' ? '/en/' : '/en' + relativo;
+    const MAP_IT_EN = { segreti: 'secrets' };
+    const MAP_EN_IT = { secrets: 'segreti' };
+    const mappa = (p, mappa) => p.replace(/^\/([^/]+)(?=\/|$)/, (match, seg) => '/' + (mappa[seg] || seg));
+    const attesoIt = relativo.startsWith('/en/') ? mappa(relativo.slice(3), MAP_EN_IT) : relativo;
+    const attesoEn = relativo.startsWith('/en/') ? relativo : relativo === '/' ? '/en/' : '/en' + mappa(relativo, MAP_IT_EN);
     const urlIt = 'https://soldi-chiari.pages.dev' + attesoIt;
     const urlEn = 'https://soldi-chiari.pages.dev' + attesoEn;
     if (hreflang.it !== urlIt) problemi.push(`${relativo} hreflang it errato: ${hreflang.it ?? 'mancante'}`);

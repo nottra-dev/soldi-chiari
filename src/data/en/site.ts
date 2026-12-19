@@ -7,7 +7,7 @@ export const SITE = {
   locale: 'en_GB',
 };
 
-export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio';
+export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio' | 'secrets';
 
 export type Sezione = {
   id: SezioneId;
@@ -56,6 +56,16 @@ export const SEZIONI: Sezione[] = [
       'How to cut your electricity bill, measure how much your appliances use, read your bank statement and claim the social bonus (bonus sociale).',
     sommario: 'Saving money is not about spending less at random. It is about knowing where your money goes.',
   },
+  {
+    id: 'secrets',
+    nome: 'The system\'s secrets',
+    path: '/en/secrets/',
+    titolo: 'The system\'s secrets: tax evasion, checks and collection',
+    descrizione:
+      'How tax evasion works, how it is found, what you risk, and the path from the Agency\'s letter to the collection notice. Explained in plain words.',
+    sommario:
+      'Understanding how the system works is the first step to staying out of it. Here we explain the mechanisms, not how to get around them.',
+  },
 ];
 
 export const NAV = [
@@ -63,6 +73,7 @@ export const NAV = [
   { href: '/en/busta-paga/', label: 'Payslip' },
   { href: '/en/tasse/', label: 'Taxes' },
   { href: '/en/risparmio/', label: 'Saving' },
+  { href: '/en/secrets/', label: 'The system\'s secrets' },
   { href: '/en/trucchi/', label: 'Tips' },
   { href: '/en/calcolatori/', label: 'Calculators' },
   { href: '/en/guide/', label: 'All guides' },

@@ -99,9 +99,12 @@ const T = isEn
 const dataUltimaModifica = ultimaModifica || T.anno;
 
 const canonical = new URL(percorso, SITE.url).href;
-const percorsoIt = isEn ? percorso.replace(/^\/en(?=\/|$)/, '') || '/' : percorso;
 const è404 = percorso.includes('404');
-const percorsoEn = isEn ? percorso : percorso === '/' || è404 ? '/en/' : `/en${percorso}`;
+const MAP_IT_EN = { segreti: 'secrets' };
+const MAP_EN_IT = { secrets: 'segreti' };
+const mappaSegmento = (p, mappa) => p.replace(/^\/([^/]+)(?=\/|$)/, (match, seg) => '/' + (mappa[seg] || seg));
+const percorsoIt = isEn ? mappaSegmento(percorso.replace(/^\/en(?=\/|$)/, '') || '/', MAP_EN_IT) : percorso;
+const percorsoEn = isEn ? percorso : percorso === '/' || è404 ? '/en/' : '/en' + mappaSegmento(percorso, MAP_IT_EN);
 const percorsoItLink = isEn ? (è404 ? '/' : percorsoIt) : percorso;
 const urlIt = new URL(percorsoIt, SITE.url).href;
 const urlEn = new URL(percorsoEn, SITE.url).href;
@@ -182,7 +185,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
           <nav class="nav" aria-label={T.nav}>
             {
               NAV.map((voce) => {
-                const href = isEn ? `/en${voce.href}` : voce.href;
+                const href = isEn ? (voce.href === '/segreti/' ? '/en/secrets/' : `/en${voce.href}`) : voce.href;
                 const pagina = percorso === href;
                 const sezione = !pagina && percorso.startsWith(href);
                 return (
