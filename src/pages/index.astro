@@ -132,6 +132,26 @@ const calcolatori = [
     </div>
   </section>
 
+  <section class="sezione contenitore" aria-labelledby="nuove-titolo" style="border-top:1px solid var(--riga)">
+    <p class="occhiello">Nuove sezioni</p>
+    <h2 id="nuove-titolo" style="margin-top:8px">Comprare casa all’estero e i segreti del sistema</h2>
+    <p class="tenue" style="margin-top:8px;max-width:52ch">
+      Due sezioni nuove: come comprare casa fuori dall’Italia, paese per paese, e come funziona davvero il fisco.
+    </p>
+    <div class="griglia-guide griglia-indice" style="margin-top:24px">
+      <article class="scheda-guida" data-nuova="mondo">
+        <h3><a href="/mondo/">Nel mondo</a></h3>
+        <p class="piccolo tenue">Costi, imposte, mutuo e residenza fiscale per 10 paesi. Più 12 guide trasversali.</p>
+        <p class="tempo">22 guide</p>
+      </article>
+      <article class="scheda-guida" data-nuova="segreti">
+        <h3><a href="/segreti/">I segreti del sistema</a></h3>
+        <p class="piccolo tenue">Evasione, accertamento e cartella spiegati in parole semplici.</p>
+        <p class="tempo">Guide e fonti ufficiali</p>
+      </article>
+    </div>
+  </section>
+
   <section class="sezione contenitore" aria-labelledby="sezioni-titolo">
     <h2 id="sezioni-titolo" class="sr-solo">Le quattro sezioni</h2>
     <div class="sezione-riga" style="border-top:0;padding-top:0">
@@ -279,6 +299,16 @@ const calcolatori = [
       </div>
     </div>
   </section>
+
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-nuova]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const w = window as Window & { nottraTrack?: (name: string, params?: Record<string, string | number>) => void };
+        const nome = el.dataset.nuova;
+        if (nome) w.nottraTrack?.('nuova_sezione', { sezione: nome });
+      });
+    });
+  </script>
 
   <script>
     const campo = document.querySelector<HTMLInputElement>('[data-filtro]');
