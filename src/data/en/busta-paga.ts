@@ -29,9 +29,9 @@ export const bustaPaga: Articolo[] = [
           'At the bottom of the payslip there is the net amount to be paid. Above you will find the deductions: contributions, IRPEF (Italian personal income tax), additional and others items. The sum of the withholdings explains the difference between gross and net.',
       },
       {
-        titolo: 'Go back to the skills of the month',
+        titolo: 'Go back to the month\'s earnings',
         testo:
-          'Skills are what you are entitled to: basic pay, allowances, overtime, any arrears. Compare the basic pay with that of your collective agreement and with the previous month.',
+          'Earnings are what you are entitled to: basic pay, allowances, overtime, any arrears. Compare the basic pay with that of your collective agreement and with the previous month.',
       },
       {
         titolo: 'Check period, days and qualification',
@@ -46,38 +46,38 @@ export const bustaPaga: Articolo[] = [
           nome: 'Report data',
           significato:
             'Company, worker, qualification, level, period of competence and paid days. It is the identity card of the month.',
-          esito: 'non-evitabile',
+          esito: 'not avoidable',
           etichettaEsito: 'To check',
         },
         {
-          nome: 'Skills',
+          nome: 'Earnings',
           significato: 'Everything you are entitled to: basic pay, allowances, overtime, unused holidays, arrears.',
-          esito: 'dipende',
+          esito: 'depends',
           etichettaEsito: 'Your gross',
         },
         {
           nome: 'Withheld',
           significato: 'Social security contributions paid by you, IRPEF (Italian personal income tax), additional, union, advances, transfers.',
-          esito: 'non-evitabile',
+          esito: 'not avoidable',
           etichettaEsito: 'Mandatory or required',
         },
         {
           nome: 'TFR',
           significato:
             'The amount that the company sets aside for you each month. It is not net: it is an amount that accrues and is due to you at the end of the relationship.',
-          esito: 'non-evitabile',
+          esito: 'not avoidable',
           etichettaEsito: 'Out of the net',
         },
       ],
     },
     tabella: {
       titolo: 'Example: from €2,000 gross to an indicative net',
-      colonne: ['item', 'Amount', 'Note'],
+      colonne: ['Item', 'Amount', 'Note'],
       righe: [
         ['Gross of the month', '2.000,00 €', 'Gross salary'],
-        ['Contributions at your expense', 'trattenuta', 'Percentage of your contract'],
-        ['IRPEF (Italian personal income tax)', 'trattenuta', 'Calculated on the taxable amount'],
-        ['Additional', 'trattenuta', 'Region and municipality'],
+        ['Contributions at your expense', 'withheld', 'Percentage of your contract'],
+        ['IRPEF (Italian personal income tax)', 'withheld', 'Calculated on the taxable amount'],
+        ['Additional', 'withheld', 'Region and municipality'],
         ['Net', 'gross minus withholdings', 'The number at the bottom of the payslip'],
       ],
       nota: 'The amounts of withholdings depend on the contract, region and municipality: this is why there are no figures here.',
@@ -148,9 +148,9 @@ export const bustaPaga: Articolo[] = [
     ],
     passi: [
       {
-        titolo: 'Separate skills and withholdings',
+        titolo: 'Separate earnings and withholdings',
         testo:
-          'Competencies increase the gross, withholdings reduce it. On the payslip they are in two separate blocks, often with separate totals.',
+          'Earnings increase the gross, withholdings reduce it. On the payslip they are in two separate blocks, often with separate totals.',
       },
       {
         titolo: 'Find the items that depend on the contract',
@@ -164,20 +164,20 @@ export const bustaPaga: Articolo[] = [
       },
     ],
     voci: {
-      titolo: 'The most common itemss',
+      titolo: 'The most common items',
       elenco: [
-        { nome: 'Basic pay', significato: 'The minimum wage of your level, set by the collective agreement.', esito: 'non-evitabile' },
-        { nome: 'Seniority increases', significato: 'Periodic increases linked to years of service, if the contract provides for them.', esito: 'non-evitabile' },
-        { nome: 'Superminimum', significato: 'An agreed upon portion of remuneration in addition to the contract.', esito: 'dipende' },
-        { nome: 'Extraordinary', significato: 'Hours worked overtime, paid with the contract increase.', esito: 'dipende' },
-        { nome: 'Indemnity', significato: 'Amounts linked to shifts, tasks, trips or particular conditions.', esito: 'dipende' },
-        { nome: 'Holidays and leaves', significato: 'When you use them, the payslip shows them as used. The compensation is already in the salary.', esito: 'non-evitabile' },
-        { nome: 'Thirteenth', significato: 'An additional month\'s payment, usually in December. It has separate taxation from the month.', esito: 'non-evitabile' },
-        { nome: 'Social security contributions', significato: 'The portion you pay for your pension. It is withheld from the gross before taxes.', esito: 'non-evitabile' },
-        { nome: 'IRPEF (Italian personal income tax)', significato: 'Income tax, withheld by the company as a withholding tax.', esito: 'non-evitabile' },
-        { nome: 'Additional', significato: 'Regional and municipal, withheld in installments during the year or in balance.', esito: 'non-evitabile' },
-        { nome: 'Union withholdings', significato: 'The fee you have chosen to pay to the union. It can be revoked.', esito: 'evitabile' },
-        { nome: 'Advances and assignments', significato: 'Amounts already received or loan installments that the company holds on your behalf.', esito: 'dipende' },
+        { nome: 'Basic pay', significato: 'The minimum wage of your level, set by the collective agreement.', esito: 'not avoidable' },
+        { nome: 'Seniority increases', significato: 'Periodic increases linked to years of service, if the contract provides for them.', esito: 'not avoidable' },
+        { nome: 'Superminimum', significato: 'An agreed upon portion of remuneration in addition to the contract.', esito: 'depends' },
+        { nome: 'Extraordinary', significato: 'Hours worked overtime, paid with the contract increase.', esito: 'depends' },
+        { nome: 'Indemnity', significato: 'Amounts linked to shifts, tasks, trips or particular conditions.', esito: 'depends' },
+        { nome: 'Holidays and leaves', significato: 'When you use them, the payslip shows them as used. The compensation is already in the salary.', esito: 'not avoidable' },
+        { nome: 'Thirteenth', significato: 'An additional month\'s payment, usually in December. It has separate taxation from the month.', esito: 'not avoidable' },
+        { nome: 'Social security contributions', significato: 'The portion you pay for your pension. It is withheld from the gross before taxes.', esito: 'not avoidable' },
+        { nome: 'IRPEF (Italian personal income tax)', significato: 'Income tax, withheld by the company as a withholding tax.', esito: 'not avoidable' },
+        { nome: 'Additional', significato: 'Regional and municipal, withheld in installments during the year or in balance.', esito: 'not avoidable' },
+        { nome: 'Union withholdings', significato: 'The fee you have chosen to pay to the union. It can be revoked.', esito: 'avoidable' },
+        { nome: 'Advances and assignments', significato: 'Amounts already received or loan installments that the company holds on your behalf.', esito: 'depends' },
       ],
     },
     errori: [
@@ -198,7 +198,7 @@ export const bustaPaga: Articolo[] = [
       titolo: 'How to go from gross to net',
       colonne: ['Ride', 'What happens', 'Where you see it'],
       righe: [
-        ['Gross', 'Sum of skills', 'Total skills'],
+        ['Gross', 'Sum of earnings', 'Total earnings'],
         ['Fewer contributions', 'Fee at your expense', 'Withheld'],
         ['Equal taxable amount', 'Basis for IRPEF (Italian personal income tax)', 'Taxable line'],
         ['Minus IRPEF (Italian personal income tax) and additional', 'Taxes of the month', 'Withheld'],
@@ -209,7 +209,7 @@ export const bustaPaga: Articolo[] = [
       'Find the base pay and compare it to the contract.',
       'Check that overtime corresponds to the hours worked.',
       'Check that withholdings have a recognizable name.',
-      'If a item doesn\'t come back to you, ask for it before signing the payslip.',
+      'If an item doesn\'t come back to you, ask for it before signing the payslip.',
     ],
     link: [
       {
@@ -275,7 +275,7 @@ export const bustaPaga: Articolo[] = [
     errori: [
       {
         titolo: 'Think about a lower salary',
-        testo: 'The adjustment is a one-off item payment. The following month the net returns to normal.',
+        testo: 'The adjustment is a one-off payment. The following month the net returns to normal.',
       },
       {
         titolo: 'Do not store CUs',
@@ -287,7 +287,7 @@ export const bustaPaga: Articolo[] = [
       },
     ],
     controllo: [
-      'Look for the item “adjustment” on the December or March payslip.',
+      'Look for the “adjustment” item on the December or March payslip.',
       'Compare income and withholdings with CU (single tax certificate).',
       'Check that the deductions applied are those you are entitled to.',
       'If the amount does not add up, ask the personnel office or CAF (tax assistance centre) for the details.',
@@ -373,7 +373,7 @@ export const bustaPaga: Articolo[] = [
       },
     ],
     controllo: [
-      'Find the item “deductions” or “employee deduction” on the payslip.',
+      'Find the “deductions” or “employee deduction” item on the payslip.',
       'Compare your annual income with the ranges in the table.',
       'Check the CU (single tax certificate) for recognized amounts.',
       'If you have deductible expenses, consider the 730 to recover the unapplied portion.',
@@ -435,7 +435,7 @@ export const bustaPaga: Articolo[] = [
     errori: [
       {
         titolo: 'Look for the TFR (end-of-service severance pay) in the net',
-        testo: 'The TFR (end-of-service severance pay) is not a item of the monthly net. It is a separate provision.',
+        testo: 'The TFR (end-of-service severance pay) is not an item of the monthly net. It is a separate provision.',
       },
       {
         titolo: 'Don\'t check your fund statement',
@@ -447,7 +447,7 @@ export const bustaPaga: Articolo[] = [
       },
     ],
     controllo: [
-      'Look for the item TFR (end-of-service severance pay) on the payslip: there is a quota every month.',
+      'Look for the TFR (end-of-service severance pay) item on the payslip: there is a quota every month.',
       'Check the destination: company or pension fund.',
       'If you have a fund, check the payments in the reserved area.',
       'At the end of the report ask for a written calculation of the TFR (end-of-service severance pay).',
@@ -497,7 +497,7 @@ export const bustaPaga: Articolo[] = [
           'You need the contract (or the letter of employment), the payslip for the month and the payslip for the previous month. With these three sheets you do almost all the checks.',
       },
       {
-        titolo: 'Compare the fixed itemss',
+        titolo: 'Compare the fixed items',
         testo:
           'Base pay, level and qualification must not change without reason. If they change, there must be a written document: a raise, a change of job, a new contract.',
       },
@@ -514,14 +514,14 @@ export const bustaPaga: Articolo[] = [
         'Are paid days every working day of the month?',
         'Do overtime and benefits match what I did?',
         'Do the withholdings have a name I recognize and a plausible amount?',
-        'Is there an adjustment or a one-off item that I wasn\'t expecting?',
+        'Is there an adjustment or a one-off item I wasn\'t expecting?',
       ],
     },
     tabella: {
       titolo: 'Where to look for each check-up',
       colonne: ['Check', 'Where you see it', 'What to do if he doesn\'t come back'],
       righe: [
-        ['Gross', 'Total skills', 'Ask the staff for details'],
+        ['Gross', 'Total earnings', 'Ask the staff for details'],
         ['Days', 'Pay slip header', 'Report absences or part-time'],
         ['Variables', 'Skill rows', 'Compare with shifts'],
         ['Withheld', 'Withholding block', 'Ask for an explanation of the item'],
@@ -534,7 +534,7 @@ export const bustaPaga: Articolo[] = [
         testo: 'A mistake repeated for twelve months is more difficult to correct. The monthly check costs five minutes.',
       },
       {
-        titolo: 'Ask item',
+        titolo: 'Ask in writing',
         testo: 'Written requests leave a trace. Use your email or staff area and keep the response.',
       },
       {
