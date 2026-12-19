@@ -9,7 +9,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
       'Below you will find the deductions: pension contributions and income tax. That\'s about a quarter of the gross.',
       'Example: with €2,000 gross, the contributions are approximately €184. Then comes the tax, which depends on the annual income.',
       'Ultimately there is the net amount: the amount that arrives in the bank. With €2,000 gross it is usually between €1,480 and €1,550.',
-      'If the number doesn\'t add up, compare the envelope with the contract and with the payslip from the previous month. Differences always have a item.',
+      'If the number doesn\'t add up, compare the envelope with the contract and with the payslip from the previous month. Differences always have an item.',
     ],
     glossario: [
       {
@@ -24,7 +24,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
       {
         termine: 'INPS',
         spiegazione:
-          'The institution that manages the pension. The item in the envelope are the contributions you pay each month.',
+          'The institution that manages the pension. The item in the envelope is the contribution you pay each month.',
       },
       {
         termine: 'TFR',
@@ -44,7 +44,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
       {
         titolo: 'Find the gross for the month',
         testo:
-          'Search for the item total skills. Sum of basic pay, allowances and overtime. That number is the basis of everything else.',
+          'Search for the total earnings item. Sum of basic pay, allowances and overtime. That number is the basis of everything else.',
       },
       {
         titolo: 'Read the withholdings',
@@ -54,7 +54,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
       {
         titolo: 'Check the net',
         testo:
-          'Subtract withholdings from the gross. The result must match the net item below. If it doesn\'t match, there\'s a item you haven\'t read.',
+          'Subtract withholdings from the gross. The result must match the net item below. If it doesn\'t match, there\'s an item you haven\'t read.',
       },
       {
         titolo: 'Compare with the month before',
@@ -66,7 +66,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
       'The gross corresponds to the hours worked in the month.',
       'Contributions are approximately 9.19% of the gross.',
       'The net at the bottom is the difference between gross and withholdings.',
-      'There is no items you don\'t know.',
+      'There are no items you don\'t know.',
     ],
     quantoCiVuole: [
       'Reading a pay stub takes about ten minutes the first time.',
@@ -76,7 +76,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
     quandoNo: [
       'In the month there are overtimes, bonuses or trips: the gross is not the basic one.',
       'There is an adjustment: the net amount can change by up to one hundred euros in a month.',
-      'You have changed contract or time: the items changes and the comparison with the previous month is not valid.',
+      'You have changed contract or time: the items change and the comparison with the previous month is not valid.',
       'You are on sick leave or on leave: the amount is calculated by the institution, not just the employer.',
     ],
     seSbagli: [
@@ -100,7 +100,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
 
   'voci-della-busta-paga': {
     dueRighe:
-      'Each payslip line has a specific name. If you know the six main itemss, you understand the whole paper.',
+      'Each payslip line has a specific name. If you know the six main items, you understand the whole paper.',
     paroleSemplici: [
       'At the top are the items that give you money: basic pay, allowances, overtime, bonuses.',
       'In between there are the withholdings: contributions, income tax, additional.',
@@ -140,7 +140,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
       {
         titolo: 'Divide the paper in two',
         testo:
-          'Above are the skills, i.e. the money you are entitled to. Below are the deductions. The net is the difference.',
+          'Above are the earnings, i.e. the money you are entitled to. Below are the deductions. The net is the difference.',
       },
       {
         titolo: 'Check the base pay',
@@ -148,7 +148,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
           'Compare the figure with the level of your collective agreement. If it is lower, ask why in writing.',
       },
       {
-        titolo: 'Search for items variables',
+        titolo: 'Search for variable items',
         testo:
           'Overtime, shifts and trips change every month. Check the hours and rate, not just the total.',
       },
@@ -167,7 +167,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
       'The base pay corresponds to your level.',
       'Overtime is paid with the right increase.',
       'Withholdings are proportionate to the gross.',
-      'New itemss have a written reason for payment.',
+      'New items have a written reason for payment.',
     ],
     quantoCiVuole: [
       'Understanding the main items takes ten minutes.',
@@ -240,7 +240,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
       {
         titolo: 'Look at the December net',
         testo:
-          'It is the month in which the adjustment appears. Read the item balance IRPEF (Italian personal income tax) and its sign: more or less.',
+          'It is the month in which the adjustment appears. Read the IRPEF (Italian personal income tax) balance item and its sign: more or less.',
       },
       {
         titolo: 'Check the CU',
@@ -259,7 +259,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
       },
     ],
     controlli: [
-      'The item adjustment has a clear sign.',
+      'The adjustment item has a clear sign.',
       'The CU reports the correct incomes.',
       'The months of work correspond.',
       'There are no double counting of deductions.',
@@ -535,7 +535,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
       {
         titolo: 'Read the items one by one',
         testo:
-          'Each amount must have a clear name. If a item doesn\'t make sense, report the exact line.',
+          'Each amount must have a clear name. If an item doesn\'t make sense, report the exact line.',
       },
       {
         titolo: 'Check the withholdings',
@@ -567,7 +567,7 @@ export const spiegazioniBustaPaga: Record<string, Spiegazione> = {
     ],
     seSbagli: [
       {
-        titolo: 'Signals at item',
+        titolo: 'Signals in writing',
         testo:
           'Without a written request it is difficult to reconstruct the story. Send an email with the line and the amount.',
       },
