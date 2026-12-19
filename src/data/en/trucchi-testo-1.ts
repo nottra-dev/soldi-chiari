@@ -6,28 +6,28 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'TIQV',
         spiegazione:
-          'The text that establishes the times and compensation of supplier. It is an annex to resolution ARERA (Italian energy regulator) 399/2025, in force from 1 January 2026.',
+          'The text that sets the response times and compensation for suppliers. It is an annex to ARERA (Italian energy regulator) resolution 399/2025, in force from 1 January 2026.',
       },
       {
         termine: 'ARERA',
-        spiegazione: 'The authority that regulates electricity, gas and water. It decides the standards and amounts of compensation.',
+        spiegazione: 'The authority that regulates electricity, gas and water. It sets the standards and the amounts of compensation.',
       },
       {
         termine: 'G6',
         spiegazione:
-          'The most common class of gas meter in homes. Identify the capacity of the meter, not the consumption.',
+          'The most common class of gas meter in homes. It shows the capacity of the meter, not how much gas you use.',
       },
     ],
     seSbagli: [
       {
         titolo: 'Ask for compensation without a written complaint',
         testo:
-          'Without a dated written request the procedure will not start. The supplier doesn\'t know when to count the days.',
+          'Without a dated written request, the procedure does not start. The supplier has no date from which to count the days.',
       },
       {
-        titolo: 'You don\'t check your bill',
+        titolo: 'You do not check your bill',
         testo:
-          'Compensation is lost if you don\'t seek it. The item is mandatory and must have the reason for it next to it.',
+          'Compensation is lost if you do not ask for it. The item is required, and the reason for it must be written next to it.',
       },
     ],
   },
@@ -36,24 +36,24 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
     glossario: [
       {
         termine: 'kWh',
-        spiegazione: 'The kilowatt hour: the energy consumed counts, and is the number on which the estimate is discussed.',
+        spiegazione: 'The kilowatt hour: the unit of energy used. It is the number at the centre of an estimated bill.',
       },
       {
         termine: 'TIQV',
         spiegazione:
-          'The text of the quality standards of supplier. Set the times for rectification and the compensation if they expire.',
+          'The text that sets the quality standards for suppliers. It sets the time for a correction and the compensation if that time runs out.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Communicate the self-reading out of time',
+        titolo: 'Send the self-reading too late',
         testo:
-          'The reading may come after the close of the period. In that case it enters the next bill, not the one already issued.',
+          'The reading can arrive after the period has closed. Then it goes into the next bill, not the one already issued.',
       },
       {
-        titolo: 'Do not keep the photo of the meter',
+        titolo: 'You do not keep the photo of the meter',
         testo:
-          'Without proof of reading and date, the dispute is more difficult to sustain.',
+          'Without proof of the reading and the date, the dispute is harder to win.',
       },
     ],
   },
@@ -63,32 +63,32 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'F1, F2, F3',
         spiegazione:
-          'The three price time bands. F1 is on weekdays, F2 in the evening and on Saturdays, F3 at night and on holidays.',
+          'The three time bands of the price. F1 is daytime on weekdays, F2 is evening and Saturday, F3 is night and public holidays.',
       },
       {
         termine: 'TIV',
         spiegazione:
-          'The integrated text that regulates the sale of energy. Table 6 lists the bands and holidays.',
+          'The integrated text that regulates the sale of energy. Table 6 lists the bands and the holidays.',
       },
       {
         termine: 'ARERA',
-        spiegazione: 'The energy authority: decides the time slots and the rules of the offers.',
+        spiegazione: 'The energy authority: it sets the time bands and the rules for offers.',
       },
       {
         termine: 'kWh',
-        spiegazione: 'The kilowatt hour, the unit with which consumption is measured and offers are compared.',
+        spiegazione: 'The kilowatt hour: how much electricity you use, and the unit you compare offers on.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'You only move a part of your consumption',
+        titolo: 'You move only part of your use to the evening',
         testo:
           'If the washing machine runs during the day, a two-rate plan costs more than a flat rate. First count the hours you really use in the evening.',
       },
       {
-        titolo: 'Just look at the evening price',
+        titolo: 'You look only at the evening price',
         testo:
-          'The price of F2 and F3 is lower, but the fixed fee and the other items also count. The comparison must be made on the total.',
+          'The F2 and F3 price is lower, but the fixed fee and the other items count too. Compare the total.',
       },
     ],
   },
@@ -98,36 +98,36 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'standby',
         spiegazione:
-          'Standby mode: the appliance is turned off but remains connected and consumes. You can see it from the red light.',
+          'Standby mode: the appliance is switched off but still plugged in and using power. You can see it from the red light.',
       },
       {
         termine: 'kWh',
-        spiegazione: 'The kilowatt hour: measures the energy consumed in one hour by a 1,000 watt appliance.',
+        spiegazione: 'The kilowatt hour: the energy a 1,000 watt appliance uses in one hour.',
       },
       {
         termine: 'ENEA',
         spiegazione:
-          'The public body that deals with energy and efficiency. Publishes data on appliance consumption.',
+          'The public body for energy and efficiency. It publishes data on how much appliances use.',
       },
       {
         termine: 'ARERA',
-        spiegazione: 'The energy authority. Set the bill rules and the items that you can dispute.',
+        spiegazione: 'The energy authority. It sets the bill rules and the items you can dispute.',
       },
       {
         termine: 'TV',
-        spiegazione: 'The television. In standby it remains connected and consumes power even when the screen is turned off.',
+        spiegazione: 'The television. On standby it stays plugged in and uses power even with the screen off.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Unplug everything',
+        titolo: 'You unplug everything',
         testo:
-          'Decoder, modem and refrigerator must not be turned off. You lose recordings and consume more than you save.',
+          'Do not switch off the decoder, the modem or the fridge. You lose recordings and use more power than you save.',
       },
       {
-        titolo: 'You buy slippers without measuring',
+        titolo: 'You buy power strips without measuring',
         testo:
-          'A power strip is expensive and is of no use if the appliance consumes little. Measure first with a measuring tape.',
+          'A power strip costs money and is no use if the appliance uses very little. Measure first.',
       },
     ],
   },
@@ -137,40 +137,40 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'ISEE',
         spiegazione:
-          'The indicator that measures family income and assets. The right to the bonus depends on this value.',
+          'The indicator that measures your family’s income and assets. Your right to the bonus depends on it.',
       },
       {
         termine: 'DSU',
         spiegazione:
-          'The single substitutive declaration: the form with which the ISEE (means-tested income indicator) is calculated. You file online or at the tax assistance center.',
+          'The single self-declaration (DSU): the form used to work out the ISEE (means-tested income indicator). You file it online or at a tax assistance centre.',
       },
       {
         termine: 'CAF',
-        spiegazione: 'The tax assistance center. Fills out the declaration and submits it for you.',
+        spiegazione: 'The tax assistance centre. It fills in the form and files it for you.',
       },
       {
         termine: 'INPS',
-        spiegazione: 'The institution that receives the declaration and recognizes the bonus.',
+        spiegazione: 'The Italian social security institute. It receives the declaration and grants the bonus.',
       },
       {
         termine: 'SII',
-        spiegazione: 'The water bonus, i.e. the discount on water. This applies to families with ISEE (means-tested income indicator) below the threshold.',
+        spiegazione: 'The water bonus, a discount on your water bill. It applies to families with ISEE (means-tested income indicator) below the threshold.',
       },
       {
         termine: 'ARERA',
-        spiegazione: 'The authority that establishes the bonus rules for electricity, gas and water.',
+        spiegazione: 'The authority that sets the rules for the electricity, gas and water bonuses.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Present the DSU (single self-declaration for ISEE) with the wrong code',
+        titolo: 'You file the DSU (single self-declaration for ISEE) with the wrong code',
         testo:
-          'The discount is not given. Check the POD (electricity supply point code) and PDR (gas supply point code) of the supply before sending.',
+          'Then you do not get the discount. Check the POD (electricity supply point code) and the PDR (gas supply point code) of your supply before sending.',
       },
       {
-        titolo: 'You do not renew the ISEE (means-tested income indicator)',
+        titolo: 'You do not renew your ISEE (means-tested income indicator)',
         testo:
-          'Once the bonus expires, it stops. Redo the declaration every year, even if nothing has changed.',
+          'When it expires, the bonus stops. File the declaration again every year, even if nothing has changed.',
       },
     ],
   },
@@ -180,40 +180,40 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'TIQC',
         spiegazione:
-          'The text that establishes the quality of the metering service: times and compensation for meter verification.',
+          'The text that sets the quality of metering: the times and compensation for a meter check.',
       },
       {
         termine: 'RQDG',
-        spiegazione: 'The regulation that establishes the quality of the gas service, including meter verification.',
+        spiegazione: 'The rules that set the quality of the gas service, including meter checks.',
       },
       {
         termine: 'ARERA',
-        spiegazione: 'The authority that decides the timing, costs and compensation of checks.',
+        spiegazione: 'The authority that sets the timing, costs and compensation for checks.',
       },
       {
         termine: 'POD',
-        spiegazione: 'The code of the light meter. It is used to open the verification procedure.',
+        spiegazione: 'The code of your electricity meter. You use it to open the check procedure.',
       },
       {
         termine: 'PDR',
-        spiegazione: 'The gas meter code. It has the same function as POD (electricity supply point code), but for gas.',
+        spiegazione: 'The code of your gas meter. It works like the POD (electricity supply point code), but for gas.',
       },
       {
         termine: 'G6',
         spiegazione:
-          'The class of the gas meter, that is, its capacity. Up to G6 a lower compensation applies.',
+          'The class of the gas meter, meaning its capacity. Up to G6, a lower compensation applies.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Ask for verification without readings',
+        titolo: 'You ask for a check without readings',
         testo:
-          'Without the readings of the last few months the practice stops. Attach your bills and photos of the meter.',
+          'Without the readings from the last few months, the case stops. Attach your bills and photos of the meter.',
       },
       {
-        titolo: 'Confuse high consumption and faulty meter',
+        titolo: 'You confuse high use with a faulty meter',
         testo:
-          'Rule out leaks and new appliances first. The verification costs money and does not reimburse a consumption that you actually made.',
+          'Rule out leaks and new appliances first. The check costs money and does not refund gas you really used.',
       },
     ],
   },
@@ -223,24 +223,24 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'Notification',
         spiegazione:
-          'The delivery of the report, made by the messenger or by post. The terms start from that day, not from the date of the infringement.',
+          'The delivery of the report, by hand or by post. The deadline starts on that day, not on the day of the offence.',
       },
       {
         termine: 'Appeal to the prefect',
         spiegazione:
-          'The written request to cancel the fine, to be sent to the prefect within 60 days of notification.',
+          'A written request to cancel the fine, sent to the prefect within 60 days of notification.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Appeal after 60 days',
+        titolo: 'You appeal after 60 days',
         testo:
-          'The appeal becomes inadmissible. Count the days from the notification, not from the date of the infringement.',
+          'The appeal is rejected as late. Count the days from the notification, not from the day of the offence.',
       },
       {
-        titolo: 'Without proof of notification date',
+        titolo: 'You have no proof of the notification date',
         testo:
-          'If you do not keep the envelope or receipt, the date becomes the one shown at the office. The protest weakens.',
+          'If you do not keep the envelope or the receipt, the date becomes the one shown at the office. Your case gets weaker.',
       },
     ],
   },
@@ -250,19 +250,19 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'PEC',
         spiegazione:
-          'Certified email. It has legal value and demonstrates when the message was sent and received.',
+          'Certified email. It has legal value and proves when a message was sent and received.',
       },
     ],
     seSbagli: [
       {
         titolo: 'You send the appeal to the wrong office',
         testo:
-          'The deadline expires anyway and the appeal is lost. Check the heading on the report before sending.',
+          'The deadline passes anyway and the appeal is lost. Check the office named on the report before sending.',
       },
       {
-        titolo: 'Attach undated photos',
+        titolo: 'You attach photos without a date',
         testo:
-          'A photo without date and place proves little. You need the shooting data and the reference to the sign.',
+          'A photo with no date or place proves little. You need the time it was taken and a link to the sign.',
       },
     ],
   },
@@ -272,19 +272,19 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'MIT',
         spiegazione:
-          'The Ministry of Infrastructure and Transport. Approves measuring instruments and their modifications.',
+          'The Ministry of Infrastructure and Transport. It approves speed cameras and any changes to them.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Contest without asking for the documents',
+        titolo: 'You challenge the fine without asking for the documents',
         testo:
-          'Without the approval decree and the calibration report the appeal is weak. Ask them before writing.',
+          'Without the approval decree and the calibration report, the appeal is weak. Ask for them before you write.',
       },
       {
         titolo: 'You wait too long',
         testo:
-          'The deadlines for appealing start from notification. Once 60 days have passed, only the appeal to the justice of the peace remains.',
+          'The deadline to appeal starts from notification. After 60 days, only an appeal to the justice of the peace is left.',
       },
     ],
   },
@@ -294,24 +294,24 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'Oblation',
         spiegazione:
-          'The reduced payment that closes the fine without appeal. Valid only within 60 days of notification.',
+          'The reduced payment that closes a fine with no appeal. It is valid only within 60 days of notification.',
       },
       {
         termine: 'Tax bill',
         spiegazione:
-          'The act by which the Agenzia delle Entrate (Italian tax agency) collects an unpaid fine. It arrives after reminders.',
+          'The document with which the Agenzia delle Entrate (Italian tax agency) collects an unpaid fine. It arrives after reminders.',
       },
     ],
     seSbagli: [
       {
         titolo: 'You pay after the deadline',
         testo:
-          'The discount is lost and the full amount remains. The deadline is 60 days from notification, not from the date of the infringement.',
+          'You lose the discount and the full amount stands. The deadline is 60 days from notification, not from the day of the offence.',
       },
       {
-        titolo: 'You pay a different amount than you should',
+        titolo: 'You pay a different amount',
         testo:
-          'A partial payment does not close the case. There remains a residue that can become a tax bill.',
+          'A partial payment does not close the case. What is left can become a tax bill.',
       },
     ],
   },
@@ -321,24 +321,24 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'Registry',
         spiegazione:
-          'The municipal office that records where you live. Notifications made there are valid even if they don\'t reach you.',
+          'The town hall office that records where you live. Notices sent there are valid even if they never reach you.',
       },
       {
         termine: 'Residence',
         spiegazione:
-          'The place where you live according to the registry office. It doesn\'t always coincide with the address you actually use.',
+          'The address where you officially live. It is not always the address where you actually stay.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'You do not update the residence',
+        titolo: 'You do not update your address',
         testo:
-          'Notifications remain valid if they arrive at the registry address. So you discover the report only with the file.',
+          'Notices are valid if they arrive at your registered address. So you find out about the fine only when it is already late.',
       },
       {
-        titolo: 'Ignore the report',
+        titolo: 'You ignore the notice',
         testo:
-          'The deadline for appealing passes and the penalty increases. Opening the case immediately costs less than waiting.',
+          'The deadline to appeal passes and the fine grows. Dealing with it straight away costs less than waiting.',
       },
     ],
   },
@@ -348,19 +348,19 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'ISEE',
         spiegazione:
-          'The indicator that measures family income and assets. It is used to request payment in installments.',
+          'The indicator that measures your family’s income and assets. You use it to ask to pay in instalments.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Ask for the installment without the ISEE (means-tested income indicator)',
+        titolo: 'You ask for instalments without the ISEE (means-tested income indicator)',
         testo:
-          'The question hangs. First submit the single substitutive declaration and attach the certification.',
+          'The request sits there. First file the DSU (single self-declaration for ISEE) and attach the certificate.',
       },
       {
-        titolo: 'Skip an instalment',
+        titolo: 'You miss an instalment',
         testo:
-          'The benefit lapses and the debt comes back at once. If you foresee a problem, ask for a suspension immediately.',
+          'You lose the payment plan and the whole debt comes due at once. If you see a problem coming, ask to pause it immediately.',
       },
     ],
   },
@@ -370,19 +370,19 @@ export const testoTrucchi1: Record<string, TestoTrucco> = {
       {
         termine: 'TAN',
         spiegazione:
-          'The nominal annual rate: is the price of the mortgage, without additional costs. It must be compared, you cannot look at it alone.',
+          'The nominal annual rate: the price of the mortgage, without extra costs. Compare it, but do not look at it alone.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Sign without looking at the TAN',
+        titolo: 'You sign without checking the TAN',
         testo:
-          'Mortgage transfer (surroga) is free, it is not free. If the new rate is higher, you pay more every year.',
+          'A surroga (mortgage switch) is free, but not harmless. If the new rate is higher, you pay more every year.',
       },
       {
-        titolo: 'You get the practice data wrong',
+        titolo: 'You give the bank wrong details',
         testo:
-          'The bank postpones or blocks the mortgage transfer (surroga). Check remaining amount, duration and holders before signing.',
+          'The bank delays or blocks the surroga (mortgage switch). Check the amount left, the length and the names on the loan before signing.',
       },
     ],
   },

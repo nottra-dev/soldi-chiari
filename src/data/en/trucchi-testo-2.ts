@@ -6,24 +6,24 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'TUB',
         spiegazione:
-          'The consolidated banking law: the law that collects the rules on credit and accounts. Here it establishes the right to early repayment.',
+          'The Italian banking law (Testo unico bancario): it collects the rules on credit and bank accounts. Here it gives you the right to pay off a loan early.',
       },
       {
         termine: 'ABI',
         spiegazione:
-          'The association of Italian banks. Its agreements apply to contracts signed before February 2007.',
+          'The Italian banking association. Its agreements apply to contracts signed before February 2007.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Calculate the cost of repayment without counting the bank',
+        titolo: 'You work out the payoff figure yourself',
         testo:
-          'The amount includes installments, interest and expenses. Ask for the final count before paying.',
+          'The amount includes unpaid instalments, interest and fees. Ask the bank for the final figure before you pay.',
       },
       {
-        titolo: 'Pay the amount without indicating the reason',
+        titolo: 'You pay without writing the reason',
         testo:
-          'The bank can record the payment as an installment. On the reason for payment write early repayment and the mortgage number.',
+          'The bank may book the payment as a normal instalment. Write “early repayment” and the mortgage number in the payment reason.',
       },
     ],
   },
@@ -33,29 +33,29 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'ISEE',
         spiegazione:
-          'The indicator that measures family income and assets. The question is based on this value.',
+          'The indicator that measures your family’s income and assets. Your request is based on it.',
       },
       {
         termine: 'MEF',
         spiegazione:
-          'The Ministry of Economy. With the ABI it manages the fund that covers the suspended installments.',
+          'The Ministry of Economy and Finance. With the ABI (Italian banking association), it runs the fund that covers the paused instalments.',
       },
       {
         termine: 'ASL',
         spiegazione:
-          'The local health company. Issues the certificate proving the health condition.',
+          'The local health authority. It issues the certificate that proves your health condition.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Ask the wrong bank for a hold',
+        titolo: 'You ask the wrong bank to pause the payments',
         testo:
-          'The application goes to the bank that has the mortgage, with the fund forms. Presenting it elsewhere does not stop the installments.',
+          'The request goes to the bank that holds your mortgage, on the fund’s form. Sending it anywhere else will not stop the instalments.',
       },
       {
-        titolo: 'You suspend and you don\'t know what happens next',
+        titolo: 'You pause and do not look ahead',
         testo:
-          'At the end of the period the suspended installments are added to the queue. The duration of the mortgage is lengthening.',
+          'When the pause ends, the missed instalments are added to the end of the loan. The mortgage gets longer.',
       },
     ],
   },
@@ -65,24 +65,24 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'TUB',
         spiegazione:
-          'The consolidated banking law. Establishes the right to know in advance the cost of renegotiation.',
+          'The Italian banking law (Testo unico bancario). It gives you the right to know the cost of a renegotiation in advance.',
       },
       {
         termine: 'TAN',
         spiegazione:
-          'The nominal annual rate, i.e. the price of the mortgage without expenses. It is the number to compare.',
+          'The nominal annual rate: the price of the mortgage without fees. It is the number to compare.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'You accept the first proposal',
+        titolo: 'You accept the first offer',
         testo:
-          'The bank may offer a higher rate than you were asking for. Compare with another bank before signing.',
+          'The bank may offer a higher rate than you asked for. Compare with another bank before signing.',
       },
       {
-        titolo: 'You don\'t ask about the cost of the operation',
+        titolo: 'You do not ask what the change costs',
         testo:
-          'Renegotiation may have expenses. Before signing, ask for the complete statement in writing.',
+          'A renegotiation can have fees. Before signing, ask for the full statement in writing.',
       },
     ],
   },
@@ -92,24 +92,24 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'TUIR',
         spiegazione:
-          'The consolidated income tax law. Article 15 contains the deduction of mortgage interest.',
+          'The Italian income tax law (Testo unico delle imposte sui redditi). Article 15 covers the deduction on mortgage interest.',
       },
       {
         termine: 'IRPEF',
         spiegazione:
-          'Personal income tax. The deduction reduces this tax, not your mortgage.',
+          'Italian personal income tax. The deduction cuts this tax, not your mortgage.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'You declare interests that do not appear',
+        titolo: 'You claim interest that is not on your statement',
         testo:
-          'The bank communicates the amounts to the Agency. A different number triggers an audit.',
+          'The bank reports the amounts to the Agenzia delle Entrate (Italian tax agency). A different number can trigger a check.',
       },
       {
-        titolo: 'Forget the joint account',
+        titolo: 'You forget a shared mortgage',
         testo:
-          'With a 50% mortgage the limit is divided. Ask the bank for the certificate with the right shares.',
+          'With a 50% share, the ceiling is split. Ask the bank for the certificate with the right shares.',
       },
     ],
   },
@@ -119,19 +119,19 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'kWh',
         spiegazione:
-          'The kilowatt hour: the only unit that allows you to compare two offers on the same basis.',
+          'The kilowatt hour: the one unit that lets you compare two offers on the same basis.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Choose the offer from the discount',
+        titolo: 'You pick the offer because of the discount',
         testo:
-          'The first month\'s discount is worth a few euros. The price per kWh weighs throughout the year.',
+          'A first-month discount is worth a few euros. The price per kWh matters all year.',
       },
       {
-        titolo: 'You don\'t read the duration',
+        titolo: 'You do not read how long the offer lasts',
         testo:
-          'After the promotion the price changes. Note the expiration date and do the comparison again beforehand.',
+          'After the promotion the price changes. Note the end date and compare again before it arrives.',
       },
     ],
   },
@@ -141,24 +141,24 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'ISEE',
         spiegazione:
-          'The indicator that measures income and assets. It is used for the free basic account and the social bonus.',
+          'The indicator that measures income and assets. You use it for the free basic account and for the social bonuses.',
       },
       {
         termine: 'DM',
         spiegazione:
-          'The ministerial decree that updates the ISEE (means-tested income indicator) thresholds. It changes every year - check the date.',
+          'The ministerial decree that updates the ISEE (means-tested income indicator) thresholds. It changes every year: check the date.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Forget the bollo (tax stamp or car tax)',
+        titolo: 'You forget the stamp duty',
         testo:
-          'They are €34.20 per year on an average balance above €5,000. They appear once and escape.',
+          'It is €34.20 a year when your average balance is above €5,000. It shows up once and is easy to miss.',
       },
       {
-        titolo: 'Close the account with active charges',
+        titolo: 'You close the account while payments are still on it',
         testo:
-          'Salary and bills remain hanging. Move charges first, then close.',
+          'Your salary and bills are left in the air. Move your payments first, then close.',
       },
     ],
   },
@@ -168,24 +168,24 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'AGCM',
         spiegazione:
-          'The authority that controls competition and price advertising. You can report a wrong price.',
+          'The authority that checks competition and price advertising. You can report a wrong price there.',
       },
       {
         termine: 'PEC',
         spiegazione:
-          'Certified email. It has legal value and proves the date of sending.',
+          'Certified email. It has legal value and proves the date you sent a message.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Just ask item',
+        titolo: 'You only ask at the till',
         testo:
-          'Without a written request there is no trace. Request a refund in writing and keep the receipt.',
+          'Without a written request there is no record. Ask for the refund in writing and keep the receipt.',
       },
       {
-        titolo: 'Don\'t photograph the shelf',
+        titolo: 'You do not photograph the shelf',
         testo:
-          'The photo with the tag and the date is the main evidence. Do this before leaving the store.',
+          'A photo of the label and the date is your main proof. Take it before you leave the shop.',
       },
     ],
   },
@@ -195,19 +195,19 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'CE marking',
         spiegazione:
-          'The European sign declaring a product\'s conformity to safety standards.',
+          'The European mark showing a product meets safety rules.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Eat the product beyond the date',
+        titolo: 'You eat food after the use-by date',
         testo:
-          'After the expiration date the food may be unsafe. The law prohibits its sale, it does not oblige you to throw it away immediately.',
+          'After the use-by date, food can be unsafe. The law bans selling it, but does not force you to throw it out at once.',
       },
       {
-        titolo: 'Confuse the two wordings',
+        titolo: 'You mix up the two dates',
         testo:
-          'Deadline and preferably by are not the same thing. The first concerns safety, the second concerns quality.',
+          'Use-by and best-before are not the same. The first is about safety, the second about quality.',
       },
     ],
   },
@@ -217,19 +217,19 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'Reference price',
         spiegazione:
-          'The minimum price charged in the 30 days before the promotion. The discount is calculated on this, not on the list price.',
+          'The lowest price charged in the 30 days before the promotion. The discount is worked out on this, not on the list price.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Calculate the discount on the previous price',
+        titolo: 'You work out the discount from the old price',
         testo:
-          'If the price was inflated, the true discount is lower. Look at the thirty day minimum price.',
+          'If the price was inflated, the real discount is smaller. Look at the lowest price of the last 30 days.',
       },
       {
-        titolo: 'You don\'t control the final price',
+        titolo: 'You do not check the final price',
         testo:
-          'An offer may seem convenient and not be. Compare the final price with that of another store.',
+          'An offer can look cheap and not be. Compare the final price with another shop.',
       },
     ],
   },
@@ -239,24 +239,24 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'bollo EC',
         spiegazione:
-          'The identification mark on foods of animal origin. Indicates country and manufacturing plant.',
+          'The identification mark on food of animal origin. It shows the country and the factory.',
       },
       {
         termine: 'ASL',
         spiegazione:
-          'The local health company. Monitors food establishments and receives reports.',
+          'The local health authority. It inspects food plants and receives reports.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Look for the factory on the brand\'s website',
+        titolo: 'You look for the factory on the brand’s website',
         testo:
-          'The code identifies the establishment, not the brand. Ask the manufacturer indicating the complete code.',
+          'The code identifies the plant, not the brand. Ask the maker and quote the full code.',
       },
       {
-        titolo: 'Write a report without data',
+        titolo: 'You report without any details',
         testo:
-          'Without lot, expiration and code, verification is difficult. Photograph the label before opening the package.',
+          'Without the batch, the date and the code, a check is hard. Photograph the label before opening the pack.',
       },
     ],
   },
@@ -266,24 +266,24 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'IRPEF',
         spiegazione:
-          'Personal income tax. The deduction reduces this tax, it is not a refund.',
+          'Italian personal income tax. The deduction cuts this tax; it is not a cash refund.',
       },
       {
         termine: 'CAF',
         spiegazione:
-          'The tax assistance center. Fill out the return and check the expense codes.',
+          'The tax assistance centre. It fills in your return and checks the expense codes.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Enter the expense with the wrong code',
+        titolo: 'You enter the expense with the wrong code',
         testo:
-          'The deduction does not pass. Check the code in the Agency guide or ask the tax assistance center.',
+          'Then the deduction is refused. Check the code in the Agenzia delle Entrate (Italian tax agency) guide or ask a tax assistance centre.',
       },
       {
-        titolo: 'Sum expenses without documents',
+        titolo: 'You add up expenses with no paperwork',
         testo:
-          'At the check you cannot prove payment. Keep talking receipts and invoices.',
+          'At a check you cannot prove you paid. Keep the receipts and invoices.',
       },
     ],
   },
@@ -293,24 +293,24 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
       {
         termine: 'F24',
         spiegazione:
-          'The form with which taxes and contributions are paid. It is used when the debt does not pass through the paycheck.',
+          'The form used to pay taxes and social contributions. It is used when the debt cannot be taken from your payslip.',
       },
       {
         termine: 'CAF',
         spiegazione:
-          'The tax assistance center. Check the balance and declaration before the deadline.',
+          'The tax assistance centre. It checks your return and the final balance before the deadline.',
       },
     ],
     seSbagli: [
       {
-        titolo: 'Ignore the equalization sign',
+        titolo: 'You ignore a negative balance on your payslip',
         testo:
-          'An undisputed debt is retained. Read the item and ask for the detail if it doesn\'t add up.',
+          'An amount they take from your pay stays taken unless you challenge it. Read the item and ask for the details if it does not add up.',
       },
       {
-        titolo: 'Declare without waiting for CU (single tax certificate)',
+        titolo: 'You file your return before you get your CU (single tax certificate)',
         testo:
-          'Risks of reporting amounts different from those certified. Always start from the employer\'s document.',
+          'You risk declaring amounts that differ from the certified ones. Always start from your employer’s document.',
       },
     ],
   },
