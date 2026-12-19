@@ -7,10 +7,10 @@ const { id = 'mutuo' } = Astro.props;
 
 <section class="calcolatore" data-calcolatore-mutuo aria-labelledby={`${id}-titolo`}>
   <p class="occhiello">Calculator</p>
-  <h2 id={`${id}-titolo`}>The mortgage payment and how much it costs</h2>
+  <h2 id={`${id}-titolo`}>Your mortgage payment and what the loan really costs</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Write down how much you ask the bank, for how many years and at what rate. The site calculates the installment, the total interest and the
-    cost of the mortgage. All the calculation remains in your browser.
+    Enter how much you borrow, for how many years and at what rate. The calculator works out the monthly payment, the total interest and the
+    total cost of the loan. Everything stays in your browser.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
@@ -44,7 +44,7 @@ const { id = 'mutuo' } = Astro.props;
 
     <div class="campo">
       <label for={`${id}-tasso`}>Nominal annual rate (TAN), in percentage</label>
-      <span class="aiuto" id={`${id}-tasso-aiuto`}>The rate written in the estimate. Example: 3</span>
+      <span class="aiuto" id={`${id}-tasso-aiuto`}>The rate written in the bank’s offer. Example: 3</span>
       <input
         id={`${id}-tasso`}
         name="tasso"
@@ -58,7 +58,7 @@ const { id = 'mutuo' } = Astro.props;
 
     <div class="campo">
       <label for={`${id}-tipo`}>Type of rate</label>
-      <span class="aiuto" id={`${id}-tipo-aiuto`}>With variable the calculation uses the same rate for all years</span>
+      <span class="aiuto" id={`${id}-tipo-aiuto`}>With a variable rate, the calculator uses the same rate for every year</span>
       <select id={`${id}-tipo`} name="tipo" aria-describedby={`${id}-tipo-aiuto`}>
         <option value="fisso" selected>Fixed</option>
         <option value="variabile">Variable, simulated at constant rate</option>
@@ -67,7 +67,7 @@ const { id = 'mutuo' } = Astro.props;
 
     <div class="campo">
       <label for={`${id}-stipendio`}>Monthly net salary, in euros (optional)</label>
-      <span class="aiuto" id={`${id}-stipendio-aiuto`}>It is only used for the weight of the instalment. Example: 1900</span>
+      <span class="aiuto" id={`${id}-stipendio-aiuto`}>Used only to show how heavy the payment is. Example: 1900</span>
       <input
         id={`${id}-stipendio`}
         name="stipendio"
@@ -83,26 +83,26 @@ const { id = 'mutuo' } = Astro.props;
   <div class="risultato" aria-live="polite" aria-atomic="true">
     <div class="risultato-principale">
       <span class="valore" data-rata>—</span>
-      <span class="piccolo tenue">monthly installment (French-style amortisation (constant monthly instalments))</span>
+      <span class="piccolo tenue">monthly payment (fixed instalments: the same sum every month)</span>
     </div>
     <div class="dettaglio">
       <div><span>Total interest</span><span data-interessi>—</span></div>
-      <div><span>Total cost of the mortgage</span><span data-costo>—</span></div>
-      <div><span>First year, installment with 19% deduction</span><span data-rata-netta>—</span></div>
-      <div><span>Weight on net salary</span><span data-peso>—</span></div>
+      <div><span>Total cost of the loan</span><span data-costo>—</span></div>
+      <div><span>First year: payment after the 19% tax relief</span><span data-rata-netta>—</span></div>
+      <div><span>Share of your net pay</span><span data-peso>—</span></div>
     </div>
   </div>
 
   <div hidden data-contenitore-tabella style="margin-top:24px">
     <div class="tabella-scorrimento" role="region" aria-labelledby={`${id}-tabella-titolo`} tabindex="0">
       <table>
-        <caption id={`${id}-tabella-titolo`}>Year by year: principal, interest and residual debt</caption>
+        <caption id={`${id}-tabella-titolo`}>Year by year: capital repaid, interest and debt left</caption>
         <thead>
           <tr>
             <th scope="col">Year</th>
-            <th scope="col" class="num">Capital share</th>
-            <th scope="col" class="num">Interest rate</th>
-            <th scope="col" class="num">Residual debt</th>
+            <th scope="col" class="num">Capital repaid</th>
+            <th scope="col" class="num">Interest</th>
+            <th scope="col" class="num">Debt left</th>
           </tr>
         </thead>
         <tbody data-tabella></tbody>
@@ -116,12 +116,11 @@ const { id = 'mutuo' } = Astro.props;
   </div>
 
 <p class="nota-calcolo">
-    The installment is calculated with French-style amortisation (constant monthly instalments): the installment remains almost the same, the interest decreases and the
-    capital returned rises. The amounts are rounded to the nearest cent: the last installment may change by a few euros.
-    Investigation, appraisal, insurance, taxes and notary costs are excluded. For this reason the APR (the total cost of the
-    credit) is higher than the sum of the installments. The 19% deduction only applies to your first home and if you have enough
-    IRPEF (Italian personal income tax) (income tax): applies to a maximum of €4,000 of interest per year. No data is saved either
-    sent to a server: the calculation remains in the browser.
+    The payment is worked out with fixed monthly instalments: the sum stays the same, interest goes down and the capital you repay
+    goes up. Amounts are rounded to the cent, so the last payment may differ by a few euros. Survey, valuation, insurance, taxes
+    and notary fees are left out. That is why the APR (the total cost of the credit) is higher than the sum of the payments. The 19%
+    tax relief applies only to your main home and only if you have enough IRPEF (Italian personal income tax) to use it: it covers
+    at most €4,000 of interest a year. No data is saved or sent to a server: the calculation stays in your browser.
   </p>
 </section>
 
@@ -247,7 +246,7 @@ const { id = 'mutuo' } = Astro.props;
 
       if (Number.isFinite(stipendioGrezzo) && stipendioGrezzo > 0 && stipendioValido) {
         const peso = (rata / stipendioGrezzo) * 100;
-        scrivi('peso', `${peso.toLocaleString('en-IE', { maximumFractionDigits: 1 })}% of net salary`);
+        scrivi('peso', `${peso.toLocaleString('en-IE', { maximumFractionDigits: 1 })}% of net pay`);
       } else if (stipendioVuoto) {
         scrivi('peso', 'Enter your net salary');
       } else {

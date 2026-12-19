@@ -25,19 +25,19 @@ const tabella = s.tabella ?? guida.tabella;
 
 const indice = [
   ...(semplice ? [{ id: 'esempio', label: 'An example with numbers' }] : []),
-  { id: 'parole-semplici', label: 'In simple words' },
-  { id: 'parole-difficili', label: 'The difficult words' },
-  { id: 'passi', label: 'What to do in practice' },
-  { id: 'quanto-ci-vuole', label: 'How much does it take and how much is it worth' },
-  { id: 'quando-non-funziona', label: 'When it doesn\'t work' },
-  { id: 'se-sbagli', label: 'If you\'re wrong' },
-  ...(tabella ? [{ id: 'tabella-titolo', label: 'The numbers, in the table' }] : []),
+  { id: 'parole-semplici', label: 'In plain words' },
+  { id: 'parole-difficili', label: 'Hard words explained' },
+  { id: 'passi', label: 'What to do' },
+  { id: 'quanto-ci-vuole', label: 'How long it takes and what it is worth' },
+  { id: 'quando-non-funziona', label: 'When it does not work' },
+  { id: 'se-sbagli', label: 'If you get it wrong' },
+  ...(tabella ? [{ id: 'tabella-titolo', label: 'The numbers in a table' }] : []),
   ...(s.professionista && s.professionista.length > 0
     ? [{ id: 'professionista', label: 'When you need a professional' }]
     : []),
-  ...(s.faq && s.faq.length > 0 ? [{ id: 'faq', label: 'Frequently asked questions' }] : []),
-  { id: 'link-titolo', label: 'Two steps forward' },
-  { id: 'fonti', label: 'The official sources' },
+  ...(s.faq && s.faq.length > 0 ? [{ id: 'faq', label: 'Common questions' }] : []),
+  { id: 'link-titolo', label: 'Where to go next' },
+  { id: 'fonti', label: 'Official sources' },
 ];
 
 const articoloLd = {
@@ -77,7 +77,7 @@ const faqLd = s.faq?.length
 >
   <article>
     <header class="contenitore-stretto articolo-testata">
-      <nav aria-label="Path" class="briciole">
+      <nav aria-label="Breadcrumb" class="briciole">
         <ol>
           <li><a href="/en/">Home</a></li>
           <li><a href={sezione.path}>{sezione.nome}</a></li>
@@ -87,8 +87,8 @@ const faqLd = s.faq?.length
       <h1>{guida.titolo}</h1>
       <p class="sommario tenue" style="margin-top:16px">{semplice?.sommario ?? guida.sommario}</p>
       <p class="meta-riga">
-        <span>{guida.minuti} minutes of reading</span>
-        <span>Updated to {guida.aggiornato}</span>
+        <span>{guida.minuti} min read</span>
+        <span>Updated {guida.aggiornato}</span>
         <span>Official sources</span>
         <button type="button" class="consenso-btn" style="min-height:40px;padding:6px 12px" data-stampa-guida>Print this guide</button>
       </p>
@@ -102,7 +102,7 @@ const faqLd = s.faq?.length
             <p class="in-breve-lead">{s.dueRighe}</p>
             <ul class="lista-punti">
               <li><strong>In practice:</strong> {s.passi[0]?.titolo}</li>
-              <li><strong>Attention:</strong> {s.quandoNo[0]}</li>
+              <li><strong>Watch out:</strong> {s.quandoNo[0]}</li>
             </ul>
           </div>
         </section>
@@ -117,16 +117,16 @@ const faqLd = s.faq?.length
         }
 
         <section class="blocco" aria-labelledby="parole-semplici">
-          <h2 id="parole-semplici">In simple words</h2>
+          <h2 id="parole-semplici">In plain words</h2>
           <div class="prosa" style="margin-top:16px">
             {s.paroleSemplici.map((riga) => <p>{riga}</p>)}
           </div>
         </section>
 
         <section class="blocco" data-glossario aria-labelledby="parole-difficili">
-          <h2 id="parole-difficili">The difficult words</h2>
+          <h2 id="parole-difficili">Hard words explained</h2>
           <p class="tenue" style="margin-top:8px">
-            The terms that appear on the page, explained as you would explain them to someone who has never heard them.
+            The words you meet on this page, explained in everyday language.
           </p>
           <dl style="margin-top:20px;display:grid;gap:16px">
             {
@@ -143,7 +143,7 @@ const faqLd = s.faq?.length
         </section>
 
         <section class="blocco" aria-labelledby="passi">
-          <h2 id="passi">What to do in practice</h2>
+          <h2 id="passi">What to do</h2>
           <ol class="lista-pulita" style="margin-top:20px;display:grid;gap:24px">
             {
               s.passi.map((passo, i) => (
@@ -162,7 +162,7 @@ const faqLd = s.faq?.length
             }
           </ol>
           <div style="margin-top:32px">
-            <Checklist titolo="Controlla in un minuto" punti={s.controlli} id="controllo" />
+            <Checklist titolo="Check it in one minute" punti={s.controlli} id="controllo" />
           </div>
         </section>
 
@@ -189,21 +189,21 @@ const faqLd = s.faq?.length
         }
 
         <section class="blocco" aria-labelledby="quanto-ci-vuole">
-          <h2 id="quanto-ci-vuole">How much does it take and how much is it worth</h2>
+          <h2 id="quanto-ci-vuole">How long it takes and what it is worth</h2>
           <ul class="lista-frecce" style="margin-top:16px">
             {s.quantoCiVuole.map((riga) => <li>{riga}</li>)}
           </ul>
         </section>
 
         <section class="blocco" aria-labelledby="quando-non-funziona">
-          <h2 id="quando-non-funziona">When it doesn't work</h2>
+          <h2 id="quando-non-funziona">When it does not work</h2>
           <ul class="lista-frecce" style="margin-top:16px">
             {s.quandoNo.map((riga) => <li>{riga}</li>)}
           </ul>
         </section>
 
         <section class="blocco" aria-labelledby="se-sbagli">
-          <h2 id="se-sbagli">If you're wrong</h2>
+          <h2 id="se-sbagli">If you get it wrong</h2>
           <div style="margin-top:16px;display:grid;gap:20px">
             {
               s.seSbagli.map((caso) => (
@@ -221,7 +221,7 @@ const faqLd = s.faq?.length
         {
           tabella && (
             <section class="blocco" aria-labelledby="tabella-titolo">
-              <h2 id="tabella-titolo">The numbers, in the table</h2>
+              <h2 id="tabella-titolo">The numbers in a table</h2>
               <div style="margin-top:16px">
                 <TabellaImporti tabella={tabella} />
               </div>
@@ -243,7 +243,7 @@ const faqLd = s.faq?.length
         {
           s.faq && s.faq.length > 0 && (
             <section class="blocco" aria-labelledby="faq">
-              <h2 id="faq">Frequently asked questions</h2>
+              <h2 id="faq">Common questions</h2>
               <div style="margin-top:16px;display:grid;gap:20px">
                 {s.faq.map((voce) => (
                   <div>
@@ -259,7 +259,7 @@ const faqLd = s.faq?.length
         }
 
         <section class="blocco" aria-labelledby="link-titolo">
-          <h2 id="link-titolo">Two steps forward</h2>
+          <h2 id="link-titolo">Where to go next</h2>
           <div class="link-utili" style="margin-top:16px">
             {
               guida.link.map((link) => (
@@ -275,24 +275,23 @@ const faqLd = s.faq?.length
         </section>
 
         <section class="blocco" aria-labelledby="fonti">
-          <h2 id="fonti">The official sources</h2>
+          <h2 id="fonti">Official sources</h2>
           <p class="tenue" style="margin-top:8px">
-            Every issue of this page comes from here. If an amount changes, the source is the place to check it.
+            Every figure on this page comes from these sources. If an amount changes, check the source.
           </p>
           <ul class="fonti" style="margin-top:16px">
             {
               guida.fonti.map((fonte) => (
                 <li>
                   <a href={fonte.url} rel="noopener">{fonte.nome}</a>
-                  <span class="consultato">Consult the {fonte.consultato}</span>
+                  <span class="consultato">Checked {fonte.consultato}</span>
                 </li>
               ))
             }
           </ul>
           <div class="avviso" style="margin-top:24px">
             <p class="piccolo">
-              This page is general information, not personalized advice. Soldi Chiari doesn't know your situation: for decisions in your case, contact a tax assistance centre, a trade union or a
-              professional.
+              This page gives general information, not personal advice. Soldi Chiari does not know your situation. Before you decide, speak to a tax advice centre (CAF), a union or a qualified professional.
             </p>
           </div>
         </section>

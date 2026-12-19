@@ -35,13 +35,13 @@ const faqLd = {
   description={calc.descrizione}
   breadcrumb={[
     { nome: 'Calculators', path: '/en/calcolatori/' },
-    { nome: 'Stipendio netto', path: percorsoCalcolatore(calc) },
+    { nome: 'Net pay', path: percorsoCalcolatore(calc) },
   ]}
   jsonLd={[applicazioneLd, faqLd]}
 >
   <article>
     <header class="contenitore-stretto articolo-testata">
-      <nav aria-label="Path" class="briciole">
+      <nav aria-label="Breadcrumb" class="briciole">
         <ol>
           <li><a href="/en/">Home</a></li>
           <li><a href="/en/calcolatori/">Calculators</a></li>
@@ -49,10 +49,10 @@ const faqLd = {
         </ol>
       </nav>
       <p class="occhiello">Calculator</p>
-      <h1 style="margin-top:12px">From RAL (gross annual salary) to net salary</h1>
+      <h1 style="margin-top:12px">From RAL (gross annual pay) to net pay</h1>
       <p class="sommario tenue" style="margin-top:16px">{calc.sommario}</p>
       <p class="meta-riga">
-        <span>Estimate, not paycheck</span>
+        <span>Estimate, not a payslip</span>
         <span>Verified on{calc.verificato}</span>
         <span>Official sources</span>
       </p>
@@ -62,68 +62,62 @@ const faqLd = {
       <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
         <h2 id="due-righe">In two lines</h2>
         <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
-          The RAL (gross annual salary) is the annual gross written in the contract. The net is what arrives in the bank, after contributions and
-          taxes.
+          The RAL (gross annual salary) is the yearly gross figure in your contract. Net pay is what arrives in your bank account, after contributions and taxes.
         </p>
       </section>
 
       <section class="blocco" aria-labelledby="parole-semplici">
-        <h2 id="parole-semplici">In simple words</h2>
+        <h2 id="parole-semplici">In plain words</h2>
         <div class="prosa" style="margin-top:16px">
           <p>
-            Take the gross annual salary and remove contributions first. They are around 9.19% and are retiring.
+            Start from the gross annual salary and take off contributions first. They are about 9.19% and go towards your pension.
           </p>
           <p>
-            Then comes the income tax, in brackets: 23% up to €28,000, 33% up to €50,000, 43% above. Le
-            high rates apply only to the part that exceeds the threshold.
+            Then comes income tax, in bands: 23% up to €28,000, 33% up to €50,000, 43% above. The higher rates apply only to the part above each threshold.
           </p>
           <p>
-            Example: with €30,000 of RAL (gross annual salary), 13 monthly payments and residence in Lombardy, the net is approximately €23,426 per year, i.e.
-            €1,802 per month. The account includes contributions, tax, additions and deductions.
+            Example: with €30,000 of RAL (gross annual salary), 13 monthly payments and living in Lombardy, net pay is about €23,426 a year, or €1,802 a month. The sum includes contributions, tax, top-ups and deductions.
           </p>
           <p>
-            The result is an estimate. The real payslip also depends on the balance, overtime and items of
-            your contract.
+            The result is an estimate. Your real payslip also depends on the year-end adjustment, overtime and items in your contract.
           </p>
         </div>
       </section>
 
       <section class="blocco" data-glossario aria-labelledby="parole-difficili">
-        <h2 id="parole-difficili">The difficult words</h2>
+        <h2 id="parole-difficili">Hard words explained</h2>
         <p class="tenue" style="margin-top:8px">
-          The acronyms of the calculator, explained as if to those who have never heard them.
+          The words in this calculator, explained in everyday language.
         </p>
         <dl style="margin-top:20px;display:grid;gap:16px">
           <div>
             <dt style="font-weight:600">RAL (gross annual salary)</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              Gross annual salary: twelve months' salary before taxes and contributions. The extra monthly payments
-              they are added separately.
+              Gross annual salary: twelve months of pay before taxes and contributions. Any extra monthly payments come on top.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">IRPEF (Italian personal income tax)</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              Personal income tax. It is paid in installments and is paid into the paycheck every month.
+              Personal income tax. It is paid in instalments, and your employer withholds it from your pay every month.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">INPS (Italian social security institute)</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              The institution that manages the pension. The contributions you see removed from the envelope are your share.
+              The institute that manages pensions. The contributions taken off your payslip are your share.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">CIGS</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              The extraordinary redundancy fund. Where it is foreseen, it adds 0.30% to the contributions. The
-              calculator does not apply it.
+              The extraordinary redundancy fund. Where it applies, it adds 0.30% to contributions. The calculator does not apply it.
             </dd>
           </div>
           <div>
-            <dt style="font-weight:600">Additional</dt>
+            <dt style="font-weight:600">Local surtax</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              A local tax that is added to the IRPEF (Italian personal income tax). One is decided by the Region, one by the Municipality.
+              A local tax added to IRPEF (Italian personal income tax). One is set by the Region, one by the Municipality.
             </dd>
           </div>
         </dl>
@@ -134,86 +128,77 @@ const faqLd = {
       </div>
 
       <section class="blocco" aria-labelledby="formula">
-        <h2 id="formula">How to calculate it, even without JavaScript</h2>
+        <h2 id="formula">How to work it out, even without JavaScript</h2>
         <div class="prosa" style="margin-top:16px">
-          <p>The count always follows the same order. You can do it again by hand with a calculator:</p>
+          <p>The calculation always follows the same order. You can repeat it by hand with a calculator:</p>
           <ol>
             <li><strong>Contributions:</strong> RAL (gross annual salary) × 9.19%.</li>
             <li>
-              <strong>Taxable amount:</strong> RAL (gross annual salary) minus contributions. Below €20,000 the exempt sum is also removed
-              of the tax wedge.
+              <strong>Taxable pay:</strong> RAL (gross annual salary) minus contributions. Below €20,000, the tax-wedge top-up is also taken off.
             </li>
             <li>
               <strong>IRPEF (Italian personal income tax) gross:</strong> 23% up to €28,000, 33% from €28,000 to €50,000, 43% over €50,000.
             </li>
             <li>
-              <strong>Deductions:</strong> €1,955 up to €15,000 of income. Then €1,910 plus €1,190 for the part that
-              missing 28,000, divided by 13,000. Up to €50,000, €1,910 is used for the part missing from €50,000, divided
-              22,000.
+              <strong>Deductions:</strong> €1,955 up to €15,000 of income. Then €1,910 plus €1,190 multiplied by the gap to €28,000, divided by 13,000. Up to €50,000, €1,910 multiplied by the gap to €50,000, divided by 22,000.
             </li>
             <li>
-              <strong>Days worked:</strong> the deduction is multiplied by the days and divided by 365. The minimum is
-              €690, or €1,380 for a fixed term.
+              <strong>Days worked:</strong> the deduction is multiplied by the days worked and divided by 365. The minimum is €690, or €1,380 for a fixed-term contract.
             </li>
             <li>
-              <strong>Additions:</strong> €65 between €25,000 and €35,000 of income, plus the additional wedge deduction
-              between €20,000 and €40,000.
+              <strong>Top-ups:</strong> €65 between €25,000 and €35,000 of income, plus the extra tax-wedge deduction between €20,000 and €40,000.
             </li>
             <li>
-              <strong>Additional:</strong> regional in brackets according to the 2026 table, municipal with the rate of your Municipality.
+              <strong>Local surtaxes:</strong> regional, in bands from the 2026 table; municipal, at your own Municipality’s rate.
             </li>
-            <li><strong>Net:</strong> RAL (gross annual salary) minus contributions, IRPEF (Italian personal income tax) net and additional.</li>
+            <li><strong>Net:</strong> RAL (gross annual salary) minus contributions, net IRPEF (Italian personal income tax) and local surtaxes.</li>
           </ol>
           <p>
-            With €30,000 of RAL (gross annual salary), 13 monthly payments, Lombardy and 365 days worked the account gives approximately €1,802 per month. Without
-            JavaScript the form remains unchanged: you can get the numbers with these formulas and the sources at the bottom.
+            With €30,000 of RAL (gross annual salary), 13 monthly payments, Lombardy and 365 days worked, the sum gives about €1,802 a month. Without JavaScript the form does not react: you can get the figures with these formulas and the sources at the bottom.
           </p>
         </div>
       </section>
 
       <section class="blocco" aria-labelledby="limiti">
-        <h2 id="limiti">When it doesn't work</h2>
+        <h2 id="limiti">When it does not work</h2>
         <ul class="lista-frecce" style="margin-top:16px">
-          <li>The end-of-year adjustment and the additional payments from the previous year can change the December envelope.</li>
-          <li>Overtime, production bonuses, benefits, meal vouchers and expense reimbursements remain out of the account.</li>
-          <li>Dependent family members, other income and deductions other than those from employment are not considered.</li>
+          <li>The year-end adjustment and extra payments from the previous year can change your December pay.</li>
+          <li>Overtime, production bonuses, benefits, meal vouchers and expense reimbursements are left out.</li>
+          <li>Dependent family members, other income and deductions other than those for employment are not counted.</li>
           <li>
-            Part-time with complex schedules and contracts with contributions other than 9.19%: apprentices, agricultural workers, CIGS at
-            0.30%, 1% above €56,224.
+            Part-time with irregular hours and contracts with contributions other than 9.19%: apprentices, farm workers, CIGS at 0.30%, 1% above €56,224.
           </li>
-          <li>The mechanism that reduces deductions above €200,000 of income is not applied.</li>
-          <li>The rates and thresholds change with the budget law: check the verification date above.</li>
+          <li>The rule that reduces deductions above €200,000 of income is not applied.</li>
+          <li>Rates and thresholds change with the budget law: check the date this page was verified, above.</li>
         </ul>
       </section>
 
       <section class="blocco" aria-labelledby="se-sbagli">
-        <h2 id="se-sbagli">If you're wrong</h2>
+        <h2 id="se-sbagli">If you get it wrong</h2>
         <div style="margin-top:16px;display:grid;gap:20px">
           <div>
-            <h3 style="font-size:1.15rem">Enter net instead of gross</h3>
+            <h3 style="font-size:1.15rem">You enter net instead of gross</h3>
             <p class="tenue" style="margin-top:4px">
-              The result will be lower than true. The RAL (gross annual salary) is always the number before deductions.
+              The result will be too low. RAL (gross annual salary) is always the figure before any deductions.
             </p>
           </div>
           <div>
-            <h3 style="font-size:1.15rem">Choose the wrong region</h3>
+            <h3 style="font-size:1.15rem">You choose the wrong region</h3>
             <p class="tenue" style="margin-top:4px">
-              The regional surtax changes, and with it the net amount of a few dozen euros per year. Residence counts
-              tax, not the place of work.
+              The regional surtax changes, and with it your net pay by a few dozen euros a year. What counts is where you live, not where you work.
             </p>
           </div>
           <div>
-            <h3 style="font-size:1.15rem">Get the estimate for a paycheck</h3>
+            <h3 style="font-size:1.15rem">You treat the estimate as your payslip</h3>
             <p class="tenue" style="margin-top:4px">
-              The calculator does not know your balance. Compare the result with the payslip and, if the difference is
-              great, ask the payroll office.
+              The calculator does not know your year-end adjustment. Compare the result with your payslip and, if the gap is large, ask your payroll office.
             </p>
           </div>
         </div>
       </section>
 
       <section class="blocco" aria-labelledby="faq">
-        <h2 id="faq">Frequently asked questions</h2>
+        <h2 id="faq">Common questions</h2>
         <div style="margin-top:20px;display:grid;gap:20px">
           {
             calc.faq.map((voce) => (
@@ -229,7 +214,7 @@ const faqLd = {
       </section>
 
       <section class="blocco" aria-labelledby="link-titolo">
-        <h2 id="link-titolo">The linked guides</h2>
+        <h2 id="link-titolo">Guides that go with this</h2>
         <div class="link-utili" style="margin-top:16px">
           {
             calc.link.map((link) => (
@@ -245,22 +230,20 @@ const faqLd = {
       </section>
 
       <section class="blocco" aria-labelledby="fonti">
-        <h2 id="fonti">The sources</h2>
+        <h2 id="fonti">Official sources</h2>
         <ul class="fonti" style="margin-top:16px">
           {
             calc.fonti.map((fonte) => (
               <li>
                 <a href={fonte.url} rel="noopener">{fonte.nome}</a>
-                <span class="consultato">Consult the {fonte.consultato}</span>
+                <span class="consultato">Checked {fonte.consultato}</span>
               </li>
             ))
           }
         </ul>
         <div class="avviso" style="margin-top:24px">
           <p class="piccolo">
-            Information, not advice: the result is an estimate and Soldi Chiari does not know your situation. For the
-            exact calculation of your paycheck, contact a tax assistance center, an employment consultant or
-            to your payroll office.
+            Information, not advice: the result is an estimate and Soldi Chiari does not know your situation. For the exact figures on your payslip, ask a CAF (tax assistance centre), an employment consultant or your payroll office.
           </p>
         </div>
       </section>

@@ -41,7 +41,7 @@ const faqLd = {
 >
   <article>
     <header class="contenitore-stretto articolo-testata">
-      <nav aria-label="Path" class="briciole">
+      <nav aria-label="Breadcrumb" class="briciole">
         <ol>
           <li><a href="/en/">Home</a></li>
           <li><a href="/en/calcolatori/">Calculators</a></li>
@@ -52,8 +52,8 @@ const faqLd = {
       <h1 style="margin-top:12px">Two-rate or flat rate: which costs you less</h1>
       <p class="sommario tenue" style="margin-top:16px">{calc.sommario}</p>
       <p class="meta-riga">
-        <span>Comparison on energy supply</span>
-        <span>Verified on {calc.verificato}</span>
+        <span>Energy supply only</span>
+        <span>Verified {calc.verificato}</span>
         <span>Official sources</span>
       </p>
     </header>
@@ -62,8 +62,7 @@ const faqLd = {
       <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
         <h2 id="due-righe">In two lines</h2>
         <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
-          A two-rate plan costs less only if you use enough energy in the hours when the price is lowest. With your
-          kilowatt hours and the two prices, you can see it in a minute.
+          A two-rate plan costs less only if enough of your energy is used when the price is lowest. With your kWh and the two prices, you see it in a minute.
         </p>
       </section>
 
@@ -76,7 +75,7 @@ const faqLd = {
       </section>
 
       <section class="blocco" aria-labelledby="parole-semplici">
-        <h2 id="parole-semplici">In simple words</h2>
+        <h2 id="parole-semplici">In plain words</h2>
         <div class="prosa" style="margin-top:16px">
           <p>
             Time bands divide the week into three parts. F1 is the daytime on weekdays, from 8am to 7pm. F2 is the
@@ -103,9 +102,9 @@ const faqLd = {
       </section>
 
       <section class="blocco" data-glossario aria-labelledby="parole-difficili">
-        <h2 id="parole-difficili">The difficult words</h2>
+        <h2 id="parole-difficili">Hard words explained</h2>
         <p class="tenue" style="margin-top:8px">
-          The terms on the electricity bill, explained as if you had never heard them.
+          The electricity words on this page, explained in everyday language.
         </p>
         <dl style="margin-top:20px;display:grid;gap:16px">
           <div>
@@ -135,13 +134,13 @@ const faqLd = {
           <div>
             <dt style="font-weight:600">Flat rate (monoraria)</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              A tariff with a single price per kWh, the same during the day, in the evening and on holidays.
+              A plan with one price per kWh, the same during the day, in the evening and on public holidays.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">Two-rate plan (bioraria)</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              A tariff with two prices: one for F1 and one for F2 and F3.
+              A plan with two prices: one for F1 and one for F2 and F3.
             </dd>
           </div>
           <div>
@@ -159,7 +158,7 @@ const faqLd = {
           <div>
             <dt style="font-weight:600">VAT (IVA, value added tax)</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              Value added tax. For homes it is 10% and it weighs the same on both tariffs.
+              Value added tax. For households it is 10% and it weighs the same on both plans.
             </dd>
           </div>
         </dl>
@@ -170,7 +169,7 @@ const faqLd = {
       </div>
 
       <section class="blocco" aria-labelledby="come">
-        <h2 id="come">How to calculate it, even without JavaScript</h2>
+        <h2 id="come">How to work it out, even without JavaScript</h2>
         <div class="prosa" style="margin-top:16px">
           <p><strong>Flat rate:</strong> total kWh × flat-rate price + fixed fee.</p>
           <p><strong>Two-rate plan:</strong> F1 kWh × F1 price + F23 kWh × F23 price + fixed fee.</p>
@@ -179,13 +178,12 @@ const faqLd = {
             0.22 + 1,800 × 0.16 = €552. Difference: 552 − 600 = −€48, so the two-rate plan is cheaper.
           </p>
           <p>
-            The break-even point tells you when the two tariffs cost the same. With equal fixed fees: F1 share
+            The break-even point tells you when the two plans cost the same. With equal fixed fees: F1 share
             = (flat-rate price − F23 price) ÷ (F1 price − F23 price). With the example prices: (0.20 − 0.16) ÷
             (0.22 − 0.16) = 0.6667, that is 66.7%.
           </p>
           <p>
-            Above that share, the flat rate is cheaper. Below that share, the two-rate plan is cheaper. If the fixed fees
-            are different, the break-even point moves and the calculator works it out again with your numbers.
+            Above that share, the flat rate is cheaper. Below it, the two-rate plan is cheaper. If the fixed fees are different, the break-even point moves, and the calculator works it out again with your numbers.
           </p>
         </div>
       </section>
@@ -199,17 +197,16 @@ const faqLd = {
           </p>
           <p>
             <strong>The flat rate is cheaper</strong> if you use most of your energy during the day. This is true if you work from home or
-            if your home has electric heating that runs during daytime hours.
+            if your home has electric heating that runs during the day.
           </p>
           <p>
-            If you cannot move your consumption, a two-rate plan is still a bet on the price. First measure how much of
-            your energy you really use in F1.
+            If you cannot move your consumption, a two-rate plan is still a bet on prices. First measure how much of your energy you really use in F1.
           </p>
         </div>
       </section>
 
       <section class="blocco" aria-labelledby="limiti">
-        <h2 id="limiti">When it doesn't work</h2>
+        <h2 id="limiti">When it does not work</h2>
         <ul class="lista-frecce" style="margin-top:16px">
           <li>It compares only energy supply and the fixed annual fee: it is not the total bill.</li>
           <li>In the free market the supplier can use bands other than F1, F2 and F3.</li>
@@ -221,7 +218,7 @@ const faqLd = {
       </section>
 
       <section class="blocco" aria-labelledby="faq">
-        <h2 id="faq">Frequently asked questions</h2>
+        <h2 id="faq">Common questions</h2>
         <div style="margin-top:20px;display:grid;gap:20px">
           {
             calc.faq.map((voce) => (
@@ -237,7 +234,7 @@ const faqLd = {
       </section>
 
       <section class="blocco" aria-labelledby="link-titolo">
-        <h2 id="link-titolo">The linked guides</h2>
+        <h2 id="link-titolo">Guides that go with this</h2>
         <div class="link-utili" style="margin-top:16px">
           {
             calc.link.map((link) => (
@@ -253,16 +250,16 @@ const faqLd = {
       </section>
 
       <section class="blocco" aria-labelledby="fonti">
-        <h2 id="fonti">The sources</h2>
+        <h2 id="fonti">Official sources</h2>
         <p class="tenue" style="margin-top:8px">
-          Every issue of this page comes from here. If a value changes, the source is the place to check it.
+          Every figure on this page comes from these sources. If an amount changes, check the source.
         </p>
         <ul class="fonti" style="margin-top:16px">
           {
             calc.fonti.map((fonte) => (
               <li>
                 <a href={fonte.url} rel="noopener">{fonte.nome}</a>
-                <span class="consultato">Consult the {fonte.consultato}</span>
+                <span class="consultato">Checked {fonte.consultato}</span>
               </li>
             ))
           }

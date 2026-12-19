@@ -41,7 +41,7 @@ const faqLd = {
 >
   <article>
     <header class="contenitore-stretto articolo-testata">
-      <nav aria-label="Path" class="briciole">
+      <nav aria-label="Breadcrumb" class="briciole">
         <ol>
           <li><a href="/en/">Home</a></li>
           <li><a href="/en/calcolatori/">Calculators</a></li>
@@ -49,11 +49,11 @@ const faqLd = {
         </ol>
       </nav>
       <p class="occhiello">Calculator</p>
-      <h1 style="margin-top:12px">From gas on the bill to euros and back</h1>
+      <h1 style="margin-top:12px">From gas on your bill to euros, and back</h1>
       <p class="sommario tenue" style="margin-top:16px">{calc.sommario}</p>
       <p class="meta-riga">
-        <span>Account of gas supply</span>
-        <span>Verified on {calc.verificato}</span>
+        <span>Gas supply only</span>
+        <span>Verified {calc.verificato}</span>
         <span>Official sources</span>
       </p>
     </header>
@@ -62,98 +62,87 @@ const faqLd = {
       <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
         <h2 id="due-righe">In two lines</h2>
         <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
-          The price of gas applies to Smc, the standard cubic metre. To switch to euros, multiply Smc e
-          price. To go back divide.
+          The price of gas applies to Smc, the standard cubic metre. To get euros, multiply Smc by the price. To go back, divide.
         </p>
       </section>
 
       <section class="blocco" aria-labelledby="esempio">
         <h2 id="esempio">An example with numbers</h2>
         <p class="riquadro" style="margin-top:16px">
-          You use 120 Smc and pay €0.50 per Smc. The gas supply costs 120 × 0.50 = €60.00. With the VAT (IVA, value added tax) (the tax on
-          added value) at 10% on the home supply are €66.00.
+          You use 120 Smc and pay €0.50 per Smc. The gas supply costs 120 × 0.50 = €60.00. Add VAT (IVA, value added tax) at 10% for a household and the total is €66.00.
         </p>
       </section>
 
       <section class="blocco" aria-labelledby="parole-semplici">
-        <h2 id="parole-semplici">In simple words</h2>
+        <h2 id="parole-semplici">In plain words</h2>
         <div class="prosa" style="margin-top:16px">
           <p>
-            The meter measures gas in cubic meters. However, consumption is written in Smc (standard meter) on the bill
-            cube). A standard cubic meter contains gas at a fixed temperature and pressure.
+            The meter measures gas in cubic metres. On the bill, consumption is written in Smc (standard cubic metres). One Smc is a cubic metre of gas at a fixed temperature and pressure.
           </p>
           <p>
-            The supplier transforms the cubic meters of the meter into Smc with a number, the correction coefficient C.
-            ARERA (Italian energy regulator) (the Regulatory Authority for Energy, Networks and the Environment) publishes the method. The value of C changes from
-            location to location.
+            Your supplier turns the cubic metres from the meter into Smc with a number: the correction coefficient C. ARERA (Italian energy regulator) publishes the method. C changes from place to place.
           </p>
           <p>
-            Then the price of gas is applied to SMCs. If the contract writes €0.50 per Smc, 120 Smc costs €60.
-            The actual bill adds fixed fees, transportation, charges and taxes.
+            The price of gas is then applied to the Smc. If your contract says €0.50 per Smc, 120 Smc cost €60. The real bill adds fixed fees, transport, system charges and taxes.
           </p>
           <p>
-            To compare two offers in kWh (kilowatt hours), you need the calorific value. ARERA (Italian energy regulator) uses a value
-            conventional P of 0.03852 GJ (gigajoule) per Smc. One Smc is thus worth approximately 10.7 kWh.
+            To compare offers written in kWh (kilowatt hours), you need the heating value. ARERA (Italian energy regulator) uses a standard value P of 0.03852 GJ (gigajoule) per Smc. So one Smc is worth about 10.7 kWh.
           </p>
         </div>
       </section>
 
       <section class="blocco" data-glossario aria-labelledby="parole-difficili">
-        <h2 id="parole-difficili">The difficult words</h2>
+        <h2 id="parole-difficili">Hard words explained</h2>
         <p class="tenue" style="margin-top:8px">
-          The gas acronyms, explained as if to those who have never heard them.
+          The gas words on this page, explained in everyday language.
         </p>
         <dl style="margin-top:20px;display:grid;gap:16px">
           <div>
             <dt style="font-weight:600">Smc</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              The standard cubic meter: The cubic meter of gas measured at 15 degrees and standard atmospheric pressure.
+              The standard cubic metre: a cubic metre of gas at 15 degrees and standard atmospheric pressure.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">C coefficient</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              The number that transforms the cubic meters read by the meter into Smc. It depends on temperature and pressure of the
-              gas in your area.
+              The number that turns the cubic metres read by the meter into Smc. It depends on the temperature and pressure of the gas in your area.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">Calorific value (P)</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              How much energy does one cubic meter of gas contain. In ARERA (Italian energy regulator) contracts use a conventional value: 0.03852 GJ
-              for Smc.
+              How much energy one cubic metre of gas holds. ARERA (Italian energy regulator) contracts use a standard value: 0.03852 GJ per Smc.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">GJ</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              The gigajoule: measures energy. One GJ is worth 277.78 kWh, i.e. approximately the consumption of an oven turned on for 139
-              hours.
+              The gigajoule: a unit of energy. One GJ is worth 277.78 kWh, about the same as an oven left on for 139 hours.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">kWh</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              The kilowatt hour: the other unit with which energy is measured. It is used to compare gas with light.
+              The kilowatt hour: the other unit for energy. It lets you compare gas with electricity.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">gas supply</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              The item that pays for the gas consumed and the fixed part of the contract. It is the item on which the supplier changes.
+              The item that pays for the gas you used and the fixed part of the contract. It is the item your supplier changes.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">ARERA (Italian energy regulator)</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              The authority that regulates electricity, gas and water. Sets bill rules and values  used in contracts.
+              The authority that regulates electricity, gas and water. It sets the bill rules and the values used in contracts.
             </dd>
           </div>
           <div>
             <dt style="font-weight:600">VAT (IVA, value added tax)</dt>
             <dd class="tenue" style="margin-top:4px;max-width:60ch">
-              Value added tax. For home gas it is 10% on the first 480 Scm of the year. Beyond that
-              threshold and on fixed quotas it is 22%.
+              A tax on the final price. On household gas it is 10% for the first 480 Scm of the year. Above that, and on fixed fees, it is 22%.
             </dd>
           </div>
         </dl>
@@ -164,66 +153,59 @@ const faqLd = {
       </div>
 
       <section class="blocco" aria-labelledby="come">
-        <h2 id="come">How to calculate it, even without JavaScript</h2>
+        <h2 id="come">How to work it out, even without JavaScript</h2>
         <div class="prosa" style="margin-top:16px">
-          <p>The formula ARERA (Italian energy regulator) for the price of gas starts from energy:</p>
+          <p>The ARERA (Italian energy regulator) formula for the price of gas starts from energy:</p>
           <p><strong>price in €/Smc = price in €/GJ × P</strong></p>
           <p>
-            Here P is the conventional calorific value, equal to 0.03852 GJ/Smc. Example: €13/GJ × 0.03852 =
-            0.50076 €/Smc.
+            Here P is the standard heating value, 0.03852 GJ/Smc. Example: €13/GJ × 0.03852 = 0.50076 €/Smc.
           </p>
           <p><strong>From Smc to euro:</strong> euro = Smc × price in €/Smc.</p>
           <p><strong>From euro to Smc:</strong> Smc = euro ÷ price in €/Smc.</p>
           <p>
-            Example: 120 Smc × €0.50/Smc = €60.00. On the contrary, €60.00 ÷ €0.50/Smc = 120 Smc.
+            Example: 120 Smc × €0.50/Smc = €60.00. The other way round: €60.00 ÷ €0.50/Smc = 120 Smc.
           </p>
           <p>
-            <strong>From Smc to kWh:</strong> kWh = Smc × P × 277.78. With P = 0.03852, 1 Smc is worth 10.7 kWh. So 120
-            Smc are 1,284 kWh.
+            <strong>From Smc to kWh:</strong> kWh = Smc × P × 277.78. With P = 0.03852, 1 Smc is worth 10.7 kWh, so 120 Smc are 1,284 kWh.
           </p>
         </div>
       </section>
 
       <section class="blocco" aria-labelledby="bolletta">
-        <h2 id="bolletta">An example of a bill, step by step</h2>
+        <h2 id="bolletta">A bill, step by step</h2>
         <div class="prosa" style="margin-top:16px">
-          <p><strong>1. Read the Smc.</strong> Subtract the starting reading from the finishing reading. Example: 120 Smc in the period.</p>
+          <p><strong>1. Read the Smc.</strong> Subtract the previous reading from the latest one. Example: 120 Smc in the period.</p>
           <p>
-            <strong>2. Check the C coefficient.</strong> If the meter shows cubic meters, the supplier li
-            transforms into Smc. The example ARERA (Italian energy regulator): 110 mc × 1.027235 = 112.99585 Smc.
+            <strong>2. Check the C coefficient.</strong> If the meter shows cubic metres, your supplier converts them into Smc. ARERA’s (Italian energy regulator) example: 110 mc × 1.027235 = 112.99585 Smc.
           </p>
           <p>
-            <strong>3. Apply the price.</strong> Look for the price of gas supply in your contract or bill.
-            Example: €0.50/Smc. 120 × 0.50 = €60.00.
+            <strong>3. Apply the price.</strong> Find the “gas supply” price in your contract or bill. Example: €0.50/Smc. 120 × 0.50 = €60.00.
           </p>
           <p>
-            <strong>4. Convert to kWh if needed.</strong> 120 Smc × 10.7 = 1,284 kWh. This number is for
-            compare offers written in €/kWh.
+            <strong>4. Convert to kWh if needed.</strong> 120 Smc × 10.7 = 1,284 kWh. Use this number to compare offers written in €/kWh.
           </p>
           <p>
-            <strong>5. Add taxes.</strong> For civil uses the VAT (IVA, value added tax) is 10% on the first 480 Smc of the year.
-            Example: 10% of €60.00 is €6.00. Fixed fees, transportation and charges remain out of this account.
+            <strong>5. Add taxes.</strong> For households, VAT (IVA, value added tax) is 10% on the first 480 Smc of the year. Example: 10% of €60.00 is €6.00. Fixed fees, transport and system charges are left out here.
           </p>
         </div>
       </section>
 
       <section class="blocco" aria-labelledby="limiti">
-        <h2 id="limiti">When it doesn't work</h2>
+        <h2 id="limiti">When it does not work</h2>
         <ul class="lista-frecce" style="margin-top:16px">
-          <li>Calculate only the expense for the gas consumed: it is not the total amount of the bill.</li>
-          <li>Fixed quotas, transport, meter management, system charges and excise duty remain outside.</li>
-          <li>The regional surcharge changes from region to region and is not calculated here.</li>
+          <li>It works out only the cost of the gas you used: it is not the amount of the bill.</li>
+          <li>Fixed fees, transport, meter management, system charges and excise duty are left out.</li>
+          <li>The regional surtax changes from region to region and is not worked out here.</li>
           <li>
-            The VAT (IVA, value added tax) is 10% on the first 480 Smc of the year and 22% on the rest. The calculation uses a single price and does not divide
-            the two rates.
+            VAT (IVA, value added tax) is 10% on the first 480 Smc of the year and 22% on the rest. The calculator uses one rate and does not split the two.
           </li>
-          <li>The P value on your bill may be the one measured in your area, not the conventional one.</li>
-          <li>The price in €/Sm3 must be read in the contract or bill: here a market price is not used.</li>
+          <li>The P on your bill may be the one measured in your area, not the standard value.</li>
+          <li>The price in €/Sm3 must be read in the contract or bill: the calculator does not use a market price.</li>
         </ul>
       </section>
 
       <section class="blocco" aria-labelledby="faq">
-        <h2 id="faq">Frequently asked questions</h2>
+        <h2 id="faq">Common questions</h2>
         <div style="margin-top:20px;display:grid;gap:20px">
           {
             calc.faq.map((voce) => (
@@ -239,12 +221,12 @@ const faqLd = {
       </section>
 
       <section class="blocco" aria-labelledby="link-titolo">
-        <h2 id="link-titolo">The linked guides</h2>
+        <h2 id="link-titolo">Guides that go with this</h2>
         <div class="link-utili" style="margin-top:16px">
           <div class="link-utile">
             <a href="/en/calcolatori/bolletta/">
               <strong>The electricity bill calculator</strong>
-              <span class="perche">For the same account on electricity, with kWh and VAT (IVA, value added tax).</span>
+              <span class="perche">For the same kind of sum on electricity, with kWh and VAT (IVA, value added tax).</span>
             </a>
           </div>
           {
@@ -261,24 +243,23 @@ const faqLd = {
       </section>
 
       <section class="blocco" aria-labelledby="fonti">
-        <h2 id="fonti">The sources</h2>
+        <h2 id="fonti">Official sources</h2>
         <p class="tenue" style="margin-top:8px">
-          Every issue of this page comes from here. If a value changes, the source is the place to check it.
+          Every figure on this page comes from these sources. If an amount changes, check the source.
         </p>
         <ul class="fonti" style="margin-top:16px">
           {
             calc.fonti.map((fonte) => (
               <li>
                 <a href={fonte.url} rel="noopener">{fonte.nome}</a>
-                <span class="consultato">Consult the {fonte.consultato}</span>
+                <span class="consultato">Checked {fonte.consultato}</span>
               </li>
             ))
           }
         </ul>
         <div class="avviso" style="margin-top:24px">
           <p class="piccolo">
-            Information, not advice: the price of gas changes with the contract and with the market. The bill does not
-            replaces the bill. For a comparison, use the ARERA (Italian energy regulator) Offer Portal with your annual consumption.
+            Information, not advice: the price of gas changes with the contract and the market. The calculator does not replace your bill. For a real comparison, use the ARERA (Italian energy regulator) Offers Portal with your yearly consumption.
           </p>
         </div>
       </section>

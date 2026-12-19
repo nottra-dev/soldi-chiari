@@ -13,7 +13,7 @@ const scorciatoie = [
   {
     href: '/en/calcolatori/stipendio-netto/',
     nome: 'Net salary',
-    nota: 'from RAL (gross annual salary)',
+    nota: 'from your gross annual pay (RAL)',
   },
   {
     href: '/en/calcolatori/bolletta/',
@@ -22,60 +22,60 @@ const scorciatoie = [
   },
   {
     href: '/en/calcolatori/rata-mutuo/',
-    nome: 'Mortgage installment',
-    nota: 'interests and duration',
+    nome: 'Mortgage payment',
+    nota: 'interest and term',
   },
   {
     href: '/en/calcolatori/isee/',
     nome: 'ISEE',
-    nota: 'estimated at 2 minutes',
+    nota: 'the means-tested income indicator, in 2 minutes',
   },
 ];
 
 const calcolatori = [
   {
     href: '/en/calcolatori/stipendio-netto/',
-    testo: 'Net salary from RAL (gross annual salary)',
-    perche: 'Contributions, taxes, additions and deductions, item for item.',
+    testo: 'Net salary from your gross annual pay (RAL)',
+    perche: 'Contributions, taxes, tax credits and deductions, item by item.',
   },
   {
     href: '/en/calcolatori/rata-mutuo/',
-    testo: 'Mortgage installment and cost',
-    perche: 'Installment, total interest and year-by-year table.',
+    testo: 'Mortgage payment and total cost',
+    perche: 'Monthly payment, total interest and a year-by-year table.',
   },
   {
     href: '/en/calcolatori/bolletta/',
-    testo: 'Cost of a bill',
-    perche: 'Energy consumption and price: the total with the tax.',
+    testo: 'Cost of an electricity bill',
+    perche: 'Energy use and unit price: the total, with VAT (IVA, value added tax).',
   },
   {
     href: '/en/calcolatori/gas/',
     testo: 'Gas bill: from Smc to euro',
-    perche: 'Smc, price, kWh and VAT (IVA, value added tax) with the formula ARERA (Italian energy regulator).',
+    perche: 'Smc, price, kWh and VAT (IVA, value added tax), using the ARERA (Italian energy regulator) formula.',
   },
   {
     href: '/en/calcolatori/bioraria-monoraria/',
-    testo: 'Two-hourly or single-hourly: which costs less',
-    perche: 'F1 and F2/F3 consumption, comparison of prices and convenience threshold.',
+    testo: 'Two-rate or flat rate: which costs less',
+    perche: 'F1 and F2/F3 consumption, a price comparison and the break-even point.',
   },
   {
     href: '/en/calcolatori/isee/',
-    testo: 'Estimate of ISEE (means-tested income indicator)',
-    perche: 'Core, income and assets: the number who use the benefits.',
+    testo: 'ISEE estimate (means-tested income indicator)',
+    perche: 'Household, income and savings: the figure benefit offices start from.',
   },
   {
     href: '/en/tasse/come-si-calcola-irpef/',
-    testo: 'IRPEF (Italian personal income tax) in stages',
-    perche: 'Brackets, deductions and net: the hand account.',
+    testo: 'IRPEF (Italian income tax) in bands',
+    perche: 'Brackets, deductions and net pay, step by step.',
   },
   {
     href: '/en/busta-paga/tfr/',
-    testo: 'TFR (end-of-service severance pay): how much is the TFR (end-of-service severance pay) worth',
-    perche: 'How it grows every year and how it says on the payslip.',
+    testo: 'TFR (severance pay your employer sets aside): how much it is worth',
+    perche: 'How it grows every year and how it shows on your payslip.',
   },
   {
     href: '/en/risparmio/consumi-elettrodomestici/',
-    testo: 'Consumption of a household appliance',
+    testo: 'What an appliance costs to run',
     perche: 'Watts, hours and price: cost per month and per year.',
   },
 ];
@@ -89,23 +89,23 @@ const calcolatori = [
     <div class="contenitore hero-griglia">
       <div>
         <p class="occhiello occhiello-chiaro">Soldi Chiari</p>
-        <h1>Understanding a bill, a paycheck, a tax</h1>
+        <h1>Understand a bill, a payslip, a tax</h1>
         <div class="cerca">
-          <label for="cerca-guide">Seek guidance</label>
+          <label for="cerca-guide">Search the guides</label>
           <input
             id="cerca-guide"
             type="search"
-            placeholder="Example: adjustment, kWh, TFR (end-of-service severance pay)…"
+            placeholder="Try: adjustment, kWh, TFR (your end-of-service savings)…"
             autocomplete="off"
             aria-describedby="cerca-esito"
             data-filtro
           />
           <p class="cerca-esito" id="cerca-esito" data-filtro-esito role="status" aria-live="polite">
-            {guide.length} guides on bills, salary, taxes and savings.
+            {guide.length} guides on bills, pay, taxes and saving.
           </p>
         </div>
         <div class="scorciatoie" aria-labelledby="scorciatoie-titolo">
-          <p id="scorciatoie-titolo" class="scorciatoie-titolo">The most searched calculations</p>
+          <p id="scorciatoie-titolo" class="scorciatoie-titolo">The calculations people look up most</p>
           <div class="scorciatoie-griglia">
             {
               scorciatoie.map((voce) => (
@@ -123,10 +123,10 @@ const calcolatori = [
       </div>
       <div>
         <span class="numero-grande">3</span>
-        <span class="numero-etichetta">minutes to understand one more thing</span>
+        <span class="numero-etichetta">minutes to learn one more thing</span>
         <p class="piccolo" style="margin-top:24px;max-width:34ch;color:#c9c7bd">
-          Each guide explains only one thing. You learn to read a document and check a number. No advice
-          personal.
+          Every guide explains one thing only. You learn to read a document and check a number for yourself. We give no
+          personal advice.
         </p>
       </div>
     </div>
@@ -161,7 +161,7 @@ const calcolatori = [
                     <li>
                       <a href={percorso(guida)}>{guida.titolo}</a>
                       <span class="meta-voce">
-                        {guida.minuti} min · Updated on {guida.aggiornato}
+                        {guida.minuti} min · Updated {guida.aggiornato}
                       </span>
                     </li>
                   ))}
@@ -179,9 +179,9 @@ const calcolatori = [
         <p class="occhiello"><a href="/en/calcolatori/" style="text-decoration:none">Calculators</a></p>
       </div>
       <div>
-        <h2 id="calcolatori-titolo" style="max-width:26ch">The most useful calculations, worked out in front of you</h2>
+        <h2 id="calcolatori-titolo" style="max-width:26ch">The calculations people ask for most, done in front of you</h2>
         <p class="tenue" style="margin-top:8px;max-width:52ch">
-          Write your numbers and see the result as you type. Each calculation shows its formula and source. Everything stays in your browser.
+          Type your numbers and watch the result change. Every calculator shows its formula and its source. Nothing leaves your browser.
         </p>
         <div class="griglia-guide griglia-indice" style="margin-top:24px">
           {
@@ -191,7 +191,7 @@ const calcolatori = [
                   <a href={calcolatore.href}>{calcolatore.testo}</a>
                 </h3>
                 <p class="piccolo tenue">{calcolatore.perche}</p>
-                <p class="tempo">It updates as you write</p>
+                <p class="tempo">Updates as you type</p>
               </article>
             ))
           }
@@ -205,7 +205,7 @@ const calcolatori = [
 
   <section class="sezione contenitore" aria-labelledby="guide-titolo" style="border-top:1px solid var(--riga)">
     <p class="occhiello">All guides</p>
-    <h2 id="guide-titolo" style="margin-top:8px">Where do you want to start from?</h2>
+    <h2 id="guide-titolo" style="margin-top:8px">Where do you want to start?</h2>
     <div class="griglia-guide griglia-indice" style="margin-top:24px">
       {
         guide.map((guida) => (
@@ -228,10 +228,9 @@ const calcolatori = [
         <p class="occhiello"><a href="/en/trucchi/" style="text-decoration:none">Tips</a></p>
       </div>
       <div>
-        <h2 id="trucchi-titolo" style="max-width:26ch">Things that almost no one knows</h2>
+        <h2 id="trucchi-titolo" style="max-width:26ch">Things almost nobody knows</h2>
         <p class="tenue" style="margin-top:8px;max-width:52ch">
-          These are rules that exist and remain hidden. A compensation that no one asks for. A free mortgage transfer (surroga) by law. A
-          wrong price at checkout. {trucchi.length + 1} pages, each with the source at the bottom.
+          Rules that exist but stay hidden. Compensation nobody claims. A switch to another bank for your mortgage (surroga) that is free by law. A wrong price at the till. {trucchi.length + 1} pages, each with its source at the bottom.
         </p>
         <div class="griglia-guide griglia-indice" style="margin-top:24px">
           {
@@ -241,13 +240,13 @@ const calcolatori = [
                   <a href={percorsoTrucco(trucco)}>{trucco.titolo}</a>
                 </h3>
                 <p class="piccolo tenue">{trucco.sommario}</p>
-                <p class="tempo">3 min · Verified on {trucco.verificato}</p>
+                <p class="tempo">3 min · Checked on {trucco.verificato}</p>
               </article>
             ))
           }
         </div>
         <p style="margin-top:24px">
-          <a class="tocco" href="/en/trucchi/">All the tips, divided into {GRUPPI.length} groups</a>
+          <a class="tocco" href="/en/trucchi/">All tips, in {GRUPPI.length} groups</a>
         </p>
       </div>
     </div>
@@ -257,20 +256,20 @@ const calcolatori = [
     <div class="sezione-riga">
       <div><p class="occhiello">Method</p></div>
       <div>
-        <h2 id="metodo-titolo" style="max-width:30ch">Numbers with the source, never with imagination</h2>
+        <h2 id="metodo-titolo" style="max-width:30ch">A source for every number. We never guess.</h2>
         <div class="prosa" style="margin-top:16px;max-width:56ch">
           <p>
-            Every amount and every threshold comes from a public body. The sources are the energy regulator, the Italian tax agency and the social security institute.
+            Every amount and every limit comes from a public body: the energy regulator, the Italian tax agency and the social security institute.
           </p>
           <p>
-            At the bottom of each page you will find the link and the day we read it. So you can check it yourself.
+            At the bottom of each page you find the link and the date we checked it. You can check it too.
           </p>
           <p>
-            When a value changes every year, we write it down. When an account depends on your case, we explain how to do it.
-            We do not invent a number that we cannot know.
+            When a figure changes every year, we say so. When the answer depends on your case, we show you how to work it out.
+            We do not make up numbers we cannot know.
           </p>
           <p class="piccolo tenue">
-            {guide.length} guides, {guide.length} verifiable sources. No personal advice: we are not accountants.
+            {guide.length} guides, {guide.length} sources you can check. No personal advice: we are not accountants.
           </p>
         </div>
       </div>
@@ -302,7 +301,7 @@ const calcolatori = [
         if (esito) {
           esito.textContent =
             cerca === ''
-              ? `${schede.length} guides on bills, salary, taxes and savings.`
+              ? `${schede.length} guides on bills, pay, taxes and saving.`
               : visibili === 1
                 ? '1 guide found.'
                 : `${visibili} guides found.`;

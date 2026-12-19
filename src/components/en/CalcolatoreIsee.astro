@@ -5,27 +5,26 @@ interface Props {
 const { id = 'isee' } = Astro.props;
 
 const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; inputmode: 'numeric' | 'decimal' }[] = [
-  { nome: 'componenti', etichetta: 'Members of the family unit', aiuto: 'How many people, including you. Example: 3', esempio: '3', inputmode: 'numeric' },
-  { nome: 'figli', etichetta: 'Cohabiting children', aiuto: 'Only those who live with you. Example: 2', esempio: '2', inputmode: 'numeric' },
-  { nome: 'disabili', etichetta: 'Members with medium, severe or non-self-sufficient disabilities', aiuto: 'They count towards a scale increase. Example: 0', esempio: '0', inputmode: 'numeric' },
-  { nome: 'lavoro', etichetta: 'Income from employment or similar work, in euros', aiuto: 'The gross annual income of those who work. Example: 28000', esempio: '28000', inputmode: 'decimal' },
-  { nome: 'pensione', etichetta: 'Pension income, in euros', aiuto: 'Leave blank if it is not there. Example: 0', esempio: '0', inputmode: 'decimal' },
-  { nome: 'altro', etichetta: 'Other household income, in euros', aiuto: 'Self-employed, rent, allowances, other. Example: 0', esempio: '0', inputmode: 'decimal' },
-  { nome: 'mobiliare', etichetta: 'Movable assets, in euros', aiuto: 'Accounts, securities, funds, policies. Example: 12000', esempio: '12000', inputmode: 'decimal' },
-  { nome: 'immobiliare', etichetta: 'Real estate assets, in euros', aiuto: 'Value for purposes IMU (municipal property tax) of houses and land. Example: 180000', esempio: '180000', inputmode: 'decimal' },
-  { nome: 'mutuo', etichetta: 'Residual mortgage on the house, in euros', aiuto: 'The debt remaining as of December 31st. Example: 90000', esempio: '90000', inputmode: 'decimal' },
-  { nome: 'affitto', etichetta: 'Annual rent, in euros', aiuto: 'Only if you live in rent with a registered contract. Example: 7200', esempio: '7200', inputmode: 'decimal' },
+  { nome: 'componenti', etichetta: 'People in your household', aiuto: 'Everyone who lives with you, including you. Example: 3', esempio: '3', inputmode: 'numeric' },
+  { nome: 'figli', etichetta: 'Children living with you', aiuto: 'Only the children who live with you. Example: 2', esempio: '2', inputmode: 'numeric' },
+  { nome: 'disabili', etichetta: 'People with a disability, medium, severe or non-self-sufficient', aiuto: 'Each one raises the scale. Example: 0', esempio: '0', inputmode: 'numeric' },
+  { nome: 'lavoro', etichetta: 'Pay from work, in euros', aiuto: 'The gross yearly pay of everyone who works. Example: 28000', esempio: '28000', inputmode: 'decimal' },
+  { nome: 'pensione', etichetta: 'Pensions, in euros', aiuto: 'Leave blank if there are none. Example: 0', esempio: '0', inputmode: 'decimal' },
+  { nome: 'altro', etichetta: 'Other household income, in euros', aiuto: 'Self-employment, rent, allowances, anything else. Example: 0', esempio: '0', inputmode: 'decimal' },
+  { nome: 'mobiliare', etichetta: 'Savings and investments, in euros', aiuto: 'Bank accounts, securities, funds, insurance policies. Example: 12000', esempio: '12000', inputmode: 'decimal' },
+  { nome: 'immobiliare', etichetta: 'Property, in euros', aiuto: 'The value of houses and land for IMU (municipal property tax). Example: 180000', esempio: '180000', inputmode: 'decimal' },
+  { nome: 'mutuo', etichetta: 'Mortgage still to pay on the house, in euros', aiuto: 'What you still owe on 31 December. Example: 90000', esempio: '90000', inputmode: 'decimal' },
+  { nome: 'affitto', etichetta: 'Rent paid in a year, in euros', aiuto: 'Only if you rent your home with a registered contract. Example: 7200', esempio: '7200', inputmode: 'decimal' },
 ];
 ---
 
 <section class="calcolatore" data-calcolatore-isee aria-labelledby={`${id}-titolo`}>
   <p class="occhiello">Calculator</p>
-  <h2 id={`${id}-titolo`}>The estimate of the ordinary ISEE (means-tested income indicator)</h2>
+  <h2 id={`${id}-titolo`}>An estimate of your standard ISEE (means-tested income indicator)</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Write down how many people live with you, their incomes and savings. The site calculates an estimate of the ISEE
-    (means-tested income indicator), the indicator that measures family income and assets. The official value is given
-    only by INPS (Italian social security institute), when it approves the DSU (single self-declaration for ISEE), the
-    form you use to request the ISEE. Everything stays in your browser.
+    Enter how many people live with you, their income and their savings. The calculator estimates the ISEE
+    (means-tested income indicator) from your family income and assets. Only INPS (Italian social security institute) gives the official value,
+    when it processes the DSU (single self-declaration for ISEE), the form you use to request it. Everything stays in your browser.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
@@ -47,18 +46,18 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
       ))
     }
     <div class="campo">
-      <span class="aiuto">Three boxes that change the account</span>
+      <span class="aiuto">Three boxes that change the result</span>
       <label class="casella">
         <input id={`${id}-proprieta`} name="proprieta" type="checkbox" />
-        <span>I live in my own house</span>
+        <span>I own the home I live in</span>
       </label>
       <label class="casella">
         <input id={`${id}-genitori`} name="genitori" type="checkbox" />
-        <span>Both parents (or the only one present) worked at least 6 months in the year</span>
+        <span>Both parents (or the only one at home) had a job for at least 6 months in the year</span>
       </label>
       <label class="casella">
         <input id={`${id}-bimbo`} name="bimbo" type="checkbox" />
-        <span>There is at least one child under 3 years old in the household</span>
+        <span>There is at least one child under 3 in the household</span>
       </label>
     </div>
   </form>
@@ -66,13 +65,13 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
   <div class="risultato" aria-live="polite" aria-atomic="true">
     <div class="risultato-principale">
       <span class="valore" data-isee>—</span>
-      <span class="piccolo tenue">ISEE (means-tested income indicator) estimated, per year</span>
+      <span class="piccolo tenue">estimated ISEE (means-tested income indicator) per year</span>
     </div>
     <div class="dettaglio">
-      <div><span>Equivalent income (ISR, i.e. income after deductibles)</span><span data-isr>—</span></div>
-      <div><span>Equity equivalent (ISP, i.e. the part of assets that counts)</span><span data-isp>—</span></div>
-      <div><span>Economic indicator (ISE, i.e. income plus assets)</span><span data-ise>—</span></div>
-      <div><span>Equivalence scale (the number by which the ISE is divided)</span><span data-scala>—</span></div>
+      <div><span>Net income (ISR: income after the deductions)</span><span data-isr>—</span></div>
+      <div><span>Net assets (ISP: the part of your assets that counts)</span><span data-isp>—</span></div>
+      <div><span>Combined figure (ISE: income plus 20% of assets)</span><span data-ise>—</span></div>
+      <div><span>Equivalence scale (the number the ISE is divided by)</span><span data-scala>—</span></div>
     </div>
   </div>
 
@@ -82,17 +81,16 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
   </div>
 
 <p class="nota-calcolo">
-    The account follows Prime Ministerial Decree 159/2013, with the deductibles and surcharges in force in 2026: ISE = ISR + 20% of
-    assets, then ISEE (means-tested income indicator) = ISE divided by the equivalence scale. It is an estimate, not a certification: the official value is
-    only gives the INPS (Italian social security institute) when processing the DSU (single self-declaration for ISEE). Deductibles applied: 20% of employee work up to €3,000, or 20%
-    of the pension up to €1,000 (the two are alternatives); rent up to €7,000 plus €500 for each child
-    after the second; movable assets €6,000 plus €2,000 for each member after the first, up to €10,000, plus
-    €1,000 for each child after the second. The house you live in does not cost less than €52,500 (plus €2,500 for
-    each child after the second) and above counts for two-thirds of the surplus. The following are left out of the account, for simplicity's sake:
-    exemption for income from self-employment, notional income from movable assets, medical expenses and
-    maintenance allowances, treatments for disabilities, families with members in a structure or in cohabitation, e
-    the ISEE for family benefits and inclusion, which has its own rules and thresholds. No data is saved either
-    sent to a server: the calculation remains in the browser.
+    The calculator follows Prime Ministerial Decree 159/2013, with the rules in force in 2026: ISE = ISR + 20% of assets,
+    then ISEE (means-tested income indicator) = ISE divided by the equivalence scale. It is an estimate, not a certificate: the official value
+    comes only from INPS (Italian social security institute), when it processes the DSU (single self-declaration for ISEE). Deductions applied: 20% of
+    pay from work up to €3,000, or 20% of the pension up to €1,000 (one or the other); rent up to €7,000 plus €500 for each
+    child after the second; savings €6,000 plus €2,000 for each person after the first, up to €10,000, plus €1,000 for each
+    child after the second. The home you live in counts for nothing below €52,500 (plus €2,500 for each child after the
+    second). Above that, two-thirds of the excess counts. Left out for simplicity: the exemption for self-employment income,
+    the notional income from savings, medical expenses and maintenance, disability allowances, households with a member in
+    residential care or in a couple living apart, and the ISEE for family and inclusion benefits, which has its own rules and
+    thresholds. No data is saved or sent to a server: the calculation stays in your browser.
   </p>
 </section>
 
@@ -153,7 +151,7 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
         valori[nome] = grezzo === '' ? 0 : numeroItaliano(grezzo);
         let testo = '';
         if (grezzo !== '') {
-          if (Number.isNaN(valori[nome])) testo = 'Write a number, without letters.';
+          if (Number.isNaN(valori[nome])) testo = 'Enter a number, without letters.';
           else if (valori[nome] < 0) testo = 'The number cannot be negative.';
         }
         errore(nome, attivo ? testo : '');
@@ -168,13 +166,13 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
 
       if (attivo) {
         if (!componentiValidi && !haErrore('componenti')) {
-          errore('componenti', 'Enter an integer number of components between 1 and 15.');
+          errore('componenti', 'Enter a whole number of people, from 1 to 15.');
         }
         if (componentiValidi && !figliValidi && !haErrore('figli')) {
-          errore('figli', 'Enter an integer number of children between 0 and the components minus one.');
+          errore('figli', 'Enter a whole number of children, at most one fewer than the people in the household.');
         }
         if (componentiValidi && !disabiliValidi && !haErrore('disabili')) {
-          errore('disabili', 'Enter an integer between 0 and the core components.');
+          errore('disabili', 'Enter a whole number, no more than the people in the household.');
         }
       }
 

@@ -25,8 +25,8 @@ export const SEZIONI: Sezione[] = [
     path: '/en/bollette/',
     titolo: 'Electricity and gas bills: how to read them',
     descrizione:
-      'Guides to electricity and gas bills: bill items, cost per kWh, estimated readings, switching supplier and the free market.',
-    sommario: 'A bill is a sum of items. Every item has its own rule. Here you learn to recognise them and check them.',
+      'How to read electricity and gas bills: the items on them, the cost per kWh, estimated readings, switching supplier and the free market.',
+    sommario: 'A bill is a sum of items. Each item has its own rule. Here you learn to recognise them and check them.',
   },
   {
     id: 'busta-paga',
@@ -34,9 +34,9 @@ export const SEZIONI: Sezione[] = [
     path: '/en/busta-paga/',
     titolo: 'Payslip: how to read it without being an accountant',
     descrizione:
-      'How to read an Italian payslip: payslip items, IRPEF (income tax) adjustment, deductions, TFR (severance pay) and checking your net pay.',
+      'How to read an Italian payslip: the items on it, IRPEF (Italian income tax) adjustments, deductions, TFR (end-of-service severance pay) and checking your net pay.',
     sommario:
-      'A payslip is written for the person who prepares it, not for the person who receives it. With the right guides it becomes readable for you too.',
+      'Payslips are written for the person who prepares them, not for the person who receives them. These guides make them readable for you too.',
   },
   {
     id: 'tasse',
@@ -44,8 +44,8 @@ export const SEZIONI: Sezione[] = [
     path: '/en/tasse/',
     titolo: 'Taxes on work: income tax, local surtaxes and tax returns',
     descrizione:
-      'How IRPEF (Italian personal income tax) is calculated in brackets, what local surtaxes are, who must file a return and how the pre-filled Form 730 works.',
-    sommario: 'Taxes follow a few rules. If you understand the brackets, you understand almost everything else.',
+      'How IRPEF (Italian personal income tax) works in bands, what local surtaxes are, who files a return and how the pre-filled Form 730 works.',
+    sommario: 'Tax follows a few rules. Once you understand the bands, you understand almost everything else.',
   },
   {
     id: 'risparmio',
@@ -54,7 +54,7 @@ export const SEZIONI: Sezione[] = [
     titolo: 'Saving: bills, bank accounts and benefits',
     descrizione:
       'How to cut your electricity bill, measure how much your appliances use, read your bank statement and claim the social bonus (bonus sociale).',
-    sommario: 'Saving money does not mean spending less at random. It means knowing where your money goes.',
+    sommario: 'Saving money is not about spending less at random. It is about knowing where your money goes.',
   },
 ];
 

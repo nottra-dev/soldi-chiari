@@ -7,16 +7,16 @@ const { id = 'calc-bolletta' } = Astro.props;
 
 <section class="calcolatore" data-calcolatore-bolletta aria-labelledby={`${id}-titolo`}>
   <p class="occhiello">Calculator</p>
-  <h2 id={`${id}-titolo`}>How much does your bill cost</h2>
+  <h2 id={`${id}-titolo`}>What your electricity use costs</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Write the kWh you used and the price per kWh. The site calculates the cost of energy and adds the VAT (IVA, value added tax) (the tax
-    on added value). It is not the total of the bill: transport, charges and taxes are missing.
+    Enter the kWh you used and the price per kWh. The calculator works out the cost of the energy and adds VAT (IVA, value added tax). It is
+    not the whole bill: transport, system charges and taxes are missing.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
     <div class="campo">
-      <label for={`${id}-kwh`}>kWh (kilowatt hours) consumed in the period</label>
-      <span class="aiuto" id={`${id}-kwh-aiuto`}>You can find them on your bill, under "consumption". Example: 250</span>
+      <label for={`${id}-kwh`}>kWh (kilowatt hours) used in the period</label>
+      <span class="aiuto" id={`${id}-kwh-aiuto`}>You find them on your bill under “consumption”. Example: 250</span>
       <input
         id={`${id}-kwh`}
         name="kwh"
@@ -29,7 +29,7 @@ const { id = 'calc-bolletta' } = Astro.props;
     </div>
     <div class="campo">
       <label for={`${id}-prezzo`}>Energy price in €/kWh</label>
-      <span class="aiuto" id={`${id}-prezzo-aiuto`}>It is the item “energy supply charges”. Example: 0.15</span>
+      <span class="aiuto" id={`${id}-prezzo-aiuto`}>This is the item “energy supply charges”. Example: 0.15</span>
       <input
         id={`${id}-prezzo`}
         name="prezzo"
@@ -41,11 +41,11 @@ const { id = 'calc-bolletta' } = Astro.props;
       <span class="piccolo errore" id={`${id}-prezzo-errore`} data-errore="prezzo" role="alert" hidden></span>
     </div>
     <div class="campo">
-      <label for={`${id}-uso`}>Use of the supply</label>
-      <span class="aiuto" id={`${id}-uso-aiuto`}>The VAT (IVA, value added tax) depends on the use, not on the supplier</span>
+      <label for={`${id}-uso`}>How the supply is used</label>
+      <span class="aiuto" id={`${id}-uso-aiuto`}>VAT depends on how the supply is used, not on the supplier</span>
       <select id={`${id}-uso`} name="uso" aria-describedby={`${id}-uso-aiuto`}>
-        <option value="10" selected>Home (VAT (IVA, value added tax) 10%)</option>
-        <option value="22">Other uses, such as office or shop (VAT (IVA, value added tax) 22%)</option>
+        <option value="10" selected>Home (VAT 10%)</option>
+        <option value="22">Other uses, such as an office or a shop (VAT 22%)</option>
       </select>
     </div>
   </form>
@@ -53,11 +53,11 @@ const { id = 'calc-bolletta' } = Astro.props;
   <div class="risultato" aria-live="polite" aria-atomic="true">
     <div class="risultato-principale">
       <span class="valore" data-risultato>—</span>
-      <span class="piccolo tenue">energy cost with VAT (IVA, value added tax)</span>
+      <span class="piccolo tenue">energy cost including VAT</span>
     </div>
     <div class="dettaglio" data-dettaglio>
       <div><span></span><span data-energia>—</span></div>
-      <div><span>VAT (IVA, value added tax)</span><span data-iva>—</span></div>
+      <div><span>VAT</span><span data-iva>—</span></div>
     </div>
   </div>
 
@@ -67,10 +67,10 @@ const { id = 'calc-bolletta' } = Astro.props;
   </div>
 
 <p class="nota-calcolo">
-    The bill only covers energy and VAT (IVA, value added tax). The bill also includes transport, meter management, charges and taxes.
-    This is why the true total is higher. For the 10% rate on domestic supplies see
+    This calculation covers energy and VAT only. A real bill also includes transport, meter management, system charges and taxes.
+    That is why the total is higher. For the 10% rate on domestic supplies, see
     <a href="https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/norme-generali-e-aliquote"
-      >VAT (IVA, value added tax) rates of Agenzia delle Entrate (Italian tax agency)</a
+      >the VAT rates published by the Agenzia delle Entrate (Italian tax agency)</a
     >.
   </p>
 </section>

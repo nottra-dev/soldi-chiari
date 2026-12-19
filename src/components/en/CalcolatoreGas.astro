@@ -11,13 +11,13 @@ const kwhPerSmc = Number((convenzionale * 277.7777778).toFixed(2));
   <p class="occhiello">Calculator</p>
   <h2 id={`${id}-titolo`}>From Smc to euro and from euro to Smc</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Choose the direction of the bill, write the consumption or expense and the price of gas. The site also converts to kWh
-    (kilowatt hours). The calculation remains in your browser and does not save data.
+    Pick a direction, enter your consumption or your spend and the price of gas. The calculator also converts to kWh
+    (kilowatt hours). It stays in your browser and saves no data.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
     <fieldset class="campo" style="border:0;padding:0;margin:0;grid-column:1/-1">
-      <legend style="font-size:0.875rem;font-weight:600;padding:0">What do you want to calculate</legend>
+      <legend style="font-size:0.875rem;font-weight:600;padding:0">What do you want to work out</legend>
       <div style="display:flex;flex-wrap:wrap;gap:0 24px">
         <label class="scelta" for={`${id}-modo-smc`}>
           <input id={`${id}-modo-smc`} type="radio" name="modo" value="smc-euro" checked />
@@ -32,7 +32,7 @@ const kwhPerSmc = Number((convenzionale * 277.7777778).toFixed(2));
 
     <div class="campo" data-campo="smc">
       <label for={`${id}-smc`}>Gas consumption in Smc</label>
-      <span class="aiuto" id={`${id}-smc-aiuto`}>You can find it on your bill, in the consumption line. Example: 120</span>
+      <span class="aiuto" id={`${id}-smc-aiuto`}>You find it on your bill, in the consumption line. Example: 120</span>
       <input
         id={`${id}-smc`}
         name="smc"
@@ -46,7 +46,7 @@ const kwhPerSmc = Number((convenzionale * 277.7777778).toFixed(2));
 
     <div class="campo" data-campo="euro" hidden>
       <label for={`${id}-euro`}>Expenditure on gas in euros</label>
-      <span class="aiuto" id={`${id}-euro-aiuto`}>The item gas supply, without VAT (IVA, value added tax). Example: 60</span>
+      <span class="aiuto" id={`${id}-euro-aiuto`}>The “gas supply” item, without VAT (IVA, value added tax). Example: 60</span>
       <input
         id={`${id}-euro`}
         name="euro"
@@ -60,7 +60,7 @@ const kwhPerSmc = Number((convenzionale * 277.7777778).toFixed(2));
 
     <div class="campo">
       <label for={`${id}-prezzo`}>Gas price in €/Smc</label>
-      <span class="aiuto" id={`${id}-prezzo-aiuto`}>The item gas supply of the contract. Example: 0.50</span>
+      <span class="aiuto" id={`${id}-prezzo-aiuto`}>The “gas supply” price in your contract. Example: 0.50</span>
       <input
         id={`${id}-prezzo`}
         name="prezzo"
@@ -76,7 +76,7 @@ const kwhPerSmc = Number((convenzionale * 277.7777778).toFixed(2));
   <div class="risultato" aria-live="polite" aria-atomic="true">
     <div class="risultato-principale">
       <span class="valore" data-risultato>—</span>
-      <span class="piccolo tenue" data-etichetta>cost of gas consumed, VAT (IVA, value added tax) excluded</span>
+      <span class="piccolo tenue" data-etichetta>cost of the gas you used, VAT excluded</span>
     </div>
     <div class="dettaglio">
       <div><span>Corresponding energy</span><span data-kwh>—</span></div>
@@ -90,9 +90,9 @@ const kwhPerSmc = Number((convenzionale * 277.7777778).toFixed(2));
   </div>
 
 <p class="nota-calcolo">
-    The account uses the formula ARERA (Italian energy regulator) (Regulatory Authority for Energy, Networks and the Environment): kWh = Smc × 0.03852 × 277.78.
-    One Smc is worth approximately 10.7 kWh. Fixed quotas, transport, charges and taxes are excluded. The price in €/Smc is that of
-    item gas supply of your contract.
+    The calculator uses the ARERA (Italian energy regulator) formula: kWh = Smc × 0.03852 × 277.78.
+    One Smc is worth about 10.7 kWh. Fixed fees, transport, charges and taxes are left out. The price in €/Smc is the
+    “gas supply” price in your contract.
   </p>
 </section>
 

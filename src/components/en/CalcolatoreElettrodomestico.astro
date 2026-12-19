@@ -7,10 +7,9 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
 
 <section class="calcolatore" data-calcolatore-elettrodomestico aria-labelledby={`${id}-titolo`}>
   <p class="occhiello">Calculator</p>
-  <h2 id={`${id}-titolo`}>How much does an appliance cost you</h2>
+  <h2 id={`${id}-titolo`}>What an appliance costs to run</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Write the power of the appliance in watts. Then write down how many hours you use it per day. The site calculates how much it costs
-    per month.
+    Enter the power of the appliance in watts and how many hours a day you use it. The calculator works out the cost per month.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
@@ -29,7 +28,7 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
     </div>
     <div class="campo">
       <label for={`${id}-ore`}>Hours of use per day</label>
-      <span class="aiuto" id={`${id}-ore-aiuto`}>Also decimals: 0.5 per half hour</span>
+      <span class="aiuto" id={`${id}-ore-aiuto`}>Decimals are fine: 0.5 for half an hour</span>
       <input
         id={`${id}-ore`}
         name="ore"
@@ -42,7 +41,7 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
     </div>
     <div class="campo">
       <label for={`${id}-prezzo`}>Energy price in €/kWh</label>
-      <span class="aiuto" id={`${id}-prezzo-aiuto`}>You can find it in item energy supply, example 0.15</span>
+      <span class="aiuto" id={`${id}-prezzo-aiuto`}>You find it in the item “energy supply charges”. Example: 0.15</span>
       <input
         id={`${id}-prezzo`}
         name="prezzo"
@@ -75,7 +74,7 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
     </div>
     <div class="dettaglio" data-dettaglio>
       <div><span>Per day</span><span data-giorno>—</span></div>
-      <div><span>In a year</span><span data-anno>—</span></div>
+      <div><span>Per year</span><span data-anno>—</span></div>
       <div><span>kWh (kilowatt hours) per month</span><span data-kwh>—</span></div>
     </div>
   </div>
@@ -86,8 +85,8 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
   </div>
 
 <p class="nota-calcolo">
-    The bill multiplies watts, hours, days and price. An oven or an iron consumes as much as they say. A
-    refrigerator instead turns on and off: look at the kWh per year on the energy label, not the watts.
+    The calculator multiplies watts, hours, days and price. An oven or an iron draws roughly its rated power.
+    A fridge switches on and off instead: use the kWh per year on its energy label, not the watts.
   </p>
 </section>
 

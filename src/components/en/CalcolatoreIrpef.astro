@@ -8,10 +8,10 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
 
 <section class="calcolatore" data-calcolatore-irpef aria-labelledby={`${id}-titolo`}>
   <p class="occhiello">Calculator</p>
-  <h2 id={`${id}-titolo`}>IRPEF (Italian personal income tax) 2026 in instalments</h2>
+  <h2 id={`${id}-titolo`}>IRPEF (Italian personal income tax) 2026, band by band</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Write your gross annual income. The site divides the income into three pieces. Each piece pays a different percentage: 23%,
-    33% or 43%. The account is for an employee with no other income.
+    Enter your gross annual income. The calculator splits it into three parts. Each part pays a different rate: 23%,
+    33% or 43%. The result applies to an employee with no other income.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
@@ -30,10 +30,10 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
     </div>
     <div class="campo">
       <label for={`${id}-tipo`}>Type of income</label>
-      <span class="aiuto" id={`${id}-tipo-aiuto`}>Only the deduction changes, not the brackets</span>
+      <span class="aiuto" id={`${id}-tipo-aiuto`}>Only the deduction changes. The bands stay the same.</span>
       <select id={`${id}-tipo`} name="tipo" aria-describedby={`${id}-tipo-aiuto`}>
-        <option value="dipendente" selected>Dependent work</option>
-        <option value="nessuna">No deductions (e.g. other income)</option>
+        <option value="dipendente" selected>Employment income</option>
+        <option value="nessuna">No deduction (for example, other income)</option>
       </select>
     </div>
   </form>
@@ -41,7 +41,7 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
   <div class="risultato" aria-live="polite" aria-atomic="true">
     <div class="risultato-principale">
       <span class="valore" data-risultato>—</span>
-      <span class="piccolo tenue">indicative net in one year</span>
+      <span class="piccolo tenue">left after tax, per year</span>
     </div>
     <div class="dettaglio" data-dettaglio>
       <div><span>Gross tax</span><span data-lorda>—</span></div>
@@ -57,11 +57,10 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
   </div>
 
 <p class="nota-calcolo">
-    Staggers from 1 January 2026: 23% up to €28,000, 33% from €28,000 to €50,000, 43% over €50,000. The second rate
-    it fell from 35% to 33% with the 2026 budget law (law no. 199/2025). The account does not include contributions INPS (Italian social security institute) (i
-    pension payments), regional and municipal surcharges and other deductions. The net paycheck is
-    different. Above €200,000 of income a rule reduces the advantage of the second rate: it is not calculated here.
-    Updated to {aggiornato}.
+    Bands from 1 January 2026: 23% up to €28,000, 33% from €28,000 to €50,000, 43% above €50,000. The 2026 budget law
+    (law no. 199/2025) cut the second rate from 35% to 33%. The calculator leaves out INPS (Italian social security institute) contributions,
+    regional and municipal surtaxes and other deductions. Your net pay will be different. Above €200,000 of income, a rule reduces
+    the benefit of the second rate. The calculator does not apply it. Updated {aggiornato}.
   </p>
 </section>
 

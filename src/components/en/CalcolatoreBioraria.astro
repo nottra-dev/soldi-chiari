@@ -9,14 +9,14 @@ const { id = 'calc-bioraria' } = Astro.props;
   <p class="occhiello">Calculator</p>
   <h2 id={`${id}-titolo`}>Two-rate or flat rate: which costs less</h2>
   <p class="piccolo tenue" style="margin-top:8px">
-    Write your annual consumption in F1 and F2-F3. Then write the prices of the flat rate and the two-rate plan. The site says
-    which plan costs less. The calculation stays in your browser and saves no data.
+    Enter your annual consumption in F1 and in F2–F3, then the prices of the flat rate and of the two-rate plan. The calculator tells you
+    which plan costs less. It all stays in your browser and saves no data.
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
     <div class="campo">
       <label for={`${id}-f1`}>Annual consumption in F1, in kWh</label>
-      <span class="aiuto" id={`${id}-f1-aiuto`}>Monday-Friday 8am-7pm. Example: 1200</span>
+      <span class="aiuto" id={`${id}-f1-aiuto`}>Monday to Friday, 8am to 7pm. Example: 1200</span>
       <input
         id={`${id}-f1`}
         name="f1"
@@ -30,7 +30,7 @@ const { id = 'calc-bioraria' } = Astro.props;
 
     <div class="campo">
       <label for={`${id}-f23`}>Annual consumption in F2 and F3, in kWh</label>
-      <span class="aiuto" id={`${id}-f23-aiuto`}>Evening, night, Saturday, Sunday and holidays. Example: 1800</span>
+      <span class="aiuto" id={`${id}-f23-aiuto`}>Evenings, nights, Saturdays, Sundays and public holidays. Example: 1800</span>
       <input
         id={`${id}-f23`}
         name="f23"
@@ -44,7 +44,7 @@ const { id = 'calc-bioraria' } = Astro.props;
 
     <div class="campo">
       <label for={`${id}-mono`}>Flat-rate price, in €/kWh</label>
-      <span class="aiuto" id={`${id}-mono-aiuto`}>You can find it in the offer summary sheet. Example: 0.20</span>
+      <span class="aiuto" id={`${id}-mono-aiuto`}>You find it in the offer sheet. Example: 0.20</span>
       <input
         id={`${id}-mono`}
         name="mono"
@@ -58,7 +58,7 @@ const { id = 'calc-bioraria' } = Astro.props;
 
     <div class="campo">
       <label for={`${id}-p1`}>Two-rate price in F1, in €/kWh</label>
-      <span class="aiuto" id={`${id}-p1-aiuto`}>The daytime band of the two-rate plan. Example: 0.22</span>
+      <span class="aiuto" id={`${id}-p1-aiuto`}>The daytime price of the two-rate plan. Example: 0.22</span>
       <input
         id={`${id}-p1`}
         name="p1"
@@ -72,7 +72,7 @@ const { id = 'calc-bioraria' } = Astro.props;
 
     <div class="campo">
       <label for={`${id}-p23`}>Two-rate price in F2 and F3, in €/kWh</label>
-      <span class="aiuto" id={`${id}-p23-aiuto`}>The evening, night and holiday band. Example: 0.16</span>
+      <span class="aiuto" id={`${id}-p23-aiuto`}>The evening, night and holiday price. Example: 0.16</span>
       <input
         id={`${id}-p23`}
         name="p23"
@@ -86,7 +86,7 @@ const { id = 'calc-bioraria' } = Astro.props;
 
     <div class="campo">
       <label for={`${id}-fissam`}>Fixed annual fee, in euros (optional)</label>
-      <span class="aiuto" id={`${id}-fissam-aiuto`}>If the offer requires it. Leave blank if it is zero</span>
+      <span class="aiuto" id={`${id}-fissam-aiuto`}>If the offer charges one. Leave blank if it is zero</span>
       <input
         id={`${id}-fissam`}
         name="fissam"
@@ -100,7 +100,7 @@ const { id = 'calc-bioraria' } = Astro.props;
 
     <div class="campo">
       <label for={`${id}-fissab`}>Fixed annual fee for the two-rate plan, in euros (optional)</label>
-      <span class="aiuto" id={`${id}-fissab-aiuto`}>If the offer requires it. Leave blank if it is zero</span>
+      <span class="aiuto" id={`${id}-fissab-aiuto`}>If the offer charges one. Leave blank if it is zero</span>
       <input
         id={`${id}-fissab`}
         name="fissab"
@@ -116,14 +116,14 @@ const { id = 'calc-bioraria' } = Astro.props;
   <div class="risultato" aria-live="polite" aria-atomic="true">
     <div class="risultato-principale">
       <span class="valore" data-risultato>—</span>
-      <span class="piccolo tenue" data-etichetta>choose consumption and prices</span>
+      <span class="piccolo tenue" data-etichetta>enter consumption and prices</span>
     </div>
     <div class="dettaglio">
-      <div><span>Flat-rate cost, energy supply and fixed fee</span><span data-costo-mono>—</span></div>
-      <div><span>Two-rate cost, energy supply and fixed fee</span><span data-costo-bio>—</span></div>
+      <div><span>Flat-rate cost, energy and fixed fee</span><span data-costo-mono>—</span></div>
+      <div><span>Two-rate cost, energy and fixed fee</span><span data-costo-bio>—</span></div>
       <div><span>Difference (two-rate minus flat rate)</span><span data-differenza>—</span></div>
       <div><span>Share of consumption in F1</span><span data-quota-f1>—</span></div>
-      <div><span>Indifference threshold</span><span data-soglia>—</span></div>
+      <div><span>Break-even point</span><span data-soglia>—</span></div>
     </div>
   </div>
 
@@ -133,9 +133,9 @@ const { id = 'calc-bioraria' } = Astro.props;
   </div>
 
 <p class="nota-calcolo">
-    The account compares the energy supply and the fixed annual fee you enter. VAT (IVA, value added tax), transportation, system charges e
-    taxes do not enter: with the same total consumption they weigh equally on both tariffs. Prices and ranges are
-    those of your offer: in the free market the supplier can use different ranges and prices from those of ARERA (Italian energy regulator).
+    The comparison covers energy supply and the fixed annual fee you enter. VAT (IVA, value added tax), transport, system charges and
+    taxes are left out: with the same total consumption they weigh the same on both plans. Prices and time bands are those of your
+    offer. In the free market, a supplier can use different bands and prices from ARERA (Italian energy regulator).
   </p>
 </section>
 
@@ -168,7 +168,7 @@ const { id = 'calc-bioraria' } = Astro.props;
       if (uscita) uscita.textContent = '—';
       for (const nome of ['etichetta', 'costo-mono', 'costo-bio', 'differenza', 'quota-f1', 'soglia']) {
         const nodo = cella(nome);
-        if (nodo) nodo.textContent = nome === 'etichetta' ? 'choose consumption and prices' : '—';
+        if (nodo) nodo.textContent = nome === 'etichetta' ? 'enter consumption and prices' : '—';
       }
     };
 
