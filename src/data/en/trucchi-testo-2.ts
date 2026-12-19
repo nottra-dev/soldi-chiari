@@ -193,9 +193,9 @@ export const testoTrucchi2: Record<string, TestoTrucco> = {
   'scadenza-o-preferibilmente-entro': {
     glossario: [
       {
-        termine: 'CE marking',
+        termine: 'CE marking (EC)',
         spiegazione:
-          'The European mark showing a product meets safety rules.',
+          'The European mark showing a product meets safety rules. EC means European Community.',
       },
     ],
     seSbagli: [
