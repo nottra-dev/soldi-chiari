@@ -6,6 +6,7 @@ import { spiegazioniRisparmio } from './spiegazioni-risparmio';
 import { spiegazioniNuoveA } from './spiegazioni-nuove-a';
 import { spiegazioniNuoveB } from './spiegazioni-nuove-b';
 import { spiegazioniExtra } from './spiegazioni-extra';
+import { spiegazioniSecrets } from './spiegazioni-secrets';
 
 const tutte: Record<string, Spiegazione> = {
   ...spiegazioniBollette,
@@ -15,6 +16,7 @@ const tutte: Record<string, Spiegazione> = {
   ...spiegazioniNuoveA,
   ...spiegazioniNuoveB,
   ...spiegazioniExtra,
+  ...spiegazioniSecrets,
 };
 
 export const spiegazioneDi = (slug: string): Spiegazione => {
