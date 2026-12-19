@@ -132,6 +132,26 @@ const calcolatori = [
     </div>
   </section>
 
+  <section class="sezione contenitore" aria-labelledby="nuove-titolo" style="border-top:1px solid var(--riga)">
+    <p class="occhiello">New sections</p>
+    <h2 id="nuove-titolo" style="margin-top:8px">Buying property abroad and the system's secrets</h2>
+    <p class="tenue" style="margin-top:8px;max-width:52ch">
+      Two new sections: how to buy property outside Italy, country by country, and how the tax system really works.
+    </p>
+    <div class="griglia-guide griglia-indice" style="margin-top:24px">
+      <article class="scheda-guida" data-nuova="world">
+        <h3><a href="/en/world/">In the world</a></h3>
+        <p class="piccolo tenue">Costs, taxes, mortgage and tax residence for 10 countries. Plus 12 cross-cutting guides.</p>
+        <p class="tempo">22 guides</p>
+      </article>
+      <article class="scheda-guida" data-nuova="secrets">
+        <h3><a href="/en/secrets/">The system's secrets</a></h3>
+        <p class="piccolo tenue">Tax evasion, assessment and collection, explained in plain words.</p>
+        <p class="tempo">Guides and official sources</p>
+      </article>
+    </div>
+  </section>
+
   <section class="sezione contenitore" aria-labelledby="sezioni-titolo">
     <h2 id="sezioni-titolo" class="sr-solo">The four sections</h2>
     <div class="sezione-riga" style="border-top:0;padding-top:0">
@@ -275,6 +295,16 @@ const calcolatori = [
       </div>
     </div>
   </section>
+
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-nuova]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const w = window as Window & { nottraTrack?: (name: string, params?: Record<string, string | number>) => void };
+        const nome = el.dataset.nuova;
+        if (nome) w.nottraTrack?.('nuova_sezione', { sezione: nome });
+      });
+    });
+  </script>
 
   <script>
     const campo = document.querySelector<HTMLInputElement>('[data-filtro]');
