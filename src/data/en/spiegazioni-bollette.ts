@@ -586,7 +586,7 @@ export const spiegazioniBollette: Record<string, Spiegazione> = {
 
   'mercato-libero-e-tutelato': {
     dueRighe:
-      'Since 2024 households are all in the free market. The protected service stays only for some vulnerable people, under strict rules.',
+      'The old protected market is no longer the rule. The Gradual Protection Service is temporary, and it ends on 1 April 2027 for customers who are not vulnerable. The protected service stays only for vulnerable people, under strict rules.',
     paroleSemplici: [
       'In the free market the price is set by the offer you sign with your supplier. You can change whenever you want.',
       'In the protected service the price is set by the energy authority and updated at intervals. It is not necessarily lower.',
