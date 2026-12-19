@@ -297,11 +297,11 @@ export const spiegazioniRisparmio: Record<string, Spiegazione> = {
     ],
     glossario: [
       {
-        termine: 'Canon',
+        termine: 'Fee',
         spiegazione: 'The fixed cost of the account, charged monthly or annually.',
       },
       {
-        termine: 'bollo',
+        termine: 'Bollo (stamp duty)',
         spiegazione:
           'The tax of €34.20 per year on the account. You only pay if the average balance exceeds €5,000.',
       },
@@ -325,7 +325,7 @@ export const spiegazioniRisparmio: Record<string, Spiegazione> = {
           'Download account statements. We need the whole year, because some items only arrive once.',
       },
       {
-        titolo: 'Add the fixed itemss',
+        titolo: 'Add the fixed items',
         testo:
           'Fee, bollo (tax stamp or car tax) and account maintenance costs. They are the part you pay even if you do nothing.',
       },
@@ -421,14 +421,14 @@ export const spiegazioniRisparmio: Record<string, Spiegazione> = {
           'Check the date range. A quarterly statement contains many more transactions than a monthly one.',
       },
       {
-        titolo: 'Look at the two sales',
+        titolo: 'Look at the two balances',
         testo:
           'Compare accounting and available balance. If they are different, there is an operation underway.',
       },
       {
         titolo: 'Scroll through the operations one by one',
         testo:
-          'Start with the largest itemss. A charge you don\'t recognize should be disputed immediately, not at the end of the year.',
+          'Start with the largest items. A charge you don\'t recognize should be disputed immediately, not at the end of the year.',
       },
       {
         titolo: 'Check recurring expenses',
