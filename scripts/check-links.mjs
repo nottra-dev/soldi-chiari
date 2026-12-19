@@ -175,7 +175,7 @@ for (const pagina of pagine) {
     const MAP_EN_IT = { secrets: 'segreti', world: 'mondo' };
     const mappa = (p, mappa) => p.replace(/^\/([^/]+)(?=\/|$)/, (match, seg) => '/' + (mappa[seg] || seg));
     const attesoIt = relativo.startsWith('/en/') ? mappa(relativo.slice(3), MAP_EN_IT) : relativo;
-    const attesoEn = relativo.startsWith('/en/') ? relativo : relativo === '/' ? '/en/' : '/en' + mappa(relativo, MAP_EN_IT);
+    const attesoEn = relativo.startsWith('/en/') ? relativo : relativo === '/' ? '/en/' : '/en' + mappa(relativo, MAP_IT_EN);
     const urlIt = 'https://soldi-chiari.pages.dev' + attesoIt;
     const urlEn = 'https://soldi-chiari.pages.dev' + attesoEn;
     if (hreflang.it !== urlIt) problemi.push(`${relativo} hreflang it errato: ${hreflang.it ?? 'mancante'}`);
@@ -204,7 +204,7 @@ for (const pagina of pagine) {
   const twitterImage = html.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1] ?? '';
   if (!ogImage) seo.push(`${relativo}: og:image mancante`);
   else {
-    const ogImage = ogImage.split('/').pop() ?? '';
+    const nomeOg = ogImage.split('/').pop() ?? '';
     if (!(await esiste(path.join(DIST, 'og', nomeOg)))) seo.push(`${relativo}: file og:image mancante ${nomeOg}`);
     if (twitterImage !== ogImage) seo.push(`${relativo}: twitter:image diversa da og:image`);
   }
