@@ -3,13 +3,13 @@ import type { Spiegazione } from '../tipi';
 export const spiegazioniTasse: Record<string, Spiegazione> = {
   'come-si-calcola-irpef': {
     dueRighe:
-      'The IRPEF (Italian personal income tax) is calculated piecemeal: each income bracket has its own rate, and the lower brackets cost less.',
+      'IRPEF (Italian personal income tax) is calculated piece by piece: each income bracket has its own rate, and the lower brackets cost less.',
     paroleSemplici: [
       'Imagine three buckets. In the first you put the first €28,000 of income, in the second up to €50,000, in the third the rest.',
-      'On the first bucket you pay 23%. On the second 33%. On the third 43%. You don\'t pay the highest rate on everything.',
-      'Example: with €30,000 you pay €6,440 on the first 28,000 and €660 on the additional 2,000. Total €7,100.',
-      'Then comes the work deduction: with €30,000 it is worth around €1,736. The tax drops to approximately €5,364.',
-      'The tax thus calculated is paid into the paycheck every month. At the end of the year the adjustment corrects the discrepancies.',
+      'On the first bucket you pay 23%. On the second 33%. On the third 43%. You do not pay the top rate on everything.',
+      'Example: with €30,000 you pay €6,440 on the first 28,000 and €660 on the extra 2,000. Total €7,100.',
+      'Then comes the work deduction: with €30,000 it is worth around €1,736. The tax drops to about €5,364.',
+      'The tax calculated this way is paid through your payslip every month. At the end of the year the adjustment corrects any difference.',
     ],
     glossario: [
       {
@@ -18,7 +18,7 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
           'Personal income tax. It is paid on salary, rent and other income, with tiered rates.',
       },
       {
-        termine: 'Echelon',
+        termine: 'Bracket',
         spiegazione: 'An income bracket with its tax rate. The high rate applies only to the part above the threshold.',
       },
       {
@@ -27,10 +27,10 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       },
       {
         termine: 'Deduction',
-        spiegazione: 'An amount that is deducted from the calculated tax. It reduces your tax, not your income.',
+        spiegazione: 'An amount taken off the calculated tax. It reduces your tax, not your income.',
       },
       {
-        termine: 'Taxable',
+        termine: 'Taxable income',
         spiegazione: 'The portion of income on which the tax is calculated, after contributions and other reductions.',
       },
     ],
@@ -38,7 +38,7 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       {
         titolo: 'Start with taxable income',
         testo:
-          'Take the annual income and subtract the contributions paid. The result is the basis on which you calculate the tax.',
+          'Take the annual income and subtract the contributions paid. The result is the base on which you calculate the tax.',
       },
       {
         titolo: 'Apply the three brackets',
@@ -48,19 +48,19 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       {
         titolo: 'Remove the work deduction',
         testo:
-          'The deduction depends on the income bracket. Subtract it from the gross tax and get the net tax.',
+          'The deduction depends on the income bracket. Subtract it from the gross tax and you get the net tax.',
       },
       {
-        titolo: 'Add the additional ones',
+        titolo: 'Add the surcharges',
         testo:
-          'The Region and Municipality apply their own income tax. It is added to the IRPEF (Italian personal income tax) and appears on the pay slip.',
+          'The Region and Municipality apply their own income tax. It is added to IRPEF (Italian personal income tax) and appears on the payslip.',
       },
     ],
     controlli: [
       'You applied the rates only to the income portion of each bracket.',
       'You removed contributions before calculating.',
       'You used your bracket deduction.',
-      'You have added local additional charges.',
+      'You added the local surcharges.',
     ],
     quantoCiVuole: [
       'The calculation takes ten minutes with the calculator.',
@@ -69,94 +69,94 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
     ],
     quandoNo: [
       'You have income from self-employment: the rules and deductions change.',
-      'You have rental income – it adds up and can put you in a higher bracket.',
-      'You have multiple employers: each applies deductions and the adjustment settles the bill.',
-      'You have income that is exempt or taxed at source: it doesn\'t all come into the same base.',
+      'You have rental income: it adds up and can put you in a higher bracket.',
+      'You have more than one employer: each applies deductions and the adjustment settles the bill.',
+      'You have income that is exempt or taxed at source: it does not all enter the same base.',
     ],
     seSbagli: [
       {
-        titolo: 'Apply the highest rate to all income',
+        titolo: 'Apply the top rate to all income',
         testo:
-          'You get a huge, wrong tax. Rates apply per piece, not the total.',
+          'You get a huge, wrong tax. Rates apply per piece, not to the total.',
       },
       {
-        titolo: 'Forget the additional charges',
+        titolo: 'Forget the surcharges',
         testo:
           'The tax you pay is higher than the calculated one. Region and Municipality add their part.',
       },
       {
-        titolo: 'Confuse deduction and deduction',
+        titolo: 'Confuse deduction with deduction from income',
         testo:
-          'The deduction reduces the tax, the deduction reduces the income. The two things are not equal.',
+          'A deduction lowers the tax; a deduction from income lowers the taxable income. The two are not the same.',
       },
     ],
   },
 
   addizionali: {
     dueRighe:
-      'The additional taxes are two local taxes that are added to the income tax: one for the Region, one for the Municipality.',
+      'The surcharges are two local taxes added to income tax: one for the Region, one for the Municipality.',
     paroleSemplici: [
       'The regional surcharge is paid in the region where you have tax residence. Rates change from region to region.',
-      'The municipal surcharge is paid in the municipality of residence. Each Municipality decides its own rate, within a legal limit.',
-      'Example: with €30,000 of income, in Lombardy the regional surtax is around €360. The municipal one, at 8 per thousand, another €240.',
-      'The two items appear on the pay slip together with the income tax. They are usually paid in ten or eleven installments.',
-      'If you have changed residence during the year, the bill is divided between the two Municipalities. It often happens that you see different amounts.',
+      'The municipal surcharge is paid in the municipality of residence. Each Municipality sets its own rate, within a legal limit.',
+      'Example: with €30,000 of income, in Lombardy the regional surcharge is around €360. The municipal one, at 8 per thousand, another €240.',
+      'The two items appear on the payslip together with income tax. They are usually paid in ten or eleven instalments.',
+      'If you changed residence during the year, the bill is split between the two Municipalities. It often happens that you see different amounts.',
     ],
     glossario: [
       {
         termine: 'Regional surcharge',
-        spiegazione: 'The tax that is paid to the Region of residence, calculated on the total income.',
+        spiegazione: 'The tax paid to the Region of residence, calculated on total income.',
       },
       {
         termine: 'Municipal surcharge',
-        spiegazione: 'The tax that is paid to the municipality of residence. The rate is decided by the Municipality.',
+        spiegazione: 'The tax paid to the municipality of residence. The rate is set by the Municipality.',
       },
       {
         termine: 'IRPEF',
         spiegazione:
-          'Personal income tax. The additional charges are calculated on the same income basis.',
+          'Personal income tax. The surcharges are calculated on the same income base.',
       },
       {
         termine: 'Exemption threshold',
-        spiegazione: 'The income below which the municipal surtax is not paid. Every municipality can provide it.',
+        spiegazione: 'The income below which the municipal surcharge is not paid. Every municipality can provide one.',
       },
       {
-        termine: 'Tax residency',
-        spiegazione: 'The place where you are registered as a resident for tax purposes, usually the house where you usually live.',
+        termine: 'Tax residence',
+        spiegazione: 'The place where you are registered as a resident for tax purposes, usually the home where you normally live.',
       },
       {
         termine: 'F24',
         spiegazione:
-          'The form with which taxes and contributions are paid. It is used for payments that do not come from the pay slip.',
+          'The form used to pay taxes and contributions. It is used for payments that do not come from the payslip.',
       },
     ],
     passi: [
       {
         titolo: 'Find your region and your municipality',
         testo:
-          'Tax residency on January 1st counts. If you moved during the year, the count is divided.',
+          'Tax residence on 1 January counts. If you moved during the year, the count is split.',
       },
       {
-        titolo: 'Look for rates',
+        titolo: 'Look for the rates',
         testo:
-          'You can find the regional rates on the Region\'s website. Municipal ones in the Municipality resolution, usually published online.',
+          'You can find the regional rates on the Region\'s website. The municipal ones in the Municipality resolution, usually published online.',
       },
       {
-        titolo: 'Calculate the two additions',
+        titolo: 'Calculate the two surcharges',
         testo:
           'Multiply the rate by your taxable income. Apply the exemption thresholds, if the Municipality provides them.',
       },
       {
-        titolo: 'Check your pay slip',
+        titolo: 'Check your payslip',
         testo:
-          'The additional charges appear as separate deductions. Check that the rate used is the correct one.',
+          'The surcharges appear as separate deductions. Check that the rate used is the correct one.',
       },
     ],
     controlli: [
       'The residence used is the correct one.',
       'The rates are those of the current year.',
       'Exemption thresholds apply.',
-      'The deductions in the envelope have the expected amount.',
+      'The deductions on the payslip have the expected amount.',
     ],
     quantoCiVuole: [
       'The calculation takes ten minutes, with the rates at hand.',
@@ -164,73 +164,73 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       'A residence error can be worth a few hundred euros in a year.',
     ],
     quandoNo: [
-      'You only have income from a pension or from employed work: the additional payments are still paid, but the calculation is done by the substitute.',
-      'You changed residence at the end of the year: the Municipality applies the rules of the period.',
-      'The Municipality has approved a new rate: until approval, the one from the previous year applies.',
-      'You have exempt income: it does not enter the additional tax base.',
+      'You only have income from a pension or from employed work: the surcharges are still paid, but the calculation is done by the withholding agent.',
+      'You changed residence at the end of the year: the Municipality applies the rules for the period.',
+      'The Municipality has approved a new rate: until approval, the previous year\'s rate applies.',
+      'You have exempt income: it does not enter the surcharge base.',
     ],
     seSbagli: [
       {
-        titolo: 'You do not update the residence',
+        titolo: 'You do not update your residence',
         testo:
-          'You pay the surcharge of the wrong municipality. Notify the registry office and the employer of the change.',
+          'You pay the surcharge of the wrong municipality. Notify the registry office and your employer of the change.',
       },
       {
         titolo: 'Apply the exemption threshold where it does not exist',
         testo:
-          'You pay less than you should and the balance presents you with the bill. Check the resolution of your Municipality.',
+          'You pay less than you should and the settlement presents you with the bill. Check your Municipality\'s resolution.',
       },
       {
-        titolo: 'Ignore the additional charges in the estimate',
+        titolo: 'Ignore the surcharges in your estimate',
         testo:
-          'Hundreds of euros also weigh on the annual income. When comparing two salaries they must always be included.',
+          'Hundreds of euros also weigh on annual income. When comparing two salaries they must always be included.',
       },
     ],
   },
 
   'chi-deve-dichiarare': {
     dueRighe:
-      'You must declare income when taxes have not already been paid at source or when you have multiple sources of income.',
+      'You must declare income when taxes have not already been paid at source or when you have more than one source of income.',
     paroleSemplici: [
-      'If you only have a salary or pension, the declaration is usually not necessary. Taxes are already withheld by those who pay you.',
+      'If you only have a salary or pension, the return is usually not necessary. Taxes are already withheld by whoever pays you.',
       'It is useful when you have two incomes, rent, self-employment or expenses you want to recover.',
       'Example: you have a salary and rent of €6,000 per year. The rent is not taxed at source, so it must be declared.',
-      'It is also useful if you have received the social bonus or other exempt sums and need to check the requirements.',
-      'If you do not declare, the Agenzia delle Entrate (Italian tax agency) may notice this and ask for tax, interest and penalties.',
+      'It is also useful if you received the social bonus or other exempt sums and need to check the requirements.',
+      'If you do not declare, the Agenzia delle Entrate (Italian tax agency) may notice and ask for tax, interest and penalties.',
     ],
     glossario: [
       {
-        termine: 'Declaration',
-        spiegazione: 'The document with which you communicate your income for the year to the Agenzia delle Entrate (Italian tax agency).',
+        termine: 'Tax return',
+        spiegazione: 'The document with which you tell the Agenzia delle Entrate (Italian tax agency) your income for the year.',
       },
       {
         termine: 'Tax withholding agent',
         spiegazione:
-          'Who pays your salary or pension and withholds taxes for you. It is the employer or the pension institution.',
+          'Whoever pays your salary or pension and withholds taxes for you. It is the employer or the pension institution.',
       },
       {
         termine: 'Rental income',
-        spiegazione: 'The amount you earn by renting a property. It is taxed on return, not at source.',
+        spiegazione: 'The amount you earn by renting a property. It is taxed on the return, not at source.',
       },
       {
-        termine: 'Match VAT',
-        spiegazione: 'The number that identifies those who work on their own. Those who have it usually have to declare.',
+        termine: 'VAT number',
+        spiegazione: 'The number that identifies those who work on their own. Those who have one usually have to file a return.',
       },
       {
         termine: 'Form 730',
         spiegazione:
-          'The simplified form of the declaration, designed for employees and pensioners.',
+          'The simplified form of the return, designed for employees and pensioners.',
       },
       {
-        termine: 'Sanction',
-        spiegazione: 'The extra amount you pay for an error or delay. It grows if the declaration is completely missing.',
+        termine: 'Penalty',
+        spiegazione: 'The extra amount you pay for an error or delay. It grows if the return is completely missing.',
       },
     ],
     passi: [
       {
         titolo: 'List your income for the year',
         testo:
-          'Write salaries, pensions, rent, odd jobs. If income has not been withheld, it must be declared.',
+          'Write down salaries, pensions, rent, odd jobs. If income has not been withheld, it must be declared.',
       },
       {
         titolo: 'Look at the CU (single tax certificate)',
@@ -238,71 +238,71 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
           'The CU (single tax certificate) reports salaries and deductions. Compare it with what you actually received.',
       },
       {
-        titolo: 'Choose the model',
+        titolo: 'Choose the form',
         testo:
-          'The Form 730 (Italian annual tax return) is simpler, but does not cover all cases. If you have match VAT (IVA, value added tax), you need the complete model.',
+          'The Form 730 (Italian annual tax return) is simpler, but does not cover all cases. If you have a VAT number, you need the full form.',
       },
       {
-        titolo: 'Check the expiration',
+        titolo: 'Check the deadline',
         testo:
           'The dates change every year. Mark it on your calendar and prepare the documents a month in advance.',
       },
     ],
     controlli: [
-      'You listed all the incomes, even the small ones.',
-      'The CU (single tax certificate) corresponds to the pay slips.',
-      'You\'ve chosen the right model for your situation.',
-      'You have kept receipts for deductible expenses.',
+      'You listed all incomes, even the small ones.',
+      'The CU (single tax certificate) matches the payslips.',
+      'You chose the right form for your situation.',
+      'You kept receipts for deductible expenses.',
     ],
     quantoCiVuole: [
-      'A simple statement takes half an hour to an hour.',
-      'With a tax assistance center you usually need an appointment, with a wait of a few weeks.',
-      'A late declaration costs from €25 upwards, and the amount increases with the delay.',
+      'A simple return takes half an hour to an hour.',
+      'With a tax assistance centre you usually need an appointment, with a wait of a few weeks.',
+      'A late return costs from €25 upwards, and the amount rises with the delay.',
     ],
     quandoNo: [
-      'You only have one salary and no expenses to deduct: you usually don\'t have to declare anything.',
-      'You only have income taxed at source, without other items: the declaration may not be useful.',
-      'You are dependent on a family member: the declaration is made by the person who supports you.',
-      'You have exempt income below the legal thresholds: they do not enter the declaration.',
+      'You only have one salary and no expenses to deduct: you usually do not have to file anything.',
+      'You only have income taxed at source, with no other items: the return may not be useful.',
+      'You are dependent on a family member: the return is filed by the person who supports you.',
+      'You have exempt income below the legal thresholds: it does not enter the return.',
     ],
     seSbagli: [
       {
         titolo: 'You do not declare a rent',
         testo:
-          'The Agenzia delle Entrate (Italian tax agency) can be seen from the registered contract. Tax, interest and penalty arrive.',
+          'The Agenzia delle Entrate (Italian tax agency) can see it from the registered contract. Tax, interest and penalty arrive.',
       },
       {
-        titolo: 'You declare late',
+        titolo: 'You file late',
         testo:
-          'The fine is reduced if you pay immediately and correct it. Waiting for the letter makes it grow.',
+          'The fine is reduced if you pay immediately and correct it. Waiting for the letter from the Agency makes it grow.',
       },
       {
         titolo: 'You forget a deductible expense',
         testo:
-          'You don\'t risk penalties, but you lose money. You can correct within the deadlines with a supplementary declaration.',
+          'You do not risk penalties, but you lose money. You can correct within the deadlines with a supplementary return.',
       },
     ],
   },
 
   '730-precompilato': {
     dueRighe:
-      'The Form 730 (Italian annual tax return) is a declaration already completed by the Agenzia delle Entrate (Italian tax agency). You check it, correct it and send it.',
+      'The Form 730 (Italian annual tax return) is a return already completed by the Agenzia delle Entrate (Italian tax agency). You check it, correct it and send it.',
     paroleSemplici: [
-      'The Agenzia delle Entrate (Italian tax agency) prepares the model with the data it receives: salaries, pensions, medical expenses, mortgage interest.',
-      'You enter, read and decide whether to accept or modify. You don\'t have to copy the numbers the state already has.',
-      'Example: the model reports €700 in medical expenses. If you have more, you add them and the tax goes down.',
-      'If you accept without modifications, the controls on the documents are lighter. If you make changes, you must keep your receipts.',
-      'Online submission is free. A tax assistance center asks for a fee to help you fill it out.',
+      'The Agenzia delle Entrate (Italian tax agency) prepares the form with the data it receives: salaries, pensions, medical expenses, mortgage interest.',
+      'You go in, read it and decide whether to accept or change it. You do not have to copy the numbers the state already has.',
+      'Example: the form reports €700 in medical expenses. If you have more, you add them and the tax goes down.',
+      'If you accept without changes, the checks on the documents are lighter. If you make changes, you must keep your receipts.',
+      'Online filing is free. A tax assistance centre asks for a fee to help you fill it out.',
     ],
     glossario: [
       {
         termine: 'Form 730',
         spiegazione:
-          'The Form 730 (Italian annual tax return) already filled in by Agenzia delle Entrate (Italian tax agency) with the data that the banks and employers have sent you.',
+          'The Form 730 (Italian annual tax return) already filled in by the Agenzia delle Entrate (Italian tax agency) with the data that banks and employers have sent.',
       },
       {
-        termine: 'Declaration',
-        spiegazione: 'The document with which you communicate your income and expenses to the Agenzia delle Entrate (Italian tax agency).',
+        termine: 'Tax return',
+        spiegazione: 'The document with which you tell the Agenzia delle Entrate (Italian tax agency) your income and expenses.',
       },
       {
         termine: 'Deduction',
@@ -310,16 +310,16 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       },
       {
         termine: 'Adjustment',
-        spiegazione: 'The correction between tax paid and tax due, which arrives in the envelope or in the pension.',
+        spiegazione: 'The correction between tax paid and tax due, which arrives in your payslip or pension.',
       },
       {
-        termine: 'Electronic dispatch',
-        spiegazione: 'Sending the declaration done online, with your digital identity.',
+        termine: 'Online filing',
+        spiegazione: 'Sending the return done online, with your digital identity.',
       },
       {
-        termine: 'Tax assistance center',
+        termine: 'Tax assistance centre',
         spiegazione:
-          'An office that helps fill out the declaration. It is also called CAF (tax assistance centre) and usually asks for a contribution.',
+          'An office that helps fill out the return. It is also called CAF (tax assistance centre) and usually asks for a contribution.',
       },
     ],
     passi: [
@@ -329,7 +329,7 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
           'Open the Agenzia delle Entrate (Italian tax agency) website and log in with the credentials you use for public services.',
       },
       {
-        titolo: 'Read the pre-populated data',
+        titolo: 'Read the pre-filled data',
         testo:
           'Check income, expenses and deductions. Each item has a source: the bank, the employer, the pharmacist.',
       },
@@ -341,25 +341,25 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       {
         titolo: 'Send and keep the receipt',
         testo:
-          'After sending, download the receipt and declaration. They are needed if you need to correct or demonstrate the sending.',
+          'After sending, download the receipt and the return. They are needed if you must correct or prove the filing.',
       },
     ],
     controlli: [
-      'The incomes listed correspond to the pay slips.',
+      'The incomes listed match the payslips.',
       'Medical bills are complete.',
-      'The mortgage interest is indicated.',
-      'You have the receipt of the shipment.',
+      'Mortgage interest is shown.',
+      'You have the filing receipt.',
     ],
     quantoCiVuole: [
-      'Checking and submitting takes anywhere from twenty minutes to an hour.',
-      'A tax assistance center usually asks for €30 to €80 for the simple model.',
-      'An error corrected within the deadline costs nothing. Afterwards, it may cost you a reduced fine.',
+      'Checking and filing takes from twenty minutes to an hour.',
+      'A tax assistance centre usually asks for €30 to €80 for the simple form.',
+      'An error corrected within the deadline costs nothing. Afterwards, it may cost a reduced fine.',
     ],
     quandoNo: [
-      'You have game VAT (IVA, value added tax): Form 730 (Italian annual tax return) is not enough, you need the complete declaration.',
-      'You have foreign income: often the pre-filled form does not contain them.',
-      'You have expenses not communicated by anyone: you have to add them yourself, otherwise they are not valid.',
-      'You have changed residence abroad: the rules change.',
+      'You have a VAT number: Form 730 (Italian annual tax return) is not enough, you need the full return.',
+      'You have foreign income: the pre-filled form often does not contain it.',
+      'You have expenses not communicated by anyone: you must add them yourself, otherwise they are not valid.',
+      'You have moved your residence abroad: the rules change.',
     ],
     seSbagli: [
       {
@@ -370,12 +370,12 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       {
         titolo: 'Add expenses without receipts',
         testo:
-          'In case of inspection you cannot prove the expense. Keep the documents for five years.',
+          'In case of an inspection you cannot prove the expense. Keep the documents for five years.',
       },
       {
-        titolo: 'You do not submit by the deadline',
+        titolo: 'You do not file by the deadline',
         testo:
-          'You can submit late with a reduced penalty. Waiting for the letter from the Agency costs more.',
+          'You can file late with a reduced penalty. Waiting for the letter from the Agency costs more.',
       },
     ],
   },
