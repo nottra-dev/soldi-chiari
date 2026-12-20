@@ -1,1 +1,308 @@
-PLACEHOLDER
+---
+interface Props {
+  id?: string;
+}
+const { id = 'isee' } = Astro.props;
+
+const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; inputmode: 'numeric' | 'decimal' }[] = [
+  { nome: 'componenti', etichetta: 'Componenti del nucleo familiare', aiuto: 'Quante persone, te compreso. Esempio: 3', esempio: '3', inputmode: 'numeric' },
+  { nome: 'figli', etichetta: 'Figli conviventi', aiuto: 'Solo quelli che vivono con te. Esempio: 2', esempio: '2', inputmode: 'numeric' },
+  { nome: 'disabili', etichetta: 'Componenti con disabilità media, grave o non autosufficienti', aiuto: 'Contano per una maggiorazione della scala. Esempio: 0', esempio: '0', inputmode: 'numeric' },
+  { nome: 'lavoro', etichetta: 'Reddito da lavoro dipendente o assimilato, in euro', aiuto: 'Il reddito annuo lordo di chi lavora. Esempio: 28000', esempio: '28000', inputmode: 'decimal' },
+  { nome: 'pensione', etichetta: 'Reddito da pensione, in euro', aiuto: 'Lascia vuoto se non c’è. Esempio: 0', esempio: '0', inputmode: 'decimal' },
+  { nome: 'altro', etichetta: 'Altri redditi del nucleo, in euro', aiuto: 'Autonomo, affitti, assegni, altro. Esempio: 0', esempio: '0', inputmode: 'decimal' },
+  { nome: 'mobiliare', etichetta: 'Patrimonio mobiliare, in euro', aiuto: 'Conti, titoli, fondi, polizze. Esempio: 12000', esempio: '12000', inputmode: 'decimal' },
+  { nome: 'immobiliare', etichetta: 'Patrimonio immobiliare, in euro', aiuto: 'Valore ai fini IMU di case e terreni. Esempio: 180000', esempio: '180000', inputmode: 'decimal' },
+  { nome: 'mutuo', etichetta: 'Mutuo residuo sulla casa, in euro', aiuto: 'Il debito che resta al 31 dicembre. Esempio: 90000', esempio: '90000', inputmode: 'decimal' },
+  { nome: 'affitto', etichetta: 'Canone di locazione annuo, in euro', aiuto: 'Solo se vivi in affitto con contratto registrato. Esempio: 7200', esempio: '7200', inputmode: 'decimal' },
+];
+---
+
+<section class="calcolatore" data-calcolatore-isee aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calcolatore</p>
+  <h2 id={`${id}-titolo`}>La stima dell’ISEE ordinario</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Scrivi quante persone vivono con te, i redditi e i risparmi. Il sito calcola una stima dell’ISEE (l’indicatore che
+    misura reddito e patrimonio della famiglia). Il valore ufficiale lo dà solo l’INPS (l’Istituto nazionale della
+    previdenza sociale) quando approva la DSU (la dichiarazione con cui chiedi l’ISEE). Tutto il calcolo resta nel tuo
+    browser.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    {
+      campi.map((campo) => (
+        <div class="campo">
+          <label for={`${id}-${campo.nome}`}>{campo.etichetta}</label>
+          <span class="aiuto" id={`${id}-${campo.nome}-aiuto`}>{campo.aiuto}</span>
+          <input
+            id={`${id}-${campo.nome}`}
+            name={campo.nome}
+            type="text"
+            inputmode={campo.inputmode}
+            placeholder={campo.esempio}
+            aria-describedby={`${id}-${campo.nome}-aiuto ${id}-${campo.nome}-errore`}
+          />
+          <span class="piccolo errore" id={`${id}-${campo.nome}-errore`} data-errore={campo.nome} role="alert" hidden></span>
+        </div>
+      ))
+    }
+    <div class="campo">
+      <span class="aiuto">Tre caselle che cambiano il conto</span>
+      <label class="casella">
+        <input id={`${id}-proprieta`} name="proprieta" type="checkbox" />
+        <span>Vivo in casa di proprietà</span>
+      </label>
+      <label class="casella">
+        <input id={`${id}-genitori`} name="genitori" type="checkbox" />
+        <span>Entrambi i genitori (o l’unico presente) hanno lavorato almeno 6 mesi nell’anno</span>
+      </label>
+      <label class="casella">
+        <input id={`${id}-bimbo`} name="bimbo" type="checkbox" />
+        <span>Nel nucleo c’è almeno un figlio sotto i 3 anni</span>
+      </label>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-isee>—</span>
+      <span class="piccolo tenue">ISEE stimato, all’anno</span>
+    </div>
+    <div class="dettaglio">
+      <div><span>Reddito equivalente (ISR, cioè il reddito dopo le franchigie)</span><span data-isr>—</span></div>
+      <div><span>Patrimonio equivalente (ISP, cioè la parte di patrimonio che conta)</span><span data-isp>—</span></div>
+      <div><span>Indicatore economico (ISE, cioè reddito più patrimonio)</span><span data-ise>—</span></div>
+      <div><span>Scala di equivalenza (il numero per cui si divide l’ISE)</span><span data-scala>—</span></div>
+    </div>
+  </div>
+
+  <svg data-grafico width="100%" height="130" viewBox="0 0 320 130" role="img" aria-label="Grafico ISEE" style="margin-top:16px;max-width:320px"></svg>
+  <p class="piccolo tenue" data-grafico-testo style="margin-top:8px"></p>
+
+  <details style="margin-top:16px" data-scenario-blocco>
+    <summary><strong>Confronta con scenario B</strong></summary>
+    <form class="campi" autocomplete="off" novalidate style="margin-top:12px">
+      <div class="campo"><label>Reddito da lavoro scenario B (€)</label><input name="scn-lavoro" type="text" inputmode="decimal" placeholder="28000" /></div>
+    </form>
+    <p class="piccolo tenue" data-scenario-esito aria-live="polite" style="margin-top:8px"></p>
+  </details>
+
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
+    Il conto segue il DPCM 159/2013, con le franchigie e le maggiorazioni in vigore nel 2026: ISE = ISR + 20% del
+    patrimonio, poi ISEE = ISE diviso la scala di equivalenza. È una stima, non un’attestazione: il valore ufficiale lo
+    dà solo l’INPS quando elabora la DSU. Franchigie applicate: 20% del lavoro dipendente fino a 3.000 €, oppure 20%
+    della pensione fino a 1.000 € (le due sono alternative); canone di locazione fino a 7.000 € più 500 € per ogni figlio
+    dopo il secondo; patrimonio mobiliare 6.000 € più 2.000 € per ogni componente dopo il primo, fino a 10.000 €, più
+    1.000 € per ogni figlio dopo il secondo. La casa di proprietà in cui vivi non pesa sotto i 52.500 € (più 2.500 € per
+    ogni figlio dopo il secondo) e sopra conta per due terzi dell’eccedenza. Restano fuori dal conto, per semplicità: la
+    franchigia per i redditi da lavoro autonomo, il reddito figurativo del patrimonio mobiliare, le spese mediche e gli
+    assegni di mantenimento, i trattamenti per disabilità, i nuclei con componenti in struttura o in convivenza, e
+    l’ISEE per le prestazioni familiari e per l’inclusione, che ha regole e soglie proprie. Nessun dato viene salvato o
+    inviato a un server: il calcolo resta nel browser.
+  </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>Come si calcola</strong></summary>
+    <p style="margin-top:8px">ISEE = (ISR + 20% × ISP) / parametro della scala di equivalenza. Esempio indicativo: nucleo con ISR 20.000 € e ISP 15.000 €.</p>
+  </details>
+</section>
+
+<script>
+  import { numeroItaliano } from '../lib/numero';
+
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-isee]');
+  if (radice) {
+    const grafico = radice.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = radice.querySelector<HTMLElement>('[data-grafico-testo]');
+    const scnLavoro = radice.querySelector<HTMLInputElement>('[name="scn-lavoro"]');
+    const scnEsito = radice.querySelector<HTMLElement>('[data-scenario-esito]');
+    const formatoValuta = new Intl.NumberFormat('it-IT', {
+      style: 'currency',
+      currency: 'EUR',
+      useGrouping: 'always',
+      maximumFractionDigits: 0,
+    });
+    const formatoScala = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 });
+    const nomi = ['componenti', 'figli', 'disabili', 'lavoro', 'pensione', 'altro', 'mobiliare', 'immobiliare', 'mutuo', 'affitto'];
+    let attivo = false;
+
+    const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+    const cella = (nome: string) => radice.querySelector<HTMLElement>(`[data-${nome}]`);
+
+    const errore = (nome: string, testo: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const input = campo(nome);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (input) {
+        if (testo) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+    };
+
+    const haErrore = (nome: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      return Boolean(nodo && !nodo.hidden && nodo.textContent?.trim());
+    };
+
+    const scrivi = (nome: string, testo: string) => {
+      const nodo = cella(nome);
+      if (nodo) nodo.textContent = testo;
+    };
+
+    const svuota = () => {
+      for (const nome of ['isee', 'isr', 'isp', 'ise', 'scala']) scrivi(nome, '—');
+    };
+
+    const scalaDi = (componenti: number) => {
+      const base = [0, 1, 1.57, 2.04, 2.46, 2.85];
+      return componenti <= 5 ? base[componenti] : 2.85 + 0.35 * (componenti - 5);
+    };
+
+    const calcola = () => {
+      const valori: Record<string, number> = {};
+      for (const nome of nomi) {
+        const grezzo = campo(nome)?.value.trim() ?? '';
+        valori[nome] = grezzo === '' ? 0 : numeroItaliano(grezzo);
+        let testo = '';
+        if (grezzo !== '') {
+          if (Number.isNaN(valori[nome])) testo = 'Scrivi un numero, senza lettere.';
+          else if (valori[nome] < 0) testo = 'Il numero non può essere negativo.';
+        }
+        errore(nome, attivo ? testo : '');
+      }
+
+      const componenti = valori.componenti;
+      const figli = valori.figli;
+      const disabili = valori.disabili;
+      const componentiValidi = Number.isInteger(componenti) && componenti >= 1 && componenti <= 15;
+      const figliValidi = Number.isInteger(figli) && figli >= 0 && componentiValidi && figli <= componenti - 1;
+      const disabiliValidi = Number.isInteger(disabili) && disabili >= 0 && componentiValidi && disabili <= componenti;
+
+      if (attivo) {
+        if (!componentiValidi && !haErrore('componenti')) {
+          errore('componenti', 'Inserisci un numero intero di componenti tra 1 e 15.');
+        }
+        if (componentiValidi && !figliValidi && !haErrore('figli')) {
+          errore('figli', 'Inserisci un numero intero di figli tra 0 e i componenti meno uno.');
+        }
+        if (componentiValidi && !disabiliValidi && !haErrore('disabili')) {
+          errore('disabili', 'Inserisci un numero intero tra 0 e i componenti del nucleo.');
+        }
+      }
+
+      const importiValidi = ['lavoro', 'pensione', 'altro', 'mobiliare', 'immobiliare', 'mutuo', 'affitto'].every(
+        (nome) => Number.isFinite(valori[nome]) && valori[nome] >= 0
+      );
+
+      if (!componentiValidi || !figliValidi || !disabiliValidi || !importiValidi) {
+        svuota();
+        return;
+      }
+
+      const pensione = valori.pensione;
+      const altro = valori.altro;
+      const mobiliare = valori.mobiliare;
+      const immobiliare = valori.immobiliare;
+      const mutuo = valori.mutuo;
+      const affitto = valori.affitto;
+
+      const stima = (lavoroVal: number) => {
+        const lavoro = lavoroVal;
+        const franchigiaLavoro = Math.min(lavoro * 0.2, 3000);
+        const franchigiaPensione = franchigiaLavoro > 0 ? 0 : Math.min(pensione * 0.2, 1000);
+        const redditi = lavoro + pensione + altro;
+        const figliOltreDue = Math.max(0, figli - 2);
+        const franchigiaAffitto = affitto > 0 ? Math.min(affitto, 7000 + 500 * figliOltreDue) : 0;
+        const isr = Math.max(0, redditi - franchigiaLavoro - franchigiaPensione - franchigiaAffitto);
+
+        const franchigiaMobiliare = Math.min(6000 + 2000 * (componenti - 1), 10000) + 1000 * figliOltreDue;
+        const mobiliareNetto = Math.max(0, mobiliare - franchigiaMobiliare);
+        const casaProprieta = campo('proprieta')?.checked ?? false;
+        const immobiliareNetto = Math.max(0, immobiliare - mutuo);
+        let immobiliareIsee = immobiliareNetto;
+        if (casaProprieta && immobiliare > 0) {
+          const sogliaCasa = 52500 + 2500 * figliOltreDue;
+          immobiliareIsee = immobiliareNetto > sogliaCasa ? (immobiliareNetto - sogliaCasa) * (2 / 3) : 0;
+        }
+        const isp = mobiliareNetto + immobiliareIsee;
+        const ise = isr + isp * 0.2;
+
+        let scala = scalaDi(componenti);
+        if (figli >= 5) scala += 0.5;
+        else if (figli === 4) scala += 0.35;
+        else if (figli === 3) scala += 0.2;
+
+        const genitori = campo('genitori')?.checked ?? false;
+        const bimbo = campo('bimbo')?.checked ?? false;
+        if (genitori && figli > 0) scala += bimbo ? 0.3 : 0.2;
+        scala += 0.5 * disabili;
+
+        const isee = ise / scala;
+        return { isee, isr, isp, ise, scala };
+      };
+
+      const res = stima(valori.lavoro);
+
+      scrivi('isee', formatoValuta.format(res.isee));
+      scrivi('isr', formatoValuta.format(res.isr));
+      scrivi('isp', formatoValuta.format(res.isp));
+      scrivi('ise', formatoValuta.format(res.ise));
+      scrivi('scala', formatoScala.format(res.scala));
+
+      if (grafico) {
+        const valori = [res.isr, res.isp, res.ise, res.isee];
+        const etichette = ['ISR', 'ISP', 'ISE', 'ISEE'];
+        const colori = ['#1f3dff', '#e8a33d', '#8f2f1f', '#0e7c5a'];
+        const max = Math.max(...valori, 1);
+        let y = 8;
+        let svg = '';
+        valori.forEach((v, i) => {
+          const w = Math.round((v / max) * 190);
+          svg += `<text x="92" y="${y + 12}" text-anchor="end" font-size="11" fill="#565851">${etichette[i]}</text>`;
+          svg += `<rect x="100" y="${y}" width="${w}" height="16" fill="${colori[i]}" rx="2" />`;
+          svg += `<text x="${100 + w + 6}" y="${y + 12}" font-size="11" fill="#0e1116">${formatoValuta.format(v)}</text>`;
+          y += 28;
+        });
+        grafico.innerHTML = svg;
+        grafico.setAttribute('aria-label', `ISR ${formatoValuta.format(res.isr)}, ISP ${formatoValuta.format(res.isp)}, ISE ${formatoValuta.format(res.ise)}, ISEE ${formatoValuta.format(res.isee)}`);
+      }
+      if (graficoTesto) graficoTesto.textContent = 'Barre proporzionali ai quattro valori.';
+
+      if (scnLavoro && scnEsito) {
+        const grezzo = scnLavoro.value.trim();
+        const sl = grezzo === '' ? NaN : numeroItaliano(grezzo);
+        if (Number.isFinite(sl) && sl >= 0) {
+          const rb = stima(sl);
+          const diff = res.isee - rb.isee;
+          scnEsito.textContent = diff > 0
+            ? `Con lo scenario B l’ISEE è ${formatoValuta.format(rb.isee)}: ${formatoValuta.format(Math.abs(diff))} in meno.`
+            : (diff < 0 ? `Con lo scenario B l’ISEE è ${formatoValuta.format(rb.isee)}: ${formatoValuta.format(Math.abs(diff))} in più.` : `I due scenari hanno lo stesso ISEE (${formatoValuta.format(rb.isee)}).`);
+        } else {
+          scnEsito.textContent = '';
+        }
+      }
+    };
+
+    nomi.forEach((nome) =>
+      campo(nome)?.addEventListener('input', () => {
+        attivo = true;
+        calcola();
+      })
+    );
+    scnLavoro?.addEventListener('input', () => { attivo = true; calcola(); });
+    ['proprieta', 'genitori', 'bimbo'].forEach((nome) =>
+      campo(nome)?.addEventListener('change', () => {
+        attivo = true;
+        calcola();
+      })
+    );
+    calcola();
+  }
+</script>
