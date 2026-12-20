@@ -185,7 +185,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
     <a href="#contenuto" class="salto">{T.salto}</a>
     <header class="testata">
       <div class="contenitore testata-griglia">
-        <a href={isEn ? '/en/' : '/'} class="marchio-link" aria-label={T.marchioHome}>
+        <a href={isEn ? '/en/' : '/'} class="marchio-link">
           <span class="marchio">Soldi<span>Chiari</span></span>
         </a>
         <nav aria-label={T.nav} class="navigazione">
@@ -197,7 +197,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
           <a class="lingua" href={isEn ? percorsoItLink : percorsoEn} hreflang={isEn ? 'it' : 'en'} lang={isEn ? 'it' : 'en'}>
             {isEn ? 'IT' : 'EN'}
           </a>
-          <button type="button" class="apri-ricerca link-bottone" aria-label="Search" aria-haspopup="dialog">{isEn ? 'Search' : 'Cerca'}</button>
+          <button type="button" class="apri-ricerca link-bottone" aria-haspopup="dialog">{isEn ? 'Search' : 'Cerca'}</button>
         </div>
       </div>
     </header>
