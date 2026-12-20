@@ -1,0 +1,155 @@
+import Base from '../../layouts/Base.astro';
+
+const quickActions = [
+  { id: 'lower', label: 'How do I lower my bill?', mode: 'spiegazione', send: 'How do I lower my electricity bill?' },
+  { id: 'year', label: 'How much can I save in a year?', mode: 'calcolo', send: 'How much can I save in a year if I cut my bill by 10%?' },
+  { id: 'subs', label: 'Check my subscriptions', mode: 'piano', fill: 'Help me check forgotten subscriptions:' },
+  { id: 'tfr', label: 'Explain TFR in 1 minute', mode: 'spiegazione', send: 'Explain TFR in one minute.' },
+];
+
+const modes = [
+  { value: 'auto', label: 'Automatic', checked: true },
+  { value: 'spiegazione', label: 'Simple explanation' },
+  { value: 'piano', label: 'Step-by-step plan' },
+  { value: 'calcolo', label: 'Calculation with numbers' },
+  { value: 'trucchi', label: 'Little-known tricks' },
+];
+---
+
+<Base
+  title="Savings assistant"
+  description="Ask how to save on bills, groceries, subscriptions, transport, taxes and TFR. The assistant points to guides, tricks and calculators on the site."
+  breadcrumb={[{ nome: 'Assistant', path: '/en/assistente/' }]}
+>
+  <section class="sezione contenitore" style="padding-top:24px">
+    <p class="occhiello">Assistant</p>
+    <h1 style="margin-top:8px;max-width:26ch">Tell me what you want to save on. I will tell you how.</h1>
+    <p class="tenue" style="margin-top:8px;max-width:52ch">
+      Write your case: bill, groceries, subscriptions, transport, home, bank, severance pay (TFR), economic situation
+      indicator (ISEE), net salary or taxes. The assistant consults the guides, tricks and calculators of Soldi Chiari
+      and leaves you 2–3 pages to open. It does not invent numbers: if it estimates, it says so.
+    </p>
+  </section>
+
+  <section class="sezione contenitore" style="padding-top:0">
+    <div style="display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:start">
+      <aside style="border-top:1px solid var(--riga);padding-top:16px">
+        <p class="occhiello">Quick actions</p>
+        <p class="piccolo tenue" style="margin-top:4px">Some send the question right away, others fill the text to complete.</p>
+        <nav aria-label="Quick actions" style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+          {quickActions.map((action) => (
+            <button
+              type="button"
+              data-quick={action.id}
+              data-mode={action.mode}
+              data-send={action.send}
+              data-fill={action.fill}
+              style="display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--riga);background:var(--carta);padding:10px 12px;text-align:left;font-size:0.875rem;color:var(--ink);cursor:pointer;min-height:44px;width:100%"
+            >
+              <span>{action.label}</span>
+              <span aria-hidden="true" style="font-family:var(--mono);font-size:0.75rem;color:var(--tenue)">→</span>
+            </button>
+          ))}
+        </nav>
+
+        <p class="piccolo tenue" style="margin-top:12px;border-top:1px solid var(--riga);padding-top:8px">
+          Answers combine site data with an artificial intelligence model. The assistant can be wrong: always check numbers and sources
+          on the official site.
+        </p>
+      </aside>
+
+      <div id="chat-app" style="border:1px solid var(--riga);border-top:3px solid var(--verde);background:var(--carta)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--riga);padding:12px 16px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--verde)" aria-hidden="true"></span>
+            <span class="occhiello" style="margin:0">Savings assistant</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <button type="button" id="chat-help-open" aria-haspopup="dialog" aria-controls="chat-help-dialog" style="min-height:44px;border:1px solid var(--riga);background:var(--carta);padding:6px 12px;font-size:0.8125rem;color:var(--ink);cursor:pointer">How it works</button>
+            <button type="button" id="chat-clear" style="min-height:44px;border:1px solid var(--riga);background:var(--carta);padding:6px 12px;font-size:0.8125rem;color:var(--ink);cursor:pointer">Clear history</button>
+            <span id="chat-status" class="occhiello" aria-live="polite" style="margin:0">ready</span>
+            <span id="chat-live" class="sr-solo" aria-live="polite" aria-atomic="true"></span>
+          </div>
+        </div>
+
+        <fieldset id="chat-modes" style="border:0;border-bottom:1px solid var(--riga);padding:12px 16px;margin:0">
+          <legend class="occhiello" style="padding:0">Mode</legend>
+          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px">
+            {modes.map((mode) => (
+              <label style="cursor:pointer">
+                <input type="radio" name="chat-mode" value={mode.value} checked={mode.checked} style="position:absolute;opacity:0" />
+                <span style="display:inline-flex;min-height:44px;align-items:center;border:1px solid var(--riga);background:var(--velo);padding:6px 12px;font-size:0.8125rem;color:var(--ink)">{mode.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div id="chat-messages" role="log" aria-live="polite" aria-relevant="additions" style="min-height:22rem;max-height:34rem;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:flex-start">
+            <div style="max-width:92%;border:1px solid var(--riga);border-left:3px solid var(--verde);background:var(--velo);padding:12px">
+              <p style="font-family:var(--mono);font-size:0.6875rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--tenue);margin:0">Assistant</p>
+              <p style="margin-top:4px;font-size:0.9375rem;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-wrap:break-word">
+                Hi. I am the savings assistant of Soldi Chiari. Tell me what you need to do: I will point you to guides, tricks and calculators on the site, with 2–3 pages to open. You can choose a mode and use the quick actions. I do not know everything: if I do not know something, I say so. I can be wrong: check numbers and sources on the official site.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="chat-hint" role="alert" aria-atomic="true" style="margin:0 16px 12px;display:none;border-left:2px solid var(--riga);background:var(--velo);padding:8px 12px;font-size:0.8125rem;color:var(--ink)"></div>
+
+        <form id="chat-form" style="border-top:1px solid var(--riga);padding:12px 16px" novalidate>
+          <label for="chat-input" class="sr-solo">Write your request</label>
+          <textarea id="chat-input" name="message" rows="3" maxlength="500" required placeholder="E.g. How do I lower my electricity bill?" style="width:100%;resize:none;border:1px solid var(--riga);background:var(--carta);padding:10px 12px;font-size:0.9375rem;color:var(--ink)"></textarea>
+          <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span id="chat-limit" style="font-family:var(--mono);font-size:0.75rem;color:var(--tenue)"><span id="chat-count">0</span> / 500</span>
+            <button id="chat-submit" type="submit" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--verde);color:#fff;border:0;padding:10px 16px;font-size:0.9375rem;cursor:pointer;min-height:44px">Send</button>
+          </div>
+        </form>
+
+        <p id="chat-privacy-note" style="border-top:1px solid var(--riga);padding:12px 16px;font-size:0.75rem;color:var(--tenue);line-height:1.5">
+          Do not enter personal data, credentials or confidential information. When the assistant uses the artificial intelligence model, the text is sent to Google to generate the reply. The assistant can be wrong: check numbers and sources on the official site. <a href="/en/privacy/" style="text-decoration:underline">Privacy</a>.
+        </p>
+
+        <dialog id="chat-help-dialog" aria-labelledby="chat-help-title" style="margin:auto;max-height:calc(100vh-2rem);width:min(34rem,calc(100vw-2rem));overflow-y:auto;border:1px solid var(--riga);background:var(--carta);padding:20px;color:var(--ink)">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+            <h2 id="chat-help-title" style="font-family:var(--serif);font-size:1.25rem;margin:0">How the assistant works</h2>
+            <button type="button" id="chat-help-close" style="min-height:44px;border:1px solid var(--riga);background:var(--velo);padding:6px 12px;font-size:0.8125rem;cursor:pointer">Close</button>
+          </div>
+          <ul style="margin-top:12px;padding-left:20px;font-size:0.9375rem;line-height:1.6;color:var(--ink)">
+            <li>It knows the site: uses guides, tricks and calculators of Soldi Chiari and leaves you 2–3 pages to open.</li>
+            <li>You can choose the mode: simple explanation, step-by-step plan, calculation with numbers or little-known tricks.</li>
+            <li>After the reply you can copy the plan, open the guide or go to the calculator.</li>
+            <li>If it does not know something, it says so and points to useful pages on the site.</li>
+            <li>Enter sends the message, Shift+Enter adds a line break, Esc closes this window.</li>
+            <li>It can be wrong: check numbers and sources on the official site. Do not enter personal data.</li>
+          </ul>
+        </dialog>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione contenitore" style="border-top:1px solid var(--riga)">
+    <div style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div>
+        <p class="occhiello" style="color:var(--verde)">01 / How it works</p>
+        <h2 style="font-family:var(--serif);font-size:1.25rem;margin-top:8px">Case, not classification</h2>
+        <p class="piccolo tenue" style="margin-top:8px">The assistant starts from your situation: how much you spend, what you want to do. Then it points to guides, tricks and calculators, without inventing data.</p>
+      </div>
+      <div>
+        <p class="occhiello" style="color:var(--verde)">02 / What it does not do</p>
+        <h2 style="font-family:var(--serif);font-size:1.25rem;margin-top:8px">No personalised advice</h2>
+        <p class="piccolo tenue" style="margin-top:8px">It does not replace an accountant or adviser. It does not open contracts or buy for you. It suggests checking with a professional when needed.</p>
+      </div>
+      <div>
+        <p class="occhiello" style="color:var(--verde)">03 / Limits</p>
+        <h2 style="font-family:var(--serif);font-size:1.25rem;margin-top:8px">Numbers change</h2>
+        <p class="piccolo tenue" style="margin-top:8px">Guides are verified with official sources. Before deciding, always check updated values on the body's site.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initAssistant } from '../../lib/assistant-client';
+  initAssistant('en');
+</script>

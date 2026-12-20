@@ -1,0 +1,155 @@
+import Base from '../layouts/Base.astro';
+
+const quickActions = [
+  { id: 'abbassa', label: 'Come abbasso la bolletta?', mode: 'spiegazione', send: 'Come abbasso la bolletta della luce?' },
+  { id: 'anno', label: 'Quanto posso risparmiare in un anno?', mode: 'calcolo', send: 'Quanto posso risparmiare in un anno se abbasso la bolletta del 10%?' },
+  { id: 'abbonamenti', label: 'Controlla i miei abbonamenti', mode: 'piano', fill: 'Aiutami a controllare gli abbonamenti dimenticati:' },
+  { id: 'tfr', label: 'Spiegami il TFR in 1 minuto', mode: 'spiegazione', send: 'Spiegami il TFR in un minuto.' },
+];
+
+const modes = [
+  { value: 'auto', label: 'Automatica', checked: true },
+  { value: 'spiegazione', label: 'Spiegazione semplice' },
+  { value: 'piano', label: 'Piano passo passo' },
+  { value: 'calcolo', label: 'Calcolo con numeri' },
+  { value: 'trucchi', label: 'Trucchi poco conosciuti' },
+];
+---
+
+<Base
+  title="Assistente del risparmio"
+  description="Chiedi come risparmiare su bollette, spesa, abbonamenti, trasporti, tasse e TFR. L’assistente indica guide, trucchi e calcolatori del sito."
+  breadcrumb={[{ nome: 'Assistente', path: '/assistente/' }]}
+>
+  <section class="sezione contenitore" style="padding-top:24px">
+    <p class="occhiello">Assistente</p>
+    <h1 style="margin-top:8px;max-width:26ch">Dimmi cosa vuoi risparmiare. Ti dico come fare.</h1>
+    <p class="tenue" style="margin-top:8px;max-width:52ch">
+      Scrivi il tuo caso: bolletta, spesa, abbonamenti, trasporti, casa, banca, trattamento di fine rapporto (TFR),
+      indicatore della situazione economica (ISEE), stipendio netto o tasse. L’assistente consulta le guide, i trucchi
+      e i calcolatori di Soldi Chiari e ti lascia 2–3 pagine da aprire. Non inventa numeri: se stima, te lo dice.
+    </p>
+  </section>
+
+  <section class="sezione contenitore" style="padding-top:0">
+    <div style="display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:start">
+      <aside style="border-top:1px solid var(--riga);padding-top:16px">
+        <p class="occhiello">Azioni rapide</p>
+        <p class="piccolo tenue" style="margin-top:4px">Alcune inviano subito la domanda, altre riempiono il testo da completare.</p>
+        <nav aria-label="Azioni rapide" style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+          {quickActions.map((action) => (
+            <button
+              type="button"
+              data-quick={action.id}
+              data-mode={action.mode}
+              data-send={action.send}
+              data-fill={action.fill}
+              style="display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--riga);background:var(--carta);padding:10px 12px;text-align:left;font-size:0.875rem;color:var(--ink);cursor:pointer;min-height:44px;width:100%"
+            >
+              <span>{action.label}</span>
+              <span aria-hidden="true" style="font-family:var(--mono);font-size:0.75rem;color:var(--tenue)">→</span>
+            </button>
+          ))}
+        </nav>
+
+        <p class="piccolo tenue" style="margin-top:12px;border-top:1px solid var(--riga);padding-top:8px">
+          Le risposte combinano i dati del sito con un modello di intelligenza artificiale. L’assistente può sbagliare: verifica sempre
+          numeri e fonti sul sito ufficiale.
+        </p>
+      </aside>
+
+      <div id="chat-app" style="border:1px solid var(--riga);border-top:3px solid var(--verde);background:var(--carta)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--riga);padding:12px 16px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--verde)" aria-hidden="true"></span>
+            <span class="occhiello" style="margin:0">Assistente del risparmio</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <button type="button" id="chat-help-open" aria-haspopup="dialog" aria-controls="chat-help-dialog" style="min-height:44px;border:1px solid var(--riga);background:var(--carta);padding:6px 12px;font-size:0.8125rem;color:var(--ink);cursor:pointer">Come funziona</button>
+            <button type="button" id="chat-clear" style="min-height:44px;border:1px solid var(--riga);background:var(--carta);padding:6px 12px;font-size:0.8125rem;color:var(--ink);cursor:pointer">Cancella cronologia</button>
+            <span id="chat-status" class="occhiello" aria-live="polite" style="margin:0">pronto</span>
+            <span id="chat-live" class="sr-solo" aria-live="polite" aria-atomic="true"></span>
+          </div>
+        </div>
+
+        <fieldset id="chat-modes" style="border:0;border-bottom:1px solid var(--riga);padding:12px 16px;margin:0">
+          <legend class="occhiello" style="padding:0">Modalità</legend>
+          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px">
+            {modes.map((mode) => (
+              <label style="cursor:pointer">
+                <input type="radio" name="chat-mode" value={mode.value} checked={mode.checked} style="position:absolute;opacity:0" />
+                <span style="display:inline-flex;min-height:44px;align-items:center;border:1px solid var(--riga);background:var(--velo);padding:6px 12px;font-size:0.8125rem;color:var(--ink)">{mode.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div id="chat-messages" role="log" aria-live="polite" aria-relevant="additions" style="min-height:22rem;max-height:34rem;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:flex-start">
+            <div style="max-width:92%;border:1px solid var(--riga);border-left:3px solid var(--verde);background:var(--velo);padding:12px">
+              <p style="font-family:var(--mono);font-size:0.6875rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--tenue);margin:0">Assistente</p>
+              <p style="margin-top:4px;font-size:0.9375rem;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-wrap:break-word">
+                Ciao. Sono l’assistente del risparmio di Soldi Chiari. Dimmi cosa devi fare: ti indico guide, trucchi e calcolatori del sito, con 2–3 pagine da aprire. Puoi scegliere una modalità e usare le azioni rapide. Non so tutto: se non so qualcosa, te lo dico. Posso sbagliare: verifica numeri e fonti sul sito ufficiale.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="chat-hint" role="alert" aria-atomic="true" style="margin:0 16px 12px;display:none;border-left:2px solid var(--riga);background:var(--velo);padding:8px 12px;font-size:0.8125rem;color:var(--ink)"></div>
+
+        <form id="chat-form" style="border-top:1px solid var(--riga);padding:12px 16px" novalidate>
+          <label for="chat-input" class="sr-solo">Scrivi la tua richiesta</label>
+          <textarea id="chat-input" name="message" rows="3" maxlength="500" required placeholder="Es. Come abbasso la bolletta della luce?" style="width:100%;resize:none;border:1px solid var(--riga);background:var(--carta);padding:10px 12px;font-size:0.9375rem;color:var(--ink)"></textarea>
+          <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span id="chat-limit" style="font-family:var(--mono);font-size:0.75rem;color:var(--tenue)"><span id="chat-count">0</span> / 500</span>
+            <button id="chat-submit" type="submit" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--verde);color:#fff;border:0;padding:10px 16px;font-size:0.9375rem;cursor:pointer;min-height:44px">Invia</button>
+          </div>
+        </form>
+
+        <p id="chat-privacy-note" style="border-top:1px solid var(--riga);padding:12px 16px;font-size:0.75rem;color:var(--tenue);line-height:1.5">
+          Non inserire dati personali, credenziali o informazioni riservate. Quando l’assistente usa il modello di intelligenza artificiale, il testo viene inviato a Google per generare la risposta. L’assistente può sbagliare: controlla numeri e fonti sul sito ufficiale. <a href="/privacy/" style="text-decoration:underline">Privacy</a>.
+        </p>
+
+        <dialog id="chat-help-dialog" aria-labelledby="chat-help-title" style="margin:auto;max-height:calc(100vh-2rem);width:min(34rem,calc(100vw-2rem));overflow-y:auto;border:1px solid var(--riga);background:var(--carta);padding:20px;color:var(--ink)">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+            <h2 id="chat-help-title" style="font-family:var(--serif);font-size:1.25rem;margin:0">Come funziona l’assistente</h2>
+            <button type="button" id="chat-help-close" style="min-height:44px;border:1px solid var(--riga);background:var(--velo);padding:6px 12px;font-size:0.8125rem;cursor:pointer">Chiudi</button>
+          </div>
+          <ul style="margin-top:12px;padding-left:20px;font-size:0.9375rem;line-height:1.6;color:var(--ink)">
+            <li>Conosce il sito: usa guide, trucchi e calcolatori di Soldi Chiari e ti lascia 2–3 pagine da aprire.</li>
+            <li>Puoi scegliere la modalità: spiegazione semplice, piano in passi, calcolo con numeri o trucchi poco conosciuti.</li>
+            <li>Dopo la risposta puoi copiare il piano, aprire la guida o andare al calcolatore.</li>
+            <li>Se non sa qualcosa, lo dice e ti indica le pagine utili del sito.</li>
+            <li>Invio invia il messaggio, Shift+Invio va a capo, Esc chiude questa finestra.</li>
+            <li>Può sbagliare: verifica numeri e fonti sul sito ufficiale. Non inserire dati personali.</li>
+          </ul>
+        </dialog>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione contenitore" style="border-top:1px solid var(--riga)">
+    <div style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div>
+        <p class="occhiello" style="color:var(--verde)">01 / Come funziona</p>
+        <h2 style="font-family:var(--serif);font-size:1.25rem;margin-top:8px">Caso, non classifica</h2>
+        <p class="piccolo tenue" style="margin-top:8px">L’assistente parte dalla tua situazione: quanto spendi, cosa vuoi fare. Poi ti indica guide, trucchi e calcolatori, senza inventare dati.</p>
+      </div>
+      <div>
+        <p class="occhiello" style="color:var(--verde)">02 / Cosa non fa</p>
+        <h2 style="font-family:var(--serif);font-size:1.25rem;margin-top:8px">Niente consulenze personali</h2>
+        <p class="piccolo tenue" style="margin-top:8px">Non sostituisce un commercialista o un consulente. Non apre contratti e non compra per te. Suggerisce di verificare con un professionista quando serve.</p>
+      </div>
+      <div>
+        <p class="occhiello" style="color:var(--verde)">03 / Limiti</p>
+        <h2 style="font-family:var(--serif);font-size:1.25rem;margin-top:8px">I numeri cambiano</h2>
+        <p class="piccolo tenue" style="margin-top:8px">Le guide sono verificate con fonti ufficiali. Prima di decidere, controlla sempre i valori aggiornati sul sito dell’ente.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initAssistant } from '../lib/assistant-client';
+  initAssistant('it');
+</script>
