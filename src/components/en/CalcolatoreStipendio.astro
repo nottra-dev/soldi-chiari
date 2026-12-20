@@ -157,6 +157,10 @@ const regioni = [
     by regional deductions that are not applied here. Amounts are rounded to the euro. No data is saved or sent to a server: the
     calculation stays in your browser.
   </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>How to work it out</strong></summary>
+    <p style="margin-top:8px">INPS contributions = gross salary × 9.19%. Taxable base = gross salary − contributions. IRPEF in 2026 brackets. Work-dependent tax credit. Net = gross salary − contributions − IRPEF − surcharges. Example: gross salary €30,000 → net yearly pay about €23,426.</p>
+  </details>
 </section>
 
 <script type="application/json" data-aliquote-regioni set:html={JSON.stringify(regioni)} />

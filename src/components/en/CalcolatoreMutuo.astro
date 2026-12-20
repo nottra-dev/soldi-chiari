@@ -122,6 +122,10 @@ const { id = 'mutuo' } = Astro.props;
     tax relief applies only to your main home and only if you have enough IRPEF (Italian personal income tax) to use it: it covers
     at most €4,000 of interest a year. No data is saved or sent to a server: the calculation stays in your browser.
   </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>How to work it out</strong></summary>
+    <p style="margin-top:8px">Payment = P × r × (1+r)^n / ((1+r)^n − 1), with r = rate/12/100 and n = months. Total interest = payment × n − P. Example: €150,000 at 3% over 30 years → payment €632.41.</p>
+  </details>
 </section>
 
 <script>
