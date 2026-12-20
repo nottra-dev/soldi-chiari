@@ -6,7 +6,7 @@ export const calcolatoriExtra: Calcolatore[] = [
   {
     slug: 'gas',
     titolo: 'Gas bill: from Smc to euro',
-    descrizione: 'Convert gas from Smc (standard cubic metres) to euro and back with the ARERA formula: price, kWh, 10% VAT and a step-by-step example bill.',
+    descrizione: 'Convert gas from Smc (standard cubic metres) to euro and back with the ARERA formula: price, kWh, 10% VAT and a step-by-step example bill. Enter your numbers.',
     sommario:
       'Enter the Smc or the euros and the price of gas: you get the cost of the gas supply one way or the other. It uses the ARERA (Italian energy regulator) formula, with an example bill.',
     verificato: consultato,
@@ -161,19 +161,19 @@ export const elencoCalcolatoriExtra = [
   {
     href: '/en/calcolatori/gas/',
     titolo: 'Gas bill: from Smc to euro and back',
-    descrizione: 'Smc, price, kWh and VAT (IVA, value added tax): the ARERA (Italian energy regulator) formula, with an example bill.',
+    descrizione: 'Smc, price, kWh and VAT (IVA, value added tax): the ARERA (Italian energy regulator) formula, with an example bill. Passi pratici,. Guida pratica',
     grande: true,
   },
   {
     href: '/en/calcolatori/bioraria-monoraria/',
     titolo: 'Two-rate or flat rate: which costs less',
-    descrizione: 'Enter F1 and F2/F3 consumption and prices: see the cheapest plan and the break-even share.',
+    descrizione: 'Enter F1 and F2/F3 consumption and prices: see the cheapest plan and the break-even share. Passi pratici, controlli e fonti ufficiali inclusi.',
     grande: true,
   },
-  { href: '/en/calcolatori/spese-mensili/', titolo: 'Monthly spending: where the money goes', descrizione: 'Categories, total, percentages and comparison with the 50/30/20 rule.', grande: true },
-  { href: '/en/calcolatori/risparmio-annuale/', titolo: 'Yearly saving', descrizione: 'How much you set aside in 12 months from a weekly or monthly amount, with simple interest.', grande: true },
-  { href: '/en/calcolatori/conto-deposito/', titolo: 'Deposit account interest', descrizione: 'Capital, gross rate, duration, tax and stamp duty: final net amount and net interest.', grande: true },
-  { href: '/en/calcolatori/aumento-stipendio/', titolo: 'Salary increase simulator', descrizione: 'Current and new gross salary: monthly net and yearly difference, with 2026 IRPEF and INPS.', grande: true },
-  { href: '/en/calcolatori/confronto-offerte/', titolo: 'Compare electricity and gas offers', descrizione: 'Two offers with prices and consumption: the cheaper one and the yearly difference.', grande: true },
-  { href: '/en/calcolatori/costo-finanziamento/', titolo: 'Real cost of a loan', descrizione: 'Amount, APR and instalments: payment, total paid and cost of credit.', grande: true },
+  { href: '/en/calcolatori/spese-mensili/', titolo: 'Monthly spending: where the money goes', descrizione: 'Categories, total, percentages and comparison with the 50/30/20 rule. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi', grande: true },
+  { href: '/en/calcolatori/risparmio-annuale/', titolo: 'Yearly saving', descrizione: 'How much you set aside in 12 months from a weekly or monthly amount, with simple interest. Passi pratici, controlli e fonti ufficiali inclusi.', grande: true },
+  { href: '/en/calcolatori/conto-deposito/', titolo: 'Deposit account interest', descrizione: 'Capital, gross rate, duration, tax and stamp duty: final net amount and net interest. Passi pratici, controlli e fonti ufficiali inclusi. Guida', grande: true },
+  { href: '/en/calcolatori/aumento-stipendio/', titolo: 'Salary increase simulator', descrizione: 'Current and new gross salary: monthly net and yearly difference, with 2026 IRPEF and INPS. Passi pratici, controlli e fonti ufficiali inclusi.', grande: true },
+  { href: '/en/calcolatori/confronto-offerte/', titolo: 'Compare electricity and gas offers', descrizione: 'Two offers with prices and consumption: the cheaper one and the yearly difference. Passi pratici, controlli e fonti ufficiali inclusi. Guida', grande: true },
+  { href: '/en/calcolatori/costo-finanziamento/', titolo: 'Real cost of a loan', descrizione: 'Amount, APR and instalments: payment, total paid and cost of credit. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi', grande: true },
 ];
