@@ -99,7 +99,7 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
     const scnTipo = blocco.querySelector<HTMLSelectElement>('[name="scn-tipo"]');
     const scnEsito = blocco.querySelector<HTMLElement>('[data-scenario-esito]');
 
-    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
     const percento = new Intl.NumberFormat('it-IT', { style: 'percent', maximumFractionDigits: 1 });
 
     const impostaLorda = (reddito: number) => {

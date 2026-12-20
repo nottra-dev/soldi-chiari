@@ -167,7 +167,7 @@ const scaglioni = [
 <script type="application/json" data-aliquote-regioni set:html={JSON.stringify({})} />
 
 <script>
-  import { numeroItaliano } from '../lib/numero';
+  import { numeroItaliano } from '../../lib/numero';
 
   const radice = document.querySelector<HTMLElement>('[data-calcolatore-irpef]');
   if (radice) {
@@ -391,7 +391,7 @@ const scaglioni = [
         grafico.innerHTML = svg;
         grafico.setAttribute('aria-label', `Gross salary ${euro.format(lordo)}, income tax ${euro.format(res.netta)}, net annual ${euro.format(res.nettoAnno)}`);
       }
-      if (graficoTesto) graficoTesto.textContent = 'Bars proportional to the three values.';
+      if (graficoTesto) graficoTesto.textContent = 'Bars proportional to the two values.';
 
       if (scnRal && scnEsito) {
         const grezzo = scnRal.value.trim();
