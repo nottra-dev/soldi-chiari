@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import ConfrontoSituazioni from '../components/ConfrontoSituazioni.astro';
 
 const title = 'Confronto tra situazioni economiche | Soldi Chiari';
-const description = 'Confronta due situazioni economiche: stipendi, bollette, affitti, abbonamenti. Tabella affiancata e spiegazione delle differenze.';
+const description = 'Confronta due situazioni economiche: stipendi, bollette, affitti, abbonamenti. Tabella affiancata e spiegazione delle differenze. Guida pratica';
 const breadcrumb = [{ nome: 'Confronto situazioni', path: '/confronto-situazioni/' }];
-const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Confronto tra situazioni economiche', description: 'Tabella affiancata e differenze.', url: 'https://soldi-chiari.pages.dev/confronto-situazioni/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Confronto tra situazioni economiche', description: 'Tabella affiancata e differenze. Passi pratici, controlli e fonti ufficiali inclusi. Verifica i numeri con i tuoi dati e le fonti ufficiali.', url: 'https://soldi-chiari.pages.dev/confronto-situazioni/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
 ---
 <Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
   <article>
