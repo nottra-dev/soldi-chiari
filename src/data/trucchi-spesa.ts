@@ -8,7 +8,7 @@ export const trucchiSpesa: Trucco[] = [
     gruppo: 'spesa',
     titolo: 'Prezzo di scaffale diverso dalla cassa',
     descrizione:
-      'Alla cassa costa più che sullo scaffale: cosa impone la legge sul prezzo esposto, come chiedere la differenza e a chi segnalare il negozio.',
+      'Alla cassa costa più che sullo scaffale: cosa impone la legge sul prezzo esposto, come chiedere la differenza e a chi segnalare il negozio. Con esempi in euro.',
     sommario:
       'Il cartellino non è una promessa scritta in legge: è un’offerta. Prima di pagare puoi chiedere il prezzo esposto. Dopo, la differenza si chiede indietro.',
     verificato: '11 dicembre 2026',
@@ -191,7 +191,7 @@ export const trucchiSpesa: Trucco[] = [
     gruppo: 'spesa',
     titolo: 'Il prezzo «prima» gonfiato nei volantini',
     descrizione:
-      'Dal 1° luglio 2023 il prezzo barrato deve essere il più basso degli ultimi 30 giorni. Come controllarlo su volantini, cartellini e sito.',
+      'Dal 1° luglio 2023 il prezzo barrato deve essere il più basso degli ultimi 30 giorni. Come controllarlo su volantini, cartellini e sito. Con esempi in euro e.',
     sommario:
       'Uno sconto si misura sul prezzo più basso dei 30 giorni prima, non sull’ultimo prezzo di listino. La regola esiste, e si può controllare.',
     verificato: '11 dicembre 2026',
