@@ -14,7 +14,7 @@ export const trucchiMutuo1: Trucco[] = [
     gruppo: 'mutuo',
     titolo: 'La surroga del mutuo è gratuita per legge',
     descrizione:
-      'Cambiare banca per il mutuo non costa nulla: la surroga è gratuita, non serve un motivo e la banca non può addebitare spese. Come si chiede, cosa serve, i 30 giorni.',
+      'Cambiare banca per il mutuo non costa nulla: la surroga è gratuita, non serve un motivo e la banca non può addebitare spese. Come si chiede, cosa serve, i.',
     sommario:
       'Non è una cortesia della banca: è l’articolo 120-quater del Testo Unico Bancario. Zero spese, zero penali, nessuna motivazione.',
     verificato: '10 dicembre 2026',
@@ -82,7 +82,7 @@ export const trucchiMutuo1: Trucco[] = [
     gruppo: 'mutuo',
     titolo: 'Estinzione anticipata: quando la penale non c’è',
     descrizione:
-      'Chiudere il mutuo prima della scadenza non comporta penali sui mutui per la casa. Cosa dice l’articolo 120-ter, cosa chiedere in banca e come si cancella l’ipoteca.',
+      'Chiudere il mutuo prima della scadenza non comporta penali sui mutui per la casa. Cosa dice l’articolo 120-ter, cosa chiedere in banca e come si cancella.',
     sommario:
       'Sui mutui per l’abitazione la penale per estinzione anticipata è nulla per legge. Restano da chiedere due documenti, e uno è gratis.',
     verificato: '10 dicembre 2026',
