@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CalcolatoreAumentoStipendio from '../../../components/en/CalcolatoreAumentoStipendio.astro';
+
+const title = 'Salary increase simulator | Soldi Chiari';
+const description = 'Simulate a salary increase: current and new gross salary, monthly net on 12 or 14 months, yearly and monthly net difference. 2026 IRPEF and INPS.';
+const breadcrumb = [{ nome: 'Calculators', path: '/en/calcolatori/' }, { nome: 'Salary increase', path: '/en/calcolatori/aumento-stipendio/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Salary increase simulator', description: 'Yearly and monthly net difference between two gross salaries.', url: 'https://soldi-chiari.pages.dev/en/calcolatori/aumento-stipendio/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Breadcrumb" class="briciole"><ol><li><a href="/en/">Home</a></li><li><a href="/en/calcolatori/">Calculators</a></li><li aria-current="page">Salary increase</li></ol></nav>
+      <p class="occhiello">Calculator</p>
+      <h1 style="margin-top:12px">Salary increase simulator</h1>
+      <p class="sommario tenue" style="margin-top:16px">Current and new gross salary: see monthly net pay and the yearly and monthly net difference.</p>
+      <p class="meta-riga"><span>Estimate</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalcolatoreAumentoStipendio /></div>
+      <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Sources</h2><ul class="fonti" style="margin-top:16px">
+        <li>Agenzia delle Entrate (Italian tax agency) — 2026 IRPEF rates.<span class="consultato">Verified December 20, 2026</span></li>
+        <li>INPS (Italian social security) — contribution rates, IVS employee share 9.19%.</li>
+      </ul></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Related calculators</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/en/calcolatori/stipendio-netto/"><strong>Net pay from gross salary</strong><span class="perche">Net pay item by item.</span></a></div><div class="link-utile"><a href="/en/calcolatori/spese-mensili/"><strong>Monthly spending</strong><span class="perche">Where the money goes.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>

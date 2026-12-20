@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CalcolatoreCostoFinanziamento from '../../../components/en/CalcolatoreCostoFinanziamento.astro';
+
+const title = 'Real cost of a loan | Soldi Chiari';
+const description = 'Work out the payment, the total paid and the cost of a loan from the amount, APR and number of instalments. Stays in your browser.';
+const breadcrumb = [{ nome: 'Calculators', path: '/en/calcolatori/' }, { nome: 'Cost of a loan', path: '/en/calcolatori/costo-finanziamento/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Real cost of a loan calculator', description: 'Payment, total paid and cost of credit.', url: 'https://soldi-chiari.pages.dev/en/calcolatori/costo-finanziamento/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Breadcrumb" class="briciole"><ol><li><a href="/en/">Home</a></li><li><a href="/en/calcolatori/">Calculators</a></li><li aria-current="page">Cost of a loan</li></ol></nav>
+      <p class="occhiello">Calculator</p>
+      <h1 style="margin-top:12px">Real cost of a loan</h1>
+      <p class="sommario tenue" style="margin-top:16px">Amount, APR and instalments: see the payment, the total paid and the cost of credit.</p>
+      <p class="meta-riga"><span>Local calculation</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalcolatoreCostoFinanziamento /></div>
+      <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Sources</h2><ul class="fonti" style="margin-top:16px"><li>French amortisation formula (fixed payment).<span class="consultato">Verified December 20, 2026</span></li></ul></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Related calculators</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/en/calcolatori/rata-mutuo/"><strong>Mortgage payment and cost</strong><span class="perche">Payment, interest and schedule.</span></a></div><div class="link-utile"><a href="/en/calcolatori/confronto-offerte/"><strong>Compare offers</strong><span class="perche">Electricity and gas.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>

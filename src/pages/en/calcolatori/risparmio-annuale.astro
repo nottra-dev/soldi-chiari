@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CalcolatoreRisparmioAnnuale from '../../../components/en/CalcolatoreRisparmioAnnuale.astro';
+
+const title = 'Yearly saving: how much you set aside | Soldi Chiari';
+const description = 'Work out how much you set aside in 12 months from a weekly or monthly amount, with optional simple interest. The calculation stays in your browser.';
+const breadcrumb = [{ nome: 'Calculators', path: '/en/calcolatori/' }, { nome: 'Yearly saving', path: '/en/calcolatori/risparmio-annuale/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Yearly saving calculator', description: 'Yearly total from a weekly or monthly amount, with simple interest.', url: 'https://soldi-chiari.pages.dev/en/calcolatori/risparmio-annuale/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Breadcrumb" class="briciole"><ol><li><a href="/en/">Home</a></li><li><a href="/en/calcolatori/">Calculators</a></li><li aria-current="page">Yearly saving</li></ol></nav>
+      <p class="occhiello">Calculator</p>
+      <h1 style="margin-top:12px">How much you set aside in a year</h1>
+      <p class="sommario tenue" style="margin-top:16px">From a weekly or monthly amount: the yearly total, with optional simple interest.</p>
+      <p class="meta-riga"><span>Local calculation</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalcolatoreRisparmioAnnuale /></div>
+      <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Sources</h2><ul class="fonti" style="margin-top:16px"><li>Simple interest: capital × rate × years / 100.<span class="consultato">Verified December 20, 2026</span></li></ul></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Related calculators</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/en/calcolatori/spese-mensili/"><strong>Monthly spending</strong><span class="perche">Where the money goes each month.</span></a></div><div class="link-utile"><a href="/en/calcolatori/conto-deposito/"><strong>Deposit account</strong><span class="perche">Net interest on savings.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>

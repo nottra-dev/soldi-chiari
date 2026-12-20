@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CalcolatoreSpeseMensili from '../../../components/en/CalcolatoreSpeseMensili.astro';
+
+const title = 'Monthly spending: where the money goes | Soldi Chiari';
+const description = 'Add up monthly spending by category, see percentages and compare with the 50/30/20 rule. The calculation stays in your browser.';
+const breadcrumb = [{ nome: 'Calculators', path: '/en/calcolatori/' }, { nome: 'Monthly spending', path: '/en/calcolatori/spese-mensili/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Monthly spending calculator', description: 'Total, percentages and 50/30/20 comparison.', url: 'https://soldi-chiari.pages.dev/en/calcolatori/spese-mensili/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Breadcrumb" class="briciole"><ol><li><a href="/en/">Home</a></li><li><a href="/en/calcolatori/">Calculators</a></li><li aria-current="page">Monthly spending</li></ol></nav>
+      <p class="occhiello">Calculator</p>
+      <h1 style="margin-top:12px">Your monthly spending, category by category</h1>
+      <p class="sommario tenue" style="margin-top:16px">Enter what you spend each month in each category: see the total, the percentages and the comparison with the 50/30/20 rule.</p>
+      <p class="meta-riga"><span>Local calculation</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalcolatoreSpeseMensili /></div>
+      <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Sources</h2><ul class="fonti" style="margin-top:16px"><li>50/30/20 rule (Elizabeth Warren, "All Your Worth", 2005) — reference material.<span class="consultato">Verified December 20, 2026</span></li></ul></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Related calculators</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/en/calcolatori/risparmio-annuale/"><strong>Yearly saving</strong><span class="perche">How much you set aside in 12 months.</span></a></div><div class="link-utile"><a href="/en/confronto-situazioni/"><strong>Compare situations</strong><span class="perche">Compare two household budgets.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>
