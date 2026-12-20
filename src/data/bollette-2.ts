@@ -88,7 +88,7 @@ export const bolletteAltre: Articolo[] = [
     sezione: 'bollette',
     titolo: 'Cambiare fornitore di luce e gas',
     descrizione:
-      'Come si cambia fornitore di luce e gas: cosa serve, quanto costa, cosa resta uguale e come evitare problemi con la lettura di passaggio.',
+      'Come si cambia fornitore di luce e gas: cosa serve, quanto costa, cosa resta uguale e come evitare problemi con la lettura di passaggio. Guida',
     sommario:
       'Cambiare fornitore non cambia il contatore, i cavi né il POD. Cambia chi ti manda la bolletta e a che prezzo.',
     minuti: 3,
