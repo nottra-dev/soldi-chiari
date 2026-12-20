@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+const target = '/contatti/';
+---
+<Base
+  title="Reindirizzamento | Soldi Chiari"
+  description="Pagina di reindirizzamento verso la pagina Contatti di Soldi Chiari, il progetto editoriale su bollette e tasse."
+  noindex={true}
+  breadcrumb={[{ nome: 'Contatti', path: '/contatti/' }]}
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+  </Fragment>
+  <div class="contenitore-stretto" style="padding-block:48px">
+    <h1>Reindirizzamento</h1>
+    <p>Reindirizzamento a <a href={target}>{target}</a>.</p>
+  </div>
+</Base>
