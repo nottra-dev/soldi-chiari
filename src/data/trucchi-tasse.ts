@@ -8,7 +8,7 @@ export const trucchiTasse: Trucco[] = [
     gruppo: 'tasse',
     titolo: 'Spese detraibili che quasi tutti dimenticano',
     descrizione:
-      'Abbonamento del bus, palestra dei figli, veterinario, assicurazione: le detrazioni del 19% con limiti e importi per la dichiarazione 2026.',
+      'Abbonamento del bus, palestra dei figli, veterinario, assicurazione: le detrazioni del 19% con limiti e importi per la dichiarazione 2026. Guida',
     sommario:
       'Non servono grandi spese: bastano abbonamenti, ricevute e scontrini parlanti. Ecco le voci che restano fuori dalla dichiarazione per distrazione.',
     verificato: '11 dicembre 2026',
@@ -105,7 +105,7 @@ export const trucchiTasse: Trucco[] = [
     gruppo: 'tasse',
     titolo: 'Conguaglio IRPEF: come leggerlo in busta',
     descrizione:
-      'A dicembre lo stipendio cambia: il datore chiude i conti dell’IRPEF. Come leggere credito e debito, e cosa fare se il calcolo non torna.',
+      'A dicembre lo stipendio cambia: il datore chiude i conti dell’IRPEF. Come leggere credito e debito, e cosa fare se il calcolo non torna. Guida',
     sommario:
       'Il conguaglio non è un errore: è il datore che chiude l’anno fiscale. Se il numero non torna, si corregge con la dichiarazione.',
     verificato: '11 dicembre 2026',

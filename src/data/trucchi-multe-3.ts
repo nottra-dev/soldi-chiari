@@ -8,7 +8,7 @@ export const trucchiMulte3: Trucco[] = [
     gruppo: 'multe',
     titolo: 'Multa notificata al vecchio indirizzo',
     descrizione:
-      'Il verbale arriva dove non abiti più: quando la notifica è valida, quando è nulla e come si fa opposizione in 60 giorni al Prefetto.',
+      'Il verbale arriva dove non abiti più: quando la notifica è valida, quando è nulla e come si fa opposizione in 60 giorni al Prefetto. Guida pratica',
     sommario:
       'La multa segue l’indirizzo che risulta dai registri, non quello che ricordi tu. Se i registri sono aggiornati e la notifica è regolare, il verbale resta valido.',
     verificato: '11 dicembre 2026',
@@ -98,7 +98,7 @@ export const trucchiMulte3: Trucco[] = [
     gruppo: 'multe',
     titolo: 'Rateizzare la multa: come funziona',
     descrizione:
-      'Importo sopra 200 € e reddito basso: la rateizzazione è una procedura scritta nella legge, con 12, 24 o 60 rate e una rata minima di 100 €.',
+      'Importo sopra 200 € e reddito basso: la rateizzazione è una procedura scritta nella legge, con 12, 24 o 60 rate e una rata minima di 100 €. Guida',
     sommario:
       'Non è una trattativa con il Comune: è una procedura scritta nella legge, con soglie di reddito e un numero massimo di rate.',
     verificato: '11 dicembre 2026',
