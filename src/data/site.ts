@@ -7,7 +7,7 @@ export const SITE = {
   locale: 'it_IT',
 };
 
-export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio' | 'segreti' | 'mondo';
+export type SezioneId = 'bollette' | 'busta-paga' | 'tasse' | 'risparmio' | 'segreti' | 'mondo' | 'secrets' | 'world';
 
 export type Sezione = {
   id: SezioneId;
