@@ -43,8 +43,8 @@ import Base from '../layouts/Base.astro';
         <li>
           <strong>Statistiche delle visite.</strong> Con il tuo consenso carichiamo Google Analytics (Google Ireland
           Limited). Conta le visite e le pagine viste in forma aggregata. Misuriamo anche l’uso di calcolatori e
-          pulsanti principali (copia risultato, stampa, ricerca), solo dopo consenso. L’indirizzo IP è anonimizzato e la
-          pubblicità è disattivata. Senza consenso lo script non parte.
+          pulsanti principali (copia risultato, stampa, ricerca), solo dopo consenso. L’indirizzo IP è anonimizzato. Prima
+          del consenso non parte nessuno script pubblicitario; il consenso si cambia dalle preferenze cookie.
         </li>
         <li>
           <strong>Carattere tipografico.</strong> Il carattere dei titoli è servito dal sito stesso. La pagina non chiama
@@ -60,7 +60,9 @@ import Base from '../layouts/Base.astro';
     <section class="blocco">
       <h2>Cookie e memoria locale</h2>
       <p style="margin-top:12px">
-        Il sito non usa cookie di profilazione. Nel browser restano due voci tecniche di localStorage:
+        Il sito non usa cookie di profilazione propri; Google AdSense, come fornitore terzo, può usare cookie (incluso
+        DoubleClick) per annunci basati sulle visite precedenti. Prima del consenso non parte nessuno script pubblicitario;
+        il consenso si cambia dalle preferenze cookie. Nel browser restano due voci tecniche di localStorage:
         <span class="num">sc-checklist</span> e <span class="num">nottra-consent</span>. I cookie statistici di Google
         Analytics (<span class="num">_ga</span> e <span class="num">_ga_G-GGCT5RKW4X</span>) si installano solo se
         premi Accetta. Puoi cambiare scelta dal link «Preferenze cookie» in fondo a ogni pagina. Il dettaglio è nella
