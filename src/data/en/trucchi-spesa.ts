@@ -7,7 +7,7 @@ export const trucchiSpesa: Trucco[] = [
     slug: 'prezzo-scaffale-e-cassa',
     gruppo: 'spesa',
     titolo: 'Shelf price different at the till',
-    descrizione: 'If the price on the shelf or on the label is different from the price at the till, you pay the lower one. What the law says and how to ask.',
+    descrizione: 'If the price on the shelf or on the label is different from the price at the till, you pay the lower one. What the law says and how to ask. Guida',
     sommario:
       'The price tag is not a promise written in law: it is an offer. Before paying you can ask for the displayed price. Afterwards, the difference is asked for back.',
     verificato: 'December 11, 2026',
@@ -96,7 +96,7 @@ export const trucchiSpesa: Trucco[] = [
     slug: 'scadenza-o-preferibilmente-entro',
     gruppo: 'spesa',
     titolo: 'Use-by date or “best before”: the difference',
-    descrizione: 'A date written as “preferably by” or “to be consumed by” does not have the same meaning. What changes for food and for refunds.',
+    descrizione: 'A date written as “preferably by” or “to be consumed by” does not have the same meaning. What changes for food and for refunds. “Use by” speaks of safety.',
     sommario:
       '“Use by” speaks of safety. “Best before” speaks of quality. The difference decides whether you can still eat it.',
     verificato: 'December 11, 2026',
@@ -188,7 +188,7 @@ export const trucchiSpesa: Trucco[] = [
     slug: 'sconto-volantino-prezzo-gonfiato',
     gruppo: 'spesa',
     titolo: 'The inflated “before” price in flyers',
-    descrizione: 'The crossed-out price on a flyer is not always the real price. How to check the previous price and what the rules say.',
+    descrizione: 'The crossed-out price on a flyer is not always the real price. How to check the previous price and what the rules say. A discount is. Guida pratica',
     sommario:
       'A discount is measured on the lowest price of the 30 days before, not on the latest list price. The rule exists, and it can be checked.',
     verificato: 'December 11, 2026',
@@ -272,7 +272,7 @@ export const trucchiSpesa: Trucco[] = [
     slug: 'marca-supermercato-stabilimento',
     gruppo: 'spesa',
     titolo: 'Store brand and well-known brand',
-    descrizione: 'Store brands are often made in the same factories as famous brands. How to check the factory code and choose without paying the name.',
+    descrizione: 'Store brands are often made in the same factories as famous brands. How to check the factory code and choose without paying the name. Guida pratica',
     sommario:
       'Two products can leave the same factory and remain different. The code on the label says where it was processed, not who made the recipe.',
     verificato: 'December 11, 2026',
