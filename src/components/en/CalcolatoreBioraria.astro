@@ -127,6 +127,9 @@ const { id = 'calc-bioraria' } = Astro.props;
     </div>
   </div>
 
+  <svg data-grafico width="100%" height="90" viewBox="0 0 320 90" role="img" aria-label="Two-rate chart" style="margin-top:16px;max-width:320px"></svg>
+  <p class="piccolo tenue" data-grafico-testo style="margin-top:8px"></p>
+
     <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
     <button type="button" class="consenso-btn" data-copia>Copy result</button>
     <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
@@ -148,6 +151,8 @@ const { id = 'calc-bioraria' } = Astro.props;
 
   const radice = document.querySelector<HTMLElement>('[data-calcolatore-bioraria]');
   if (radice) {
+    const grafico = radice.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = radice.querySelector<HTMLElement>('[data-grafico-testo]');
     const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
     const cella = (nome: string) => radice.querySelector<HTMLElement>(`[data-${nome}]`);
 
@@ -262,6 +267,27 @@ const { id = 'calc-bioraria' } = Astro.props;
       } else {
         scrivi('soglia', '—');
       }
+
+      if (grafico) {
+        const costoF1 = f1 * p1;
+        const costoF23 = f23 * p23;
+        const valori = [costoF1, costoF23, costoBio];
+        const etichette = ['F1', 'F2/F3', 'Total two-rate'];
+        const colori = ['#1f3dff', '#e8a33d', '#0e7c5a'];
+        const max = Math.max(...valori, 1);
+        let y = 8;
+        let svg = '';
+        valori.forEach((v, i) => {
+          const w = Math.round((v / max) * 190);
+          svg += `<text x="92" y="${y + 12}" text-anchor="end" font-size="11" fill="#565851">${etichette[i]}</text>`;
+          svg += `<rect x="100" y="${y}" width="${w}" height="16" fill="${colori[i]}" rx="2" />`;
+          svg += `<text x="${100 + w + 6}" y="${y + 12}" font-size="11" fill="#0e1116">${euro.format(v)}</text>`;
+          y += 30;
+        });
+        grafico.innerHTML = svg;
+        grafico.setAttribute('aria-label', `F1 ${euro.format(costoF1)}, F2/F3 ${euro.format(costoF23)}, total ${euro.format(costoBio)}`);
+      }
+      if (graficoTesto) graficoTesto.textContent = 'Bars proportional to the costs by band.';
     };
 
     ['f1', 'f23', 'mono', 'p1', 'p23', 'fissam', 'fissab'].forEach((nome) =>
