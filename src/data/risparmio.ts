@@ -90,7 +90,7 @@ export const risparmio: Articolo[] = [
     sezione: 'risparmio',
     titolo: 'Quanto consumano gli elettrodomestici',
     descrizione:
-      'Calcola il costo di un elettrodomestico con potenza, ore e prezzo al kWh. Con la differenza fra watt, kWh ed etichetta energetica.',
+      'Calcola il costo di un elettrodomestico con potenza, ore e prezzo al kWh. Con la differenza fra watt, kWh ed etichetta energetica. Con esempi in euro e passi.',
     sommario:
       'Il numero di watt non è il consumo. Il consumo è potenza per tempo, e si paga in kWh.',
     minuti: 3,
@@ -172,7 +172,7 @@ export const risparmio: Articolo[] = [
     sezione: 'risparmio',
     titolo: 'Il bonus sociale per luce, gas e acqua',
     descrizione:
-      'Bonus sociale 2026: soglia ISEE di 9.796 € e 20.000 €, importi del bonus e requisiti della fornitura e come si ottiene con la DSU.',
+      'Bonus sociale 2026: soglia ISEE di 9.796 € e 20.000 €, importi del bonus e requisiti della fornitura e come si ottiene con la DSU. Con esempi in euro e passi.',
     sommario:
       'Non serve una domanda separata. Serve un ISEE valido e una fornitura intestata a qualcuno del nucleo familiare.',
     minuti: 3,
@@ -366,7 +366,7 @@ export const risparmio: Articolo[] = [
     sezione: 'risparmio',
     titolo: 'Leggere l’estratto conto senza sbagliare',
     descrizione:
-      'Come si legge un estratto conto: data valuta, data contabile, saldo, competenze e addebiti. Con i controlli per riconoscere un errore.',
+      'Come si legge un estratto conto: data valuta, data contabile, saldo, competenze e addebiti. Con i controlli per riconoscere un errore. Con esempi in euro e.',
     sommario:
       'Due saldi, due date, tante righe. Una volta capito l’ordine delle colonne, l’estratto conto si legge in due minuti.',
     minuti: 3,
