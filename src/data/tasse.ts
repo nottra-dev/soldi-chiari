@@ -14,7 +14,7 @@ export const tasse: Articolo[] = [
     sezione: 'tasse',
     titolo: 'Come si calcola l’IRPEF a scaglioni',
     descrizione:
-      'IRPEF 2026 spiegata con gli scaglioni ufficiali: 23%, 33% e 43%. Imposta lorda, detrazione e netto, con un calcolatore passo per passo.',
+      'IRPEF 2026 spiegata con gli scaglioni ufficiali: 23%, 33% e 43%. Imposta lorda, detrazione e netto, con un calcolatore passo per passo. Guida',
     sommario:
       'L’IRPEF non si calcola con un’unica aliquota. Si divide il reddito in pezzi e ogni pezzo ha la sua aliquota.',
     minuti: 3,
@@ -173,7 +173,7 @@ export const tasse: Articolo[] = [
     sezione: 'tasse',
     titolo: 'Chi deve presentare la dichiarazione dei redditi',
     descrizione:
-      'Quando la dichiarazione dei redditi è obbligatoria, quando puoi essere esonerato e cosa succede se hai più redditi o hai cambiato lavoro.',
+      'Quando la dichiarazione dei redditi è obbligatoria, quando puoi essere esonerato e cosa succede se hai più redditi o hai cambiato lavoro. Guida',
     sommario:
       'Un solo datore di lavoro e nessun altro reddito: spesso non devi dichiarare. Altre volte il dovere c’è, anche se il datore ha già trattenuto le imposte.',
     minuti: 3,
@@ -255,7 +255,7 @@ export const tasse: Articolo[] = [
     sezione: 'tasse',
     titolo: 'Il 730 precompilato, senza sorprese',
     descrizione:
-      'Come funziona il 730 precompilato: cosa contiene, cosa puoi modificare, quando conviene accettarlo e cosa succede se i dati sono sbagliati.',
+      'Come funziona il 730 precompilato: cosa contiene, cosa puoi modificare, quando conviene accettarlo e cosa succede se i dati sono sbagliati. Guida',
     sommario:
       'L’Agenzia delle Entrate prepara la dichiarazione con i dati che già ha. Il tuo lavoro è controllare, non ricopiare.',
     minuti: 3,
