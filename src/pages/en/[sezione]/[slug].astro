@@ -88,7 +88,7 @@ const faqLd = s.faq?.length
       <p class="sommario tenue" style="margin-top:16px">{semplice?.sommario ?? guida.sommario}</p>
       <p class="meta-riga">
         <span>{guida.minuti} min read</span>
-        <span>Updated {guida.aggiornato}</span>
+        <span>Verified on {guida.verificato}</span>
         <span>Official sources</span>
         <button type="button" class="consenso-btn" style="min-height:40px;padding:6px 12px" data-stampa-guida>Print this guide</button>
       </p>
@@ -176,7 +176,7 @@ const faqLd = s.faq?.length
         {
           guida.widget === 'irpef' && (
             <div class="blocco">
-              <CalcolatoreIrpef aggiornato={guida.aggiornato} />
+              <CalcolatoreIrpef aggiornato={guida.verificato} />
             </div>
           )
         }
@@ -289,6 +289,9 @@ const faqLd = s.faq?.length
               ))
             }
           </ul>
+          <p class="piccolo tenue" style="margin-top:12px">
+            <strong>Verified on {guida.verificato}.</strong> Limits: {guida.limiti && guida.limiti.length > 0 ? guida.limiti.join(' ') : s.quandoNo.slice(0, 2).join(' ')}
+          </p>
           <div class="avviso" style="margin-top:24px">
             <p class="piccolo">
               This page gives general information, not personal advice. Soldi Chiari does not know your situation. Before you decide, speak to a tax advice centre (CAF), a union or a qualified professional.
