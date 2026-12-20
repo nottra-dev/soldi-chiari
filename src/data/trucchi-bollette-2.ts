@@ -8,7 +8,7 @@ export const trucchiBollette2: Trucco[] = [
     gruppo: 'bollette',
     titolo: 'Lo standby costa fino a 35 kWh all’anno',
     descrizione:
-      'Quanto consumano davvero TV, decoder e caricabatterie lasciati in standby: i dati ENEA e ARERA, il conto in euro e cosa spegnere per primo.',
+      'Quanto consumano davvero TV, decoder e caricabatterie lasciati in standby: i dati ENEA e ARERA, il conto in euro e cosa spegnere per primo. Guida',
     sommario:
       'La lucina rossa non è gratis. ENEA misura da 1 a 4 watt per apparecchio in standby, tutti i giorni dell’anno.',
     verificato: '10 dicembre 2026',
@@ -163,7 +163,7 @@ export const trucchiBollette2: Trucco[] = [
     gruppo: 'bollette',
     titolo: 'Contatore starato: puoi farlo verificare',
     descrizione:
-      'Come si chiede la verifica del contatore di luce o gas, chi paga la prova, quanto costa se è regolare e cosa succede se risulta guasto.',
+      'Come si chiede la verifica del contatore di luce o gas, chi paga la prova, quanto costa se è regolare e cosa succede se risulta guasto. Guida',
     sommario:
       'Il contatore si può far controllare. Se è guasto non paghi la prova; se è regolare, la paghi tu, e l’importo è fissato.',
     verificato: '10 dicembre 2026',
