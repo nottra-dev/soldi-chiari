@@ -1,1 +1,348 @@
-PLACEHOLDER
+---
+import Base from '../../../layouts/Base.astro';
+import CalcolatoreIsee from '../../../components/en/CalcolatoreIsee.astro';
+
+const title = 'ISEE estimate: income, assets and family | Soldi Chiari';
+const description =
+  'Estimate your ISEE (means-tested income indicator) from household, income and savings: deductions, equivalence scale and the cases where it goes wrong.';
+const breadcrumb = [
+  { nome: 'Calculators', path: '/en/calcolatori/' },
+  { nome: 'ISEE', path: '/en/calcolatori/isee/' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Ordinary ISEE (means-tested income indicator) calculator',
+    description:
+      'Estimate the standard ISEE (means-tested income indicator) from household, income and assets: deductions and equivalence scale. Only INPS (Italian social security institute) gives the official value.',
+    url: 'https://soldi-chiari.pages.dev/en/calcolatori/isee/',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Is the number I see my real ISEE (means-tested income indicator)?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No, it is an estimate. The official ISEE (means-tested income indicator) comes only from the DSU (single self-declaration for ISEE) processed by INPS (Italian social security institute). INPS checks your data with the Agenzia delle Entrate (Italian tax agency) and applies all the rules for your case. For simple households the gap is usually a few hundred euros. It can be much larger if you have self-employment income, a family member in residential care or a foster child.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Why does the ISEE (means-tested income indicator) go down when there are more people in the family?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Because the total is divided by the equivalence scale. It is 1 for one person, 1.57 for two, 2.04 for three, 2.46 for four and 2.85 for five. It rises by 0.35 for each person after the fifth. The same income divided by a larger number gives a lower value.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How much does the bank account matter?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Not much, but it matters. Savings count for 20% of the total, and the first €6,000 stay out, plus €2,000 for each person after the first up to €10,000. An extra €100 in the account raises the total by €20. Divided by the scale, that is about €10 of ISEE (means-tested income indicator) for a household of three.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does owning your home count?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, but the threshold is high. If you live in it, your home counts for nothing below €52,500 at its value for IMU (municipal property tax). The threshold rises by €2,500 for each child after the second. Above it, two-thirds of the excess counts. The mortgage still to pay is taken off first.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is there a different ISEE (means-tested income indicator) from 2026?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. From 1 January 2026 a separate ISEE (means-tested income indicator) applies to five benefits only: Inclusion Allowance, Support for Training and Work, Single Allowance, nursery bonus and newborn bonus. For that one, the home threshold rises to €91,500, or €120,000 in the capitals of metropolitan cities. The boosts for children change too: 0.10 with two children, 0.25 with three, 0.40 with four, 0.55 with five or more. This calculator estimates the standard ISEE (means-tested income indicator).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Which income do I enter?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The income from two years before the date of your DSU (single self-declaration for ISEE), before tax: salaries and similar, pensions, self-employment, rent, maintenance and other exempt income. Here you put it in three groups: pay from work, pensions, other income.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Breadcrumb" class="briciole">
+        <ol>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/calcolatori/">Calculators</a></li>
+          <li aria-current="page">ISEE</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Calculator</p>
+      <h1 style="margin-top:12px">Your ISEE (means-tested income indicator), roughly</h1>
+      <p class="sommario tenue" style="margin-top:16px">
+        Enter how many people live with you, your income and your savings: see the figure that benefit offices start from.
+        It is an estimate, and we tell you where it can go wrong.
+      </p>
+      <p class="meta-riga">
+        <span>Estimate, not a certificate</span>
+        <span>Verified December 11, 2026</span>
+        <span>Official sources</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
+        <h2 id="due-righe">In two lines</h2>
+        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
+          The ISEE (means-tested income indicator) is a number that shows how much support your household needs. You add
+          income and assets, then divide by the number of people.
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="parole-semplici">
+        <h2 id="parole-semplici">In plain words</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>
+            Two families with the same income do not have the same ISEE (means-tested income indicator) if they have a
+            different number of people. The larger family gets the lower number, because the same money has to stretch
+            further.
+          </p>
+          <p>Example: €28,000 of pay from work, one person alone. The ISEE (means-tested income indicator) is about €25,000.</p>
+          <p>
+            The same income with three people drops to around €12,250, because the figure is divided by 2.04.
+          </p>
+          <p>
+            Savings count for less than income: they make up a fifth of the total. Selling a car or emptying a bank account
+            changes the result, but does not turn it around.
+          </p>
+          <p>
+            This number is used for the single allowance, nursery bonuses, school canteens, fees and discounts on electricity
+            and gas. A lower ISEE (means-tested income indicator) opens more doors.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" data-glossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">Hard words explained</h2>
+        <p class="tenue" style="margin-top:8px">The words on this page, explained in everyday language.</p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          <div>
+            <dt style="font-weight:600">DSU (single self-declaration for ISEE)</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The declaration you send to INPS (Italian social security institute) to get your ISEE (means-tested income
+              indicator). You can fill it in online or at a CAF (tax assistance centre). It is free.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">ISR</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The income part: salaries, pensions and other income, minus the deductions.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">ISP</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The savings part: bank accounts, investments, property. In the final figure it counts for 20%.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Equivalence scale</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The number you divide by. It grows with the number of people in the family and with some situations. The larger
+              it is, the lower the ISEE (means-tested income indicator).
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Deductible</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The part that does not count. On bank accounts, for example, the first €6,000 stay out of your assets.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">Family unit</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The people who live with you, plus those who are married to you even if they live elsewhere. It is not only
+              the people under your roof.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">IMU (municipal property tax)</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              The municipal tax on owned homes. For the ISEE (means-tested income indicator), your home counts at its value
+              for IMU (municipal property tax).
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="blocco">
+        <CalcolatoreIsee />
+      </div>
+
+      <section class="blocco" aria-labelledby="come">
+        <h2 id="come">How to work it out, even without JavaScript</h2>
+        <div class="prosa" style="margin-top:16px">
+          <p>The sum has five steps. You can repeat it with a calculator.</p>
+          <p>
+            <strong>1.</strong> Add up your income. <strong>2.</strong> Take off the deductions: 20% of pay from work up to €3,000,
+            or 20% of the pension up to €1,000, plus rent paid up to €7,000.
+          </p>
+          <p>
+            <strong>3.</strong> Take off the allowance on savings: €6,000 plus €2,000 for each person after the first, up to
+            €10,000. <strong>4.</strong> Add income and 20% of assets: you have the ISE.
+          </p>
+          <p><strong>5.</strong> Divide the ISE by your equivalence scale: you have the ISEE (means-tested income indicator).</p>
+          <p>
+            Full example: €28,000 of pay from work, €8,000 in bank accounts, three people, rent €7,200 a year. Net income:
+            28,000 − 3,000 − 7,000 = €18,000. Net savings: 8,000 − 10,000, so €0. ISE €18,000. Scale 2.04. ISEE (means-tested
+            income indicator) €8,823.53, about €8,820.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="limiti">
+        <h2 id="limiti">When it does not work</h2>
+        <ul class="lista-frecce" style="margin-top:16px">
+          <li>
+            It is an estimate: only the DSU (single self-declaration for ISEE) processed by INPS (Italian social security
+            institute) gives the certificate that offices accept.
+          </li>
+          <li>
+            This is the standard ISEE (means-tested income indicator). Family and inclusion benefits use their own rules and
+            thresholds.
+          </li>
+          <li>Self-employment income, notional income from savings and medical expenses are not deducted.</li>
+          <li>
+            Households with a member in residential care, in a couple living apart or with a foster child follow special
+            rules.
+          </li>
+          <li>Disability rules and maintenance payments follow special rules that are not applied here.</li>
+          <li>
+            The income that counts is from two years back. Recent changes do not show in the standard ISEE (means-tested
+            income indicator).
+          </li>
+        </ul>
+      </section>
+
+      <section class="blocco" aria-labelledby="se-sbagli">
+        <h2 id="se-sbagli">If you get it wrong</h2>
+        <div style="margin-top:16px;display:grid;gap:20px">
+          <div>
+            <h3 style="font-size:1.15rem">You leave someone out of the household</h3>
+            <p class="tenue" style="margin-top:4px">
+              The equivalence scale changes, and the whole result with it. Check who is registered at your address.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem">You enter the wrong year’s savings</h3>
+            <p class="tenue" style="margin-top:4px">
+              Bank accounts count at 31 December of the previous year. A balance from two years back gives a wrong number.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem">You enter rent when you own your home</h3>
+            <p class="tenue" style="margin-top:4px">
+              The rent deduction and the home ownership rule exclude each other. Only one can apply.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="faq">
+        <h2 id="faq">Common questions</h2>
+        <div style="margin-top:20px;display:grid;gap:20px">
+          {(jsonLd[1] as { mainEntity: any[] }).mainEntity.map((voce) => (
+            <div>
+              <h3 style="font-size:1.15rem">{voce.name}</h3>
+              <p class="tenue" style="margin-top:6px">{voce.acceptedAnswer.text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            <strong>Watch out:</strong> from 1 January 2026 a separate ISEE (means-tested income indicator) exists for five
+            benefits: Inclusion Allowance, Support for Training and Work, Single Allowance, nursery bonus and newborn bonus.
+            For that one, the home threshold is €91,500, or €120,000 in the capitals of metropolitan cities. This calculator
+            estimates the standard ISEE (means-tested income indicator).
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">Guides that go with this</h2>
+        <div class="link-utili" style="margin-top:16px">
+          <div class="link-utile">
+            <a href="/en/calcolatori/stipendio-netto/">
+              <strong>Net salary from gross pay (RAL)</strong>
+              <span class="perche">To go from gross to net before you fill in the DSU (single self-declaration for ISEE).</span>
+            </a>
+          </div>
+          <div class="link-utile">
+            <a href="/en/trucchi/bonus-sociale-automatico/">
+              <strong>The electricity and gas social bonus</strong>
+              <span class="perche">One of the benefits a low ISEE (means-tested income indicator) opens up.</span>
+            </a>
+          </div>
+          <div class="link-utile">
+            <a href="/en/tasse/come-si-calcola-irpef/">
+              <strong>How IRPEF (Italian income tax) is worked out</strong>
+              <span class="perche">To understand where the income you declare comes from.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">Official sources</h2>
+        <ul class="fonti" style="margin-top:16px">
+          <li>
+            <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.del.consiglio.dei.ministri:2013-12-05;159" rel="noopener"
+              >Prime Ministerial Decree of 5 December 2013, no. 159 — ISEE (means-tested income indicator) rules (art. 4 and art. 5)</a
+            >
+            <span class="consultato">Checked December 11, 2026</span>
+          </li>
+          <li>
+            <a href="https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49936.tipologie-di-isee.html" rel="noopener"
+              >INPS (Italian social security institute) — types of ISEE (means-tested income indicator)</a
+            >
+            <span class="consultato">Checked December 11, 2026</span>
+          </li>
+          <li>
+            <a href="https://www.lavoro.gov.it/strumenti-e-servizi/isee-istruzioni-2026" rel="noopener"
+              >Ministry of Labour — instructions for the DSU (single self-declaration for ISEE) 2026</a
+            >
+            <span class="consultato">Checked December 11, 2026</span>
+          </li>
+          <li>
+            <a href="https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15133/Allegati/16520_Messaggio-numero-102-del-12-01-2026.pdf" rel="noopener"
+              >INPS (Italian social security institute) — message 12 January 2026, no. 102: new ISEE (means-tested income
+              indicator) for family and inclusion benefits (home threshold €91,500)</a
+            >
+            <span class="consultato">Checked December 13, 2026</span>
+          </li>
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            General information, not advice: this is an estimate built on public rules. For the real certificate, submit your
+            DSU (single self-declaration for ISEE) to INPS (Italian social security institute), also through a CAF (tax
+            assistance centre), and check the result.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
