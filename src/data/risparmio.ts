@@ -12,7 +12,7 @@ export const risparmio: Articolo[] = [
     sommario:
       'Buona parte della bolletta non la decidi tu. L’altra parte dipende da tre o quattro abitudini, e si può cambiare.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire dove si consuma davvero, prima di comprare qualcosa di nuovo.',
       'Serve anche a distinguere il risparmio sul consumo da quello sul prezzo.',
@@ -94,7 +94,7 @@ export const risparmio: Articolo[] = [
     sommario:
       'Il numero di watt non è il consumo. Il consumo è potenza per tempo, e si paga in kWh.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire quanto costa tenere acceso un apparecchio, prima di usarlo o comprarlo.',
       'Serve anche a leggere l’etichetta energetica senza confondere watt e kWh.',
@@ -172,11 +172,11 @@ export const risparmio: Articolo[] = [
     sezione: 'risparmio',
     titolo: 'Il bonus sociale per luce, gas e acqua',
     descrizione:
-      'Bonus sociale 2026: soglia ISEE di 9.796 € e 20.000 €, importi del bonus elettrico, requisiti della fornitura e come si ottiene con la DSU.',
+      'Bonus sociale 2026: soglia ISEE di 9.796 € e 20.000 €, importi del bonus e requisiti della fornitura e come si ottiene con la DSU.',
     sommario:
       'Non serve una domanda separata. Serve un ISEE valido e una fornitura intestata a qualcuno del nucleo familiare.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire se hai diritto al bonus e perché a volte non arriva anche con un ISEE basso.',
       'Serve anche a sapere quanto vale, per riconoscerlo in bolletta.',
@@ -268,7 +268,7 @@ export const risparmio: Articolo[] = [
     sommario:
       'Un conto corrente costa poco solo se sai quante volte usi ogni servizio. Il resto è marketing.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a calcolare il costo annuo reale del conto, non solo il canone.',
       'Serve anche a capire quale documento contiene tutte le voci di spesa.',
@@ -370,7 +370,7 @@ export const risparmio: Articolo[] = [
     sommario:
       'Due saldi, due date, tante righe. Una volta capito l’ordine delle colonne, l’estratto conto si legge in due minuti.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire perché il saldo disponibile non coincide con quello contabile.',
       'Serve anche a trovare addebiti che non riconosci prima che diventino un problema.',

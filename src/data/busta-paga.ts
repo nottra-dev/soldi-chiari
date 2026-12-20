@@ -18,7 +18,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'Il cedolino si legge dal basso verso l’alto: dal netto risali alle trattenute, poi alle voci che le hanno generate.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a sapere se il netto che hai ricevuto corrisponde al lordo del contratto.',
       'Serve anche a trovare subito una voce sbagliata, prima che l’errore si ripeta per mesi.',
@@ -143,7 +143,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'Ogni riga del cedolino ha un nome preciso. Quando lo conosci, il numero in fondo smette di essere un mistero.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire quali voci compongono il lordo e quali sono trattenute.',
       'Serve anche a riconoscere le voci che non dovrebbero esserci.',
@@ -217,7 +217,7 @@ export const bustaPaga: Articolo[] = [
       {
         href: '/busta-paga/come-leggerla/',
         testo: 'Come leggere la busta paga',
-        perche: 'Per capire la struttura del cedolino.',
+        perche: 'Per la struttura del cedolino.',
       },
       {
         href: '/busta-paga/tfr/',
@@ -242,7 +242,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'Durante l’anno l’azienda trattiene un’imposta stimata. A fine anno fa i conti veri. La differenza è il conguaglio.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire perché a dicembre o a marzo il netto cambia senza che cambi lo stipendio.',
       'Serve anche a distinguere un conguaglio fiscale da un errore di calcolo.',
@@ -329,7 +329,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'Una detrazione non è uno sconto sullo stipendio. È una riduzione dell’imposta, e vale solo se l’imposta c’è.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire perché il netto non scende in proporzione quando il lordo aumenta.',
       'Serve anche a distinguere una detrazione da una deduzione, che sono cose diverse.',
@@ -405,7 +405,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'Ogni mese maturi una quota che non vedi nel netto. È il TFR, e alla fine del rapporto vale come uno stipendio in più.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a sapere quanto denaro si accumula mentre lavori, anche se non lo vedi in busta paga.',
       'Serve anche a capire la scelta fra lasciarlo in azienda e versarlo a un fondo pensione.',
@@ -491,7 +491,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'Non serve un commercialista per accorgersi di un errore. Serve un ordine: cinque controlli, sempre gli stessi.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a verificare il netto mese per mese senza rifare i calcoli da zero.',
       'Serve anche a raccogliere le prove giuste quando qualcosa non torna.',

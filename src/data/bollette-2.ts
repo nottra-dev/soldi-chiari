@@ -12,7 +12,7 @@ export const bolletteAltre: Articolo[] = [
     sommario:
       'Se la lettura è stimata, stai pagando un’ipotesi. Il conguaglio arriva dopo, e a volte con un importo che sorprende.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire perché due bollette consecutive possono avere importi molto diversi.',
       'Serve anche a evitare il conguaglio alto, quello che arriva quando il fornitore recupera mesi di stime sbagliate.',
@@ -92,7 +92,7 @@ export const bolletteAltre: Articolo[] = [
     sommario:
       'Cambiare fornitore non cambia il contatore, i cavi né il POD. Cambia chi ti manda la bolletta e a che prezzo.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire che il cambio è gratuito e non richiede interventi tecnici in casa.',
       'Serve anche a sapere quali dati preparare e cosa controllare dopo il passaggio.',
@@ -197,7 +197,7 @@ export const bolletteAltre: Articolo[] = [
     sommario:
       'Prima di chiamare il fornitore, guarda cinque cose. Nella maggior parte dei casi la risposta è già in bolletta.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a distinguere un consumo più alto da un errore di fatturazione.',
       'Serve anche a sapere cosa chiedere e a chi, senza perdere tempo al telefono.',
@@ -284,7 +284,7 @@ export const bolletteAltre: Articolo[] = [
     sommario:
       'Il mercato tutelato non è più la regola. Se non hai scelto un’offerta, sei in un servizio temporaneo con una data di scadenza.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire in quale regime si trova la tua fornitura, senza cercare il nome del contratto.',
       'Serve anche a sapere cosa succede se non fai nulla: il passaggio è automatico, non gratuito per caso.',

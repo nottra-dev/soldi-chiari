@@ -12,7 +12,7 @@ export const bollette: Articolo[] = [
     sommario:
       'Una bolletta della luce ha sempre la stessa ossatura. Se trovi cinque dati, hai capito tutto il resto.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a rispondere a tre domande: quanto ho consumato, quanto costa ogni kWh, e quali voci hanno formato il totale.',
       'Serve anche a scoprire se stai pagando consumi stimati invece di quelli letti davvero.',
@@ -136,7 +136,7 @@ export const bollette: Articolo[] = [
       'Come si legge la bolletta del gas: Smc, letture, quote fisse, trasporto, accisa e addizionale regionale. Con esempi e controlli pratici.',
     sommario: 'Il gas si misura in metri cubi, non in kWh. Da lì parte tutto il resto della bolletta.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire perché il consumo scritto in Smc non coincide con i kWh che leggi nella scheda di confronto delle offerte.',
       'Serve anche a distinguere le voci che puoi cambiare da quelle fissate per legge.',
@@ -249,7 +249,7 @@ export const bollette: Articolo[] = [
     sommario:
       'Il prezzo in €/kWh dell’offerta è solo una parte. Il costo vero lo trovi dividendo il totale della bolletta per i kWh.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a confrontare due offerte senza farti ingannare dal prezzo pubblicitario.',
       'Serve anche a capire quanto pesano le voci che non dipendono dal fornitore.',
