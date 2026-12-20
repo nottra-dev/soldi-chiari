@@ -289,11 +289,11 @@ export const risparmio: Articolo[] = [
     voci: {
       titolo: 'The items that make up the cost',
       elenco: [
-        { nome: 'Monthly fee', significato: 'The fixed part of the account. It can be waived with conditions of use.', esito: 'avoidable' },
-        { nome: 'Stamp duty (bollo)', significato: '€34.20 per year for individuals, with average balance above €5,000.', esito: 'not avoidable' },
-        { nome: 'Withdrawals and deposits', significato: 'Often free at your bank, paid at other institutions.', esito: 'avoidable' },
-        { nome: 'Transfers', significato: 'Ordinary transfers may have a cost per operation. Euro SEPA transfers follow common rules.', esito: 'avoidable' },
-        { nome: 'Debit or credit card', significato: 'Annual fee and costs for extra operations. Check if it is included in the fee.', esito: 'depends' },
+        { nome: 'Monthly fee', significato: 'The fixed part of the account. It can be waived with conditions of use.', esito: 'evitabile' },
+        { nome: 'Stamp duty (bollo)', significato: '€34.20 per year for individuals, with average balance above €5,000.', esito: 'non-evitabile' },
+        { nome: 'Withdrawals and deposits', significato: 'Often free at your bank, paid at other institutions.', esito: 'evitabile' },
+        { nome: 'Transfers', significato: 'Ordinary transfers may have a cost per operation. Euro SEPA transfers follow common rules.', esito: 'evitabile' },
+        { nome: 'Debit or credit card', significato: 'Annual fee and costs for extra operations. Check if it is included in the fee.', esito: 'dipende' },
       ],
     },
     tabella: {
