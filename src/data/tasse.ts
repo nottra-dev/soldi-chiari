@@ -18,7 +18,7 @@ export const tasse: Articolo[] = [
     sommario:
       'L’IRPEF non si calcola con un’unica aliquota. Si divide il reddito in pezzi e ogni pezzo ha la sua aliquota.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire perché un aumento di lordo non porta a un aumento identico di netto.',
       'Serve anche a controllare l’IRPEF trattenuta in busta paga o scritta nel 730.',
@@ -96,7 +96,7 @@ export const tasse: Articolo[] = [
     sommario:
       'L’IRPEF non è l’unica imposta sul reddito. Regione e comune aggiungono una quota, con regole diverse per ognuno.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a spiegare le trattenute che compaiono in busta paga con nomi come “addizionale regionale” e “addizionale comunale”.',
       'Serve anche a capire perché due colleghi con lo stesso stipendio hanno netti diversi.',
@@ -177,7 +177,7 @@ export const tasse: Articolo[] = [
     sommario:
       'Un solo datore di lavoro e nessun altro reddito: spesso non devi dichiarare. Altre volte il dovere c’è, anche se il datore ha già trattenuto le imposte.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire se rientri in un caso di esonero o se devi presentare il 730 o il modello Redditi.',
       'Serve anche a sapere perché, pur avendo un solo stipendio, a volte conviene dichiarare comunque.',
@@ -259,7 +259,7 @@ export const tasse: Articolo[] = [
     sommario:
       'L’Agenzia delle Entrate prepara la dichiarazione con i dati che già ha. Il tuo lavoro è controllare, non ricopiare.',
     minuti: 3,
-    aggiornato: '10 dicembre 2026',
+    verificato: '10 dicembre 2026',
     aCosaServe: [
       'Serve a capire da dove arrivano i dati e quali devi inserire tu.',
       'Serve anche a scegliere fra accettare il modello così com’è e modificarlo.',

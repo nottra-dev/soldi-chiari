@@ -17,7 +17,7 @@ export const tasse: Articolo[] = [
     sommario:
       'IRPEF (Italian personal income tax) is not calculated with a single rate. Your income is split into pieces and each piece has its own rate.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you see why a raise in gross pay does not raise net pay by the same amount.',
       'It also helps you check the IRPEF (Italian personal income tax) withheld on your payslip or shown on your 730.',
@@ -94,7 +94,7 @@ export const tasse: Articolo[] = [
     sommario:
       'IRPEF (Italian personal income tax) is not the only income tax. Region and municipality each add a share, with different rules.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It explains the deductions that appear on the payslip as "regional surcharge" and "municipal surcharge".',
       'It also helps you see why two colleagues with the same salary have different net pay.',
@@ -174,7 +174,7 @@ export const tasse: Articolo[] = [
     sommario:
       'Only one employer and no other income: you often do not have to file. Other times the duty is there, even if the employer has already withheld the taxes.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you tell whether you are exempt or whether you must file the 730 or the Income form.',
       'It also helps you see why, with only one salary, it can still be worth filing.',
@@ -255,7 +255,7 @@ export const tasse: Articolo[] = [
     sommario:
       'The Agenzia delle Entrate (Italian tax agency) prepares the return with the data it already has. Your job is to check, not to copy.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you understand where the data comes from and which parts you must enter yourself.',
       'It also helps you choose between accepting the form as it is and changing it.',
