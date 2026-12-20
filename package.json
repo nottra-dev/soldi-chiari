@@ -10,6 +10,7 @@
     "check": "astro check",
     "links": "node scripts/check-links.mjs",
     "verifica": "node scripts/verifica.mjs",
+    "scadenze": "node scripts/scadenze.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "verify": "npm run build && npm run links && npm run verifica",
     "test:assistente": "node scripts/test-assistente.mjs",
