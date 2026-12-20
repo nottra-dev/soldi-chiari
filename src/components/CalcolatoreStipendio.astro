@@ -157,6 +157,10 @@ const regioni = [
     Bolzano possono azzerarsi con detrazioni regionali che qui non sono applicate. Gli importi sono arrotondati
     all’euro. Nessun dato viene salvato o inviato a un server: il calcolo resta nel browser.
   </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>Come si calcola</strong></summary>
+    <p style="margin-top:8px">Contributi INPS = RAL × 9,19%. Imponibile = RAL − contributi. IRPEF a scaglioni 2026. Detrazione lavoro dipendente. Netto = RAL − contributi − IRPEF − addizionali. Esempio: RAL 30.000 € → netto annuo circa 23.426 €.</p>
+  </details>
 </section>
 
 <script type="application/json" data-aliquote-regioni set:html={JSON.stringify(regioni)} />

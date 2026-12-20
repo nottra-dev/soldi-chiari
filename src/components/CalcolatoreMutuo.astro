@@ -123,6 +123,10 @@ const { id = 'mutuo' } = Astro.props;
     IRPEF (l’imposta sul reddito): si applica su un massimo di 4.000 € di interessi all’anno. Nessun dato viene salvato o
     inviato a un server: il calcolo resta nel browser.
   </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>Come si calcola</strong></summary>
+    <p style="margin-top:8px">Rata = P × r × (1+r)^n / ((1+r)^n − 1), con r = tasso/12/100 e n = mesi. Interessi totali = rata × n − P. Esempio: 150.000 € al 3% per 30 anni → rata 632,41 €.</p>
+  </details>
 </section>
 
 <script>
