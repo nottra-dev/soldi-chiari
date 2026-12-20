@@ -1,0 +1,25 @@
+---
+interface Props {
+  voci: { id: string; label: string }[];
+}
+
+const { voci } = Astro.props;
+---
+
+{voci.length >= 3 && (
+  <nav class="indice-guida" aria-label="Guide index">
+    <details class="indice-guida-dettagli">
+      <summary>On this page</summary>
+      <ol>
+        {voci.map((voce) => (
+          <li><a href={`#${voce.id}`}>{voce.label}</a></li>
+        ))}
+      </ol>
+    </details>
+    <ol class="indice-guida-elenco">
+      {voci.map((voce) => (
+        <li><a href={`#${voce.id}`}>{voce.label}</a></li>
+      ))}
+    </ol>
+  </nav>
+)}

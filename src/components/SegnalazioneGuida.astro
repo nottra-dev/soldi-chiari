@@ -1,0 +1,75 @@
+---
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<section class="blocco" aria-labelledby="aggiornata">
+  <h2 id="aggiornata">Questa guida è aggiornata?</h2>
+  <p class="tenue" style="margin-top:8px">
+    Se noti un importo, una norma o una data che non torna, segnalalo. Leggo ogni segnalazione.
+  </p>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-seg-si>Sì, è aggiornata</button>
+    <button type="button" class="consenso-btn" data-seg-no>No, qualcosa è cambiato</button>
+  </div>
+  <div data-seg-form hidden style="margin-top:16px">
+    <form data-seg-form-el style="display:grid;gap:12px;max-width:40rem">
+      <label class="piccolo">
+        Email (facoltativa)
+        <input type="email" name="email" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--riga);border-radius:6px;background:var(--carta);color:var(--ink)" />
+      </label>
+      <label class="piccolo">
+        Cosa è cambiato
+        <textarea name="testo" required rows="4" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--riga);border-radius:6px;background:var(--carta);color:var(--ink)"></textarea>
+      </label>
+      <button type="submit" class="bottone-primario" style="justify-self:start">Invia segnalazione</button>
+    </form>
+  </div>
+  <p data-seg-esito hidden class="piccolo tenue" style="margin-top:8px" aria-live="polite"></p>
+</section>
+
+<script is:inline define:vars={{ slug }}>
+  (function () {
+    var box = document.currentScript && document.currentScript.parentElement;
+    if (!box) return;
+    var si = box.querySelector('[data-seg-si]');
+    var no = box.querySelector('[data-seg-no]');
+    var formWrap = box.querySelector('[data-seg-form]');
+    var form = box.querySelector('[data-seg-form-el]');
+    var esito = box.querySelector('[data-seg-esito]');
+    if (!si || !no || !formWrap || !form || !esito) return;
+    si.addEventListener('click', function () {
+      esito.hidden = false;
+      esito.textContent = 'Grazie, mi fa piacere.';
+    });
+    no.addEventListener('click', function () {
+      formWrap.hidden = false;
+    });
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var email = (fd.get('email') || '').toString();
+      var testo = (fd.get('testo') || '').toString();
+      var payload = { slug: slug, email: email, testo: testo, lang: 'it' };
+      try {
+        var res = await fetch('/api/segnalazione', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error('fail');
+        esito.hidden = false;
+        esito.textContent = 'Grazie, ho ricevuto la segnalazione.';
+        formWrap.hidden = true;
+        form.reset();
+      } catch (err) {
+        var body = (email ? 'Email: ' + email + '\\n\\n' : '') + testo;
+        var href = 'mailto:contact@nottra.is-a.dev?subject=' + encodeURIComponent('Segnalazione: ' + slug) + '&body=' + encodeURIComponent(body);
+        window.location.href = href;
+      }
+    });
+  })();
+</script>
