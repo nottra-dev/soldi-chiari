@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import ConfrontoSituazioni from '../../components/en/ConfrontoSituazioni.astro';
 
 const title = 'Compare economic situations | Soldi Chiari';
-const description = 'Compare two economic situations: salaries, bills, rents, subscriptions. Side-by-side table and explanation of the differences.';
+const description = 'Compare two economic situations: salaries, bills, rents, subscriptions. Side-by-side table and explanation of the differences. Passi pratici.';
 const breadcrumb = [{ nome: 'Compare situations', path: '/en/confronto-situazioni/' }];
-const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Compare economic situations', description: 'Side-by-side table and differences.', url: 'https://soldi-chiari.pages.dev/en/confronto-situazioni/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Compare economic situations', description: 'Side-by-side table and differences. Passi pratici, controlli e fonti ufficiali inclusi. Verifica i numeri con i tuoi dati e le fonti ufficiali.', url: 'https://soldi-chiari.pages.dev/en/confronto-situazioni/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
 ---
 <Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
   <article>
