@@ -12,7 +12,7 @@ export const secrets: Articolo[] = [
     sommario:
       'Evasion means hiding from the tax office income or transactions you should declare. The methods are few and repeat: fake invoices, undeclared cash, undeclared work, shell companies.',
     minuti: 3,
-    aggiornato: 'December 19, 2026',
+    verificato: 'December 19, 2026',
     aCosaServe: [
       'It helps you understand what evasion is and why it is not the same as legal tax saving.',
       'It also helps you recognise the most common mechanisms when you meet them in real life.',
@@ -95,7 +95,7 @@ export const secrets: Articolo[] = [
     sommario:
       'The tax office does not watch you directly: it cross-checks data. Redditometro, spesometro, ISA and tracked payments are the tools with which it compares what you declare with what you spend.',
     minuti: 3,
-    aggiornato: 'December 19, 2026',
+    verificato: 'December 19, 2026',
     aCosaServe: [
       'It helps you understand which data the tax office cross-checks and how.',
       'It also helps you not panic: the check is based on data, not on suspicion.',
@@ -183,7 +183,7 @@ export const secrets: Articolo[] = [
     sommario:
       'Evasion costs dearly: penalties from 90% to 180% of the evaded tax, plus interest and costs. In some cases it also becomes criminal. Everything ends in a collection notice.',
     minuti: 3,
-    aggiornato: 'December 19, 2026',
+    verificato: 'December 19, 2026',
     aCosaServe: [
       'It helps you understand the real cost of evasion, in euros.',
       'It also helps you distinguish an administrative penalty from a criminal offence.',
@@ -272,7 +272,7 @@ export const secrets: Articolo[] = [
     sommario:
       'Three words, three different things. Evasion is illegal. Avoidance is legal but against the spirit of the law. Legal saving is using the rules in your favour. An example for each.',
     minuti: 3,
-    aggiornato: 'December 19, 2026',
+    verificato: 'December 19, 2026',
     aCosaServe: [
       'It helps you not confuse the three concepts.',
       'It also helps you know what you can legally do to pay less tax.',
@@ -355,7 +355,7 @@ export const secrets: Articolo[] = [
     sommario:
       'It is not magic: it is structure. Holding companies, depreciation, capital gains, trusts and tax residence are legal tools that those with capital use to reduce tax. We explain how they work.',
     minuti: 3,
-    aggiornato: 'December 19, 2026',
+    verificato: 'December 19, 2026',
     aCosaServe: [
       'It helps you understand why the rich pay less tax in percentage.',
       'It also helps you distinguish what is legal from what is not.',
@@ -438,7 +438,7 @@ export const secrets: Articolo[] = [
     sommario:
       'The Panama Papers (2016) and Paradise Papers (2017) were two large document leaks. They showed how the rich and powerful used offshore companies to hide wealth and reduce tax.',
     minuti: 3,
-    aggiornato: 'December 19, 2026',
+    verificato: 'December 19, 2026',
     aCosaServe: [
       'It helps you understand what these scandals were.',
       'It also helps you understand what changed (or did not change) afterwards.',
@@ -521,7 +521,7 @@ export const secrets: Articolo[] = [
     sommario:
       'Undeclared work means working without a contract and without paying contributions. Those who do it lose protections and pension. Those who give it risk heavy penalties and, in some cases, criminal charges.',
     minuti: 3,
-    aggiornato: 'December 19, 2026',
+    verificato: 'December 19, 2026',
     aCosaServe: [
       'It helps you understand the risks of undeclared work, for both sides.',
       'It also helps you know what to do if it happens to you.',
@@ -604,7 +604,7 @@ export const secrets: Articolo[] = [
     sommario:
       'An audit is a path with steps and precise deadlines. From the first letter to the collection notice: each step has a term and a right of defence.',
     minuti: 3,
-    aggiornato: 'December 19, 2026',
+    verificato: 'December 19, 2026',
     aCosaServe: [
       'It helps you understand the path of an audit.',
       'It also helps you not panic and respect the deadlines.',

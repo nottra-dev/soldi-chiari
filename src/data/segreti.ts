@@ -12,7 +12,7 @@ export const segreti: Articolo[] = [
     sommario:
       'Evasione significa nascondere al Fisco redditi o operazioni che dovresti dichiarare. I metodi sono pochi e si ripetono: fatture false, contanti non dichiarati, lavoro in nero, società di comodo.',
     minuti: 3,
-    aggiornato: '19 dicembre 2026',
+    verificato: '19 dicembre 2026',
     aCosaServe: [
       'Serve a capire cos’è l’evasione e perché non è la stessa cosa del risparmio legale.',
       'Serve anche a riconoscere i meccanismi più comuni quando li incontri nella vita reale.',
@@ -95,7 +95,7 @@ export const segreti: Articolo[] = [
     sommario:
       'Il Fisco non ti osserva direttamente: incrocia i dati. Redditometro, spesometro, ISA e pagamenti tracciati sono gli strumenti con cui confronta quello che dichiari con quello che spendi.',
     minuti: 3,
-    aggiornato: '19 dicembre 2026',
+    verificato: '19 dicembre 2026',
     aCosaServe: [
       'Serve a capire quali dati il Fisco incrocia e come.',
       'Serve anche a non farsi prendere dal panico: il controllo è basato su dati, non su sospetti.',
@@ -152,7 +152,7 @@ export const segreti: Articolo[] = [
       },
       {
         href: '/segreti/cosa-rischi/',
-        testo: 'Cosa rischi: sanzioni, interessi, cartella',
+        testo: 'Cosa rischi: sanzioni e cartella fiscale',
         perche: 'Per sapere cosa succede se il controllo trova qualcosa.',
       },
       {
@@ -183,7 +183,7 @@ export const segreti: Articolo[] = [
     sommario:
       'L’evasione costa caro: sanzioni dal 90% al 180% dell’imposta evasa, più interessi e spese. In alcuni casi scatta anche il penale. Il tutto finisce in cartella.',
     minuti: 3,
-    aggiornato: '19 dicembre 2026',
+    verificato: '19 dicembre 2026',
     aCosaServe: [
       'Serve a capire il costo reale dell’evasione, in euro.',
       'Serve anche a distinguere sanzione amministrativa da reato penale.',
@@ -272,7 +272,7 @@ export const segreti: Articolo[] = [
     sommario:
       'Tre parole, tre cose diverse. Evasione è illegale. Elusione è legale ma contro lo spirito della legge. Risparmio legale è usare le regole a tuo favore. Un esempio per ognuna.',
     minuti: 3,
-    aggiornato: '19 dicembre 2026',
+    verificato: '19 dicembre 2026',
     aCosaServe: [
       'Serve a non confondere i tre concetti.',
       'Serve anche a sapere cosa puoi fare legalmente per pagare meno tasse.',
@@ -355,7 +355,7 @@ export const segreti: Articolo[] = [
     sommario:
       'Non è magia: è struttura. Holding, ammortamenti, plusvalenze, trust e residenza fiscale sono strumenti legali che chi ha capitali usa per ridurre le tasse. Li spieghiamo come funzionano.',
     minuti: 3,
-    aggiornato: '19 dicembre 2026',
+    verificato: '19 dicembre 2026',
     aCosaServe: [
       'Serve a capire perché i ricchi pagano meno tasse in percentuale.',
       'Serve anche a distinguere ciò che è legale da ciò che non lo è.',
@@ -438,7 +438,7 @@ export const segreti: Articolo[] = [
     sommario:
       'Panama Papers (2016) e Paradise Papers (2017) sono state due grandi fughe di documenti. Hanno mostrato come ricchi e potenti usavano società offshore per nascondere ricchezza e ridurre le tasse.',
     minuti: 3,
-    aggiornato: '19 dicembre 2026',
+    verificato: '19 dicembre 2026',
     aCosaServe: [
       'Serve a capire cosa sono stati questi scandali.',
       'Serve anche a capire cosa è cambiato (o non è cambiato) dopo.',
@@ -521,7 +521,7 @@ export const segreti: Articolo[] = [
     sommario:
       'Lavoro in nero significa lavorare senza contratto e senza versare contributi. Chi lo fa perde tutele e pensione. Chi lo dà rischia sanzioni pesanti e, in alcuni casi, il penale.',
     minuti: 3,
-    aggiornato: '19 dicembre 2026',
+    verificato: '19 dicembre 2026',
     aCosaServe: [
       'Serve a capire i rischi del lavoro in nero, per entrambe le parti.',
       'Serve anche a sapere cosa fare se ti capita.',
@@ -604,7 +604,7 @@ export const segreti: Articolo[] = [
     sommario:
       'L’accertamento è un percorso con passi e scadenze precise. Dalla prima lettera alla cartella esattoriale: ogni passo ha un termine e un diritto di difesa.',
     minuti: 3,
-    aggiornato: '19 dicembre 2026',
+    verificato: '19 dicembre 2026',
     aCosaServe: [
       'Serve a capire il percorso dell’accertamento.',
       'Serve anche a non farsi prendere dal panico e a rispettare le scadenze.',
