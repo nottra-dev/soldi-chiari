@@ -59,7 +59,19 @@ const { id = 'calc-bolletta' } = Astro.props;
       <div><span></span><span data-energia>—</span></div>
       <div><span>VAT</span><span data-iva>—</span></div>
     </div>
+    <svg data-grafico width="220" height="140" viewBox="0 0 220 140" role="img" aria-label="Results chart" style="margin-top:16px"></svg>
+    <p class="piccolo tenue" data-grafico-testo style="margin-top:8px"></p>
   </div>
+
+  <details style="margin-top:16px" data-scenario-blocco>
+    <summary><strong>Compare with scenario B</strong></summary>
+    <form class="campi" autocomplete="off" novalidate style="margin-top:12px">
+      <div class="campo"><label for="scn-kwh">kWh scenario B</label><input name="scn-kwh" type="text" inputmode="decimal" placeholder="250" /></div>
+      <div class="campo"><label for="scn-prezzo">Price €/kWh scenario B</label><input name="scn-prezzo" type="text" inputmode="decimal" placeholder="0.15" /></div>
+      <div class="campo"><label for="scn-uso">Use scenario B</label><select name="scn-uso"><option value="10">Home (VAT 10%)</option><option value="22">Other uses (VAT 22%)</option></select></div>
+    </form>
+    <p class="piccolo tenue" data-scenario-esito aria-live="polite" style="margin-top:8px"></p>
+  </details>
 
     <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
     <button type="button" class="consenso-btn" data-copia>Copy result</button>
@@ -73,6 +85,10 @@ const { id = 'calc-bolletta' } = Astro.props;
       >the VAT rates published by the Agenzia delle Entrate (Italian tax agency)</a
     >.
   </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>How to work it out</strong></summary>
+    <p style="margin-top:8px">Energy cost = kWh × price per kWh. VAT = energy cost × rate (10% home, 22% other uses). Total = energy cost + VAT. Example: 250 kWh × €0.15 = €37.50; VAT at 10% = €3.75; total €41.25.</p>
+  </details>
 </section>
 
 <script>
@@ -86,6 +102,12 @@ const { id = 'calc-bolletta' } = Astro.props;
     const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
     const cellaEnergia = radice.querySelector<HTMLElement>('[data-energia]');
     const cellaIva = radice.querySelector<HTMLElement>('[data-iva]');
+    const grafico = radice.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = radice.querySelector<HTMLElement>('[data-grafico-testo]');
+    const scnKwh = radice.querySelector<HTMLInputElement>('[name="scn-kwh"]');
+    const scnPrezzo = radice.querySelector<HTMLInputElement>('[name="scn-prezzo"]');
+    const scnUso = radice.querySelector<HTMLSelectElement>('[name="scn-uso"]');
+    const scnEsito = radice.querySelector<HTMLElement>('[data-scenario-esito]');
 
     const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
 
@@ -106,6 +128,7 @@ const { id = 'calc-bolletta' } = Astro.props;
       if (uscita) uscita.textContent = '—';
       if (cellaEnergia) cellaEnergia.textContent = '—';
       if (cellaIva) cellaIva.textContent = '—';
+      if (grafico) grafico.innerHTML = '';
     };
 
     const calcola = () => {
@@ -140,10 +163,42 @@ const { id = 'calc-bolletta' } = Astro.props;
       if (uscita) uscita.textContent = euro.format(energia + iva);
       if (cellaEnergia) cellaEnergia.textContent = euro.format(energia);
       if (cellaIva) cellaIva.textContent = `${euro.format(iva)} (${Math.round(aliquota * 100)}%)`;
+
+      if (grafico) {
+        const max = Math.max(energia, iva, 1);
+        const hE = Math.round((energia / max) * 90);
+        const hI = Math.round((iva / max) * 90);
+        grafico.innerHTML = `
+          <rect x="40" y="${120 - hE}" width="50" height="${hE}" fill="#0e7c5a" />
+          <rect x="120" y="${120 - hI}" width="50" height="${hI}" fill="#e8a33d" />
+          <text x="65" y="135" text-anchor="middle" font-size="11" fill="#565851">Energy</text>
+          <text x="145" y="135" text-anchor="middle" font-size="11" fill="#565851">VAT</text>
+        `;
+        grafico.setAttribute('aria-label', `Energy ${euro.format(energia)}, VAT ${euro.format(iva)}`);
+      }
+      if (graficoTesto) graficoTesto.textContent = 'Bars proportional to the two values.';
+
+      if (scnKwh && scnPrezzo && scnUso && scnEsito) {
+        const sk = numeroItaliano(scnKwh.value);
+        const sp = numeroItaliano(scnPrezzo.value);
+        if (Number.isFinite(sk) && sk >= 0 && Number.isFinite(sp) && sp >= 0) {
+          const eB = sk * sp;
+          const iB = eB * (Number(scnUso.value) / 100);
+          const totB = eB + iB;
+          const diff = (energia + iva) - totB;
+          scnEsito.textContent = diff > 0
+            ? `With scenario B you save ${euro.format(diff)} a year (scenario B: ${euro.format(totB)}).`
+            : (diff < 0 ? `With scenario B you pay ${euro.format(-diff)} more a year (scenario B: ${euro.format(totB)}).` : `Both scenarios cost the same (${euro.format(totB)}).`);
+        } else {
+          scnEsito.textContent = '';
+        }
+      }
     };
 
     [campoKwh, campoPrezzo].forEach((campo) => campo?.addEventListener('input', calcola));
     campoUso?.addEventListener('change', calcola);
+    [scnKwh, scnPrezzo].forEach((campo) => campo?.addEventListener('input', calcola));
+    scnUso?.addEventListener('change', calcola);
     calcola();
   }
 </script>
