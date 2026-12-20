@@ -12,13 +12,13 @@ const { id = 'calc-spese-mensili' } = Astro.props;
   </p>
 
   <form class="campi" autocomplete="off" novalidate>
-    <div class="campo"><label for={`${id}-casa`}>Housing (rent or mortgage)</label><input id={`${id}-casa`} name="casa" type="text" inputmode="decimal" placeholder="800" /></div>
-    <div class="campo"><label for={`${id}-bollette`}>Bills</label><input id={`${id}-bollette`} name="bollette" type="text" inputmode="decimal" placeholder="150" /></div>
-    <div class="campo"><label for={`${id}-cibo`}>Food and groceries</label><input id={`${id}-cibo`} name="cibo" type="text" inputmode="decimal" placeholder="400" /></div>
-    <div class="campo"><label for={`${id}-trasporti`}>Transport</label><input id={`${id}-trasporti`} name="trasporti" type="text" inputmode="decimal" placeholder="120" /></div>
-    <div class="campo"><label for={`${id}-svago`}>Leisure</label><input id={`${id}-svago`} name="svago" type="text" inputmode="decimal" placeholder="200" /></div>
-    <div class="campo"><label for={`${id}-debiti`}>Debts (instalments)</label><input id={`${id}-debiti`} name="debiti" type="text" inputmode="decimal" placeholder="100" /></div>
-    <div class="campo"><label for={`${id}-altro`}>Other</label><input id={`${id}-altro`} name="altro" type="text" inputmode="decimal" placeholder="50" /></div>
+    <div class="campo"><label for={`${id}-casa`}>Housing (rent or mortgage)</label><input id={`${id}-casa`} name="casa" type="text" inputmode="decimal" placeholder="800" /><span class="piccolo errore" data-errore="casa" role="alert" hidden></span></div>
+    <div class="campo"><label for={`${id}-bollette`}>Bills</label><input id={`${id}-bollette`} name="bollette" type="text" inputmode="decimal" placeholder="150" /><span class="piccolo errore" data-errore="bollette" role="alert" hidden></span></div>
+    <div class="campo"><label for={`${id}-cibo`}>Food and groceries</label><input id={`${id}-cibo`} name="cibo" type="text" inputmode="decimal" placeholder="400" /><span class="piccolo errore" data-errore="cibo" role="alert" hidden></span></div>
+    <div class="campo"><label for={`${id}-trasporti`}>Transport</label><input id={`${id}-trasporti`} name="trasporti" type="text" inputmode="decimal" placeholder="120" /><span class="piccolo errore" data-errore="trasporti" role="alert" hidden></span></div>
+    <div class="campo"><label for={`${id}-svago`}>Leisure</label><input id={`${id}-svago`} name="svago" type="text" inputmode="decimal" placeholder="200" /><span class="piccolo errore" data-errore="svago" role="alert" hidden></span></div>
+    <div class="campo"><label for={`${id}-debiti`}>Debts (instalments)</label><input id={`${id}-debiti`} name="debiti" type="text" inputmode="decimal" placeholder="100" /><span class="piccolo errore" data-errore="debiti" role="alert" hidden></span></div>
+    <div class="campo"><label for={`${id}-altro`}>Other</label><input id={`${id}-altro`} name="altro" type="text" inputmode="decimal" placeholder="50" /><span class="piccolo errore" data-errore="altro" role="alert" hidden></span></div>
   </form>
 
   <div class="risultato" aria-live="polite" aria-atomic="true">
@@ -52,33 +52,38 @@ const { id = 'calc-spese-mensili' } = Astro.props;
     const graficoTesto = radice.querySelector<HTMLElement>('[data-grafico-testo]');
     const scenario = radice.querySelector<HTMLElement>('[data-scenario]');
     const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    const percento = new Intl.NumberFormat('en-IE', { style: 'percent', maximumFractionDigits: 1 });
+
+    function erroreCampo(nome: string, testo: string) {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const input = radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+      if (nodo) { nodo.textContent = testo; nodo.hidden = testo === ''; }
+      if (input) { if (testo) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+    }
 
     function valori(): Record<string, number> {
       const o: Record<string, number> = {};
       nomi.forEach((n) => {
         const el = radice.querySelector<HTMLInputElement>(`[name="${n}"]`);
-        o[n] = numeroItaliano(el?.value || '');
+        const grezzo = (el?.value || '').trim();
+        if (grezzo === '') { erroreCampo(n, ''); o[n] = 0; return; }
+        const num = numeroItaliano(grezzo);
+        if (!Number.isFinite(num) || num < 0) { erroreCampo(n, 'Not a valid number'); o[n] = 0; return; }
+        erroreCampo(n, '');
+        o[n] = num;
       });
       return o;
     }
 
     function calcola() {
       const v = valori();
-      const validi = nomi.every((n) => Number.isFinite(v[n]) && v[n] >= 0);
-      if (!validi) {
-        if (uscita) uscita.textContent = '—';
-        if (dettaglio) dettaglio.innerHTML = '';
-        if (grafico) grafico.innerHTML = '';
-        if (scenario) scenario.innerHTML = '';
-        return;
-      }
       const totale = nomi.reduce((s, n) => s + v[n], 0);
       if (uscita) uscita.textContent = euro.format(totale);
 
       if (dettaglio) {
         dettaglio.innerHTML = nomi.map((n) => {
           const p = totale > 0 ? (v[n] / totale * 100) : 0;
-          return `<div><span>${etichette[n]}</span><span>${euro.format(v[n])} (${p.toFixed(1)}%)</span></div>`;
+          return `<div><span>${etichette[n]}</span><span>${euro.format(v[n])} (${percento.format(p / 100)})</span></div>`;
         }).join('') + `<div><span>Yearly total</span><span>${euro.format(totale * 12)}</span></div>`;
       }
 
