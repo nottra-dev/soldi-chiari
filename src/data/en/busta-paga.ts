@@ -17,7 +17,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'The payslip is read from bottom to top: from the net you go back to the deductions, then to the items that generated them.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps to know if the net amount you received corresponds to the gross amount of the contract.',
       'It also serves to immediately find a wrong item, before the error is repeated for months.',
@@ -141,7 +141,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'Each line of the payslip has its own name. Once you know them, the numbers finally stop being a mystery.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It is used to understand which items make up the gross and which are withholdings.',
       'It also serves to recognize items that shouldn\'t be there.',
@@ -239,7 +239,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'During the year your employer withholds an estimate of the tax. At the end of the year it does the real sum. The difference is the year-end adjustment.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps to understand why in December or March the net changes without the salary changing.',
       'It also serves to distinguish a tax adjustment from a calculation error.',
@@ -325,7 +325,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'A deduction is not a discount on your pay. It is a reduction in tax, and it only counts if you have tax to pay.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps to understand why the net does not decrease proportionately when the gross increases.',
       'It also serves to distinguish a deduction from a deduction, which are different things.',
@@ -400,7 +400,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'Every month you accrue a portion that you don\'t see in the net. It is the TFR (end-of-service severance pay), and at the end of the relationship it is worth an extra salary.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you know how much money you accumulate while you work, even if you don\'t see it on your pay slip.',
       'It also helps to understand the choice between leaving it in the company and paying it into a pension fund.',
@@ -485,7 +485,7 @@ export const bustaPaga: Articolo[] = [
     sommario:
       'You don\'t need an accountant to notice an error. An order is needed: five checks, always the same.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It is used to verify the net month by month without redoing the calculations from scratch.',
       'It also serves to collect the right evidence when something doesn\'t add up.',

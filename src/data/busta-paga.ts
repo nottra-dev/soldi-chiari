@@ -217,7 +217,7 @@ export const bustaPaga: Articolo[] = [
       {
         href: '/busta-paga/come-leggerla/',
         testo: 'Come leggere la busta paga',
-        perche: 'Per la struttura del cedolino.',
+        perche: 'Per capire la struttura del cedolino.',
       },
       {
         href: '/busta-paga/tfr/',
