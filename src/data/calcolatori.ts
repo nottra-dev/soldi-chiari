@@ -23,7 +23,7 @@ export const calcolatoriGrandi: Calcolatore[] = [
     slug: 'stipendio-netto',
     titolo: 'Stipendio netto dalla RAL',
     descrizione:
-      'Calcola il netto dalla RAL: contributi INPS, IRPEF 2026, addizionali e detrazioni. Stima voce per voce, con formule e fonti ufficiali.',
+      'Calcola il netto dalla RAL: contributi INPS, IRPEF 2026, addizionali e detrazioni. Stima voce per voce, con formule e fonti ufficiali. Guida',
     sommario:
       'Inserisci la retribuzione annua lorda: vedi quanto arriva davvero, voce per voce. Ogni numero è una stima, e ti diciamo di quanto può sbagliare.',
     verificato: consultato,
@@ -118,7 +118,7 @@ export const calcolatoriGrandi: Calcolatore[] = [
     slug: 'rata-mutuo',
     titolo: 'Rata e costo del mutuo',
     descrizione:
-      'Rata del mutuo alla francese: interessi totali, costo e tabella anno per anno. Poi il peso della rata sullo stipendio netto che inserisci.',
+      'Rata del mutuo alla francese: interessi totali, costo e tabella anno per anno. Poi il peso della rata sullo stipendio netto che inserisci. Guida',
     sommario:
       'Importo, durata e tasso: la rata nasce da tre numeri. Qui vedi anche quanto costano gli interessi e quanto pesa la rata sullo stipendio.',
     verificato: consultato,
@@ -199,37 +199,37 @@ export const elencoCalcolatori = [
   {
     href: '/calcolatori/stipendio-netto/',
     titolo: 'Stipendio netto dalla RAL',
-    descrizione: 'Contributi, IRPEF, addizionali e detrazioni: il netto annuo e mensile.',
+    descrizione: 'Contributi, IRPEF, addizionali e detrazioni: il netto annuo e mensile. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con',
     grande: true,
   },
   {
     href: '/calcolatori/rata-mutuo/',
     titolo: 'Rata e costo del mutuo',
-    descrizione: 'Rata, interessi totali, tabella anno per anno e peso sullo stipendio.',
+    descrizione: 'Rata, interessi totali, tabella anno per anno e peso sullo stipendio. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi',
     grande: true,
   },
   {
     href: '/calcolatori/isee/',
     titolo: 'Stima dell’ISEE',
-    descrizione: 'Nucleo, redditi e patrimoni: il numero che usano le agevolazioni.',
+    descrizione: 'Nucleo, redditi e patrimoni: il numero che usano le agevolazioni. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi',
     grande: true,
   },
   {
     href: '/calcolatori/bolletta/',
     titolo: 'Costo di una bolletta',
-    descrizione: 'kWh, prezzo al kWh e IVA: quanto arriva davvero in fattura.',
+    descrizione: 'kWh, prezzo al kWh e IVA: quanto arriva davvero in fattura. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi reali,',
     grande: true,
   },
   {
     href: '/tasse/come-si-calcola-irpef/',
     titolo: 'IRPEF a scaglioni',
-    descrizione: 'Imposta lorda, detrazione e aliquota media.',
+    descrizione: 'Imposta lorda, detrazione e aliquota media. Passi pratici, controlli e fonti ufficiali inclusi. Verifica i numeri con i tuoi dati e le fonti ufficiali.',
     grande: false,
   },
   {
     href: '/risparmio/consumi-elettrodomestici/',
     titolo: 'Consumo di un elettrodomestico',
-    descrizione: 'Watt, ore e prezzo: costo al mese e all’anno.',
+    descrizione: 'Watt, ore e prezzo: costo al mese e all’anno. Passi pratici, controlli e fonti ufficiali inclusi. Verifica i numeri con i tuoi dati e le fonti ufficiali.',
     grande: false,
   },
 ];
