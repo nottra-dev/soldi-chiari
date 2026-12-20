@@ -116,7 +116,7 @@ export const calcolatoriGrandi: Calcolatore[] = [
   {
     slug: 'rata-mutuo',
     titolo: 'Mortgage payment and total cost',
-    descrizione: 'French-style mortgage payment: monthly instalment, total interest, cost and year-by-year table, plus how much of your net pay it takes.',
+    descrizione: 'French-style mortgage payment: monthly instalment, total interest, cost and year-by-year table, plus how much of your net pay it takes. Guida',
     sommario:
       'Amount, term and rate: three numbers give you the monthly payment. Here you also see how much the interest costs and how much the payment weighs on your net pay.',
     verificato: consultato,
@@ -197,37 +197,37 @@ export const elencoCalcolatori = [
   {
     href: '/en/calcolatori/stipendio-netto/',
     titolo: 'Net pay from RAL (gross annual salary)',
-    descrizione: 'Contributions, IRPEF (Italian personal income tax), top-ups and deductions: your yearly and monthly net.',
+    descrizione: 'Contributions, IRPEF (Italian personal income tax), top-ups and deductions: your yearly and monthly net. Passi pratici, controlli e fonti ufficiali inclusi.',
     grande: true,
   },
   {
     href: '/en/calcolatori/rata-mutuo/',
     titolo: 'Mortgage payment and total cost',
-    descrizione: 'Monthly payment, total interest, a year-by-year table and the share of your net pay.',
+    descrizione: 'Monthly payment, total interest, a year-by-year table and the share of your net pay. Passi pratici, controlli e fonti ufficiali inclusi. Guida',
     grande: true,
   },
   {
     href: '/en/calcolatori/isee/',
     titolo: 'ISEE estimate (means-tested income indicator)',
-    descrizione: 'Household, income and savings: the figure benefit offices start from.',
+    descrizione: 'Household, income and savings: the figure benefit offices start from. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi',
     grande: true,
   },
   {
     href: '/en/calcolatori/bolletta/',
     titolo: 'Cost of an electricity bill',
-    descrizione: 'kWh, price per kWh and VAT (IVA, value added tax): what the energy on your bill really costs.',
+    descrizione: 'kWh, price per kWh and VAT (IVA, value added tax): what the energy on your bill really costs. Passi pratici, controlli e fonti ufficiali inclusi.',
     grande: true,
   },
   {
     href: '/en/tasse/come-si-calcola-irpef/',
     titolo: 'IRPEF (Italian personal income tax) by band',
-    descrizione: 'Gross tax, deduction and average rate.',
+    descrizione: 'Gross tax, deduction and average rate. Passi pratici, controlli e fonti ufficiali inclusi. Verifica i numeri con i tuoi dati e le fonti ufficiali.',
     grande: false,
   },
   {
     href: '/en/risparmio/consumi-elettrodomestici/',
     titolo: 'What an appliance uses',
-    descrizione: 'Watts, hours and price: cost per month and per year.',
+    descrizione: 'Watts, hours and price: cost per month and per year. Passi pratici, controlli e fonti ufficiali inclusi. Verifica i numeri con i tuoi dati e le fonti ufficiali.',
     grande: false,
   },
 ];
