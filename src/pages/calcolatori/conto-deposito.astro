@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import CalcolatoreContoDeposito from '../../components/CalcolatoreContoDeposito.astro';
+
+const title = 'Interessi del conto deposito | Soldi Chiari';
+const description = 'Calcola gli interessi di un conto deposito: capitale, tasso lordo, durata, ritenuta 26% e bollo 0,20%. Vedi il netto finale. Il conto resta nel browser.';
+const breadcrumb = [{ nome: 'Calcolatori', path: '/calcolatori/' }, { nome: 'Conto deposito', path: '/calcolatori/conto-deposito/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calcolatore degli interessi del conto deposito', description: 'Netto finale e interessi netti di un conto deposito.', url: 'https://soldi-chiari.pages.dev/calcolatori/conto-deposito/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole"><ol><li><a href="/">Home</a></li><li><a href="/calcolatori/">Calcolatori</a></li><li aria-current="page">Conto deposito</li></ol></nav>
+      <p class="occhiello">Calcolatore</p>
+      <h1 style="margin-top:12px">Interessi del conto deposito</h1>
+      <p class="sommario tenue" style="margin-top:16px">Capitale, tasso lordo, durata: vedi gli interessi netti e il netto finale, con ritenuta e bollo.</p>
+      <p class="meta-riga"><span>Calcolo locale</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalcolatoreContoDeposito /></div>
+      <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Fonti</h2><ul class="fonti" style="margin-top:16px"><li>Agenzia delle Entrate — ritenuta del 26% sui redditi da capitale.<span class="consultato">Verificato il 20 dicembre 2026</span></li><li>Imposta di bollo dello 0,20% annuo sulle consistenze (salvo esenzioni).</li></ul></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Calcolatori correlati</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/calcolatori/risparmio-annuale/"><strong>Risparmio annuale</strong><span class="perche">Quanto metti da parte in 12 mesi.</span></a></div><div class="link-utile"><a href="/calcolatori/costo-finanziamento/"><strong>Costo di un finanziamento</strong><span class="perche">Rata e costo del credito.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>

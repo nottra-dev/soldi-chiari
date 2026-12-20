@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import CalcolatoreAumentoStipendio from '../../components/CalcolatoreAumentoStipendio.astro';
+
+const title = 'Simulatore aumento dello stipendio | Soldi Chiari';
+const description = 'Simula un aumento di stipendio: RAL attuale e nuova RAL, netto mensile su 12 o 14 mensilità, differenza netta annua e mensile. IRPEF 2026 e INPS.';
+const breadcrumb = [{ nome: 'Calcolatori', path: '/calcolatori/' }, { nome: 'Aumento stipendio', path: '/calcolatori/aumento-stipendio/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Simulatore di aumento dello stipendio', description: 'Differenza netta annua e mensile tra due RAL.', url: 'https://soldi-chiari.pages.dev/calcolatori/aumento-stipendio/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole"><ol><li><a href="/">Home</a></li><li><a href="/calcolatori/">Calcolatori</a></li><li aria-current="page">Aumento stipendio</li></ol></nav>
+      <p class="occhiello">Calcolatore</p>
+      <h1 style="margin-top:12px">Simulatore aumento dello stipendio</h1>
+      <p class="sommario tenue" style="margin-top:16px">RAL attuale e nuova RAL: vedi il netto mensile e la differenza netta annua e mensile.</p>
+      <p class="meta-riga"><span>Stima</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalcolatoreAumentoStipendio /></div>
+      <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Fonti</h2><ul class="fonti" style="margin-top:16px">
+        <li>Agenzia delle Entrate — aliquote IRPEF 2026.<span class="consultato">Verificato il 20 dicembre 2026</span></li>
+        <li>INPS — aliquote contributive, quota IVS del lavoratore 9,19%.</li>
+      </ul></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Calcolatori correlati</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/calcolatori/stipendio-netto/"><strong>Stipendio netto dalla RAL</strong><span class="perche">Il netto voce per voce.</span></a></div><div class="link-utile"><a href="/calcolatori/spese-mensili/"><strong>Spese mensili</strong><span class="perche">Dove vanno i soldi.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>

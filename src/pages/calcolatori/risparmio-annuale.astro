@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import CalcolatoreRisparmioAnnuale from '../../components/CalcolatoreRisparmioAnnuale.astro';
+
+const title = 'Risparmio annuale: quanto metti da parte | Soldi Chiari';
+const description = 'Calcola quanto metti da parte in 12 mesi da un importo settimanale o mensile, con interesse semplice opzionale. Il conto resta nel browser.';
+const breadcrumb = [{ nome: 'Calcolatori', path: '/calcolatori/' }, { nome: 'Risparmio annuale', path: '/calcolatori/risparmio-annuale/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calcolatore del risparmio annuale', description: 'Totale annuo da importo settimanale o mensile, con interesse semplice.', url: 'https://soldi-chiari.pages.dev/calcolatori/risparmio-annuale/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole"><ol><li><a href="/">Home</a></li><li><a href="/calcolatori/">Calcolatori</a></li><li aria-current="page">Risparmio annuale</li></ol></nav>
+      <p class="occhiello">Calcolatore</p>
+      <h1 style="margin-top:12px">Quanto metti da parte in un anno</h1>
+      <p class="sommario tenue" style="margin-top:16px">Da un importo settimanale o mensile: il totale annuo, con interesse semplice opzionale.</p>
+      <p class="meta-riga"><span>Calcolo locale</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalcolatoreRisparmioAnnuale /></div>
+      <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Fonti</h2><ul class="fonti" style="margin-top:16px"><li>Interesse semplice: capitale × tasso × anni / 100.<span class="consultato">Verificato il 20 dicembre 2026</span></li></ul></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Calcolatori correlati</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/calcolatori/spese-mensili/"><strong>Spese mensili</strong><span class="perche">Dove vanno i soldi ogni mese.</span></a></div><div class="link-utile"><a href="/calcolatori/conto-deposito/"><strong>Conto deposito</strong><span class="perche">Interessi netti sul risparmio.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>

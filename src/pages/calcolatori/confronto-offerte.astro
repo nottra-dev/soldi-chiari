@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import CalcolatoreConfrontoOfferte from '../../components/CalcolatoreConfrontoOfferte.astro';
+
+const title = 'Confronto offerte luce e gas | Soldi Chiari';
+const description = 'Confronta due offerte di luce e gas: prezzi, quota fissa e consumi annui. Vedi la più conveniente e la differenza annua. Il conto resta nel browser.';
+const breadcrumb = [{ nome: 'Calcolatori', path: '/calcolatori/' }, { nome: 'Confronto offerte', path: '/calcolatori/confronto-offerte/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Confronto tra offerte luce e gas', description: 'La più conveniente e la differenza annua.', url: 'https://soldi-chiari.pages.dev/calcolatori/confronto-offerte/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole"><ol><li><a href="/">Home</a></li><li><a href="/calcolatori/">Calcolatori</a></li><li aria-current="page">Confronto offerte</li></ol></nav>
+      <p class="occhiello">Calcolatore</p>
+      <h1 style="margin-top:12px">Confronto tra offerte luce e gas</h1>
+      <p class="sommario tenue" style="margin-top:16px">Inserisci due offerte: vedi la più conveniente e la differenza annua.</p>
+      <p class="meta-riga"><span>Stima</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalcolatoreConfrontoOfferte /></div>
+      <section class="blocco" aria-labelledby="avviso"><h2 id="avviso">Avviso</h2><p class="prosa" style="margin-top:12px">Il confronto non include oneri di sistema, imposte e accise variabili né il canone RAI. Per un confronto ufficiale usa il Portale Offerte di ARERA con i tuoi consumi annui.</p></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Calcolatori correlati</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/calcolatori/bolletta/"><strong>Costo di una bolletta</strong><span class="perche">kWh e prezzo.</span></a></div><div class="link-utile"><a href="/calcolatori/bioraria-monoraria/"><strong>Bioraria o monoraria</strong><span class="perche">Quale tariffa costa meno.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>

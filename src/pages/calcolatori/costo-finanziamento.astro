@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import CalcolatoreCostoFinanziamento from '../../components/CalcolatoreCostoFinanziamento.astro';
+
+const title = 'Costo reale di un finanziamento | Soldi Chiari';
+const description = 'Calcola la rata, il totale pagato e il costo di un finanziamento da importo, TAEG e numero di rate. Il conto resta nel browser.';
+const breadcrumb = [{ nome: 'Calcolatori', path: '/calcolatori/' }, { nome: 'Costo finanziamento', path: '/calcolatori/costo-finanziamento/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calcolatore del costo reale di un finanziamento', description: 'Rata, totale pagato e costo del credito.', url: 'https://soldi-chiari.pages.dev/calcolatori/costo-finanziamento/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole"><ol><li><a href="/">Home</a></li><li><a href="/calcolatori/">Calcolatori</a></li><li aria-current="page">Costo finanziamento</li></ol></nav>
+      <p class="occhiello">Calcolatore</p>
+      <h1 style="margin-top:12px">Costo reale di un finanziamento</h1>
+      <p class="sommario tenue" style="margin-top:16px">Importo, TAEG e rate: vedi la rata, il totale pagato e il costo del credito.</p>
+      <p class="meta-riga"><span>Calcolo locale</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalcolatoreCostoFinanziamento /></div>
+      <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Fonti</h2><ul class="fonti" style="margin-top:16px"><li>Formula di ammortamento alla francese (rata costante).<span class="consultato">Verificato il 20 dicembre 2026</span></li></ul></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Calcolatori correlati</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/calcolatori/rata-mutuo/"><strong>Rata e costo del mutuo</strong><span class="perche">Rata, interessi e tabella.</span></a></div><div class="link-utile"><a href="/calcolatori/confronto-offerte/"><strong>Confronto offerte</strong><span class="perche">Luce e gas.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>
