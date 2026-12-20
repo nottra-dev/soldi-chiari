@@ -13,7 +13,7 @@ export const trucchiMutuo1: Trucco[] = [
     slug: 'surroga-gratuita',
     gruppo: 'mutuo',
     titolo: 'Switching mortgage is free by law',
-    descrizione: 'Moving your mortgage to another bank (surroga) is free by law: no fees, same loan and only the interest rate changes.',
+    descrizione: 'Moving your mortgage to another bank (surroga) is free by law: no fees, same loan and only the interest rate changes. It is not a courtesy. Guida',
     sommario:
       'It is not a courtesy of the bank: it is article 120-quater of the Consolidated Banking Law. Zero expenses, zero penalties, no reasons.',
     verificato: 'December 10, 2026',
@@ -80,7 +80,7 @@ export const trucchiMutuo1: Trucco[] = [
     slug: 'estinzione-anticipata',
     gruppo: 'mutuo',
     titolo: 'Repay your mortgage early, no penalty',
-    descrizione: 'You can repay your mortgage early at any time and, for mortgages signed after 2007, the bank cannot charge a penalty.',
+    descrizione: 'You can repay your mortgage early at any time and, for mortgages signed after 2007, the bank cannot charge a penalty. On home loans, the. Guida',
     sommario:
       'On home loans, the penalty for early repayment is null and void by law. Two documents remain to be requested, and one is free.',
     verificato: 'December 10, 2026',
@@ -153,7 +153,7 @@ export const trucchiMutuo1: Trucco[] = [
     slug: 'sospendere-rate-mutuo',
     gruppo: 'mutuo',
     titolo: 'Pause your mortgage payments',
-    descrizione: 'When you can suspend mortgage payments: the solidarity fund for first homes, who is eligible, how to apply and what happens afterwards.',
+    descrizione: 'When you can suspend mortgage payments: the solidarity fund for first homes, who is eligible, how to apply and what happens afterwards. Guida',
     sommario:
       'If you lose your job or have a reduction in hours, the installments may stop. It\'s not a good bank: it\'s the Gasparrini Fund.',
     verificato: 'December 10, 2026',
