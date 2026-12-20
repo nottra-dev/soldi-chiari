@@ -132,7 +132,7 @@ export const guideNuove: Articolo[] = [
     aggiornato: 'December 16, 2026',
     aCosaServe: [
       'It helps you recognize suspicious phone offers before saying yes or sharing data.',
-      'It also serves to react when you discover an unsolicited contract or an item that you don\'t recognize on your bill.',
+      'It also serves to react when you discover or an item that you don\'t recognize on your bill.',
     ],
     passi: [
       {
