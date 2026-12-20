@@ -179,7 +179,7 @@ export const segreti: Articolo[] = [
     sezione: 'segreti',
     titolo: 'Cosa rischi: sanzioni e cartella fiscale',
     descrizione:
-      'Le conseguenze dell’evasione: sanzioni (90%-180%), interessi, cartella esattoriale e casi di penale. Con esempi numerici.',
+      'Le conseguenze dell’evasione: sanzioni (90%-180%), interessi, cartella esattoriale e casi di penale. Con esempi numerici. Con esempi in euro e passi pratici.',
     sommario:
       'L’evasione costa caro: sanzioni dal 90% al 180% dell’imposta evasa, più interessi e spese. In alcuni casi scatta anche il penale. Il tutto finisce in cartella.',
     minuti: 3,
@@ -351,7 +351,7 @@ export const segreti: Articolo[] = [
     sezione: 'segreti',
     titolo: 'Come i ricchi pagano meno tasse legalmente',
     descrizione:
-      'I meccanismi legali per pagare meno tasse: holding, ammortamenti, plusvalenze, trust, residenza fiscale. Spiegati in parole semplici.',
+      'I meccanismi legali per pagare meno tasse: holding, ammortamenti, plusvalenze, trust, residenza fiscale. Spiegati in parole semplici. Con esempi in euro e.',
     sommario:
       'Non è magia: è struttura. Holding, ammortamenti, plusvalenze, trust e residenza fiscale sono strumenti legali che chi ha capitali usa per ridurre le tasse. Li spieghiamo come funzionano.',
     minuti: 3,
@@ -434,7 +434,7 @@ export const segreti: Articolo[] = [
     sezione: 'segreti',
     titolo: 'Panama Papers e Paradise Papers: cosa sono stati',
     descrizione:
-      'Cosa sono stati i Panama Papers (2016) e i Paradise Papers (2017): cosa hanno scoperto, chi era coinvolto, e cosa è cambiato dopo.',
+      'Cosa sono stati i Panama Papers (2016) e i Paradise Papers (2017): cosa hanno scoperto, chi era coinvolto, e cosa è cambiato dopo. Con esempi in euro e passi.',
     sommario:
       'Panama Papers (2016) e Paradise Papers (2017) sono state due grandi fughe di documenti. Hanno mostrato come ricchi e potenti usavano società offshore per nascondere ricchezza e ridurre le tasse.',
     minuti: 3,
@@ -517,7 +517,7 @@ export const segreti: Articolo[] = [
     sezione: 'segreti',
     titolo: 'Lavoro in nero: cosa rischia chi lo fa e chi lo dà',
     descrizione:
-      'Il lavoro in nero: cosa rischia chi lo fa (niente tutele, niente pensione) e chi lo dà (sanzioni, penale). Con numeri e esempi.',
+      'Il lavoro in nero: cosa rischia chi lo fa (niente tutele, niente pensione) e chi lo dà (sanzioni, penale). Con numeri e esempi. Con esempi in euro e passi.',
     sommario:
       'Lavoro in nero significa lavorare senza contratto e senza versare contributi. Chi lo fa perde tutele e pensione. Chi lo dà rischia sanzioni pesanti e, in alcuni casi, il penale.',
     minuti: 3,
