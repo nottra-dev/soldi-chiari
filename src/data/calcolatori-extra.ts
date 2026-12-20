@@ -7,7 +7,7 @@ export const calcolatoriExtra: Calcolatore[] = [
     slug: 'gas',
     titolo: 'Bolletta gas: da Smc a euro e da euro a Smc',
     descrizione:
-      'Converti il gas da Smc a euro e da euro a Smc con la formula ARERA: prezzo, kWh, IVA al 10% e un esempio di bolletta passo passo.',
+      'Converti il gas da Smc a euro e da euro a Smc con la formula ARERA: prezzo, kWh, IVA al 10% e un esempio di bolletta passo passo. Guida pratica',
     sommario:
       'Scrivi gli Smc o gli euro e il prezzo del gas: vedi il costo della materia gas in un senso e nell’altro. Con la formula ARERA e un esempio di bolletta.',
     verificato: consultato,
@@ -87,7 +87,7 @@ export const calcolatoriExtra: Calcolatore[] = [
     slug: 'bioraria-monoraria',
     titolo: 'Bioraria o monoraria: calcolo convenienza',
     descrizione:
-      'Scrivi i consumi in F1 e F2/F3 e i prezzi delle due offerte: vedi quale tariffa costa meno all’anno e quando conviene la bioraria.',
+      'Scrivi i consumi in F1 e F2/F3 e i prezzi delle due offerte: vedi quale tariffa costa meno all’anno e quando conviene la bioraria. Guida pratica',
     sommario:
       'Inserisci i tuoi consumi in F1 e in F2/F3 e i prezzi della monoraria e della bioraria. Vedi subito quale costa meno e con quale quota di consumi conviene.',
     verificato: consultato,
@@ -163,49 +163,49 @@ export const elencoCalcolatoriExtra = [
   {
     href: '/calcolatori/gas/',
     titolo: 'Bolletta gas: da Smc a euro e ritorno',
-    descrizione: 'Smc, prezzo, kWh e IVA: la formula ARERA con un esempio di bolletta.',
+    descrizione: 'Smc, prezzo, kWh e IVA: la formula ARERA con un esempio di bolletta. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi',
     grande: true,
   },
   {
     href: '/calcolatori/bioraria-monoraria/',
     titolo: 'Bioraria o monoraria: quale costa meno',
-    descrizione: 'Inserisci consumi F1 e F2/F3 e prezzi: vedi la tariffa più conveniente e la soglia.',
+    descrizione: 'Inserisci consumi F1 e F2/F3 e prezzi: vedi la tariffa più conveniente e la soglia. Passi pratici, controlli e fonti ufficiali inclusi. Guida',
     grande: true,
   },
   {
     href: '/calcolatori/spese-mensili/',
     titolo: 'Spese mensili: dove vanno i soldi',
-    descrizione: 'Categorie, totale, percentuali e confronto con la regola 50/30/20.',
+    descrizione: 'Categorie, totale, percentuali e confronto con la regola 50/30/20. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi',
     grande: true,
   },
   {
     href: '/calcolatori/risparmio-annuale/',
     titolo: 'Risparmio annuale',
-    descrizione: 'Quanto metti da parte in 12 mesi da un importo settimanale o mensile, con interesse semplice.',
+    descrizione: 'Quanto metti da parte in 12 mesi da un importo settimanale o mensile, con interesse semplice. Passi pratici, controlli e fonti ufficiali inclusi.',
     grande: true,
   },
   {
     href: '/calcolatori/conto-deposito/',
     titolo: 'Interessi del conto deposito',
-    descrizione: 'Capitale, tasso lordo, durata, tassazione e bollo: netto finale e interessi netti.',
+    descrizione: 'Capitale, tasso lordo, durata, tassazione e bollo: netto finale e interessi netti. Passi pratici, controlli e fonti ufficiali inclusi. Guida',
     grande: true,
   },
   {
     href: '/calcolatori/aumento-stipendio/',
     titolo: 'Simulatore aumento dello stipendio',
-    descrizione: 'RAL attuale e nuova RAL: netto mensile e differenza annua, con IRPEF 2026 e INPS.',
+    descrizione: 'RAL attuale e nuova RAL: netto mensile e differenza annua, con IRPEF 2026 e INPS. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica',
     grande: true,
   },
   {
     href: '/calcolatori/confronto-offerte/',
     titolo: 'Confronto offerte luce e gas',
-    descrizione: 'Due offerte con prezzi e consumi: la più conveniente e la differenza annua.',
+    descrizione: 'Due offerte con prezzi e consumi: la più conveniente e la differenza annua. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica',
     grande: true,
   },
   {
     href: '/calcolatori/costo-finanziamento/',
     titolo: 'Costo reale di un finanziamento',
-    descrizione: 'Importo, TAEG e rate: rata, totale pagato e costo del credito.',
+    descrizione: 'Importo, TAEG e rate: rata, totale pagato e costo del credito. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi reali,',
     grande: true,
   },
 ];
