@@ -7,7 +7,7 @@ export const trucchiTasse: Trucco[] = [
     slug: 'spese-detraibili-dimenticate',
     gruppo: 'tasse',
     titolo: 'Deductions people often forget',
-    descrizione: 'Deductible expenses that many people forget in their tax return: glasses, tickets, school fees, medical tests and more.',
+    descrizione: 'Deductible expenses that many people forget in their tax return: glasses, tickets, school fees, medical tests and more. No large expenses. Guida',
     sommario:
       'No large expenses are needed: subscriptions, receipts and talking receipts are enough. Here are the items that are left out of the declaration due to distraction.',
     verificato: 'December 11, 2026',
@@ -103,7 +103,7 @@ export const trucchiTasse: Trucco[] = [
     slug: 'conguaglio-irpef-busta-paga',
     gruppo: 'tasse',
     titolo: 'Read the IRPEF adjustment on your payslip',
-    descrizione: 'How to read the IRPEF (income tax) adjustment on your payslip, why credits and debits appear in December and what to check.',
+    descrizione: 'How to read the IRPEF (income tax) adjustment on your payslip, why credits and debits appear in December and what to check. The adjustment. Guida',
     sommario:
       'The adjustment is not an error: it is the employer who closes the tax year. If the number does not add up, it is corrected with the declaration.',
     verificato: 'December 11, 2026',
