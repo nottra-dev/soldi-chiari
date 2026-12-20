@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { guide, percorso } from '../../data/en/guide';
 import { trucchi, percorsoTrucco } from '../../data/en/trucchi';
+import { daRicontrollare, DATA_CONTROLLO_EN } from '../../data/scadenze';
 
 const mesi: Record<string, number> = {
   january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
@@ -29,17 +30,30 @@ voci.sort((a, b) => {
   return a.titolo.localeCompare(b.titolo, 'it', { sensitivity: 'base' });
 });
 
+const scadenze = daRicontrollare('en');
+
 const correzioni = [
-  { data: 'December 20, 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Fixed import from ../lib/numero to ../../lib/numero (broken build). Added aggiornato prop and "Last checked on" text.' },
-  { data: 'December 20, 2026', pagina: 'All calculators (IT and EN)', cosa: 'Added useGrouping: "always" to euro formatters inside scnEsito to show thousands separator.' },
-  { data: 'December 20, 2026', pagina: 'src/components/CalcolatoreBioraria.astro', cosa: 'Added descrizione to F1/F2/F3 bands; fixed detail line from "F1 (picco…)" to "F1: picco…". ' },
-  { data: 'December 20, 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Translated button "Copia risultato" to "Copy result".' },
+  {
+    data: 'December 20, 2026',
+    pagina: 'All calculators',
+    cosa: 'Results now show the thousands separator: 12,500 euro is easy to read at a glance.',
+  },
+  {
+    data: 'December 20, 2026',
+    pagina: 'Bioraria calculator',
+    cosa: 'The F1, F2 and F3 bands now have a description: what peak, mid and off-peak mean.',
+  },
+  {
+    data: 'December 20, 2026',
+    pagina: 'IRPEF calculator, English version',
+    cosa: 'Button and result text are now in English, with the last check date.',
+  },
 ];
 ---
 
 <Base
   title="Corrections and checks | Soldi Chiari"
-  description="List of Soldi Chiari guides and tips with their last check date against official sources, plus a log of corrections made to the site. style=."
+  description="List of Soldi Chiari guides and tips with their last check date against official sources, plus the log of the corrections we made to the site."
   breadcrumb={[{ nome: 'Corrections', path: '/en/corrections/' }]}
 >
   <article>
@@ -81,7 +95,7 @@ const correzioni = [
         <p class="tenue" style="margin-top:8px">
           What changed, when and on which page.
         </p>
-        <ol style="margin-top:16px;display:grid;gap:12px">
+        <ol class="lista-correzioni" style="margin-top:16px;display:grid;gap:12px">
           {
             correzioni.map((c) => (
               <li>
@@ -92,6 +106,59 @@ const correzioni = [
           }
         </ol>
       </section>
+
+      <section class="blocco" aria-labelledby="da-ricontrollare">
+        <h2 id="da-ricontrollare">Due for review</h2>
+        <p class="tenue" style="margin-top:8px">
+          This section shows when a page was last checked and when it needs checking again: 90 days after the
+          verification date.
+        </p>
+        {
+          scadenze.length === 0 ? (
+            <p class="tenue" style="margin-top:16px">
+              All pages have been checked in the last 90 days. Check on {DATA_CONTROLLO_EN}.
+            </p>
+          ) : (
+            <div
+              class="tabella-scorrimento"
+              role="region"
+              aria-labelledby="da-ricontrollare-tabella"
+              tabindex="0"
+              style="margin-top:16px"
+            >
+              <table>
+                <caption id="da-ricontrollare-tabella">
+                  Pages with a check date older than 90 days
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Page</th>
+                    <th scope="col">Verification date</th>
+                    <th scope="col" class="num">Days elapsed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {scadenze.map((voce) => (
+                    <tr>
+                      <th scope="row"><a href={voce.url}>{voce.titolo}</a></th>
+                      <td>{voce.data}</td>
+                      <td class="num">{voce.giorni} days</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        }
+      </section>
     </div>
   </article>
 </Base>
+
+<style>
+  .lista-correzioni li,
+  .lista-correzioni p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+</style>

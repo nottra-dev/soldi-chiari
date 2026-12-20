@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { guide, percorso } from '../data/guide';
 import { trucchi, percorsoTrucco } from '../data/trucchi';
+import { daRicontrollare, DATA_CONTROLLO_IT } from '../data/scadenze';
 
 const mesi: Record<string, number> = {
   gennaio: 1, febbraio: 2, marzo: 3, aprile: 4, maggio: 5, giugno: 6,
@@ -29,11 +30,24 @@ voci.sort((a, b) => {
   return a.titolo.localeCompare(b.titolo, 'it', { sensitivity: 'base' });
 });
 
+const scadenze = daRicontrollare('it');
+
 const correzioni = [
-  { data: '20 dicembre 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Corretto import da ../lib/numero a ../../lib/numero (build rotta). Aggiunta prop aggiornato e testo "Last checked on".' },
-  { data: '20 dicembre 2026', pagina: 'Tutti i calcolatori (IT ed EN)', cosa: 'Aggiunto useGrouping: "always" ai formatter euro dentro scnEsito per mostrare il separatore delle migliaia.' },
-  { data: '20 dicembre 2026', pagina: 'src/components/CalcolatoreBioraria.astro', cosa: 'Aggiunta descrizione alle fasce F1/F2/F3; corretta riga dettaglio da "F1 (picco…)" a "F1: picco…".' },
-  { data: '20 dicembre 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Pulsante "Copia risultato" tradotto in "Copy result".' },
+  {
+    data: '20 dicembre 2026',
+    pagina: 'Tutti i calcolatori',
+    cosa: 'I risultati mostrano il punto delle migliaia: 12.500 € si legge a colpo d\'occhio.',
+  },
+  {
+    data: '20 dicembre 2026',
+    pagina: 'Calcolatore bioraria',
+    cosa: 'Le fasce F1, F2 e F3 hanno una descrizione: cosa vuol dire picco, intermedio e fuori picco.',
+  },
+  {
+    data: '20 dicembre 2026',
+    pagina: 'Calcolatore IRPEF, versione inglese',
+    cosa: 'Pulsante e testo del risultato ora sono in inglese, con la data dell\'ultimo controllo.',
+  },
 ];
 ---
 
@@ -81,7 +95,7 @@ const correzioni = [
         <p class="tenue" style="margin-top:8px">
           Cosa è cambiato, quando e su quale pagina.
         </p>
-        <ol style="margin-top:16px;display:grid;gap:12px">
+        <ol class="lista-correzioni" style="margin-top:16px;display:grid;gap:12px">
           {
             correzioni.map((c) => (
               <li>
@@ -92,6 +106,59 @@ const correzioni = [
           }
         </ol>
       </section>
+
+      <section class="blocco" aria-labelledby="da-ricontrollare">
+        <h2 id="da-ricontrollare">Da ricontrollare</h2>
+        <p class="tenue" style="margin-top:8px">
+          Questa sezione dice quando una pagina è stata verificata l’ultima volta e quando tocca ricontrollarla: dopo 90
+          giorni dalla data di verifica.
+        </p>
+        {
+          scadenze.length === 0 ? (
+            <p class="tenue" style="margin-top:16px">
+              Tutte le pagine sono state verificate negli ultimi 90 giorni. Controllo al {DATA_CONTROLLO_IT}.
+            </p>
+          ) : (
+            <div
+              class="tabella-scorrimento"
+              role="region"
+              aria-labelledby="da-ricontrollare-tabella"
+              tabindex="0"
+              style="margin-top:16px"
+            >
+              <table>
+                <caption id="da-ricontrollare-tabella">
+                  Pagine con data di verifica più vecchia di 90 giorni
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Pagina</th>
+                    <th scope="col">Data di verifica</th>
+                    <th scope="col" class="num">Giorni trascorsi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {scadenze.map((voce) => (
+                    <tr>
+                      <th scope="row"><a href={voce.url}>{voce.titolo}</a></th>
+                      <td>{voce.data}</td>
+                      <td class="num">{voce.giorni} giorni</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        }
+      </section>
     </div>
   </article>
 </Base>
+
+<style>
+  .lista-correzioni li,
+  .lista-correzioni p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+</style>
