@@ -365,5 +365,76 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
         window.print();
       });
     </script>
+    <script is:inline>
+      (function () {
+        var isEn = document.documentElement.lang === 'en';
+        var txtClear = isEn ? 'Clear saved data' : 'Cancella dati salvati';
+        var txtPrint = isEn ? 'Save as PDF' : 'Salva in PDF';
+        function ls() { try { return window.localStorage; } catch (e) { return null; } }
+        document.querySelectorAll('.calcolatore').forEach(function (sec) {
+          var store = ls();
+          var datasetKey = Object.keys(sec.dataset || {})[0] || sec.id || 'calc';
+          var storageKey = 'sc-calc-' + datasetKey;
+          var inputs = function () { return sec.querySelectorAll('input, select, textarea'); };
+          function gather() {
+            var o = {};
+            inputs().forEach(function (el) {
+              if (el.name) o[el.name] = el.value;
+            });
+            return o;
+          }
+          function restore() {
+            if (!store) return;
+            try {
+              var raw = store.getItem(storageKey);
+              if (!raw) return;
+              var o = JSON.parse(raw);
+              inputs().forEach(function (el) {
+                if (el.name && Object.prototype.hasOwnProperty.call(o, el.name)) {
+                  el.value = o[el.name];
+                }
+              });
+            } catch (e) {}
+          }
+          function save() {
+            if (!store) return;
+            try { store.setItem(storageKey, JSON.stringify(gather())); } catch (e) {}
+          }
+          restore();
+          inputs().forEach(function (el) {
+            el.addEventListener('input', save);
+            el.addEventListener('change', save);
+          });
+          // inject buttons
+          var bar = document.createElement('div');
+          bar.style.cssText = 'margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap';
+          var btnPrint = document.createElement('button');
+          btnPrint.type = 'button';
+          btnPrint.className = 'consenso-btn';
+          btnPrint.setAttribute('data-stampa-guida', '');
+          btnPrint.textContent = txtPrint;
+          var btnClear = document.createElement('button');
+          btnClear.type = 'button';
+          btnClear.className = 'consenso-btn';
+          btnClear.textContent = txtClear;
+          btnClear.addEventListener('click', function () {
+            if (store) { try { store.removeItem(storageKey); } catch (e) {} }
+            inputs().forEach(function (el) { if (el.tagName === 'SELECT') { /* keep */ } else el.value = ''; });
+            // trigger recalc by dispatching input
+            inputs().forEach(function (el) { el.dispatchEvent(new Event('input', { bubbles: true })); });
+          });
+          var esito = document.createElement('span');
+          esito.className = 'piccolo tenue';
+          esito.setAttribute('aria-live', 'polite');
+          bar.appendChild(btnPrint);
+          bar.appendChild(btnClear);
+          bar.appendChild(esito);
+          // place after result if exists, else at end
+          var res = sec.querySelector('.risultato');
+          if (res && res.parentNode) res.parentNode.insertBefore(bar, res.nextSibling);
+          else sec.appendChild(bar);
+        });
+      })();
+    </script>
   </body>
 </html>
