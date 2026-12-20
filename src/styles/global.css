@@ -1688,3 +1688,24 @@ a.marchio,
     max-width: 100%;
   }
 }
+
+/* Aree toccabili nella testata: min 24 px su desktop, 44 px su telefono */
+.testata .marchio-link,
+.testata .navigazione a,
+.testata .testata-azioni a,
+.testata .testata-azioni button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (min-width: 700px) {
+  .testata .marchio-link,
+  .testata .navigazione a,
+  .testata .testata-azioni a,
+  .testata .testata-azioni button {
+    min-height: 32px;
+    min-width: 32px;
+  }
+}
