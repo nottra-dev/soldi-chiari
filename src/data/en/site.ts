@@ -25,7 +25,7 @@ export const SEZIONI: Sezione[] = [
     path: '/en/bollette/',
     titolo: 'Electricity and gas bills: how to read them',
     descrizione:
-      'Guides to electricity and gas bills: bill items, cost per kWh, estimated readings, switching supplier and the free market.',
+      'Guides to electricity and gas bills: bill items, cost per kWh, estimated readings, switching supplier and the free market. A bill is a sum of items.',
     sommario:
       'A bill is a sum of items. Each item has its own rule. Here you learn to recognise and check them.',
   },
@@ -35,7 +35,7 @@ export const SEZIONI: Sezione[] = [
     path: '/en/busta-paga/',
     titolo: 'Payslip: how to read it without being an accountant',
     descrizione:
-      'How to read your payslip: payslip items, IRPEF reconciliation, deductions, TFR and how to check your monthly net pay.',
+      'How to read your payslip: payslip items, IRPEF reconciliation, deductions, TFR and how to check your monthly net pay. The payslip is. Guida pratica',
     sommario: 'The payslip is written for those who compile it, not those who receive it. With the right guides it becomes readable for you too.',
   },
   {
@@ -44,7 +44,7 @@ export const SEZIONI: Sezione[] = [
     path: '/en/tasse/',
     titolo: 'Taxes on work: income tax, surcharges and filing',
     descrizione:
-      'How IRPEF is calculated in brackets, what surcharges are, who must file and how the pre-filled 730 tax form works.',
+      'How IRPEF is calculated in brackets, what surcharges are, who must file and how the pre-filled 730 tax form works. Taxes follow a few rules.',
     sommario: 'Taxes follow a few rules. If you understand the brackets, you understand almost everything else.',
   },
   {
@@ -53,7 +53,7 @@ export const SEZIONI: Sezione[] = [
     path: '/en/risparmio/',
     titolo: 'Saving: bill, bank account and help',
     descrizione:
-      'How to cut your electricity bill, measure appliance consumption, read your bank statement and use the social bonus.',
+      'How to cut your electricity bill, measure appliance consumption, read your bank statement and use the social bonus. Saving does not mean. Guida',
     sommario: 'Saving does not mean spending less at random. It means knowing where the money goes.',
   },
   {

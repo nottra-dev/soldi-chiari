@@ -25,7 +25,7 @@ export const SEZIONI: Sezione[] = [
     path: '/bollette/',
     titolo: 'Bollette di luce e gas: come si leggono',
     descrizione:
-      'Guide alle bollette di luce e gas: voci della fattura, costo al kWh, letture stimate, cambio fornitore e mercato libero.',
+      'Guide alle bollette di luce e gas: voci della fattura, costo al kWh, letture stimate, cambio fornitore e mercato libero. Una bolletta è una somma di voci.',
     sommario:
       'Una bolletta è una somma di voci. Ogni voce ha la sua regola. Qui impari a riconoscerle e a controllarle.',
   },
@@ -35,7 +35,7 @@ export const SEZIONI: Sezione[] = [
     path: '/busta-paga/',
     titolo: 'Busta paga: come leggerla senza essere un commercialista',
     descrizione:
-      'Come leggere la busta paga: voci del cedolino, conguaglio IRPEF, detrazioni, TFR e controllo dello stipendio netto.',
+      'Come leggere la busta paga: voci del cedolino, conguaglio IRPEF, detrazioni, TFR e controllo dello stipendio netto. Il cedolino è scritto. Guida',
     sommario: 'Il cedolino è scritto per chi lo compila, non per chi lo riceve. Con le guide giuste diventa leggibile anche per te.',
   },
   {
@@ -44,7 +44,7 @@ export const SEZIONI: Sezione[] = [
     path: '/tasse/',
     titolo: 'Tasse sul lavoro: imposte, addizionali e dichiarazione',
     descrizione:
-      'Come si calcola l\'IRPEF a scaglioni, cosa sono le addizionali, chi deve dichiarare e come funziona il 730 precompilato.',
+      'Come si calcola l\'IRPEF a scaglioni, cosa sono le addizionali, chi deve dichiarare e come funziona il 730 precompilato. Le tasse seguono poche regole.',
     sommario: 'Le tasse seguono poche regole. Se capisci gli scaglioni, capisci quasi tutto il resto.',
   },
   {
@@ -53,7 +53,7 @@ export const SEZIONI: Sezione[] = [
     path: '/risparmio/',
     titolo: 'Risparmio: bolletta, conto corrente e aiuti',
     descrizione:
-      'Come ridurre la bolletta della luce, misurare i consumi degli elettrodomestici, leggere l\'estratto conto e usare il bonus sociale.',
+      'Come ridurre la bolletta della luce, misurare i consumi degli elettrodomestici, leggere l\'estratto conto e usare il bonus sociale. Guida pratica',
     sommario: 'Risparmiare non vuol dire spendere meno a caso. Vuol dire sapere dove finiscono i soldi.',
   },
   {
