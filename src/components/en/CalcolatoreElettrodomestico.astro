@@ -99,6 +99,13 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
 
   const pannello = document.querySelector<HTMLElement>('[data-calcolatore-elettrodomestico]');
   if (pannello) {
+    const grafico = pannello.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = pannello.querySelector<HTMLElement>('[data-grafico-testo]');
+    const scnPotenza = pannello.querySelector<HTMLInputElement>('[name="scn-potenza"]');
+    const scnOre = pannello.querySelector<HTMLInputElement>('[name="scn-ore"]');
+    const scnPrezzo = pannello.querySelector<HTMLInputElement>('[name="scn-prezzo"]');
+    const scnGiorni = pannello.querySelector<HTMLInputElement>('[name="scn-giorni"]');
+    const scnEsito = pannello.querySelector<HTMLElement>('[data-scenario-esito]');
     const campi = Array.from(pannello.querySelectorAll<HTMLInputElement>('input[name]'));
     const uscita = pannello.querySelector<HTMLElement>('[data-risultato]');
     const cellaGiorno = pannello.querySelector<HTMLElement>('[data-giorno]');
@@ -153,17 +160,26 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
         return;
       }
 
-      const kwhGiorno = (potenza / 1000) * ore;
-      const costoGiorno = kwhGiorno * prezzo;
-      const costoMese = costoGiorno * giorni;
-      const kwhMese = kwhGiorno * giorni;
+      const stima = (pot: number, oreV: number, prezzoV: number, giorniV: number) => {
+        const kwhGiorno = (pot / 1000) * oreV;
+        const costoGiorno = kwhGiorno * prezzoV;
+        const costoMese = costoGiorno * giorniV;
+        const kwhMese = kwhGiorno * giorniV;
+        const costoAnno = costoGiorno * 365;
+        const costo10Anni = costoAnno * 10;
+        return { costoGiorno, costoMese, kwhMese, costoAnno, costo10Anni };
+      };
 
-      if (uscita) uscita.textContent = euro.format(costoMese);
-      if (cellaGiorno) cellaGiorno.textContent = euro.format(costoGiorno);
-      if (cellaAnno) cellaAnno.textContent = euro.format(costoGiorno * 365);
+      const res = stima(potenza, ore, prezzo, giorni);
+
+      if (uscita) uscita.textContent = euro.format(res.costoMese);
+      if (cellaGiorno) cellaGiorno.textContent = euro.format(res.costoGiorno);
+      if (cellaAnno) cellaAnno.textContent = euro.format(res.costoGiorno * 365);
       if (cellaKwh) {
-        cellaKwh.textContent = `${new Intl.NumberFormat('en-IE', { maximumFractionDigits: 1 }).format(kwhMese)} kWh`;
+        cellaKwh.textContent = `${new Intl.NumberFormat('en-IE', { maximumFractionDigits: 1 }).format(res.kwhMese)} kWh`;
       }
+
+      // grafico e scenario: markup non presente in questa versione; nessun errore.
     };
 
     campi.forEach((c) => c.addEventListener('input', calcola));
