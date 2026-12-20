@@ -49,7 +49,18 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
       <div><span>Aliquota media</span><span data-media>—</span></div>
     </div>
     <ul class="lista-pulita" data-scaglioni style="margin-top:16px;display:grid;gap:6px;font-size:0.9375rem"></ul>
+    <svg data-grafico width="100%" height="110" viewBox="0 0 320 110" role="img" aria-label="Grafico IRPEF" style="margin-top:16px;max-width:320px"></svg>
+    <p class="piccolo tenue" data-grafico-testo style="margin-top:8px"></p>
   </div>
+
+  <details style="margin-top:16px" data-scenario-blocco>
+    <summary><strong>Confronta con scenario B</strong></summary>
+    <form class="campi" autocomplete="off" novalidate style="margin-top:12px">
+      <div class="campo"><label for="scn-irpef-reddito">Reddito annuo lordo scenario B (€)</label><input name="scn-reddito" type="text" inputmode="decimal" placeholder="30000" /></div>
+      <div class="campo"><label for="scn-irpef-tipo">Tipo scenario B</label><select name="scn-tipo"><option value="dipendente">Lavoro dipendente</option><option value="nessuna">Nessuna detrazione</option></select></div>
+    </form>
+    <p class="piccolo tenue" data-scenario-esito aria-live="polite" style="margin-top:8px"></p>
+  </details>
 
     <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
     <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
@@ -82,6 +93,11 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
     const cellaMedia = blocco.querySelector<HTMLElement>('[data-media]');
     const listaScaglioni = blocco.querySelector<HTMLElement>('[data-scaglioni]');
     const nodoErrore = blocco.querySelector<HTMLElement>('[data-errore="reddito"]');
+    const grafico = blocco.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = blocco.querySelector<HTMLElement>('[data-grafico-testo]');
+    const scnReddito = blocco.querySelector<HTMLInputElement>('[name="scn-reddito"]');
+    const scnTipo = blocco.querySelector<HTMLSelectElement>('[name="scn-tipo"]');
+    const scnEsito = blocco.querySelector<HTMLElement>('[data-scenario-esito]');
 
     const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
     const percento = new Intl.NumberFormat('it-IT', { style: 'percent', maximumFractionDigits: 1 });
@@ -98,6 +114,14 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
       if (reddito <= 28000) return 1910 + (1190 * (28000 - reddito)) / 13000;
       if (reddito <= 50000) return (1910 * (50000 - reddito)) / 22000;
       return 0;
+    };
+
+    const risultatoPer = (reddito: number, tipo: string) => {
+      const lorda = impostaLorda(reddito);
+      const detrazione = tipo === 'dipendente' ? Math.min(detrazioneLavoro(reddito), lorda.totale) : 0;
+      const nettoImposta = lorda.totale - detrazione;
+      const nettoAnnuo = reddito - nettoImposta;
+      return { lorda: lorda.totale, detrazione, nettoImposta, nettoAnnuo, primo: lorda.primo, secondo: lorda.secondo, terzo: lorda.terzo };
     };
 
     const riga = (nome: string, valore: string) => {
@@ -145,26 +169,60 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
         return;
       }
 
-      const lorda = impostaLorda(reddito);
-      const detrazione = campoTipo.value === 'dipendente' ? Math.min(detrazioneLavoro(reddito), lorda.totale) : 0;
-      const netto = lorda.totale - detrazione;
+      const r = risultatoPer(reddito, campoTipo.value);
 
-      if (uscita) uscita.textContent = euro.format(reddito - netto);
-      if (cellaLorda) cellaLorda.textContent = euro.format(lorda.totale);
-      if (cellaDetrazione) cellaDetrazione.textContent = euro.format(detrazione);
-      if (cellaMedia) cellaMedia.textContent = reddito > 0 ? percento.format(lorda.totale / reddito) : '—';
+      if (uscita) uscita.textContent = euro.format(r.nettoAnnuo);
+      if (cellaLorda) cellaLorda.textContent = euro.format(r.lorda);
+      if (cellaDetrazione) cellaDetrazione.textContent = euro.format(r.detrazione);
+      if (cellaMedia) cellaMedia.textContent = reddito > 0 ? percento.format(r.lorda / reddito) : '—';
 
       if (listaScaglioni) {
         listaScaglioni.replaceChildren(
-          riga('Fino a 28.000 € al 23%', euro.format(lorda.primo * 0.23)),
-          riga('Da 28.000 a 50.000 € al 33%', euro.format(lorda.secondo * 0.33)),
-          riga('Oltre 50.000 € al 43%', euro.format(lorda.terzo * 0.43))
+          riga('Fino a 28.000 € al 23%', euro.format(r.primo * 0.23)),
+          riga('Da 28.000 a 50.000 € al 33%', euro.format(r.secondo * 0.33)),
+          riga('Oltre 50.000 € al 43%', euro.format(r.terzo * 0.43))
         );
+      }
+
+      if (grafico) {
+        const valori = [r.lorda === 0 ? 0 : reddito, r.lorda, r.nettoAnnuo];
+        const etichette = ['RAL lorda', 'Imposta', 'Netto annuo'];
+        const colori = ['#1f3dff', '#8f2f1f', '#0e7c5a'];
+        const max = Math.max(...valori, 1);
+        let y = 8;
+        let svg = '';
+        valori.forEach((v, i) => {
+          const w = Math.round((v / max) * 190);
+          svg += `<text x="92" y="${y + 12}" text-anchor="end" font-size="11" fill="#565851">${etichette[i]}</text>`;
+          svg += `<rect x="100" y="${y}" width="${w}" height="16" fill="${colori[i]}" rx="2" />`;
+          svg += `<text x="${100 + w + 6}" y="${y + 12}" font-size="11" fill="#0e1116">${euro.format(v)}</text>`;
+          y += 30;
+        });
+        grafico.innerHTML = svg;
+        grafico.setAttribute('aria-label', `RAL lorda ${euro.format(reddito)}, imposta ${euro.format(r.lorda)}, netto annuo ${euro.format(r.nettoAnnuo)}`);
+      }
+      if (graficoTesto) graficoTesto.textContent = 'Barre proporzionali ai tre valori.';
+
+      if (scnReddito && scnTipo && scnEsito) {
+        const grezzo = scnReddito.value.trim();
+        const sr = grezzo === '' ? NaN : numeroItaliano(grezzo);
+        if (Number.isFinite(sr) && sr >= 0 && sr <= 10000000) {
+          const rb = risultatoPer(sr, scnTipo.value);
+          const diff = r.nettoAnnuo - rb.nettoAnnuo;
+          const pct = r.nettoAnnuo > 0 ? (diff / r.nettoAnnuo) * 100 : 0;
+          scnEsito.textContent = diff > 0
+            ? `Con lo scenario B il netto annuo è ${euro.format(rb.nettoAnnuo)}: paghi ${euro.format(Math.abs(diff))} in meno (${percento.format(pct / 100)}).`
+            : (diff < 0 ? `Con lo scenario B il netto annuo è ${euro.format(rb.nettoAnnuo)}: paghi ${euro.format(Math.abs(diff))} in più (${percento.format(Math.abs(pct) / 100)}).` : `I due scenari hanno lo stesso netto annuo (${euro.format(rb.nettoAnnuo)}).`);
+        } else {
+          scnEsito.textContent = '';
+        }
       }
     };
 
     campoReddito?.addEventListener('input', calcola);
     campoTipo?.addEventListener('change', calcola);
+    scnReddito?.addEventListener('input', calcola);
+    scnTipo?.addEventListener('change', calcola);
     calcola();
   }
 </script>
