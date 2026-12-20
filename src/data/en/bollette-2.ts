@@ -8,7 +8,7 @@ export const bolletteAltre: Articolo[] = [
     sezione: 'bollette',
     titolo: 'Estimated or actual bill: the difference',
     descrizione:
-      'How to tell an estimated bill from an actual one, how the adjustment works, and how to send a self-reading to avoid wrong amounts.',
+      'How to tell an estimated bill from an actual one, how the adjustment works, and how to send a self-reading to avoid wrong amounts. Guida pratica',
     sommario:
       'When the reading is estimated, you pay for a guess. The adjustment comes later, and sometimes it is a surprise.',
     minuti: 3,
