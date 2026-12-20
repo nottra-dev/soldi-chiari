@@ -681,6 +681,104 @@ svg {
   border-left-color: var(--verde);
 }
 
+/* Indice guida in alto (mobile collassabile, desktop orizzontale sticky) */
+.indice-guida {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--carta);
+  border-bottom: 1px solid var(--riga);
+  padding-block: 8px;
+  margin-bottom: var(--s4);
+}
+
+.indice-guida-dettagli {
+  display: block;
+}
+
+.indice-guida-dettagli > summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  list-style: none;
+  padding: 4px 0;
+}
+
+.indice-guida-dettagli > summary::-webkit-details-marker {
+  display: none;
+}
+
+.indice-guida-dettagli ol {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.indice-guida-dettagli a {
+  display: block;
+  padding: 4px 0;
+  font-size: 0.875rem;
+  color: var(--tenue);
+  text-decoration: none;
+}
+
+.indice-guida-dettagli a:hover,
+.indice-guida-dettagli a:focus-visible {
+  color: var(--verde);
+}
+
+.indice-guida-elenco {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .indice-guida-dettagli {
+    display: none;
+  }
+  .indice-guida-elenco {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+  }
+  .indice-guida-elenco a {
+    font-size: 0.8rem;
+    color: var(--tenue);
+    text-decoration: none;
+    padding: 2px 0;
+    border-bottom: 2px solid transparent;
+  }
+  .indice-guida-elenco a:hover,
+  .indice-guida-elenco a:focus-visible {
+    color: var(--verde);
+    border-bottom-color: var(--verde);
+  }
+}
+
+/* Barra di avanzamento lettura */
+.barra-avanzamento {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 70;
+  background: transparent;
+  pointer-events: none;
+}
+
+.barra-avanzamento > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--verde);
+  transition: width 0.1s linear;
+}
+
 /* Filtri, indice alfabetico e liste lunghe */
 .barra-filtri {
   display: flex;
@@ -1536,7 +1634,10 @@ a.marchio,
   .consenso,
   [data-apri-ricerca],
   .salto,
-  .apri-consenso {
+  .apri-consenso,
+  .indice-laterale,
+  .indice-guida,
+  .barra-avanzamento {
     display: none !important;
   }
 
