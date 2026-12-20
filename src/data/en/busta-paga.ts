@@ -13,7 +13,7 @@ export const bustaPaga: Articolo[] = [
     slug: 'come-leggerla',
     sezione: 'busta-paga',
     titolo: 'How to read your payslip',
-    descrizione: 'How to read an Italian payslip: gross pay, contributions, IRPEF (income tax), deductions and net pay, one item at a time.',
+    descrizione: 'How to read an Italian payslip: gross pay, contributions, IRPEF (income tax), deductions and net pay, one item at a time. With examples in euros and practical.',
     sommario:
       'The payslip is read from bottom to top: from the net you go back to the deductions, then to the items that generated them.',
     minuti: 3,
@@ -235,7 +235,7 @@ export const bustaPaga: Articolo[] = [
     slug: 'conguaglio-irpef',
     sezione: 'busta-paga',
     titolo: 'IRPEF adjustment on your payslip',
-    descrizione: 'Why does net pay change in December? The IRPEF (Italian income tax) adjustment, how to read credit and debit, and what to check.',
+    descrizione: 'Why does net pay change in December? The IRPEF (Italian income tax) adjustment, how to read credit and debit, and what to check. With examples in euros and.',
     sommario:
       'During the year your employer withholds an estimate of the tax. At the end of the year it does the real sum. The difference is the year-end adjustment.',
     minuti: 3,
@@ -321,7 +321,7 @@ export const bustaPaga: Articolo[] = [
     slug: 'detrazioni',
     sezione: 'busta-paga',
     titolo: 'Tax deductions: what they are worth',
-    descrizione: 'How tax deductions work in Italy: how they reduce IRPEF (personal income tax), which documents you need and common mistakes.',
+    descrizione: 'How tax deductions work in Italy: how they reduce IRPEF (personal income tax), which documents you need and common mistakes. With examples in euros and.',
     sommario:
       'A deduction is not a discount on your pay. It is a reduction in tax, and it only counts if you have tax to pay.',
     minuti: 3,
@@ -396,7 +396,7 @@ export const bustaPaga: Articolo[] = [
     slug: 'tfr',
     sezione: 'busta-paga',
     titolo: 'TFR: how much severance pay grows',
-    descrizione: 'How TFR (end-of-service severance pay) grows every year, how it is calculated and how to read it on your payslip, with a concrete example.',
+    descrizione: 'How TFR (end-of-service severance pay) grows every year, how it is calculated and how to read it on your payslip, with a concrete example. With examples in.',
     sommario:
       'Every month you accrue a portion that you don\'t see in the net. It is the TFR (end-of-service severance pay), and at the end of the relationship it is worth an extra salary.',
     minuti: 3,
