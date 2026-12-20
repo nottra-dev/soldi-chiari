@@ -75,6 +75,17 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
     </div>
   </div>
 
+  <svg data-grafico width="100%" height="130" viewBox="0 0 320 130" role="img" aria-label="ISEE chart" style="margin-top:16px;max-width:320px"></svg>
+  <p class="piccolo tenue" data-grafico-testo style="margin-top:8px"></p>
+
+  <details style="margin-top:16px" data-scenario-blocco>
+    <summary><strong>Compare with scenario B</strong></summary>
+    <form class="campi" autocomplete="off" novalidate style="margin-top:12px">
+      <div class="campo"><label>Scenario B employment income (€)</label><input name="scn-lavoro" type="text" inputmode="decimal" placeholder="28000" /></div>
+    </form>
+    <p class="piccolo tenue" data-scenario-esito aria-live="polite" style="margin-top:8px"></p>
+  </details>
+
     <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
     <button type="button" class="consenso-btn" data-copia>Copy result</button>
     <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
@@ -103,6 +114,10 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
 
   const radice = document.querySelector<HTMLElement>('[data-calcolatore-isee]');
   if (radice) {
+    const grafico = radice.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = radice.querySelector<HTMLElement>('[data-grafico-testo]');
+    const scnLavoro = radice.querySelector<HTMLInputElement>('[name="scn-lavoro"]');
+    const scnEsito = radice.querySelector<HTMLElement>('[data-scenario-esito]');
     const formatoValuta = new Intl.NumberFormat('en-IE', {
       style: 'currency',
       currency: 'EUR',
@@ -189,7 +204,6 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
         return;
       }
 
-      const lavoro = valori.lavoro;
       const pensione = valori.pensione;
       const altro = valori.altro;
       const mobiliare = valori.mobiliare;
@@ -197,41 +211,81 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
       const mutuo = valori.mutuo;
       const affitto = valori.affitto;
 
-      const franchigiaLavoro = Math.min(lavoro * 0.2, 3000);
-      const franchigiaPensione = franchigiaLavoro > 0 ? 0 : Math.min(pensione * 0.2, 1000);
-      const redditi = lavoro + pensione + altro;
-      const figliOltreDue = Math.max(0, figli - 2);
-      const franchigiaAffitto = affitto > 0 ? Math.min(affitto, 7000 + 500 * figliOltreDue) : 0;
-      const isr = Math.max(0, redditi - franchigiaLavoro - franchigiaPensione - franchigiaAffitto);
+      const stima = (lavoroVal: number) => {
+        const lavoro = lavoroVal;
+        const franchigiaLavoro = Math.min(lavoro * 0.2, 3000);
+        const franchigiaPensione = franchigiaLavoro > 0 ? 0 : Math.min(pensione * 0.2, 1000);
+        const redditi = lavoro + pensione + altro;
+        const figliOltreDue = Math.max(0, figli - 2);
+        const franchigiaAffitto = affitto > 0 ? Math.min(affitto, 7000 + 500 * figliOltreDue) : 0;
+        const isr = Math.max(0, redditi - franchigiaLavoro - franchigiaPensione - franchigiaAffitto);
 
-      const franchigiaMobiliare = Math.min(6000 + 2000 * (componenti - 1), 10000) + 1000 * figliOltreDue;
-      const mobiliareNetto = Math.max(0, mobiliare - franchigiaMobiliare);
-      const casaProprieta = campo('proprieta')?.checked ?? false;
-      const immobiliareNetto = Math.max(0, immobiliare - mutuo);
-      let immobiliareIsee = immobiliareNetto;
-      if (casaProprieta && immobiliare > 0) {
-        const sogliaCasa = 52500 + 2500 * figliOltreDue;
-        immobiliareIsee = immobiliareNetto > sogliaCasa ? (immobiliareNetto - sogliaCasa) * (2 / 3) : 0;
+        const franchigiaMobiliare = Math.min(6000 + 2000 * (componenti - 1), 10000) + 1000 * figliOltreDue;
+        const mobiliareNetto = Math.max(0, mobiliare - franchigiaMobiliare);
+        const casaProprieta = campo('proprieta')?.checked ?? false;
+        const immobiliareNetto = Math.max(0, immobiliare - mutuo);
+        let immobiliareIsee = immobiliareNetto;
+        if (casaProprieta && immobiliare > 0) {
+          const sogliaCasa = 52500 + 2500 * figliOltreDue;
+          immobiliareIsee = immobiliareNetto > sogliaCasa ? (immobiliareNetto - sogliaCasa) * (2 / 3) : 0;
+        }
+        const isp = mobiliareNetto + immobiliareIsee;
+        const ise = isr + isp * 0.2;
+
+        let scala = scalaDi(componenti);
+        if (figli >= 5) scala += 0.5;
+        else if (figli === 4) scala += 0.35;
+        else if (figli === 3) scala += 0.2;
+
+        const genitori = campo('genitori')?.checked ?? false;
+        const bimbo = campo('bimbo')?.checked ?? false;
+        if (genitori && figli > 0) scala += bimbo ? 0.3 : 0.2;
+        scala += 0.5 * disabili;
+
+        const isee = ise / scala;
+        return { isee, isr, isp, ise, scala };
+      };
+
+      const res = stima(valori.lavoro);
+
+      scrivi('isee', formatoValuta.format(res.isee));
+      scrivi('isr', formatoValuta.format(res.isr));
+      scrivi('isp', formatoValuta.format(res.isp));
+      scrivi('ise', formatoValuta.format(res.ise));
+      scrivi('scala', formatoScala.format(res.scala));
+
+      if (grafico) {
+        const valori = [res.isr, res.isp, res.ise, res.isee];
+        const etichette = ['ISR', 'ISP', 'ISE', 'ISEE'];
+        const colori = ['#1f3dff', '#e8a33d', '#8f2f1f', '#0e7c5a'];
+        const max = Math.max(...valori, 1);
+        let y = 8;
+        let svg = '';
+        valori.forEach((v, i) => {
+          const w = Math.round((v / max) * 190);
+          svg += `<text x="92" y="${y + 12}" text-anchor="end" font-size="11" fill="#565851">${etichette[i]}</text>`;
+          svg += `<rect x="100" y="${y}" width="${w}" height="16" fill="${colori[i]}" rx="2" />`;
+          svg += `<text x="${100 + w + 6}" y="${y + 12}" font-size="11" fill="#0e1116">${formatoValuta.format(v)}</text>`;
+          y += 28;
+        });
+        grafico.innerHTML = svg;
+        grafico.setAttribute('aria-label', `ISR ${formatoValuta.format(res.isr)}, ISP ${formatoValuta.format(res.isp)}, ISE ${formatoValuta.format(res.ise)}, ISEE ${formatoValuta.format(res.isee)}`);
       }
-      const isp = mobiliareNetto + immobiliareIsee;
-      const ise = isr + isp * 0.2;
+      if (graficoTesto) graficoTesto.textContent = 'Bars proportional to the four values.';
 
-      let scala = scalaDi(componenti);
-      if (figli >= 5) scala += 0.5;
-      else if (figli === 4) scala += 0.35;
-      else if (figli === 3) scala += 0.2;
-
-      const genitori = campo('genitori')?.checked ?? false;
-      const bimbo = campo('bimbo')?.checked ?? false;
-      if (genitori && figli > 0) scala += bimbo ? 0.3 : 0.2;
-      scala += 0.5 * disabili;
-
-      const isee = ise / scala;
-      scrivi('isee', formatoValuta.format(isee));
-      scrivi('isr', formatoValuta.format(isr));
-      scrivi('isp', formatoValuta.format(isp));
-      scrivi('ise', formatoValuta.format(ise));
-      scrivi('scala', formatoScala.format(scala));
+      if (scnLavoro && scnEsito) {
+        const grezzo = scnLavoro.value.trim();
+        const sl = grezzo === '' ? NaN : numeroItaliano(grezzo);
+        if (Number.isFinite(sl) && sl >= 0) {
+          const rb = stima(sl);
+          const diff = res.isee - rb.isee;
+          scnEsito.textContent = diff > 0
+            ? `With scenario B the ISEE is ${formatoValuta.format(rb.isee)}: ${formatoValuta.format(Math.abs(diff))} less.`
+            : (diff < 0 ? `With scenario B the ISEE is ${formatoValuta.format(rb.isee)}: ${formatoValuta.format(Math.abs(diff))} more.` : `Both scenarios have the same ISEE (${formatoValuta.format(rb.isee)}).`);
+        } else {
+          scnEsito.textContent = '';
+        }
+      }
     };
 
     nomi.forEach((nome) =>
@@ -240,6 +294,7 @@ const campi: { nome: string; etichetta: string; aiuto: string; esempio: string; 
         calcola();
       })
     );
+    scnLavoro?.addEventListener('input', () => { attivo = true; calcola(); });
     ['proprieta', 'genitori', 'bimbo'].forEach((nome) =>
       campo(nome)?.addEventListener('change', () => {
         attivo = true;
