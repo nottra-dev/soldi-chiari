@@ -31,14 +31,22 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     });
   }
 
+  if (!env || !env.SEGNALAZIONI || typeof env.SEGNALAZIONI.put !== 'function') {
+    return new Response(JSON.stringify({ ok: false, error: 'storage not configured' }), {
+      status: 503,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
   const entry: Segnalazione = { slug, testo, email, lang, ts: new Date().toISOString() };
 
-  if (env && env.SEGNALAZIONI && typeof env.SEGNALAZIONI.put === 'function') {
-    try {
-      await env.SEGNALAZIONI.put(`${Date.now()}-${slug}`, JSON.stringify(entry));
-    } catch {
-      // storage failure does not block the response
-    }
+  try {
+    await env.SEGNALAZIONI.put(`${Date.now()}-${slug}`, JSON.stringify(entry));
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: 'storage failure' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
 
   return new Response(JSON.stringify({ ok: true }), {
