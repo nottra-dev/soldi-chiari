@@ -10,7 +10,7 @@ export const guideExtra: Articolo[] = [
     sommario:
       'Il volantino non dice sempre la verità sullo sconto. La marca del supermercato non è sempre peggiore. Ecco come confrontare i prezzi in modo semplice.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a chi fa la spesa ogni settimana e vuole spendere meno senza perdere tempo.',
       'Serve a capire se uno sconto del volantino è vero e se la marca del supermercato conviene.',
@@ -109,7 +109,7 @@ export const guideExtra: Articolo[] = [
     sommario:
       'Streaming, palestra, cloud, riviste: gli abbonamenti si rinnovano da soli. Un controllo di dieci minuti può farti risparmiare centinaia di euro all’anno.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a chi non ricorda tutti gli abbonamenti attivi e vede addebiti strani sul conto.',
       'Serve a disdire prima del rinnovo automatico e a conservare la prova della disdetta.',
@@ -198,7 +198,7 @@ export const guideExtra: Articolo[] = [
     sommario:
       'L’abbonamento annuale di solito costa meno di dodici mensili. E dal 730 puoi recuperare il 19% del biglietto, fino a 47,50 € all’anno.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a chi usa ogni giorno bus, treno o metropolitana e vuole capire quale abbonamento conviene.',
       'Serve a chi vuole recuperare una parte della spesa con la dichiarazione dei redditi.',
@@ -282,7 +282,7 @@ export const guideExtra: Articolo[] = [
     sommario:
       'L’affitto non è l’unica spesa della casa. Bollette, condominio e internet possono aggiungere molto al conto mensile. Controlla tutto prima di firmare.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a chi cerca casa in affitto e vuole capire quanto costa davvero ogni mese.',
       'Serve a chi ha appena traslocato e vuole controllare bollette e contratto.',

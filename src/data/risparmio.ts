@@ -335,7 +335,7 @@ export const risparmio: Articolo[] = [
       {
         href: '/risparmio/leggere-estratto-conto/',
         testo: 'Leggere l’estratto conto',
-        perche: 'Per trovare le operazioni che costano di più.',
+        perche: 'Per collegare le singole voci al costo annuo.',
       },
       {
         href: '/risparmio/bonus-sociale/',
