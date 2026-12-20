@@ -1,2 +1,10 @@
 name = "soldi-chiari"
 pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Per attivare il salvataggio delle segnalazioni su KV:
+#   npx wrangler kv namespace create SEGNALAZIONI
+# [[kv_namespaces]]
+# binding = "SEGNALAZIONI"
+# id = "<id>"
