@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+const target = '/chi-siamo/';
+---
+<Base
+  title="Reindirizzamento | Soldi Chiari"
+  description="Pagina di reindirizzamento verso la pagina Chi siamo di Soldi Chiari, il progetto editoriale su bollette e tasse."
+  noindex={true}
+  breadcrumb={[{ nome: 'Chi siamo', path: '/chi-siamo/' }]}
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+  </Fragment>
+  <div class="contenitore-stretto" style="padding-block:48px">
+    <h1>Reindirizzamento</h1>
+    <p>Reindirizzamento a <a href={target}>{target}</a>.</p>
+  </div>
+</Base>
