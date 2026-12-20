@@ -86,6 +86,8 @@ const attese = [
   'en/contatti/index.html',
   'en/accessibilita/index.html',
   'en/offline/index.html',
+  'assistente/index.html',
+  'en/assistente/index.html',
 ];
 
 async function htmlFiles(dir) {
