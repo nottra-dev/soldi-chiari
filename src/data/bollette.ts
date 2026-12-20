@@ -8,7 +8,7 @@ export const bollette: Articolo[] = [
     sezione: 'bollette',
     titolo: 'Come leggere la bolletta della luce',
     descrizione:
-      'Guida alla bolletta della luce: dove sono il POD, il periodo, i consumi in kWh e le voci di spesa. Con esempi e controllo in 1 minuto.',
+      'Guida alla bolletta della luce: dove sono il POD, il periodo, i consumi in kWh e le voci di spesa. Con esempi e controllo in 1 minuto. Guida',
     sommario:
       'Una bolletta della luce ha sempre la stessa ossatura. Se trovi cinque dati, hai capito tutto il resto.',
     minuti: 3,
@@ -133,7 +133,7 @@ export const bollette: Articolo[] = [
     sezione: 'bollette',
     titolo: 'Come leggere la bolletta del gas',
     descrizione:
-      'Come si legge la bolletta del gas: Smc, letture, quote fisse, trasporto, accisa e addizionale regionale. Con esempi e controlli pratici.',
+      'Come si legge la bolletta del gas: Smc, letture, quote fisse, trasporto, accisa e addizionale regionale. Con esempi e controlli pratici. Guida',
     sommario: 'Il gas si misura in metri cubi, non in kWh. Da lì parte tutto il resto della bolletta.',
     minuti: 3,
     verificato: '10 dicembre 2026',
@@ -245,7 +245,7 @@ export const bollette: Articolo[] = [
     sezione: 'bollette',
     titolo: 'Quanto costa davvero un kWh',
     descrizione:
-      'Differenza fra prezzo dell’offerta e costo reale del kWh: come si calcola, cosa aggiungono oneri e IVA, con un calcolatore e un esempio.',
+      'Differenza fra prezzo dell’offerta e costo reale del kWh: come si calcola, cosa aggiungono oneri e IVA, con un calcolatore e un esempio. Guida',
     sommario:
       'Il prezzo in €/kWh dell’offerta è solo una parte. Il costo vero lo trovi dividendo il totale della bolletta per i kWh.',
     minuti: 3,
