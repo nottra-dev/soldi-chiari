@@ -5,7 +5,7 @@ export const guideExtra: Articolo[] = [
     slug: 'volantini-e-marca-supermercato',
     sezione: 'risparmio',
     titolo: 'Supermarket flyers and brands',
-    descrizione: 'How to read supermarket flyers and choose between a store brand and a well-known brand: unit price, weight and what really saves money.',
+    descrizione: 'How to read supermarket flyers and choose between a store brand and a well-known brand: unit price, weight and what really saves money. Guida',
     sommario:
       'A flyer does not always tell the truth about a discount. A store brand is not always worse. Here is how to compare prices with little effort.',
     minuti: 3,
@@ -103,7 +103,7 @@ export const guideExtra: Articolo[] = [
     slug: 'abbonamenti-dimenticati',
     sezione: 'risparmio',
     titolo: 'Forgotten subscriptions: find and cancel',
-    descrizione: 'How to find forgotten subscriptions on your bank account or card, check recurring payments and cancel them without paying penalties.',
+    descrizione: 'How to find forgotten subscriptions on your bank account or card, check recurring payments and cancel them without paying penalties. Guida pratica',
     sommario:
       'Streaming, gym, cloud, magazines: subscriptions renew on their own. A ten-minute check can save you hundreds of euros a year.',
     minuti: 3,
@@ -191,7 +191,7 @@ export const guideExtra: Articolo[] = [
     slug: 'trasporti-abbonamenti-e-spese',
     sezione: 'risparmio',
     titolo: 'Public transport passes and costs',
-    descrizione: 'How to choose a public transport pass, compare the cost of a yearly ticket and claim the tax deduction for season tickets.',
+    descrizione: 'How to choose a public transport pass, compare the cost of a yearly ticket and claim the tax deduction for season tickets. A yearly pass. Guida',
     sommario:
       'A yearly pass usually costs less than twelve monthly ones. And in your 730 (annual tax return) you can get back 19% of the cost, up to €47.50 a year.',
     minuti: 3,
@@ -273,7 +273,7 @@ export const guideExtra: Articolo[] = [
     slug: 'casa-spese-da-controllare',
     sezione: 'risparmio',
     titolo: 'Home costs to check',
-    descrizione: 'Rent, bills and home costs to check every year: what to ask the landlord, what you can deduct and which documents to keep.',
+    descrizione: 'Rent, bills and home costs to check every year: what to ask the landlord, what you can deduct and which documents to keep. Rent is not the only cost of a home.',
     sommario:
       'Rent is not the only cost of a home. Bills, building fees and internet can add a lot to your monthly total. Check everything before you sign.',
     minuti: 3,
