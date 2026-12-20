@@ -139,7 +139,7 @@ export const bustaPaga: Articolo[] = [
     sezione: 'busta-paga',
     titolo: 'Le voci della busta paga, una per una',
     descrizione:
-      'Dizionario della busta paga: paga base, superminimo, straordinari, ferie, tredicesima, contributi, IRPEF, addizionali, TFR e anticipi.',
+      'Dizionario della busta paga: paga base, superminimo, straordinari, ferie, tredicesima, contributi, IRPEF, addizionali, TFR e anticipi. Guida',
     sommario:
       'Ogni riga del cedolino ha un nome preciso. Quando lo conosci, il numero in fondo smette di essere un mistero.',
     minuti: 3,
@@ -238,7 +238,7 @@ export const bustaPaga: Articolo[] = [
     sezione: 'busta-paga',
     titolo: 'Conguaglio IRPEF: perché cambia il netto',
     descrizione:
-      'Cos’è il conguaglio IRPEF in busta paga, perché arriva a dicembre o a marzo e come controllare se il calcolo è corretto.',
+      'Cos’è il conguaglio IRPEF in busta paga, perché arriva a dicembre o a marzo e come controllare se il calcolo è corretto. Durante l’anno. Guida',
     sommario:
       'Durante l’anno l’azienda trattiene un’imposta stimata. A fine anno fa i conti veri. La differenza è il conguaglio.',
     minuti: 3,
@@ -401,7 +401,7 @@ export const bustaPaga: Articolo[] = [
     sezione: 'busta-paga',
     titolo: 'Il TFR: quanto maturi e dove finisce',
     descrizione:
-      'Il trattamento di fine rapporto spiegato: come si calcola, la rivalutazione, la scelta del fondo pensione e cosa controllare in busta paga.',
+      'Il trattamento di fine rapporto spiegato: come si calcola, la rivalutazione, la scelta del fondo pensione e cosa controllare in busta paga. Guida',
     sommario:
       'Ogni mese maturi una quota che non vedi nel netto. È il TFR, e alla fine del rapporto vale come uno stipendio in più.',
     minuti: 3,
