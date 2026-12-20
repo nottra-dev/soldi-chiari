@@ -173,8 +173,8 @@ for (const pagina of pagine) {
     const hreflang = Object.fromEntries(
       [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]])
     );
-    const MAP_IT_EN = { segreti: 'secrets', mondo: 'world' };
-    const MAP_EN_IT = { secrets: 'segreti', world: 'mondo' };
+    const MAP_IT_EN = { segreti: 'secrets', mondo: 'world', correzioni: 'corrections' };
+    const MAP_EN_IT = { secrets: 'segreti', world: 'mondo', corrections: 'correzioni' };
     const mappa = (p, mappa) => p.replace(/^\/([^/]+)(?=\/|$)/, (match, seg) => '/' + (mappa[seg] || seg));
     const attesoIt = relativo.startsWith('/en/') ? mappa(relativo.slice(3), MAP_EN_IT) : relativo;
     const attesoEn = relativo.startsWith('/en/') ? relativo : relativo === '/' ? '/en/' : '/en' + mappa(relativo, MAP_IT_EN);

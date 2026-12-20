@@ -1,15 +1,15 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { guide, percorso } from '../../data/en/guide';
-import { trucchi, percorsoTrucco } from '../../data/en/trucchi';
+import Base from '../layouts/Base.astro';
+import { guide, percorso } from '../data/guide';
+import { trucchi, percorsoTrucco } from '../data/trucchi';
 
 const mesi: Record<string, number> = {
-  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
-  july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+  gennaio: 1, febbraio: 2, marzo: 3, aprile: 4, maggio: 5, giugno: 6,
+  luglio: 7, agosto: 8, settembre: 9, ottobre: 10, novembre: 11, dicembre: 12,
 };
 
 const parseData = (testo: string) => {
-  const [mese, giorno, anno] = testo.trim().replace(/,/g, '').split(/\s+/);
+  const [giorno, mese, anno] = testo.trim().split(/\s+/);
   return new Date(Number(anno), (mesi[mese.toLowerCase()] ?? 1) - 1, Number(giorno));
 };
 
@@ -30,38 +30,38 @@ voci.sort((a, b) => {
 });
 
 const correzioni = [
-  { data: 'December 20, 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Fixed import from ../lib/numero to ../../lib/numero (broken build). Added aggiornato prop and "Last checked on" text.' },
-  { data: 'December 20, 2026', pagina: 'All calculators (IT and EN)', cosa: 'Added useGrouping: "always" to euro formatters inside scnEsito to show thousands separator.' },
-  { data: 'December 20, 2026', pagina: 'src/components/CalcolatoreBioraria.astro', cosa: 'Added descrizione to F1/F2/F3 bands; fixed detail line from "F1 (picco…)" to "F1: picco…". ' },
-  { data: 'December 20, 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Translated button "Copia risultato" to "Copy result".' },
+  { data: '20 dicembre 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Corretto import da ../lib/numero a ../../lib/numero (build rotta). Aggiunta prop aggiornato e testo "Last checked on".' },
+  { data: '20 dicembre 2026', pagina: 'Tutti i calcolatori (IT ed EN)', cosa: 'Aggiunto useGrouping: "always" ai formatter euro dentro scnEsito per mostrare il separatore delle migliaia.' },
+  { data: '20 dicembre 2026', pagina: 'src/components/CalcolatoreBioraria.astro', cosa: 'Aggiunta descrizione alle fasce F1/F2/F3; corretta riga dettaglio da "F1 (picco…)" a "F1: picco…".' },
+  { data: '20 dicembre 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Pulsante "Copia risultato" tradotto in "Copy result".' },
 ];
 ---
 
 <Base
-  title="Corrections and checks | Soldi Chiari"
-  description="List of Soldi Chiari guides and tips with their last check date against official sources, plus a log of corrections made to the site."
-  breadcrumb={[{ nome: 'Corrections', path: '/en/corrections/' }]}
+  title="Correzioni e verifiche | Soldi Chiari"
+  description="Elenco delle guide e dei trucchi di Soldi Chiari con la data di ultima verifica delle fonti ufficiali, più un registro delle correzioni fatte sul sito."
+  breadcrumb={[{ nome: 'Correzioni', path: '/correzioni/' }]}
 >
   <article>
     <header class="contenitore-stretto articolo-testata">
-      <nav aria-label="Path" class="briciole">
+      <nav aria-label="Percorso" class="briciole">
         <ol>
-          <li><a href="/en/">Home</a></li>
-          <li aria-current="page">Corrections</li>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Correzioni</li>
         </ol>
       </nav>
-      <p class="occhiello">Corrections</p>
-      <h1 style="margin-top:12px">Checked guides and corrections</h1>
+      <p class="occhiello">Correzioni</p>
+      <h1 style="margin-top:12px">Guide verificate e correzioni</h1>
       <p class="sommario tenue" style="margin-top:16px">
-        {voci.length} guides and tips with a check date, newest first. Below, the log of corrections made.
+        {voci.length} guide e trucchi con una data di verifica, dalla più recente. Sotto, il registro delle correzioni fatte.
       </p>
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
       <section class="blocco" style="margin-top:0" aria-labelledby="verifiche">
-        <h2 id="verifiche">Checked guides</h2>
+        <h2 id="verifiche">Guide verificate</h2>
         <p class="tenue" style="margin-top:8px">
-          Each row is a page with the date we read the official sources.
+          Ogni riga è una pagina con la data in cui abbiamo letto le fonti ufficiali.
         </p>
         <ol class="lista-aggiornamenti" style="margin-top:16px">
           {
@@ -69,7 +69,7 @@ const correzioni = [
               <li>
                 <span class="agg-tipo">{voce.tipo}</span>
                 <a href={voce.href}>{voce.titolo}</a>
-                <span class="piccolo tenue">Verified on {voce.data}</span>
+                <span class="piccolo tenue">Verificato il {voce.data}</span>
               </li>
             ))
           }
@@ -77,9 +77,9 @@ const correzioni = [
       </section>
 
       <section class="blocco" aria-labelledby="registro">
-        <h2 id="registro">Correction log</h2>
+        <h2 id="registro">Registro delle correzioni</h2>
         <p class="tenue" style="margin-top:8px">
-          What changed, when and on which page.
+          Cosa è cambiato, quando e su quale pagina.
         </p>
         <ol style="margin-top:16px;display:grid;gap:12px">
           {
@@ -95,4 +95,3 @@ const correzioni = [
     </div>
   </article>
 </Base>
----
