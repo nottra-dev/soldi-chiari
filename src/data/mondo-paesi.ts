@@ -10,7 +10,7 @@ export const mondoPaesi: Articolo[] = [
     descrizione: 'Costi di chiusura 2-5%, property tax per contea, mutuo per stranieri e FIRPTA alla vendita. Guida pratica per comprare negli USA.',
     sommario: 'Negli USA non c\'è un imposta nazionale sul trasferimento, ma i costi di chiusura e la property tax variano enormemente per stato e contea.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire i costi reali di acquisto negli USA (closing costs 2-5% del prezzo).',
       'Sapere come funziona la property tax e il mutuo per un non residente.',
@@ -51,7 +51,7 @@ export const mondoPaesi: Articolo[] = [
     descrizione: 'SDLT con sovrapprezzo per non residenti (+2%), council tax per banda, mutuo per stranieri. Guida per italiani che comprano nel Regno Unito.',
     sommario: 'Nel Regno Unito il SDLT ha una sovrattassa del 2% per i non residenti. Il council tax è locale e basato su valori del 1991.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire il SDLT (stamp duty) con le sovrattasse per non residenti.',
       'Sapere come funziona il council tax e il mutuo per stranieri.',
@@ -92,7 +92,7 @@ export const mondoPaesi: Articolo[] = [
     descrizione: 'Imposta di trasferimento 3,5-6,5% per Land, nuova Grundsteuer dal 2025, mutuo per stranieri. Guida per italiani che comprano in Germania.',
     sommario: 'In Germania la Grunderwerbsteuer varia da 3,5% (Baviera) a 6,5% (Brandeburgo, NRW, Saarland). Dal 2025 la Grundsteuer è stata riformata.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire la Grunderwerbsteuer per Land (3,5-6,5%).',
       'Sapere come funziona la nuova Grundsteuer dal 2025.',
@@ -132,7 +132,7 @@ export const mondoPaesi: Articolo[] = [
     descrizione: 'ITP regionale (6-13%), IBI su valore catastale, mutuo LTV 60-70% per non residenti. Guida per italiani che comprano in Spagna.',
     sommario: 'In Spagna l\'ITP è regionale: Madrid 6%, Catalogna 10-13%, Valencia 9-11%. L\'IBI è sul valore catastale. I non residenti ottengono mutui con LTV 60-70%.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire l\'ITP regionale e la differenza tra usato e nuovo.',
       'Sapere come funziona l\'IBI e il mutuo per non residenti.',
@@ -173,7 +173,7 @@ export const mondoPaesi: Articolo[] = [
     descrizione: 'DMTO 5,81-6,32%, taxe foncière su valore catastale, mutuo HCSF 35%/25 anni. Guida per italiani che comprano in Francia.',
     sommario: 'In Francia il DMTO varia per dipartimento (5,81-6,32%). La taxe foncière è sul valore catastale. I mutui seguono le regole HCSF (35% sforzo, 25 anni).',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire il DMTO (droits de mutation) per dipartimento.',
       'Sapere come funziona la taxe foncière e il mutuo.',
@@ -214,7 +214,7 @@ export const mondoPaesi: Articolo[] = [
     descrizione: 'IMT 7,5% flat per non residenti (dal 25 mag 2026), IMI 0,3-0,45%, mutuo. Guida per italiani che comprano in Portogallo.',
     sommario: 'Dal 25 maggio 2026 i non residenti pagano IMT flat 7,5% in Portogallo. L\'IMI annuale è 0,3-0,45% sul valore catastale (VPT).',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire l\'IMT per non residenti (7,5% flat dal 25 mag 2026).',
       'Sapere come funziona l\'IMI e le eccezioni.',
@@ -254,7 +254,7 @@ export const mondoPaesi: Articolo[] = [
     descrizione: 'Imposta di trasferimento 2% (residenza principale) o 8% (investimento). OZB annuale sul valore WOZ. Guida per italiani.',
     sommario: 'Nei Paesi Bassi l\'overdrachtsbelasting è 2% se la casa è residenza principale, 8% se è investimento. L\'OZB annuale è sul valore WOZ.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire l\'overdrachtsbelasting (2% o 8%).',
       'Sapere come funziona l\'OZB e il mutuo.',
@@ -294,7 +294,7 @@ export const mondoPaesi: Articolo[] = [
     descrizione: 'Lex Koller per stranieri, tassa di trasferimento 1-3,3% cantonale, tassa immobiliare annuale. Guida per italiani che comprano in Svizzera.',
     sommario: 'In Svizzera la Lex Koller limita gli acquisti di stranieri. La tassa di trasferimento è cantonale (1-3,3%). La tassa immobiliare annuale è 0,01-0,3%.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire la Lex Koller (permesso per stranieri).',
       'Sapere le tasse cantonali di trasferimento e annuali.',
@@ -335,7 +335,7 @@ export const mondoPaesi: Articolo[] = [
     descrizione: 'DLD 4%, service charges RERA, mutuo LTV 50-80%, Golden Visa 10 anni per 2M AED. Guida per italiani che comprano a Dubai.',
     sommario: 'A Dubai la DLD (Dubai Land Department) costa 4%. I service charges sono annuali. Il Golden Visa dura 10 anni per investimenti ≥2M AED.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire i costi di acquisto a Dubai (DLD 4%).',
       'Sapere i service charges e il Golden Visa.',
@@ -376,7 +376,7 @@ export const mondoPaesi: Articolo[] = [
     descrizione: 'Codice fiscale, notaio, imposte di registro 2-9%, IMU, mutuo per stranieri. Guida per stranieri che comprano in Italia.',
     sommario: 'In Italia l\'acquisto è gestito dal notaio. Le imposte di registro variano da 2% (prima casa) a 9% (seconda casa). L\'IMU è annuale.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire le imposte di registro (2-9%).',
       'Sapere come funziona il notaio e l\'IMU.',
