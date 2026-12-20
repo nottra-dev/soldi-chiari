@@ -33,21 +33,32 @@ voci.sort((a, b) => {
 const scadenze = daRicontrollare('en');
 
 const correzioni = [
-  { data: 'December 20, 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Fixed import from ../lib/numero to ../../lib/numero (broken build). Added aggiornato prop and "Last checked on" text.' },
-  { data: 'December 20, 2026', pagina: 'All calculators (IT and EN)', cosa: 'Added useGrouping: "always" to euro formatters inside scnEsito to show thousands separator.' },
-  { data: 'December 20, 2026', pagina: 'src/components/CalcolatoreBioraria.astro', cosa: 'Added descrizione to F1/F2/F3 bands; fixed detail line from "F1 (picco…)" to "F1: picco…". ' },
-  { data: 'December 20, 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Translated button "Copia risultato" to "Copy result".' },
+  {
+    data: 'December 20, 2026',
+    pagina: 'All calculators',
+    cosa: 'Results now show the thousands separator: 12,500 euro is easy to read at a glance.',
+  },
+  {
+    data: 'December 20, 2026',
+    pagina: 'Bioraria calculator',
+    cosa: 'The F1, F2 and F3 bands now have a description: what peak, mid and off-peak mean.',
+  },
+  {
+    data: 'December 20, 2026',
+    pagina: 'IRPEF calculator, English version',
+    cosa: 'Button and result text are now in English, with the last check date.',
+  },
 ];
 ---
 
 <Base
   title="Corrections and checks | Soldi Chiari"
-  description="List of Soldi Chiari guides and tips with their last check date against official sources, plus a log of corrections made to the site. style=."
+  description="List of Soldi Chiari guides and tips with their last check date against official sources, plus the log of the corrections we made to the site."
   breadcrumb={[{ nome: 'Corrections', path: '/en/corrections/' }]}
 >
   <article>
     <header class="contenitore-stretto articolo-testata">
-      <nav aria-label="Path" class="briciole">
+      <nav aria-label="Percorso" class="briciole">
         <ol>
           <li><a href="/en/">Home</a></li>
           <li aria-current="page">Corrections</li>
@@ -84,7 +95,7 @@ const correzioni = [
         <p class="tenue" style="margin-top:8px">
           What changed, when and on which page.
         </p>
-        <ol style="margin-top:16px;display:grid;gap:12px">
+        <ol class="lista-correzioni" style="margin-top:16px;display:grid;gap:12px">
           {
             correzioni.map((c) => (
               <li>
@@ -143,3 +154,11 @@ const correzioni = [
     </div>
   </article>
 </Base>
+
+<style>
+  .lista-correzioni li,
+  .lista-correzioni p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+</style>
