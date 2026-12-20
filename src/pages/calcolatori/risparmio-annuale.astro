@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import CalcolatoreRisparmioAnnuale from '../../components/CalcolatoreRisparmioAnnuale.astro';
 
 const title = 'Risparmio annuale: quanto metti da parte | Soldi Chiari';
-const description = 'Calcola quanto metti da parte in 12 mesi da un importo settimanale o mensile, con interesse semplice opzionale. Il conto resta nel browser.';
+const description = 'Calcola quanto metti da parte in 12 mesi da un importo settimanale o mensile, con interesse semplice opzionale. Il conto resta nel browser. Guida';
 const breadcrumb = [{ nome: 'Calcolatori', path: '/calcolatori/' }, { nome: 'Risparmio annuale', path: '/calcolatori/risparmio-annuale/' }];
-const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calcolatore del risparmio annuale', description: 'Totale annuo da importo settimanale o mensile, con interesse semplice.', url: 'https://soldi-chiari.pages.dev/calcolatori/risparmio-annuale/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calcolatore del risparmio annuale', description: 'Totale annuo da importo settimanale o mensile, con interesse semplice. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con', url: 'https://soldi-chiari.pages.dev/calcolatori/risparmio-annuale/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
 ---
 <Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
   <article>

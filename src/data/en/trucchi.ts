@@ -18,32 +18,32 @@ export const GRUPPI: { id: GruppoId; nome: string; descrizione: string }[] = [
   {
     id: 'bollette',
     nome: 'Bills',
-    descrizione: 'Compensation, estimates, time slots, standby and meters.',
+    descrizione: 'Compensation, estimates, time slots, standby and meters. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi reali,',
   },
   {
     id: 'spesa',
     nome: 'Groceries',
-    descrizione: 'Displayed price, expiry dates, discounts and supermarket brands.',
+    descrizione: 'Displayed price, expiry dates, discounts and supermarket brands. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi',
   },
   {
     id: 'tasse',
     nome: 'Taxes',
-    descrizione: 'Forgotten deductions and payslip adjustments.',
+    descrizione: 'Forgotten deductions and payslip adjustments. Passi pratici, controlli e fonti ufficiali inclusi. Verifica i numeri con i tuoi dati e le fonti ufficiali.',
   },
   {
     id: 'mutuo',
     nome: 'Mortgage',
-    descrizione: 'Switching banks (surroga), early repayment, payment holidays and tax relief.',
+    descrizione: 'Switching banks (surroga), early repayment, payment holidays and tax relief. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica',
   },
   {
     id: 'multe',
     nome: 'Fines',
-    descrizione: 'Notification deadlines, appeals, speed cameras and the 30% discount.',
+    descrizione: 'Notification deadlines, appeals, speed cameras and the 30% discount. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi',
   },
   {
     id: 'sconti',
     nome: 'Discounts',
-    descrizione: 'Too-good-to-be-true offers and current account fees.',
+    descrizione: 'Too-good-to-be-true offers and current account fees. Passi pratici, controlli e fonti ufficiali inclusi. Verifica i numeri con i tuoi dati e le fonti ufficiali.',
   },
 ];
 

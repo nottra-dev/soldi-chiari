@@ -18,32 +18,32 @@ export const GRUPPI: { id: GruppoId; nome: string; descrizione: string }[] = [
   {
     id: 'bollette',
     nome: 'Bollette',
-    descrizione: 'Indennizzi, stime, fasce orarie, standby e contatore.',
+    descrizione: 'Indennizzi, stime, fasce orarie, standby e contatore. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi reali, controlli',
   },
   {
     id: 'spesa',
     nome: 'Spesa',
-    descrizione: 'Prezzo esposto, scadenze, sconti e marca del supermercato.',
+    descrizione: 'Prezzo esposto, scadenze, sconti e marca del supermercato. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi reali,',
   },
   {
     id: 'tasse',
     nome: 'Tasse',
-    descrizione: 'Detrazioni dimenticate e conguaglio in busta paga.',
+    descrizione: 'Detrazioni dimenticate e conguaglio in busta paga. Passi pratici, controlli e fonti ufficiali inclusi. Verifica i numeri con i tuoi dati e le fonti ufficiali.',
   },
   {
     id: 'mutuo',
     nome: 'Mutuo',
-    descrizione: 'Surroga, estinzione anticipata, sospensione delle rate e detrazione.',
+    descrizione: 'Surroga, estinzione anticipata, sospensione delle rate e detrazione. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi',
   },
   {
     id: 'multe',
     nome: 'Multe',
-    descrizione: 'Termini di notifica, ricorso, autovelox e sconto del 30%.',
+    descrizione: 'Termini di notifica, ricorso, autovelox e sconto del 30%. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi reali,',
   },
   {
     id: 'sconti',
     nome: 'Sconti',
-    descrizione: 'Offerte civetta e voci del conto corrente.',
+    descrizione: 'Offerte civetta e voci del conto corrente. Passi pratici, controlli e fonti ufficiali inclusi. Verifica i numeri con i tuoi dati e le fonti ufficiali.',
   },
 ];
 
