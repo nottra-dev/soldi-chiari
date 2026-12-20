@@ -80,6 +80,20 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
     </div>
   </div>
 
+  <svg data-grafico width="100%" height="90" viewBox="0 0 320 90" role="img" aria-label="Grafico elettrodomestico" style="margin-top:16px;max-width:320px"></svg>
+  <p class="piccolo tenue" data-grafico-testo style="margin-top:8px"></p>
+
+  <details style="margin-top:16px" data-scenario-blocco>
+    <summary><strong>Confronta con scenario B</strong></summary>
+    <form class="campi" autocomplete="off" novalidate style="margin-top:12px">
+      <div class="campo"><label>Potenza scenario B (W)</label><input name="scn-potenza" type="text" inputmode="decimal" placeholder="2000" /></div>
+      <div class="campo"><label>Ore al giorno scenario B</label><input name="scn-ore" type="text" inputmode="decimal" placeholder="1" /></div>
+      <div class="campo"><label>Prezzo scenario B (€/kWh)</label><input name="scn-prezzo" type="text" inputmode="decimal" placeholder="0,15" /></div>
+      <div class="campo"><label>Giorni al mese scenario B</label><input name="scn-giorni" type="text" inputmode="decimal" placeholder="30" /></div>
+    </form>
+    <p class="piccolo tenue" data-scenario-esito aria-live="polite" style="margin-top:8px"></p>
+  </details>
+
     <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
     <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
     <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
@@ -102,6 +116,13 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
   if (pannello) {
     const campi = Array.from(pannello.querySelectorAll<HTMLInputElement>('input[name]'));
     const uscita = pannello.querySelector<HTMLElement>('[data-risultato]');
+    const grafico = pannello.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = pannello.querySelector<HTMLElement>('[data-grafico-testo]');
+    const scnPotenza = pannello.querySelector<HTMLInputElement>('[name="scn-potenza"]');
+    const scnOre = pannello.querySelector<HTMLInputElement>('[name="scn-ore"]');
+    const scnPrezzo = pannello.querySelector<HTMLInputElement>('[name="scn-prezzo"]');
+    const scnGiorni = pannello.querySelector<HTMLInputElement>('[name="scn-giorni"]');
+    const scnEsito = pannello.querySelector<HTMLElement>('[data-scenario-esito]');
     const cellaGiorno = pannello.querySelector<HTMLElement>('[data-giorno]');
     const cellaAnno = pannello.querySelector<HTMLElement>('[data-anno]');
     const cellaKwh = pannello.querySelector<HTMLElement>('[data-kwh]');
@@ -154,20 +175,68 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
         return;
       }
 
-      const kwhGiorno = (potenza / 1000) * ore;
-      const costoGiorno = kwhGiorno * prezzo;
-      const costoMese = costoGiorno * giorni;
-      const kwhMese = kwhGiorno * giorni;
+      const stima = (pot: number, oreV: number, prezzoV: number, giorniV: number) => {
+        const kwhGiorno = (pot / 1000) * oreV;
+        const costoGiorno = kwhGiorno * prezzoV;
+        const costoMese = costoGiorno * giorniV;
+        const kwhMese = kwhGiorno * giorniV;
+        const costoAnno = costoGiorno * 365;
+        const costo10Anni = costoAnno * 10;
+        return { costoGiorno, costoMese, kwhMese, costoAnno, costo10Anni };
+      };
 
-      if (uscita) uscita.textContent = euro.format(costoMese);
-      if (cellaGiorno) cellaGiorno.textContent = euro.format(costoGiorno);
-      if (cellaAnno) cellaAnno.textContent = euro.format(costoGiorno * 365);
+      const res = stima(potenza, ore, prezzo, giorni);
+
+      if (uscita) uscita.textContent = euro.format(res.costoMese);
+      if (cellaGiorno) cellaGiorno.textContent = euro.format(res.costoGiorno);
+      if (cellaAnno) cellaAnno.textContent = euro.format(res.costoGiorno * 365);
       if (cellaKwh) {
-        cellaKwh.textContent = `${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 }).format(kwhMese)} kWh`;
+        cellaKwh.textContent = `${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 }).format(res.kwhMese)} kWh`;
+      }
+
+      if (grafico) {
+        const valori = [res.costoAnno, res.costo10Anni];
+        const etichette = ['Costo annuo', 'Costo 10 anni'];
+        const colori = ['#1f3dff', '#0e7c5a'];
+        const max = Math.max(...valori, 1);
+        let y = 12;
+        let svg = '';
+        valori.forEach((v, i) => {
+          const w = Math.round((v / max) * 190);
+          svg += `<text x="92" y="${y + 12}" text-anchor="end" font-size="11" fill="#565851">${etichette[i]}</text>`;
+          svg += `<rect x="100" y="${y}" width="${w}" height="16" fill="${colori[i]}" rx="2" />`;
+          svg += `<text x="${100 + w + 6}" y="${y + 12}" font-size="11" fill="#0e1116">${euro.format(v)}</text>`;
+          y += 34;
+        });
+        grafico.innerHTML = svg;
+        grafico.setAttribute('aria-label', `Costo annuo ${euro.format(res.costoAnno)}, costo 10 anni ${euro.format(res.costo10Anni)}`);
+      }
+      if (graficoTesto) graficoTesto.textContent = 'Barre proporzionali ai due valori.';
+
+      if (scnPotenza && scnOre && scnPrezzo && scnGiorni && scnEsito) {
+        // handle empty -> use main value
+        const potB = scnPotenza.value.trim() === '' ? potenza : numeroItaliano(scnPotenza.value);
+        const oreB = scnOre.value.trim() === '' ? ore : numeroItaliano(scnOre.value);
+        const prezzoB = scnPrezzo.value.trim() === '' ? prezzo : numeroItaliano(scnPrezzo.value);
+        const giorniB = scnGiorni.value.trim() === '' ? giorni : numeroItaliano(scnGiorni.value);
+        const validiB = Number.isFinite(potB) && potB >= 0 && potB <= 10000 &&
+          Number.isFinite(oreB) && oreB >= 0 && oreB <= 24 &&
+          Number.isFinite(prezzoB) && prezzoB >= 0 && prezzoB <= 100 &&
+          Number.isFinite(giorniB) && giorniB >= 0 && giorniB <= 31;
+        if (validiB) {
+          const rb = stima(potB, oreB, prezzoB, giorniB);
+          const diff = res.costo10Anni - rb.costo10Anni;
+          scnEsito.textContent = diff > 0
+            ? `Con lo scenario B il costo su 10 anni è ${euro.format(rb.costo10Anni)}: risparmi ${euro.format(Math.abs(diff))}.`
+            : (diff < 0 ? `Con lo scenario B il costo su 10 anni è ${euro.format(rb.costo10Anni)}: paghi ${euro.format(Math.abs(diff))} in più.` : `I due scenari hanno lo stesso costo su 10 anni (${euro.format(rb.costo10Anni)}).`);
+        } else {
+          scnEsito.textContent = '';
+        }
       }
     };
 
     campi.forEach((c) => c.addEventListener('input', calcola));
+    [scnPotenza, scnOre, scnPrezzo, scnGiorni].forEach((c) => c?.addEventListener('input', calcola));
     calcola();
   }
 </script>
