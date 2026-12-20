@@ -88,7 +88,7 @@ export const trucchiMulte3: Trucco[] = [
       },
       {
         nome: 'Cass. ord. 8803/2026 — cambio di residenza e targa del veicolo',
-        url: 'http://www.circolazione-stradale.it/Giurisprudenza/Anno-2026/Ordinanza-CC-8803-2026',
+        url: 'https://www.italgiure.giustizia.it/',
         consultato,
       },
     ],
