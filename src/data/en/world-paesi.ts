@@ -8,7 +8,7 @@ export const worldPaesi: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house in the USA: costs and taxes',
     descrizione:
-      'Closing costs 2-5%, property tax by state and county, mortgage for foreigners, FIRPTA 15%. Guide for Italians buying in the USA.',
+      'Closing costs 2-5%, property tax by state and county, mortgage for foreigners, FIRPTA 15%. Guide for Italians buying in the USA. In the. Guida',
     sommario:
       'In the USA, closing costs add 2-5% to the price. Property tax is annual and varies by state and county. Non-residents pay 30% withholding on rents and 15% FIRPTA on sale.',
     minuti: 3,
@@ -106,7 +106,7 @@ export const worldPaesi: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house in the UK: SDLT and council tax',
     descrizione:
-      'SDLT +2% for non-residents, council tax by band, mortgage for foreigners. Guide for Italians buying in the UK.',
+      'SDLT +2% for non-residents, council tax by band, mortgage for foreigners. Guide for Italians buying in the UK. In the UK, non-residents. Guida',
     sommario:
       'In the UK, non-residents pay +2% SDLT on top of standard rates. Council tax is annual and varies by band and council. Mortgages for foreigners require 25-40% deposit and minimum income of 75,000 £.',
     minuti: 3,
@@ -199,7 +199,7 @@ export const worldPaesi: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house in Germany: transfer tax',
     descrizione:
-      'Transfer tax 3.5-6.5% by Land, new Grundsteuer from 2025, mortgage for foreigners. Guide for Italians buying in Germany.',
+      'Transfer tax 3.5-6.5% by Land, new Grundsteuer from 2025, mortgage for foreigners. Guide for Italians buying in Germany. In Germany,. Guida pratica',
     sommario:
       'In Germany, Grunderwerbsteuer varies from 3.5% (Bavaria) to 6.5% (Brandenburg, NRW). From 2025 the Grundsteuer has been reformed. Mortgages for foreigners require Schufa and provable income.',
     minuti: 3,
@@ -297,7 +297,7 @@ export const worldPaesi: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house in Spain: ITP, IBI, mortgage',
     descrizione:
-      'Regional ITP (6-13%), IBI on cadastral value, mortgage LTV 60-70% for non-residents. Guide for Italians buying in Spain.',
+      'Regional ITP (6-13%), IBI on cadastral value, mortgage LTV 60-70% for non-residents. Guide for Italians buying in Spain. In Spain ITP is. Guida',
     sommario:
       'In Spain ITP is regional: Madrid 6%, Catalonia 10-13%, Valencia 9-11%. IBI is on cadastral value. Non-residents get mortgages with LTV 60-70%.',
     minuti: 3,
@@ -400,7 +400,7 @@ export const worldPaesi: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house in France: DMTO and taxe foncière',
     descrizione:
-      'DMTO 5.81-6.32%, taxe foncière on cadastral value, HCSF mortgage rules. Guide for Italians buying in France with full costs.',
+      'DMTO 5.81-6.32%, taxe foncière on cadastral value, HCSF mortgage rules. Guide for Italians buying in France with full costs. In France the. Guida',
     sommario:
       'In France the DMTO varies by department (5.81-6.32%). The taxe foncière is on cadastral value. Mortgages follow HCSF rules (35% effort, 25 years max).',
     minuti: 3,
@@ -498,7 +498,7 @@ export const worldPaesi: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house in Portugal: IMT and IMI',
     descrizione:
-      'IMT 7.5% flat for non-residents (from 25 May 2026), IMI 0.3-0.45%, mortgage. Guide for Italians buying in Portugal.',
+      'IMT 7.5% flat for non-residents (from 25 May 2026), IMI 0.3-0.45%, mortgage. Guide for Italians buying in Portugal. From 25 May 2026. Guida pratica',
     sommario:
       'From 25 May 2026 non-residents pay flat IMT 7.5% in Portugal. Annual IMI is 0.3-0.45% on cadastral value (VPT).',
     minuti: 3,
@@ -596,7 +596,7 @@ export const worldPaesi: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house in the Netherlands: 2% or 8%',
     descrizione:
-      'Transfer tax 2% (main residence) or 8% (investment). Annual OZB on WOZ value. Guide for Italians buying in the Netherlands.',
+      'Transfer tax 2% (main residence) or 8% (investment). Annual OZB on WOZ value. Guide for Italians buying in the Netherlands. In the. Guida pratica',
     sommario:
       'In the Netherlands overdrachtsbelasting is 2% if the house is your main residence, 8% if it is an investment. Annual OZB is on WOZ value.',
     minuti: 3,
@@ -694,7 +694,7 @@ export const worldPaesi: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house in Switzerland: Lex Koller',
     descrizione:
-      'Lex Koller for foreigners, transfer tax 1-3.3% by canton, annual property tax. Guide for Italians buying in Switzerland.',
+      'Lex Koller for foreigners, transfer tax 1-3.3% by canton, annual property tax. Guide for Italians buying in Switzerland. In Switzerland. Guida',
     sommario:
       'In Switzerland Lex Koller limits foreign purchases. Transfer tax is cantonal (1-3.3%). Annual property tax is 0.01-0.3%.',
     minuti: 3,
@@ -797,7 +797,7 @@ export const worldPaesi: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house in Dubai: DLD 4% and Golden Visa',
     descrizione:
-      'DLD 4%, RERA service charges, mortgage LTV 50-80%, Golden Visa 10 years for 2M AED. Guide for Italians buying in Dubai.',
+      'DLD 4%, RERA service charges, mortgage LTV 50-80%, Golden Visa 10 years for 2M AED. Guide for Italians buying in Dubai. In Dubai the DLD. Guida',
     sommario:
       'In Dubai the DLD (Dubai Land Department) costs 4%. Service charges are annual. The Golden Visa lasts 10 years for investments ≥2M AED.',
     minuti: 3,
@@ -900,7 +900,7 @@ export const worldPaesi: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house in Italy from abroad',
     descrizione:
-      'Tax code, notary, registration tax 2-9%, IMU, mortgage for foreigners. Guide for foreigners buying in Italy step by step.',
+      'Tax code, notary, registration tax 2-9%, IMU, mortgage for foreigners. Guide for foreigners buying in Italy step by step. In Italy the. Guida',
     sommario:
       'In Italy the purchase is managed by the notary. Registration taxes range from 2% (first home) to 9% (second home). IMU is annual.',
     minuti: 3,
@@ -954,9 +954,9 @@ export const worldPaesi: Articolo[] = [
       },
     ],
     controllo: [
-      'You have an Italian tax code.',
       'You know registration taxes (2% or 9%).',
       'You know IMU is annual and varies by municipality.',
+      'You have an Italian tax code.',
     ],
     link: [
       {
