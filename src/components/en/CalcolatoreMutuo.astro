@@ -93,6 +93,18 @@ const { id = 'mutuo' } = Astro.props;
     </div>
   </div>
 
+  <svg data-grafico width="100%" height="110" viewBox="0 0 320 110" role="img" aria-label="Mortgage chart" style="margin-top:16px;max-width:320px"></svg>
+  <p class="piccolo tenue" data-grafico-testo style="margin-top:8px"></p>
+
+  <details style="margin-top:16px" data-scenario-blocco>
+    <summary><strong>Compare with scenario B</strong></summary>
+    <form class="campi" autocomplete="off" novalidate style="margin-top:12px">
+      <div class="campo"><label>Scenario B duration (years)</label><input name="scn-anni" type="text" inputmode="numeric" placeholder="30" /></div>
+      <div class="campo"><label>Scenario B rate (%)</label><input name="scn-tasso" type="text" inputmode="decimal" placeholder="3" /></div>
+    </form>
+    <p class="piccolo tenue" data-scenario-esito aria-live="polite" style="margin-top:8px"></p>
+  </details>
+
   <div hidden data-contenitore-tabella style="margin-top:24px">
     <div class="tabella-scorrimento" role="region" aria-labelledby={`${id}-tabella-titolo`} tabindex="0">
       <table>
@@ -136,6 +148,7 @@ const { id = 'mutuo' } = Astro.props;
     const opzioni: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', useGrouping: 'always' };
     const euro = new Intl.NumberFormat('en-IE', { ...opzioni, maximumFractionDigits: 0 });
     const euroCentesimi = new Intl.NumberFormat('en-IE', opzioni);
+    const percento = new Intl.NumberFormat('en-IE', { style: 'percent', maximumFractionDigits: 1 });
 
     const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
     const cella = (nome: string) => radice.querySelector<HTMLElement>(`[data-${nome}]`);
@@ -148,6 +161,11 @@ const { id = 'mutuo' } = Astro.props;
 
     const tabella = radice.querySelector<HTMLElement>('[data-tabella]');
     const contenitoreTabella = radice.querySelector<HTMLElement>('[data-contenitore-tabella]');
+    const grafico = radice.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = radice.querySelector<HTMLElement>('[data-grafico-testo]');
+    const scnAnni = radice.querySelector<HTMLInputElement>('[name="scn-anni"]');
+    const scnTasso = radice.querySelector<HTMLInputElement>('[name="scn-tasso"]');
+    const scnEsito = radice.querySelector<HTMLElement>('[data-scenario-esito]');
 
     const errore = (nome: string, testo: string) => {
       const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
@@ -208,49 +226,57 @@ const { id = 'mutuo' } = Astro.props;
         return;
       }
 
-      const rate = anni * 12;
-      const tassoMensile = tasso / 100 / 12;
-      const rata =
-        tassoMensile === 0 ? importo / rate : (importo * tassoMensile) / (1 - Math.pow(1 + tassoMensile, -rate));
+      const stima = (imp: number, anniVal: number, tassoVal: number) => {
+        const rate = anniVal * 12;
+        const tassoMensile = tassoVal / 100 / 12;
+        const rata =
+          tassoMensile === 0 ? imp / rate : (imp * tassoMensile) / (1 - Math.pow(1 + tassoMensile, -rate));
 
-      let saldo = importo;
-      let interessiTotali = 0;
-      let interessiPrimoAnno = 0;
-      const dettaglio: string[][] = [];
-      let interessiAnno = 0;
-      let capitaleAnno = 0;
+        let saldo = imp;
+        let interessiTotali = 0;
+        let interessiPrimoAnno = 0;
+        const dettaglio: string[][] = [];
+        let interessiAnno = 0;
+        let capitaleAnno = 0;
+        let capitalePrimaRata = 0;
+        let interessiPrimaRata = 0;
 
-      for (let mese = 1; mese <= rate; mese += 1) {
-        const interessiMese = saldo * tassoMensile;
-        const capitaleMese = Math.min(rata - interessiMese, saldo);
-        saldo = Math.max(saldo - capitaleMese, 0);
-        interessiTotali += interessiMese;
-        interessiAnno += interessiMese;
-        capitaleAnno += capitaleMese;
-        if (mese <= 12) interessiPrimoAnno += interessiMese;
+        for (let mese = 1; mese <= rate; mese += 1) {
+          const interessiMese = saldo * tassoMensile;
+          const capitaleMese = Math.min(rata - interessiMese, saldo);
+          if (mese === 1) { capitalePrimaRata = capitaleMese; interessiPrimaRata = interessiMese; }
+          saldo = Math.max(saldo - capitaleMese, 0);
+          interessiTotali += interessiMese;
+          interessiAnno += interessiMese;
+          capitaleAnno += capitaleMese;
+          if (mese <= 12) interessiPrimoAnno += interessiMese;
 
-        if (mese % 12 === 0) {
-          dettaglio.push([
-            String(mese / 12),
-            euro.format(capitaleAnno),
-            euro.format(interessiAnno),
-            euro.format(saldo),
-          ]);
-          interessiAnno = 0;
-          capitaleAnno = 0;
+          if (mese % 12 === 0) {
+            dettaglio.push([
+              String(mese / 12),
+              euro.format(capitaleAnno),
+              euro.format(interessiAnno),
+              euro.format(saldo),
+            ]);
+            interessiAnno = 0;
+            capitaleAnno = 0;
+          }
         }
-      }
+        return { rata, interessiTotali, capitalePrimaRata, interessiPrimaRata, dettaglio, interessiPrimoAnno };
+      };
 
-      scrivi('rata', euroCentesimi.format(rata));
-      scrivi('interessi', euro.format(interessiTotali));
-      scrivi('costo', euro.format(importo + interessiTotali));
+      const res = stima(importo, anni, tasso);
 
-      const detrazione = Math.min(interessiPrimoAnno, 4000) * 0.19;
-      scrivi('rata-netta', euroCentesimi.format(rata - detrazione / 12));
+      scrivi('rata', euroCentesimi.format(res.rata));
+      scrivi('interessi', euro.format(res.interessiTotali));
+      scrivi('costo', euro.format(importo + res.interessiTotali));
+
+      const detrazione = Math.min(res.interessiPrimoAnno, 4000) * 0.19;
+      scrivi('rata-netta', euroCentesimi.format(res.rata - detrazione / 12));
 
       if (Number.isFinite(stipendioGrezzo) && stipendioGrezzo > 0 && stipendioValido) {
-        const peso = (rata / stipendioGrezzo) * 100;
-        scrivi('peso', `${peso.toLocaleString('en-IE', { maximumFractionDigits: 1 })}% of net pay`);
+        const peso = (res.rata / stipendioGrezzo) * 100;
+        scrivi('peso', `${percento.format(peso / 100)} of net pay`);
       } else if (stipendioVuoto) {
         scrivi('peso', 'Enter your net salary');
       } else {
@@ -259,7 +285,7 @@ const { id = 'mutuo' } = Astro.props;
 
       if (tabella && contenitoreTabella) {
         tabella.replaceChildren(
-          ...dettaglio.map((celle) => {
+          ...res.dettaglio.map((celle) => {
             const tr = document.createElement('tr');
             celle.forEach((testo, i) => {
               const nodo = document.createElement(i === 0 ? 'th' : 'td');
@@ -274,12 +300,49 @@ const { id = 'mutuo' } = Astro.props;
         contenitoreTabella.hidden = false;
       }
 
+      if (grafico) {
+        const valori = [res.capitalePrimaRata, res.interessiPrimaRata, res.interessiTotali];
+        const etichette = ['Capital, 1st instalment', 'Interest, 1st instalment', 'Total interest'];
+        const colori = ['#0e7c5a', '#8f2f1f', '#1f3dff'];
+        const max = Math.max(...valori, 1);
+        let y = 8;
+        let svg = '';
+        valori.forEach((v, i) => {
+          const w = Math.round((v / max) * 190);
+          svg += `<text x="92" y="${y + 12}" text-anchor="end" font-size="11" fill="#565851">${etichette[i]}</text>`;
+          svg += `<rect x="100" y="${y}" width="${w}" height="16" fill="${colori[i]}" rx="2" />`;
+          svg += `<text x="${100 + w + 6}" y="${y + 12}" font-size="11" fill="#0e1116">${euro.format(v)}</text>`;
+          y += 30;
+        });
+        grafico.innerHTML = svg;
+        grafico.setAttribute('aria-label', `Capital first instalment ${euro.format(res.capitalePrimaRata)}, interest first instalment ${euro.format(res.interessiPrimaRata)}, total interest ${euro.format(res.interessiTotali)}`);
+      }
+      if (graficoTesto) graficoTesto.textContent = 'Bars proportional to the three values.';
+
+      if (scnAnni && scnTasso && scnEsito) {
+        const ga = scnAnni.value.trim();
+        const gt = scnTasso.value.trim();
+        const sa = ga === '' ? anni : numeroItaliano(ga);
+        const st = gt === '' ? tasso : numeroItaliano(gt);
+        if (Number.isFinite(sa) && sa >= 1 && sa <= 40 && Number.isFinite(st) && st >= 0 && st <= 20) {
+          const rb = stima(importo, sa, st);
+          const diff = res.interessiTotali - rb.interessiTotali;
+          scnEsito.textContent = diff > 0
+            ? `With scenario B the total interest is ${euro.format(rb.interessiTotali)}: you save ${euro.format(Math.abs(diff))}.`
+            : (diff < 0 ? `With scenario B the total interest is ${euro.format(rb.interessiTotali)}: you pay ${euro.format(Math.abs(diff))} more.` : `Both scenarios have the same total interest (${euro.format(rb.interessiTotali)}).`);
+        } else {
+          scnEsito.textContent = '';
+        }
+      }
+
       // Il tipo di tasso non cambia il conto: cambia solo la spiegazione.
       if (tipoSelect) tipoSelect.setAttribute('data-tipo', tipoSelect.value);
     };
 
     [importoInput, anniInput, tassoInput, stipendioInput].forEach((input) => input?.addEventListener('input', calcola));
     tipoSelect?.addEventListener('change', calcola);
+    scnAnni?.addEventListener('input', calcola);
+    scnTasso?.addEventListener('input', calcola);
     calcola();
   }
 </script>
