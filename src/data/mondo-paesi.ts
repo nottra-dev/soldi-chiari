@@ -179,7 +179,7 @@ export const mondoPaesi: Articolo[] = [
       'Sapere come funziona la taxe foncière e il mutuo.',
     ],
     passi: [
-      { titolo: 'Calcolare il DMTO', testo: 'Il DMTO varia per dipartimento. Tasso dipartimentale: 3,8-5%. All-in (comune 1,2% + costi): fino a 6,32% nel periodo temporaneo (apr 2025-mar 2028). Standard: 5.81%. Su 250.000 €: 14.525-15.800 €.' },
+      { titolo: 'Calcolare il DMTO', testo: 'Il DMTO varia per dipartimento. Tasso dipartimentale: 3,8-5%. All-in (comune 1,2% + costi): fino a 6,32% nel periodo temporaneo (apr 2025-mar 2028). Standard: 5,81%. Su 250.000 €: 14.525-15.800 €.' },
       { titolo: 'Conoscere la taxe foncière', testo: 'Dovuta dal proprietario al 1 gennaio per tutto l\'anno. Base: 50% del valore locativo catastale. Rivalutata del 0,8% nel 2026. La taxe d\'habitation sulle seconde case resta dovuta.' },
       { titolo: 'Capire il mutuo', testo: 'Le banche francesi applicano le regole HCSF: sforzo massimo 35%, durata max 25 anni. Per non residenti: acconto 20-40%, tasso fisso 3,45-4,11% a 20 anni.' },
       { titolo: 'Verificare la residenza fiscale', testo: 'In Francia il domicilio fiscale si basa su: foyer (residenza principale), soggiorno principale, attività professionale, centro degli interessi economici. I trattati bilaterali prevalgono.' },
