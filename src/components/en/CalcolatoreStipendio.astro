@@ -145,6 +145,17 @@ const regioni = [
     </div>
   </div>
 
+  <svg data-grafico width="100%" height="110" viewBox="0 0 320 110" role="img" aria-label="Salary chart" style="margin-top:16px;max-width:320px"></svg>
+  <p class="piccolo tenue" data-grafico-testo style="margin-top:8px"></p>
+
+  <details style="margin-top:16px" data-scenario-blocco>
+    <summary><strong>Compare with scenario B</strong></summary>
+    <form class="campi" autocomplete="off" novalidate style="margin-top:12px">
+      <div class="campo"><label for="scn-stip-ral">Scenario B gross annual salary (€)</label><input name="scn-ral" type="text" inputmode="decimal" placeholder="30000" /></div>
+    </form>
+    <p class="piccolo tenue" data-scenario-esito aria-live="polite" style="margin-top:8px"></p>
+  </details>
+
     <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
     <button type="button" class="consenso-btn" data-copia>Copy result</button>
     <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
@@ -173,6 +184,7 @@ const regioni = [
     const opzioni: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', useGrouping: 'always' };
     const euro = new Intl.NumberFormat('en-IE', { ...opzioni, maximumFractionDigits: 0 });
     const euroCentesimi = new Intl.NumberFormat('en-IE', opzioni);
+    const percento = new Intl.NumberFormat('en-IE', { style: 'percent', maximumFractionDigits: 1 });
     const numero = numeroItaliano;
 
     const datiRegioni = (() => {
@@ -197,6 +209,10 @@ const regioni = [
     const contrattoSelect = select('contratto');
 
     const uscita = cella('risultato');
+    const grafico = radice.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = radice.querySelector<HTMLElement>('[data-grafico-testo]');
+    const scnRal = radice.querySelector<HTMLInputElement>('[name="scn-ral"]');
+    const scnEsito = radice.querySelector<HTMLElement>('[data-scenario-esito]');
 
     const errore = (nome: string, testo: string) => {
       const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
@@ -327,38 +343,77 @@ const regioni = [
       const regione = regioneScelta ?? datiRegioni[0];
       const scaglioni = regione ? regione.scaglioni : [1.23, 1.23, 1.23, 1.23];
 
-      const contributi = ral * 0.0919;
-      const reddito = ral - contributi;
-      const esente = sommaEsente(reddito, giorni);
-      const imponibile = reddito - esente;
-      const lorda = impostaLorda(imponibile);
+      const stima = (ralVal: number) => {
+        const contributi = ralVal * 0.0919;
+        const reddito = ralVal - contributi;
+        const esente = sommaEsente(reddito, giorni);
+        const imponibile = reddito - esente;
+        const lorda = impostaLorda(imponibile);
+        let detrazioni = detrazioneLavoro(reddito, giorni, determinato);
+        if (reddito > 25000 && reddito <= 35000) detrazioni += 65;
+        detrazioni += ulterioreDetrazione(reddito, giorni);
+        detrazioni = Math.min(detrazioni, lorda);
+        const netta = Math.max(lorda - detrazioni, 0);
+        const regionale = addizionaleRegionale(imponibile, scaglioni);
+        const comunaleImporto = imponibile > soglia ? (imponibile * comunale) / 100 : 0;
+        const nettoAnno = ralVal - contributi - netta - regionale - comunaleImporto;
+        const trattenute = ralVal - nettoAnno;
+        return { nettoAnno, trattenute, lordoMensile: ralVal / mensilita, mensile: nettoAnno / mensilita, contributi, imponibile, lorda, detrazioni, netta, regionale, comunaleImporto };
+      };
 
-      let detrazioni = detrazioneLavoro(reddito, giorni, determinato);
-      if (reddito > 25000 && reddito <= 35000) detrazioni += 65;
-      detrazioni += ulterioreDetrazione(reddito, giorni);
-      detrazioni = Math.min(detrazioni, lorda);
+      const res = stima(ral);
 
-      const netta = Math.max(lorda - detrazioni, 0);
-      const regionale = addizionaleRegionale(imponibile, scaglioni);
-      const comunaleImporto = imponibile > soglia ? (imponibile * comunale) / 100 : 0;
-      const nettoAnno = ral - contributi - netta - regionale - comunaleImporto;
-
-      if (uscita) uscita.textContent = euro.format(nettoAnno);
-      scrivi('mensile', euro.format(nettoAnno / mensilita));
+      if (uscita) uscita.textContent = euro.format(res.nettoAnno);
+      scrivi('mensile', euro.format(res.mensile));
       scrivi('ral', euro.format(ral));
-      scrivi('inps', euroCentesimi.format(contributi));
-      scrivi('imponibile', euro.format(imponibile));
-      scrivi('lorda', euroCentesimi.format(lorda));
-      scrivi('detrazioni', euroCentesimi.format(detrazioni));
-      scrivi('irpef-netta', euroCentesimi.format(netta));
-      scrivi('regionale', euroCentesimi.format(regionale));
-      scrivi('comunale', euroCentesimi.format(comunaleImporto));
+      scrivi('inps', euroCentesimi.format(res.contributi));
+      scrivi('imponibile', euro.format(res.imponibile));
+      scrivi('lorda', euroCentesimi.format(res.lorda));
+      scrivi('detrazioni', euroCentesimi.format(res.detrazioni));
+      scrivi('irpef-netta', euroCentesimi.format(res.netta));
+      scrivi('regionale', euroCentesimi.format(res.regionale));
+      scrivi('comunale', euroCentesimi.format(res.comunaleImporto));
+
+      if (grafico) {
+        const valori = [res.mensile, res.trattenute / mensilita, res.lordoMensile];
+        const etichette = ['Net monthly', 'Deductions', 'Gross monthly'];
+        const colori = ['#0e7c5a', '#8f2f1f', '#1f3dff'];
+        const max = Math.max(...valori, 1);
+        let y = 8;
+        let svg = '';
+        valori.forEach((v, i) => {
+          const w = Math.round((v / max) * 190);
+          svg += `<text x="92" y="${y + 12}" text-anchor="end" font-size="11" fill="#565851">${etichette[i]}</text>`;
+          svg += `<rect x="100" y="${y}" width="${w}" height="16" fill="${colori[i]}" rx="2" />`;
+          svg += `<text x="${100 + w + 6}" y="${y + 12}" font-size="11" fill="#0e1116">${euro.format(v)}</text>`;
+          y += 30;
+        });
+        grafico.innerHTML = svg;
+        grafico.setAttribute('aria-label', `Net monthly ${euro.format(res.mensile)}, deductions ${euro.format(res.trattenute / mensilita)}, gross monthly ${euro.format(res.lordoMensile)}`);
+      }
+      if (graficoTesto) graficoTesto.textContent = 'Bars proportional to the three values.';
+
+      if (scnRal && scnEsito) {
+        const grezzo = scnRal.value.trim();
+        const sr = grezzo === '' ? NaN : numeroItaliano(grezzo);
+        if (Number.isFinite(sr) && sr > 0 && sr <= 1000000) {
+          const rb = stima(sr);
+          const diff = res.mensile - rb.mensile;
+          const pct = res.mensile > 0 ? (diff / res.mensile) * 100 : 0;
+          scnEsito.textContent = diff > 0
+            ? `With scenario B the monthly net is ${euro.format(rb.mensile)}: ${euro.format(Math.abs(diff))} less (${percento.format(pct / 100)}).`
+            : (diff < 0 ? `With scenario B the monthly net is ${euro.format(rb.mensile)}: ${euro.format(Math.abs(diff))} more (${percento.format(Math.abs(pct) / 100)}).` : `Both scenarios have the same monthly net (${euro.format(rb.mensile)}).`);
+        } else {
+          scnEsito.textContent = '';
+        }
+      }
     };
 
     [ralInput, giorniInput, comunaleInput, sogliaInput].forEach((input) => input?.addEventListener('input', calcola));
     [mensilitaSelect, regioneSelect, contrattoSelect].forEach((campoSelect) =>
       campoSelect?.addEventListener('change', calcola)
     );
+    scnRal?.addEventListener('input', calcola);
     calcola();
   }
 </script>
