@@ -1,1 +1,19 @@
-PLACEHOLDER
+---
+import Base from '../../layouts/Base.astro';
+const target = '/en/chi-siamo/';
+---
+<Base
+  title="Redirecting | Soldi Chiari"
+  description="Redirect page to the About us page of Soldi Chiari, the editorial project explaining bills, payslips and taxes in plain words."
+  noindex={true}
+  breadcrumb={[{ nome: 'About us', path: '/en/chi-siamo/' }]}
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+  </Fragment>
+  <div class="contenitore-stretto" style="padding-block:48px">
+    <h1>Redirecting</h1>
+    <p>Redirecting to <a href={target}>{target}</a>.</p>
+  </div>
+</Base>
