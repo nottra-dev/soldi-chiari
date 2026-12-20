@@ -11,7 +11,7 @@ export const bollette: Articolo[] = [
     sommario:
       'An electricity bill always has the same structure. Find five facts and you have the rest figured out.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It answers three questions: how much you used, how much each kWh costs, and which items made up the total.',
       'It also shows whether you are paying for estimated consumption instead of real consumption.',
@@ -134,7 +134,7 @@ export const bollette: Articolo[] = [
     descrizione: 'How to read your gas bill: Smc (standard cubic metres), meter reading, fixed fees and taxes, with a concrete example in euros.',
     sommario: 'Gas is measured in cubic metres, not kWh. The rest of the bill starts from there.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It explains why the Smc on your bill do not match the kWh in an offer sheet.',
       'It also shows which items you can change and which ones the law sets.',
@@ -246,7 +246,7 @@ export const bollette: Articolo[] = [
     sommario:
       'The price in €/kWh on your offer is only one piece. Divide the whole bill by the kWh to find the real cost.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you compare two offers without being fooled by the advertised price.',
       'It also shows how much the items that do not depend on the supplier weigh.',

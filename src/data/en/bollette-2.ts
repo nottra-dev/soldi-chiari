@@ -12,7 +12,7 @@ export const bolletteAltre: Articolo[] = [
     sommario:
       'When the reading is estimated, you pay for a guess. The adjustment comes later, and sometimes it is a surprise.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It explains why two bills in a row can ask for very different amounts.',
       'It also helps you avoid a big adjustment, the one that lands when a supplier recovers months of wrong estimates.',
@@ -92,7 +92,7 @@ export const bolletteAltre: Articolo[] = [
     sommario:
       'Changing supplier does not change the meter, the cables or the POD (electricity supply point code). It only changes who sends the bill, and at what price.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It shows that the switch is free and needs no work at home.',
       'It also tells you which data to prepare and what to check after the switch.',
@@ -197,7 +197,7 @@ export const bolletteAltre: Articolo[] = [
     sommario:
       'Before you call your supplier, look at five things. Most of the time the answer is already on the bill.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you tell higher consumption apart from a billing mistake.',
       'It also tells you what to ask, and who to ask, without wasting time on the phone.',
@@ -284,7 +284,7 @@ export const bolletteAltre: Articolo[] = [
     sommario:
       'The protected market is no longer the rule. If you have not chosen an offer, you are on a temporary service with an end date.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It shows which market your supply is in, without hunting for the name of the contract.',
       'It also explains what happens if you do nothing: the switch is automatic, and it is not free by chance.',
