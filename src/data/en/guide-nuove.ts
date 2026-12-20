@@ -132,7 +132,7 @@ export const guideNuove: Articolo[] = [
     aggiornato: 'December 16, 2026',
     aCosaServe: [
       'It helps you recognize suspicious phone offers before saying yes or sharing data.',
-      'It also serves to react when you discover an unsolicited contract or a item that you don\'t recognize on your bill.',
+      'It also serves to react when you discover an unsolicited contract or an item that you don\'t recognize on your bill.',
     ],
     passi: [
       {
@@ -517,7 +517,7 @@ export const guideNuove: Articolo[] = [
           'A 30% discount on an inflated price may not be a deal. Compare the unit price with that of a similar product.',
       },
       {
-        titolo: 'Buy large stocks without consumedo',
+        titolo: 'Buy large stocks without consuming them',
         testo:
           'The most expensive expense is the one you throw away. Only get the large size if you use it by the expiration date.',
       },
