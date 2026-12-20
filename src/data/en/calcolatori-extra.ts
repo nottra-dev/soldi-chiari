@@ -170,4 +170,10 @@ export const elencoCalcolatoriExtra = [
     descrizione: 'Enter F1 and F2/F3 consumption and prices: see the cheapest plan and the break-even share.',
     grande: true,
   },
+  { href: '/en/calcolatori/spese-mensili/', titolo: 'Monthly spending: where the money goes', descrizione: 'Categories, total, percentages and comparison with the 50/30/20 rule.', grande: true },
+  { href: '/en/calcolatori/risparmio-annuale/', titolo: 'Yearly saving', descrizione: 'How much you set aside in 12 months from a weekly or monthly amount, with simple interest.', grande: true },
+  { href: '/en/calcolatori/conto-deposito/', titolo: 'Deposit account interest', descrizione: 'Capital, gross rate, duration, tax and stamp duty: final net amount and net interest.', grande: true },
+  { href: '/en/calcolatori/aumento-stipendio/', titolo: 'Salary increase simulator', descrizione: 'Current and new gross salary: monthly net and yearly difference, with 2026 IRPEF and INPS.', grande: true },
+  { href: '/en/calcolatori/confronto-offerte/', titolo: 'Compare electricity and gas offers', descrizione: 'Two offers with prices and consumption: the cheaper one and the yearly difference.', grande: true },
+  { href: '/en/calcolatori/costo-finanziamento/', titolo: 'Real cost of a loan', descrizione: 'Amount, APR and instalments: payment, total paid and cost of credit.', grande: true },
 ];
