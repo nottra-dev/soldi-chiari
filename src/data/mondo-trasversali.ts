@@ -10,7 +10,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'I 7 passi per comprare casa all\'estero: dal budget al rogito, con costi e trappole. Guida pratica per italiani.',
     sommario: 'Comprare casa all\'estero richiede 7 passi: budget, ricerca, verifica legale, finanziamento, contratto, rogito, registrazione.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire i 7 passi dell\'acquisto all\'estero.',
       'Sapere quali costi e trappole aspettarsi.',
@@ -51,7 +51,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'Come pagare una casa all\'estero: conto locale, bonifici internazionali, cambi valuta, costi e tempi. Guida pratica.',
     sommario: 'Per comprare casa all\'estero serve un conto locale, bonifici internazionali e attenzione ai cambi valuta e ai costi.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire come pagare una casa all\'estero.',
       'Sapere i costi e i tempi dei bonifici internazionali.',
@@ -90,7 +90,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'Quadro RW, IVIE (1,06%), redditi da locazione, crediti d\'imposta. Guida per italiani con casa all\'estero e obblighi dichiarativi.',
     sommario: 'Se sei residente in Italia e hai una casa all\'estero, devi dichiararla nel quadro RW e pagare l\'IVIE (1,06%).',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire il quadro RW e l\'IVIE (1,06%).',
       'Sapere come dichiarare i redditi da locazione.',
@@ -130,7 +130,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'Mutuo in valuta straniera: vantaggi, rischi cambio, quando conviene. Guida per chi compra casa all\'estero con finanziamento in valuta.',
     sommario: 'Un mutuo in valuta straniera può avere tassi più bassi, ma il rischio cambio può costare caro. Valuta bene prima di firmare.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire i vantaggi e i rischi del mutuo in valuta straniera.',
       'Sapere quando conviene e quando no.',
@@ -169,7 +169,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'Doppia imposizione su casa all\'estero: trattati bilaterali, crediti d\'imposta, come evitarla. Guida pratica. Vedi dettagli.',
     sommario: 'I trattati bilaterali evitano la doppia imposizione. Ma devi dichiarare correttamente e usare i crediti d\'imposta.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire come i trattati bilaterali evitano la doppia imposizione.',
       'Sapere come usare i crediti d\'imposta.',
@@ -208,7 +208,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'Buy to let all\'estero: rendimenti, tasse, regole per paese. Guida per chi compra per affittare con numeri reali.',
     sommario: 'Comprare per affittare all\'estero può dare rendimenti migliori, ma le tasse e le regole variano molto per paese.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire i rendimenti e le tasse per il buy to let.',
       'Sapere le regole per paese.',
@@ -247,7 +247,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'I costi nascosti dell\'acquisto casa all\'estero: notaio, agente, geometra, traduzioni. Guida pratica con elenco completo.',
     sommario: 'Oltre al prezzo e alle tasse, l\'acquisto casa all\'estero ha costi nascosti: notaio, agente, geometra, traduzioni, viaggi.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire i costi nascosti dell\'acquisto.',
       'Sapere quanto budget aggiuntivo serve.',
@@ -286,7 +286,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'Visti e residenza fiscale: quando la casa all\'estero ti fa diventare residente. Guida pratica con casi reali. Vedi dettagli.',
     sommario: 'Comprare casa all\'estero non ti rende automaticamente residente fiscale. Ma se ci vivi, le regole cambiano.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire quando la casa ti fa diventare residente fiscale.',
       'Sapere le differenze per paese.',
@@ -325,7 +325,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'Vendere casa all\'estero: plusvalenze, tasse, FIRPTA, trattati. Guida pratica per italiani che vendono. Con esempi reali.',
     sommario: 'Vendere una casa all\'estero comporta plusvalenze tassabili. Le regole variano per paese. In USA c\'è la FIRPTA (15%).',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire le plusvalenze e le tasse sulla vendita.',
       'Sapere come funziona la FIRPTA in USA.',
@@ -365,7 +365,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'Successione internazionale per casa all\'estero: legge applicabile, eredi, tasse. Guida pratica per famiglie. Con esempi reali.',
     sommario: 'La successione internazionale segue la legge del paese di residenza abituale del defunto (Regolamento UE 650/2012). Ma le tasse variano per paese.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire la legge applicabile alla successione.',
       'Sapere le tasse per paese.',
@@ -404,7 +404,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'Monaco, Lussemburgo, Andorra: tasse, costi, residenza. Fatti e numeri veri, niente favole. Guida pratica. Con esempi reali.',
     sommario: 'Monaco, Lussemburgo e Andorra hanno regimi fiscali speciali. Ma i costi di ingresso sono altissimi. Ecco i fatti.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Capire i regimi fiscali di Monaco, Lussemburgo, Andorra.',
       'Sapere i costi di ingresso reali.',
@@ -444,7 +444,7 @@ export const mondoTrasversali: Articolo[] = [
     descrizione: 'I 10 errori più costosi nell\'acquisto casa all\'estero. Guida pratica per evitarli con checklist. Con esempi reali.',
     sommario: 'Ecco i 10 errori più comuni e costosi nell\'acquisto casa all\'estero. Evitali e risparmia migliaia di euro.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'Conoscere i 10 errori più costosi.',
       'Sapere come evitarli.',
