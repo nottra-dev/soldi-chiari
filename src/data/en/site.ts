@@ -36,8 +36,7 @@ export const SEZIONI: Sezione[] = [
     titolo: 'Payslip: how to read it without being an accountant',
     descrizione:
       'How to read your payslip: payslip items, IRPEF reconciliation, deductions, TFR and how to check your monthly net pay.',
-    sommario:
-      'The payslip is written for those who compile it, not those who receive it. With the right guides it becomes readable for you too.',
+    sommario: 'The payslip is written for those who compile it, not those who receive it. With the right guides it becomes readable for you too.',
   },
   {
     id: 'tasse',
