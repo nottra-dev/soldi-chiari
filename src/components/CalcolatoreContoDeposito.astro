@@ -1,0 +1,57 @@
+---
+interface Props { id?: string; }
+const { id = 'calc-conto-deposito' } = Astro.props;
+---
+<section class="calcolatore" data-calcolatore-conto-deposito aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calcolatore</p>
+  <h2 id={`${id}-titolo`}>Interessi del conto deposito</h2>
+  <p class="piccolo tenue" style="margin-top:8px">Capitale, tasso lordo e durata: vedi gli interessi lordi, la ritenuta del 26%, il bollo se dovuto e il netto finale.</p>
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo"><label for={`${id}-capitale`}>Capitale (€)</label><input id={`${id}-capitale`} name="capitale" type="text" inputmode="decimal" placeholder="10000" /></div>
+    <div class="campo"><label for={`${id}-tasso`}>Tasso annuo lordo (%)</label><input id={`${id}-tasso`} name="tasso" type="text" inputmode="decimal" placeholder="3" /></div>
+    <div class="campo"><label for={`${id}-mesi`}>Durata (mesi)</label><input id={`${id}-mesi`} name="mesi" type="text" inputmode="numeric" placeholder="12" /></div>
+    <div class="campo">
+      <label for={`${id}-bollo`}>Bollo dello 0,20% annuo</label>
+      <select id={`${id}-bollo`} name="bollo">
+        <option value="si" selected>Sì, dovuto</option>
+        <option value="no">No, esente</option>
+      </select>
+    </div>
+  </form>
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale"><span class="valore" data-risultato>—</span><span class="piccolo tenue">netto finale</span></div>
+    <div class="dettaglio" data-dettaglio></div>
+  </div>
+  <details class="nota-calcolo" style="margin-top:16px"><summary><strong>Come si calcola</strong></summary>
+    <p style="margin-top:8px">Interessi lordi = capitale × tasso × mesi / 12 / 100. Ritenuta = interessi lordi × 26%. Bollo (se dovuto) = capitale × 0,20% × mesi / 12. Netto finale = capitale + interessi lordi − ritenuta − bollo. Esempio: 10.000 € al 3% per 12 mesi = 300 € lordi; ritenuta 78 €; bollo 20 €; netto finale 10.202 €.</p>
+  </details>
+</section>
+<script>
+  import { numeroItaliano } from '../lib/numero';
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-conto-deposito]');
+  if (radice) {
+    const cap = radice.querySelector<HTMLInputElement>('[name="capitale"]');
+    const tasso = radice.querySelector<HTMLInputElement>('[name="tasso"]');
+    const mesi = radice.querySelector<HTMLInputElement>('[name="mesi"]');
+    const bollo = radice.querySelector<HTMLSelectElement>('[name="bollo"]');
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const dett = radice.querySelector<HTMLElement>('[data-dettaglio]');
+    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+    function calcola() {
+      const c = numeroItaliano(cap?.value || '');
+      const t = numeroItaliano(tasso?.value || '');
+      const m = numeroItaliano(mesi?.value || '');
+      if (!Number.isFinite(c) || c < 0 || !Number.isFinite(t) || t < 0 || !Number.isFinite(m) || m <= 0) { if (uscita) uscita.textContent = '—'; if (dett) dett.innerHTML = ''; return; }
+      const interessiLordi = c * t * m / 12 / 100;
+      const ritenuta = interessiLordi * 0.26;
+      const bolloDovuto = bollo?.value === 'si' ? c * 0.002 * m / 12 : 0;
+      const nettoFinale = c + interessiLordi - ritenuta - bolloDovuto;
+      const interessiNetti = interessiLordi - ritenuta - bolloDovuto;
+      if (uscita) uscita.textContent = euro.format(nettoFinale);
+      if (dett) dett.innerHTML = `<div><span>Interessi lordi</span><span>${euro.format(interessiLordi)}</span></div><div><span>Ritenuta 26%</span><span>${euro.format(ritenuta)}</span></div><div><span>Bollo 0,20%</span><span>${euro.format(bolloDovuto)}</span></div><div><span>Interessi netti</span><span>${euro.format(interessiNetti)}</span></div><div><span>Netto finale</span><span>${euro.format(nettoFinale)}</span></div>`;
+    }
+    [cap, tasso, mesi].forEach((el) => el?.addEventListener('input', calcola));
+    bollo?.addEventListener('change', calcola);
+    calcola();
+  }
+</script>

@@ -1,0 +1,81 @@
+---
+interface Props { id?: string; }
+const { id = 'calc-aumento-stipendio' } = Astro.props;
+---
+<section class="calcolatore" data-calcolatore-aumento-stipendio aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calcolatore</p>
+  <h2 id={`${id}-titolo`}>Simulatore aumento dello stipendio</h2>
+  <p class="piccolo tenue" style="margin-top:8px">Inserisci la RAL attuale e la nuova RAL. Il calcolatore stima il netto mensile (su 12 o 14 mensilità) e la differenza, con IRPEF 2026 e contributi INPS al 9,19%.</p>
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo"><label for={`${id}-ral-att`}>RAL attuale (€)</label><input id={`${id}-ral-att`} name="ralAtt" type="text" inputmode="decimal" placeholder="30000" /></div>
+    <div class="campo"><label for={`${id}-ral-nuova`}>Nuova RAL (€)</label><input id={`${id}-ral-nuova`} name="ralNuova" type="text" inputmode="decimal" placeholder="35000" /></div>
+    <div class="campo">
+      <label for={`${id}-mens`}>Mensilità</label>
+      <select id={`${id}-mens`} name="mens">
+        <option value="12" selected>12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+      </select>
+    </div>
+  </form>
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale"><span class="valore" data-risultato>—</span><span class="piccolo tenue">differenza netta annua</span></div>
+    <div class="dettaglio" data-dettaglio></div>
+  </div>
+  <details class="nota-calcolo" style="margin-top:16px"><summary><strong>Come si calcola</strong></summary>
+    <p style="margin-top:8px">Contributi INPS = RAL × 9,19%. Imponibile IRPEF = RAL − contributi. IRPEF = scaglioni 2026 (23% fino a 28.000 €, 35% da 28.001 a 50.000 €, 43% oltre). Si sottrae una detrazione per lavoro dipendente di circa 1.955 €. Addizionali regionali e comunali stimati al 2,5% complessivo. Netto annuo = RAL − contributi − IRPEF − addizionali. Netto mensile = netto annuo / mensilità. Esempio: da 30.000 a 35.000 € di RAL, il netto annuo sale di circa 3.200 €, cioè circa 267 € al mese su 12 mensilità.</p>
+  </details>
+</section>
+<script>
+  import { numeroItaliano } from '../lib/numero';
+      const radice = document.querySelector<HTMLElement>('[data-calcolatore-aumento-stipendio]')!;
+  if (radice) {
+    const ralAtt = radice.querySelector<HTMLInputElement>('[name="ralAtt"]');
+    const ralNuova = radice.querySelector<HTMLInputElement>('[name="ralNuova"]');
+    const mens = radice.querySelector<HTMLSelectElement>('[name="mens"]');
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const dett = radice.querySelector<HTMLElement>('[data-dettaglio]');
+    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+    function irpef(imponibile: number) {
+      let imposta = 0;
+      const s1 = Math.min(imponibile, 28000);
+      imposta += s1 * 0.23;
+      if (imponibile > 28000) {
+        const s2 = Math.min(imponibile, 50000) - 28000;
+        imposta += s2 * 0.35;
+      }
+      if (imponibile > 50000) {
+        imposta += (imponibile - 50000) * 0.43;
+      }
+      return imposta;
+    }
+    function nettoAnnuo(ral: number) {
+      const contributi = ral * 0.0919;
+      const imponibile = ral - contributi;
+      const imp = irpef(imponibile);
+      const detrazione = 1955;
+      const addizionali = imponibile * 0.025;
+      return ral - contributi - Math.max(0, imp - detrazione) - addizionali;
+    }
+    function calcola() {
+      const a = numeroItaliano(ralAtt?.value || '');
+      const b = numeroItaliano(ralNuova?.value || '');
+      const m = Number(mens?.value || 12);
+      if (!Number.isFinite(a) || a < 0 || !Number.isFinite(b) || b < 0) { if (uscita) uscita.textContent = '—'; if (dett) dett.innerHTML = ''; return; }
+      const nettoA = nettoAnnuo(a);
+      const nettoB = nettoAnnuo(b);
+      const diffAnnuo = nettoB - nettoA;
+      const diffMensile = diffAnnuo / m;
+      if (uscita) uscita.textContent = euro.format(diffAnnuo);
+      if (dett) dett.innerHTML = `
+        <div><span>Netto mensile attuale</span><span>${euro.format(nettoA / m)}</span></div>
+        <div><span>Netto mensile nuovo</span><span>${euro.format(nettoB / m)}</span></div>
+        <div><span>Differenza mensile</span><span>${euro.format(diffMensile)}</span></div>
+        <div><span>Differenza annua</span><span>${euro.format(diffAnnuo)}</span></div>
+      `;
+    }
+    [ralAtt, ralNuova].forEach((el) => el?.addEventListener('input', calcola));
+    mens?.addEventListener('change', calcola);
+    calcola();
+  }
+</script>

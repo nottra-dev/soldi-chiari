@@ -1,0 +1,63 @@
+---
+interface Props { id?: string; }
+const { id = 'calc-costo-finanziamento' } = Astro.props;
+---
+<section class="calcolatore" data-calcolatore-costo-finanziamento aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calcolatore</p>
+  <h2 id={`${id}-titolo`}>Costo reale di un finanziamento</h2>
+  <p class="piccolo tenue" style="margin-top:8px">Importo, TAEG e numero di rate: vedi la rata, il totale pagato e il costo del credito. Spese iniziali e prezzo in contanti sono opzionali.</p>
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo"><label for={`${id}-importo`}>Importo finanziato (€)</label><input id={`${id}-importo`} name="importo" type="text" inputmode="decimal" placeholder="5000" /></div>
+    <div class="campo"><label for={`${id}-taeg`}>TAEG annuo (%)</label><input id={`${id}-taeg`} name="taeg" type="text" inputmode="decimal" placeholder="8" /></div>
+    <div class="campo"><label for={`${id}-rate`}>Numero di rate</label><input id={`${id}-rate`} name="rate" type="text" inputmode="numeric" placeholder="24" /></div>
+    <div class="campo"><label for={`${id}-spese`}>Spese iniziali (€)</label><input id={`${id}-spese`} name="spese" type="text" inputmode="decimal" placeholder="0" /></div>
+    <div class="campo"><label for={`${id}-contanti`}>Prezzo in contanti (€, opzionale)</label><input id={`${id}-contanti`} name="contanti" type="text" inputmode="decimal" placeholder="5000" /></div>
+  </form>
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale"><span class="valore" data-risultato>—</span><span class="piccolo tenue">rata mensile</span></div>
+    <div class="dettaglio" data-dettaglio></div>
+  </div>
+  <details class="nota-calcolo" style="margin-top:16px"><summary><strong>Come si calcola</strong></summary>
+    <p style="margin-top:8px">Rata = importo × (TAEG/12) × (1+TAEG/12)^n / ((1+TAEG/12)^n − 1). Totale pagato = rata × n + spese iniziali. Costo del finanziamento = totale pagato − importo. Differenza con il prezzo in contanti = totale pagato − prezzo in contanti. Esempio: 5.000 € al 8% in 24 rate = 225,30 € al mese; totale 5.407 €; costo del credito 407 €.</p>
+  </details>
+</section>
+<script>
+  import { numeroItaliano } from '../lib/numero';
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-costo-finanziamento]');
+  if (radice) {
+    const imp = radice.querySelector<HTMLInputElement>('[name="importo"]');
+    const taeg = radice.querySelector<HTMLInputElement>('[name="taeg"]');
+    const rate = radice.querySelector<HTMLInputElement>('[name="rate"]');
+    const spese = radice.querySelector<HTMLInputElement>('[name="spese"]');
+    const contanti = radice.querySelector<HTMLInputElement>('[name="contanti"]');
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const dett = radice.querySelector<HTMLElement>('[data-dettaglio]');
+    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+    function calcola() {
+      const i = numeroItaliano(imp?.value || '');
+      const t = numeroItaliano(taeg?.value || '');
+      const n = numeroItaliano(rate?.value || '');
+      const s = numeroItaliano(spese?.value || '0');
+      const c = numeroItaliano(contanti?.value || '');
+      const speseVal = Number.isFinite(s) && s >= 0 ? s : 0;
+      if (!Number.isFinite(i) || i <= 0 || !Number.isFinite(t) || t < 0 || !Number.isFinite(n) || n <= 0) { if (uscita) uscita.textContent = '—'; if (dett) dett.innerHTML = ''; return; }
+      const r = t / 100 / 12;
+      let rata;
+      if (r === 0) rata = i / n;
+      else rata = i * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+      const totalePagato = rata * n + speseVal;
+      const costoCredito = totalePagato - i;
+      const prezzoContanti = Number.isFinite(c) && c > 0 ? c : i;
+      const diffContanti = totalePagato - prezzoContanti;
+      if (uscita) uscita.textContent = euro.format(rata);
+      if (dett) dett.innerHTML = `
+        <div><span>Rata mensile</span><span>${euro.format(rata)}</span></div>
+        <div><span>Totale pagato</span><span>${euro.format(totalePagato)}</span></div>
+        <div><span>Costo del finanziamento</span><span>${euro.format(costoCredito)}</span></div>
+        <div><span>Differenza con prezzo in contanti</span><span>${euro.format(diffContanti)}</span></div>
+      `;
+    }
+    [imp, taeg, rate, spese, contanti].forEach((el) => el?.addEventListener('input', calcola));
+    calcola();
+  }
+</script>

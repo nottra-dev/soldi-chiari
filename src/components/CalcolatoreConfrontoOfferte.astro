@@ -1,0 +1,63 @@
+---
+interface Props { id?: string; }
+const { id = 'calc-confronto-offerte' } = Astro.props;
+---
+<section class="calcolatore" data-calcolatore-confronto-offerte aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calcolatore</p>
+  <h2 id={`${id}-titolo`}>Confronto tra due offerte di luce e gas</h2>
+  <p class="piccolo tenue" style="margin-top:8px">Inserisci per ogni offerta il prezzo, la quota fissa annua e i tuoi consumi annui. Il calcolatore mostra la più conveniente e la differenza annua. Non include oneri e imposte variabili.</p>
+  <h3 style="margin-top:16px;font-size:1.1rem">Offerta A</h3>
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo"><label for={`${id}-a-kwh`}>Prezzo energia (€/kWh)</label><input id={`${id}-a-kwh`} name="aKwh" type="text" inputmode="decimal" placeholder="0,20" /></div>
+    <div class="campo"><label for={`${id}-a-smc`}>Prezzo gas (€/Smc)</label><input id={`${id}-a-smc`} name="aSmc" type="text" inputmode="decimal" placeholder="1,20" /></div>
+    <div class="campo"><label for={`${id}-a-fissa`}>Quota fissa annua (€)</label><input id={`${id}-a-fissa`} name="aFissa" type="text" inputmode="decimal" placeholder="60" /></div>
+    <div class="campo"><label for={`${id}-a-ckwh`}>Consumo energia annuo (kWh)</label><input id={`${id}-a-ckwh`} name="aCkwh" type="text" inputmode="decimal" placeholder="2700" /></div>
+    <div class="campo"><label for={`${id}-a-csmc`}>Consumo gas annuo (Smc)</label><input id={`${id}-a-csmc`} name="aCsmc" type="text" inputmode="decimal" placeholder="900" /></div>
+  </form>
+  <h3 style="margin-top:16px;font-size:1.1rem">Offerta B</h3>
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo"><label for={`${id}-b-kwh`}>Prezzo energia (€/kWh)</label><input id={`${id}-b-kwh`} name="bKwh" type="text" inputmode="decimal" placeholder="0,18" /></div>
+    <div class="campo"><label for={`${id}-b-smc`}>Prezzo gas (€/Smc)</label><input id={`${id}-b-smc`} name="bSmc" type="text" inputmode="decimal" placeholder="1,25" /></div>
+    <div class="campo"><label for={`${id}-b-fissa`}>Quota fissa annua (€)</label><input id={`${id}-b-fissa`} name="bFissa" type="text" inputmode="decimal" placeholder="80" /></div>
+    <div class="campo"><label for={`${id}-b-ckwh`}>Consumo energia annuo (kWh)</label><input id={`${id}-b-ckwh`} name="bCkwh" type="text" inputmode="decimal" placeholder="2700" /></div>
+    <div class="campo"><label for={`${id}-b-csmc`}>Consumo gas annuo (Smc)</label><input id={`${id}-b-csmc`} name="bCsmc" type="text" inputmode="decimal" placeholder="900" /></div>
+  </form>
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale"><span class="valore" data-risultato>—</span><span class="piccolo tenue">differenza annua</span></div>
+    <div class="dettaglio" data-dettaglio></div>
+  </div>
+  <details class="nota-calcolo" style="margin-top:16px"><summary><strong>Come si calcola</strong></summary>
+    <p style="margin-top:8px">Costo annuo di un'offerta = (prezzo kWh × consumo kWh) + (prezzo Smc × consumo Smc) + quota fissa annua. Si confrontano i due totali. Esempio: offerta A = 0,20 × 2700 + 1,20 × 900 + 60 = 1.740 €; offerta B = 0,18 × 2700 + 1,25 × 900 + 80 = 1.736 €; B conviene di 4 € all'anno.</p>
+  </details>
+</section>
+<script>
+  import { numeroItaliano } from '../lib/numero';
+      const radice = document.querySelector<HTMLElement>('[data-calcolatore-confronto-offerte]')!;
+  if (radice) {
+    const campi = ['aKwh','aSmc','aFissa','aCkwh','aCsmc','bKwh','bSmc','bFissa','bCkwh','bCsmc'];
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const dett = radice.querySelector<HTMLElement>('[data-dettaglio]');
+    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+    function g(n: string){ const el = radice.querySelector<HTMLInputElement>(`[name="${n}"]`); return numeroItaliano(el?.value || ''); }
+    function costo(p: string) {
+      const pkwh = g(p+'Kwh'), psmc = g(p+'Smc'), pfissa = g(p+'Fissa'), ckwh = g(p+'Ckwh'), csmc = g(p+'Csmc');
+      if (![pkwh,psmc,pfissa,ckwh,csmc].every(Number.isFinite)) return null;
+      return pkwh*ckwh + psmc*csmc + pfissa;
+    }
+    function calcola() {
+      const ca = costo('a'), cb = costo('b');
+      if (ca === null || cb === null) { if (uscita) uscita.textContent = '—'; if (dett) dett.innerHTML = ''; return; }
+      const diff = Math.abs(ca - cb);
+      const conv = ca < cb ? 'A' : (cb < ca ? 'B' : 'pari');
+      if (uscita) uscita.textContent = conv === 'pari' ? euro.format(0) : euro.format(diff);
+      if (dett) dett.innerHTML = `
+        <div><span>Costo annuo offerta A</span><span>${euro.format(ca)}</span></div>
+        <div><span>Costo annuo offerta B</span><span>${euro.format(cb)}</span></div>
+        <div><span>Più conveniente</span><span>${conv === 'pari' ? 'Pari' : 'Offerta ' + conv}</span></div>
+        <div><span>Differenza annua</span><span>${euro.format(diff)}</span></div>
+      `;
+    }
+    campi.forEach((n) => { const el = radice.querySelector<HTMLInputElement>(`[name="${n}"]`); el?.addEventListener('input', calcola); });
+    calcola();
+  }
+</script>
