@@ -1,21 +1,236 @@
-aW1wb3J0IHR5cGUgeyBUcnVjY28gfSBmcm9tICcuLi90aXBpJzsKCmNvbnN0IGNvbnN1bHRhdG8gPSAnRGVjZW1iZXIgMTAsIDIwMjYnOwoKZXhwb3J0IGNvbnN0IHRydWNjaGlCb2xsZXR0ZTI6IFRydWNjb1tdID0gWwogIHsKICAgIHNsdWc6ICdzdGFuZGJ5LWNvbnN1bWktbmFzY29zdGknLAogICAgZ3J1cHBvOiAnYm9sbGV0dGUnLAogICAgdGl0b2xvOiAnU3RhbmRieTogdXAgdG8gMzUga1doIGEgeWVhcicsCiAgICBkZXNjcml6aW9uZTogJ0FwcGxpYW5jZXMgb24gc3RhbmRieSBjYW4gdXNlIHVwIHRvIDM1IGtXaCBwZXIgeWVhciBpbiBhIGhvbWUuIEhlcmUgaXMgaG93IG11Y2ggaXQgY29zdHMgaW4gZXVyb3MgYW5kIHdoaWNoIGRldmljZXMgdG8gdW5wbHVnLiBUaGUgbGl0dGxlIHJlZCBsaWdodCBpcyBub3QgZnJlZS4nLAogICAgc29tbWFyaW86CiAgICAgICdUaGUgbGl0dGxlIHJlZCBsaWdodCBpcyBub3QgZnJlZS4gRU5FQSBtZWFzdXJlcyBmcm9tIDEgdG8gNCB3YXR0cyBwZXIgZGV2aWNlIGluIHN0YW5kYnksIGV2ZXJ5IGRheSBvZiB0aGUgeWVhci4nLAogICAgdmVyaWZpY2F0bzogJ0RlY2VtYmVyIDEwLCAyMDI2JywKICAgIGNvc2E6IFsKICAgICAgJ0FuIGFwcGxpYW5jZSBpbiBzdGFuZGJ5IGlzIG5vdCB0dXJuZWQgb2ZmOiBpdCByZW1haW5zIGNvbm5lY3RlZCB0byB0aGUgbmV0d29yayBhbmQgY29uc3VtZXMuIEVORUEgaW5kaWNhdGVzIGEgcG93ZXIgYmV0d2VlbiAxIGFuZCA0IHdhdHRzIGZvciB0
-eWxldmlzaW9ucyBhbmQgZWxlY3Ryb25pYyBkZXZpY2VzLicsCiAgICAgICdPdmVyIDI0IGhvdXJzLCAxLTQgd2F0dHMgYmVjb21lIDguOCB0byAzNSBrV2ggcGVyIHllYXIgZm9yIGVhY2ggYXBwbGlhbmNlLiBBZGRlZCB1cCBhY3Jvc3MgVFZzLCBkZWNvZGVycywgY29uc29sZXMsIHNwZWFrZXJzIGFuZCBjaGFyZ2VycywgdGhlIGJpbGwgaXMgbm90IHplcm8uJywKICAgICAgJ1RoZSBkZWNvZGVyIGlzIHRoZSB3b3JzdCBjYXNlOiBpdCByZW1haW5zIG9uIG9yIG9uIHN0YW5kYnkgZm9yIG1hbnkgaG91cnMgYSBkYXkgYW5kIGNvbnN1bWVzIG1vcmUgdGhhbiBhIG1vZGVybiB0ZWxldmlzaW9uLicsCiAgICBdLAogICAgcmVnb2xhOgogICAgICAnQW5udWFsIGNvbnN1bXB0aW9uIGluIGtXaCA9IHdhdHRzIMOXIHN0YW5kYnkgaG91cnMgcGVyIGRheSDDlyAzNjUgw7cgMTAwMC4gVGhlIGNvc3QgaXMgdGhhdCBudW1iZXIgbXVsdGlwbGllZCBieSB5b3VyIHByaWNlIGluIOKCrC9rV2guJywKICAgIGZ1bnppb25hOiBbCiAgICAgICdFTkVBIHdyaXRlcyB0aGF0IOKAnHRoZSB0ZWxldmlzaW9uIG9yIGFueSBlbGVjdHJvbmljIGVxdWlwbWVudCBpbiBzdGFuZC1ieSBhYnNvcmJzIHBvd2VyIGZyb20gMSB0byA0IFfigJ0uIE92ZXIgYSB5ZWFyIHRoZXkgYXJlIGZyb20gOC44IHRvIDM1IGtXaCBwZXIgYXBwbGlhbmNlLicsCiAgICAgICdPbiB0aGUgZW5lcmd5IGVmZmljaWVuY3kgcGFnZSBFTkVBIGFkZHMgdGhhdCBhIHRlbGV2
-aXNpb24gbGVmdCBvbiBzdGFuZGJ5IGNvbnN1bWVzIGFwcHJveGltYXRlbHkgNDAlIG9mIGl0cyBvcGVyYXRpbmcgZW5lcmd5LCBvbiBhIHByb2ZpbGUgb2YgMyBob3VycyBvbiBhbmQgMjEgb24gc3RhbmRieS4nLAogICAgICAnQSBwYXBlciBBUkVSQSAoSXRhbGlhbiBlbmVyZ3kgcmVndWxhdG9yKSBmcm9tIDIwMDkgcmVwb3J0ZWQgYSBkZWNvZGVyIGF0IDEwLjcgVyBmb3IgMjAgaG91cnMgYSBkYXk6IDc4LjEga1doIHBlciB5ZWFyLiBUb2RheVwncyBkZWNvZGVycyBjb25zdW1lIGxlc3MgcG93ZXIsIGJ1dCBzdGF5IG9uIGZvciBhIGxvbmcgdGltZS4nLAogICAgXSwKICAgIHBhc3NpOiBbCiAgICAgICdDb3VudCB0aGUgZGV2aWNlcyB3aXRoIHRoZSBsaWdodCBvbjogVFYsIGRlY29kZXIsIGNvbnNvbGUsIHNwZWFrZXJzLCBwcmludGVyLCBiYXR0ZXJ5IGNoYXJnZXIgbGVmdCBwbHVnZ2VkIGluLicsCiAgICAgICdMb29rIGZvciBzdGFuZGJ5IHBvd2VyIGluIHRoZSBtYW51YWwgb3Igb24gdGhlIGxhYmVsLiBJZiBub3QgdGhlcmUsIHVzZSB0aGUgRU5FQSBkYXRhOiBmcm9tIDEgdG8gNCBXIHBlciBkZXZpY2UuJywKICAgICAgJ0RvIHRoZSBtYXRoOiB3YXR0cyDDlyBob3VycyDDlyAzNjUgw7cgMTAwMC4gQSAzIFcgYXBwbGlhbmNlIGZvciAyNCBob3VycyBpcyAyNi4zIGtXaCBwZXIgeWVhci4nLAogICAgICAnTXVsdGlwbHkgYnkgeW91ciBwcmljZSBpbiDigqwva1doOiBhdCDigqwwLjIwL2tXaCwgMjYuMyBrV2gg
-aXMg4oKsNS4yNiBwZXIgeWVhciBmb3IgYSBzaW5nbGUgYXBwbGlhbmNlLicsCiAgICAgICdBdHRhY2ggeW91ciBUViwgY2FibGUgYm94IGFuZCBjb25zb2xlIHRvIGEgcG93ZXIgc3RyaXAgd2l0aCBhIHN3aXRjaCBhbmQgdHVybiBpdCBvZmYgYXQgbmlnaHQuIEl0XCdzIHRoZSBvbmx5IGNoYW5nZSBuZWVkZWQuJywKICAgIF0sCiAgICBxdWFudG9WYWxlOiB7CiAgICAgIHRpcG86ICdkb2N1bWVudGF0bycsCiAgICAgIHRlc3RvOiBbCiAgICAgICAgJ1RoZSBzdGFydGluZyBkYXRhIGlzIEVORUE6IGZyb20gMSB0byA0IFcgcGVyIGFwcGxpYW5jZSwgaS5lLiBmcm9tIDguOCB0byAzNSBrV2ggcGVyIHllYXIuIFRoZSB2YWx1ZSBpbiBldXJvcyBkZXBlbmRzIG9uIHlvdXIgcHJpY2UsIHNvIGhlcmUgdGhlIGJpbGwgaXMgYW4gZXhhbXBsZS4nLAogICAgICAgICdXaXRoIOKCrDAuMjAva1doOiBmcm9tIOKCrDEuNzYgdG8g4oKsNy4wMCBwZXIgeWVhciBwZXIgYXBwbGlhbmNlLiBXaXRoIHRlbiBkZXZpY2VzIG9uIHN0YW5kYnksIHRoZSByYW5nZSByYW5nZXMgZnJvbSDigqwxNy42MCB0byDigqw3MC4wMCBwZXIgeWVhci4nLAogICAgICBdLAogICAgICB0YWJlbGxhOiB7CiAgICAgICAgdGl0b2xvOiAnVGhlIHN0YW5kYnkgYWNjb3VudCwgcGVyIGRldmljZScsCiAgICAgICAgY29sb25uZTogWydTdGFuZGJ5IHBvd2VyJywgJ2tXaCBwZXIgeWVhcicsICdDb3N0IGF0IOKCrDAuMjAva1doJ10sCiAgICAgICAgcmlnaGU6IFsK
-ICAgICAgICAgIFsnMVcnLCAnOC44IGtXaCcsICcxLDc2IOKCrCddLAogICAgICAgICAgWycyVycsICcxNy41IGtXaCcsICczLDUwIOKCrCddLAogICAgICAgICAgWyczVycsICcyNi4zIGtXaCcsICc1LDI2IOKCrCddLAogICAgICAgICAgWyc0VycsICczNS4wIGtXaCcsICc3LDAwIOKCrCddLAogICAgICAgIF0sCiAgICAgICAgbm90YToKICAgICAgICAgICdQb3dlcjogRU5FQSwgMS00IFcgZm9yIGVsZWN0cm9uaWMgZGV2aWNlIGluIHN0YW5kYnkuIFRoZSBwcmljZSBvZiDigqwwLjIwL2tXaCBpcyBhIGNhbGN1bGF0aW9uIGV4YW1wbGUsIG5vdCBhIG1hcmtldCBwcmljZS4nLAogICAgICB9LAogICAgfSwKICAgIGxpbWl0aTogWwogICAgICAnVGhpcyBkb2VzIG5vdCBhcHBseSB0byBhbGwgYXBwbGlhbmNlczogdGhlIHJlZnJpZ2VyYXRvciwgYm9pbGVyIGFuZCBtb2RlbSBtdXN0IHJlbWFpbiBzd2l0Y2hlZCBvbi4gVHVybmluZyBvZmYgdGhlIHJvdXRlciBkb2VzblwndCBzYXZlIG1vbmV5IGluIGEgc2Vuc2libGUgd2F5LicsCiAgICAgICdTdGFuZGJ5IGNvbnN1bXB0aW9uIGRlcGVuZHMgb24gdGhlIG1vZGVsIGFuZCBhZ2UuIEEgdGVuIHllYXIgb2xkIHRlbGV2aXNpb24gY29uc3VtZXMgbW9yZSB0aGFuIGEgcmVjZW50IG9uZS4nLAogICAgICAnVGhlIGZpZ3VyZSBpcyBzbWFsbCBmb3IgYSBzaW5nbGUgYXBwbGlhbmNlOiB0aGUgc2F2aW5ncyBvbmx5IGJlY29tZSB2aXNpYmxlIGlmIHlvdSB0dXJuIG9mZiBtdWx0
-aXBsZSB0aGluZ3MgZm9yIG1hbnkgaG91cnMuJywKICAgICAgJ1RoZXJlIGlzIG5vIHJlbGlhYmxlIEVORUEgb3IgQVJFUkEgKEl0YWxpYW4gZW5lcmd5IHJlZ3VsYXRvcikgZGF0YSBvbiB0aGUgc3RhbmRieSBjb25zdW1wdGlvbiBvZiBiYXR0ZXJ5IGNoYXJnZXJzIGxlZnQgcGx1Z2dlZCBpbjogdGhlIG51bWJlcnMgY2lyY3VsYXRpbmcgY29tZSBmcm9tIHByaXZhdGUgdGVzdHMsIG5vdCBmcm9tIG9mZmljaWFsIHNvdXJjZXMuJywKICAgIF0sCiAgICBsaW5rOiBbCiAgICAgIHsKICAgICAgICBocmVmOiAnL2VuL3Jpc3Bhcm1pby9jb25zdW1pLWVsZXR0cm9kb21lc3RpY2kvJywKICAgICAgICB0ZXN0bzogJ1RoZSBjb25zdW1wdGlvbiBvZiBob3VzZWhvbGQgYXBwbGlhbmNlcycsCiAgICAgICAgcGVyY2hlOiAnVG8gY2FsY3VsYXRlIHRoZSBjb3N0IG9mIGFuIGFwcGxpYW5jZSB3aXRoIHlvdXIgbnVtYmVycy4nLAogICAgICB9LAogICAgICB7CiAgICAgICAgaHJlZjogJy9lbi9yaXNwYXJtaW8vcmlkdXJyZS1ib2xsZXR0YS1sdWNlLycsCiAgICAgICAgdGVzdG86ICdSZWR1Y2UgeW91ciBlbGVjdHJpY2l0eSBiaWxsJywKICAgICAgICBwZXJjaGU6ICdUbyBwdXQgdGhlIHNhdmluZ3MgaW4gb3JkZXIgb2YgbWFnbml0dWRlLicsCiAgICAgIH0sCiAgICBdLAogICAgZm9udGk6IFsKICAgICAgewogICAgICAgIG5vbWU6ICdFTkVBIOKAlCB0d2VudHkgdGlwcyBmb3Igc2F2aW5nIGVuZXJneSAoc3RhbmRieSBmcm9tIDEgdG8gNCBXKScsCiAgICAgICAgdXJsOiAnaHR0cHM6Ly93d3cubWVkaWEuZW5lYS5pdC9jb211bmljYXRpLWUtbmV3cy9hcmNoaXZpby1hbm5pL2Fubm8tMjAyMi9lbmVyZ2lhLWNhcm8tYm9sbGV0dGUtaS0yMC1jb25zaWdsaS1lbmVhLXBlci1yaXNwYXJtaWFyZS1lLWFpdXRhcmUtbC1hbWJpZW50ZS5odG1sJywKICAgICAgICBjb25zdWx0YXRvLAogICAgICB9LAogICAgICB7CiAgICAgICAgbm9tZTogJ0VORUEg4oCUIGVuZXJneSBlZmZpY2llbmN5LCBob3VzZWhvbGQgYXBwbGlhbmNlcyBhbmQgZWxlY3Ryb25pYyBkZXZpY2VzIChzdGFuZGJ5IGFwcHJveGltYXRlbHkgNDAlKScsCiAgICAgICAgdXJsOiAnaHR0cHM6Ly93d3cuZWZmaWNpZW56YWVuZXJnZXRpY2EuZW5lYS5pdC9zZXJ2aXppLXBlci9jaXR0YWRpbmkvaW50ZXJ2ZW50aS1kaS1lZmZpY2llbnphLWUtcmlzcGFybWlvLWVuZXJnZXRpY28tbmVsbGUtYWJpdGF6aW9uaS9lbGV0dHJvZG9tZXN0aWNpLWUtYXBwYXJlY2NoaS1lbGV0dHJvbmljaS5odG1sJywKICAgICAgICBjb25zdWx0YXRvLAogICAgICB9LAogICAgXSwKICB9LAogIHsKICAgIHNsdWc6ICdib251cy1zb2NpYWxlLWF1dG9tYXRpY28nLAogICAgZ3J1cHBvOiAnYm9sbGV0dGUnLAogICAgdGl0b2xvOiAnVGhlIHNvY2lhbCBib251cyBhcnJpdmVzIGF1dG9tYXRpY2FsbHknLAogICAgZGVzY3JpemlvbmU6ICdUaGUgc29jaWFsIGJvbnVzIGZvciBlbGVjdHJpY2l0eSBhbmQgZ2FzIGlzIG5vdCBy
-ZXF1ZXN0ZWQ6IGl0IGFycml2ZXMgYXV0b21hdGljYWxseSB3aGVuIHlvdSBmaWxlIHRoZSBEU1UgKHNlbGYtZGVjbGFyYXRpb24gZm9yIElTRUUpLiBUaGVyZSBpcyBubyBib251cyBmb3JtLicsCiAgICBzb21tYXJpbzoKICAgICAgJ1RoZXJlIGlzIG5vIGJvbnVzIGZvcm0uIFRoZSBEU1UgKHNpbmdsZSBzZWxmLWRlY2xhcmF0aW9uIGZvciBJU0VFKSB3aXRoIHRoZSBJU0VFIChtZWFucy10ZXN0ZWQgaW5jb21lIGluZGljYXRvcikgYmVsb3cgdGhlIHRocmVzaG9sZCBpcyBlbm91Z2g6IElOUFMgKEl0YWxpYW4gc29jaWFsIHNlY3VyaXR5IGluc3RpdHV0ZSkgYW5kIHRoZSBzdXBwbHkgc3lzdGVtIHdpbGwgZG8gdGhlIHJlc3QuJywKICAgIHZlcmlmaWNhdG86ICdEZWNlbWJlciAxMCwgMjAyNicsCiAgICBjb3NhOiBbCiAgICAgICdUaGUgc29jaWFsIGJvbnVzIGZvciBlbGVjdHJpY2l0eSBhbmQgZ2FzIGlzIGF1dG9tYXRpYyBmcm9tIDIwMjE6IG5vIGFwcGxpY2F0aW9uIG11c3QgYmUgc3VibWl0dGVkIGF0IHN1cHBsaWVyLiBUaGUgRFNVIChzaW5nbGUgc2VsZi1kZWNsYXJhdGlvbiBmb3IgSVNFRSkgaXMgcHJlc2VudGVkIHRvIHRoZSBJTlBTIChJdGFsaWFuIHNvY2lhbCBzZWN1cml0eSBpbnN0aXR1dGUpIGFuZCB0aGUgSVNFRSAobWVhbnMtdGVzdGVkIGluY29tZSBpbmRpY2F0b3IpIGlzIG9idGFpbmVkLicsCiAgICAgICdJZiB0aGUgSVNFRSAobWVhbnMtdGVzdGVkIGluY29tZSBpbmRpY2F0b3IpIGlzIGJlbG93
-IHRoZSB0aHJlc2hvbGQsIElOUFMgKEl0YWxpYW4gc29jaWFsIHNlY3VyaXR5IGluc3RpdHV0ZSkgdHJhbnNtaXRzIHRoZSBkYXRhIHRvIHRoZSBJbnRlZ3JhdGVkIEluZm9ybWF0aW9uIFN5c3RlbSwgd2hpY2ggcmVjb2duaXplcyB0aGUgc3VwcGx5IHJlZ2lzdGVyZWQgdG8gYSBjb21wb25lbnQgb2YgdGhlIGNvcmUuJywKICAgICAgJ01vc3Qgb2YgdGhlIGJvbnVzZXMgdGhhdCBkb25cJ3QgYXJyaXZlIGRlcGVuZCBvbiBvbmx5IG9uZSB0aGluZzogdGhlIGJpbGwgaXMgbWFkZSBvdXQgdG8gYSBwZXJzb24gb3RoZXIgdGhhbiB0aGUgb25lIGluIHRoZSBmYW1pbHkgSVNFRSAobWVhbnMtdGVzdGVkIGluY29tZSBpbmRpY2F0b3IpLicsCiAgICBdLAogICAgcmVnb2xhOgogICAgICAnVGhyZXNob2xkIElTRUUgKG1lYW5zLXRlc3RlZCBpbmNvbWUgaW5kaWNhdG9yKSAyMDI2OiDigqw5LDc5NiBmb3IgZmFtaWxpZXMgd2l0aCB1cCB0byAzIGRlcGVuZGVudCBjaGlsZHJlbiwg4oKsMjAsMDAwIHdpdGggYXQgbGVhc3QgNCBjaGlsZHJlbi4gVGhlIGJvbnVzIGxhc3RzIDEyIG1vbnRocyBhbmQgaXMgcmVuZXdlZCB3aXRoIHRoZSBuZXh0IERTVSAoc2luZ2xlIHNlbGYtZGVjbGFyYXRpb24gZm9yIElTRUUpLicsCiAgICBmdW56aW9uYTogWwogICAgICAnVGhlIDIwMjYgdGhyZXNob2xkcyBhcmUgc2V0IGJ5IHJlc29sdXRpb24gQVJFUkEgKEl0YWxpYW4gZW5lcmd5IHJlZ3VsYXRvcikgMi8yMDI2L1IvY29tIG9mIDIwIEphbnVh
-cnkgMjAyNiwgaW1wbGVtZW50aW5nIHRoZSBNaW5pc3RlcmlhbCBEZWNyZWUuIDI5IERlY2VtYmVyIDIwMTYgYW5kIHRoZSBQcmltZSBNaW5pc3RlcmlhbCBEZWNyZWUuIEphbnVhcnkgMjEsIDIwMjUuJywKICAgICAgJ1RoZSBhdXRvbWF0aWMgbWVjaGFuaXNtIGlzIGluIHJlc29sdXRpb24gNjMvMjAyMS9SL2NvbTogSU5QUyAoSXRhbGlhbiBzb2NpYWwgc2VjdXJpdHkgaW5zdGl0dXRlKSBzZW5kcyB0aGUgZGF0YSB0byB0aGUgU0lJLCB3aGljaCB2ZXJpZmllcyB0aGUgaGVhZGluZyBvZiB0aGUgc3VwcGxpZXMgYW5kIGNvbW11bmljYXRlcyB0byBzdXBwbGllciB0aGUgcmVsaWVmIHRvIGJlIGFwcGxpZWQuJywKICAgICAgJ1RoZSBhbW91bnQgb2YgdGhlIDIwMjYgZWxlY3RyaWNpdHkgYm9udXMgaXMg4oKsMTQ2LjAwIHBlciB5ZWFyIGZvciBob3VzZWhvbGRzIHdpdGggMS0yIGNvbXBvbmVudHMsIOKCrDE4Ni4xNSBmb3IgMy00IGNvbXBvbmVudHMsIOKCrDIwNC40MCBvdmVyIDQuIFRoZSBnYXMgYm9udXMgaXMgY2FsY3VsYXRlZCBvbiBjb25zdW1wdGlvbiBhbmQgY2xpbWF0ZSB6b25lLicsCiAgICBdLAogICAgcGFzc2k6IFsKICAgICAgJ1ByZXNlbnQgdGhlIERTVSAoc2luZ2xlIHNlbGYtZGVjbGFyYXRpb24gZm9yIElTRUUpIGF0IHRoZSBJTlBTIChJdGFsaWFuIHNvY2lhbCBzZWN1cml0eSBpbnN0aXR1dGUpOiBpdCBpcyBkb25lIG9ubGluZSwgYXQgdGhlIENBRiAodGF4IGFzc2lzdGFuY2UgY2VudHJlKSBvciBh
-dCB0aGUgbWV0ZXIuIFlvdSBuZWVkIHRoZSB0YXggcmV0dXJuIGFuZCB0aGUgaG91c2Vob2xkIG1lbWJlcnNcJyBkZWNsYXJhdGlvbi4nLAogICAgICAnQ2hlY2sgdGhlIElTRUUgKG1lYW5zLXRlc3RlZCBpbmNvbWUgaW5kaWNhdG9yKSBhdHRlc3RhdGlvbjogaXQgbXVzdCBiZSBiZWxvdyB0aGUgdGhyZXNob2xkIGFuZCBub3QgZXhwaXJlZC4nLAogICAgICAnQ2hlY2sgdGhhdCB0aGUgZWxlY3RyaWNpdHkgYW5kIGdhcyBiaWxsIGlzIG1hZGUgb3V0IHRvIGEgbWVtYmVyIG9mIHRoZSBjb3JlIElTRUUgKG1lYW5zLXRlc3RlZCBpbmNvbWUgaW5kaWNhdG9yKS4gSWYgaXQgaXMgcmVnaXN0ZXJlZCBpbiB0aGUgbmFtZSBvZiBhbm90aGVyIHBlcnNvbiwgYSB0cmFuc2ZlciBpcyByZXF1aXJlZC4nLAogICAgICAnV2FpdCBmb3IgdGhlIGZpcnN0IHVzZWZ1bCBiaWxsOiB0aGUgYm9udXMgYXBwZWFycyBhcyBhIGRpc2NvdW50LCB1c3VhbGx5IDMtNCBtb250aHMgYWZ0ZXIgdGhlIElTRUUgKG1lYW5zLXRlc3RlZCBpbmNvbWUgaW5kaWNhdG9yKSBjZXJ0aWZpY2F0aW9uLCBhbmQgaXMgdmFsaWQgZm9yIDEyIG1vbnRocy4nLAogICAgICAnSWYgaXQgZG9lcyBub3QgYXJyaXZlLCBjYWxsIHRoZSBFbmVyZ3kgYW5kIEVudmlyb25tZW50IENvbnN1bWVyIEhlbHAgRGVzayBhbmQgYXNrIGZvciB2ZXJpZmljYXRpb24gb24gdGhlIFNJSS4gVGFrZSB3aXRoIHlvdSBJU0VFIChtZWFucy10ZXN0ZWQgaW5jb21lIGluZGljYXRvciksIFBP
-RCAoZWxlY3RyaWNpdHkgc3VwcGx5IHBvaW50IGNvZGUpLCBhbmQgUERSIChnYXMgc3VwcGx5IHBvaW50IGNvZGUpLicsCiAgICBdLAogICAgcXVhbnRvVmFsZTogewogICAgICB0aXBvOiAnZG9jdW1lbnRhdG8nLAogICAgICB0ZXN0bzogWwogICAgICAgICcyMDI2IGVsZWN0cmljaXR5IGJvbnVzIGZvciBkb21lc3RpYyBzdXBwbHk6IOKCrDE0Ni4wMCBwZXIgeWVhciAoMS0yIGNvbXBvbmVudHMpLCDigqwxODYuMTUgKDMtNCBjb21wb25lbnRzKSwg4oKsMjA0LjQwIChvdmVyIDQpLicsCiAgICAgICAgJ1RoZSBnYXMgYm9udXMgaXMgYWRkZWQgYW5kIGRlcGVuZHMgb24gY29uc3VtcHRpb24gYW5kIHRoZSBjbGltYXRlIHpvbmU6IHRoZXJlIGlzIG5vIHNpbmdsZSBuYXRpb25hbCBhbW91bnQuJywKICAgICAgXSwKICAgICAgdGFiZWxsYTogewogICAgICAgIHRpdG9sbzogJ0VsZWN0cmljaXR5IGJvbnVzIDIwMjYnLAogICAgICAgIGNvbG9ubmU6IFsnQ29yZSBjb21wb25lbnRzJywgJ0FubnVhbCBhbW91bnQnXSwKICAgICAgICByaWdoZTogWwogICAgICAgICAgWycxLTIgY29tcG9uZW50cycsICcxNDYsMDAg4oKsJ10sCiAgICAgICAgICBbJzMtNCBjb21wb25lbnRzJywgJzE4NiwxNSDigqwnXSwKICAgICAgICAgIFsnT3ZlciA0IGNvbXBvbmVudHMnLCAnMjA0LDQwIOKCrCddLAogICAgICAgIF0sCiAgICAgICAgbm90YToKICAgICAgICAgICdBbW91bnRzIEFSRVJBIChJdGFsaWFuIGVuZXJneSByZWd1bGF0b3IpIGZv
-ciB0aGUgb3JkaW5hcnkgc29jaWFsIGJvbnVzLCBpbiBmb3JjZSBmcm9tIDEgSmFudWFyeSAyMDI2LiBJU0VFIChtZWFucy10ZXN0ZWQgaW5jb21lIGluZGljYXRvcikgYmVsb3cgdGhlIHRocmVzaG9sZCBhbmQgc3VwcGx5IHJlZ2lzdGVyZWQgdG8gYSBtZW1iZXIgb2YgdGhlIGNvcmUgYXJlIG5lZWRlZC4nLAogICAgICB9LAogICAgfSwKICAgIGxpbWl0aTogWwogICAgICAnSXQgaXMgbm90IGFwcGxpY2FibGUgaWYgdGhlIGNvbnRyYWN0IGlzIG1hZGUgb3V0IHRvIHNvbWVvbmUgd2hvIGlzIG5vdCBwYXJ0IG9mIHRoZSBudWNsZXVzIElTRUUgKG1lYW5zLXRlc3RlZCBpbmNvbWUgaW5kaWNhdG9yKTogZmlyc3QgdGhlIHRyYW5zZmVyIGlzIG5lZWRlZCwgdGhlbiB0aGUgcmVjb2duaXRpb24uJywKICAgICAgJ0l0IGNhbm5vdCBiZSBjb21iaW5lZCB3aXRoIHRoZSBib251cyBmb3IgcGh5c2ljYWwgZGlzY29tZm9ydCBvbiB0aGUgc2FtZSBzdXBwbHk6IHRoZXkgYXJlIHR3byBkaWZmZXJlbnQgYmVuZWZpdHMsIHdpdGggZGlmZmVyZW50IHJlcXVpcmVtZW50cy4nLAogICAgICAnVGhlIHN1cHBseSBtdXN0IGJlIGRvbWVzdGljIGFuZCBhY3RpdmUgb3Igc3VzcGVuZGVkIGR1ZSB0byBub24tcGF5bWVudC4gQSBzZWNvbmQgaG9tZSBvciBwcm9mZXNzaW9uYWwgdXNlIGRvZXMgbm90IHF1YWxpZnkuJywKICAgICAgJ1RoZXJlIGlzIG5vIHB1YmxpYyBBUkVSQSAoSXRhbGlhbiBlbmVyZ3kgcmVndWxhdG9yKSBwb3J0YWwgdG8g
-c2VsZi1jaGVjayB0aGUgZWNvbm9taWMgYm9udXM6IHRoZSB2ZXJpZmljYXRpb24gdGFrZXMgcGxhY2UgZnJvbSB0aGUgSGVscCBEZXNrIG9yIGZyb20gdGhlIHN1cHBsaWVyLCBub3QgZnJvbSBhIGxpbmsgdGhhdCBkb2VzblwndCBleGlzdC4nLAogICAgXSwKICAgIGxpbms6IFsKICAgICAgewogICAgICAgIGhyZWY6ICcvZW4vcmlzcGFybWlvL2JvbnVzLXNvY2lhbGUvJywKICAgICAgICB0ZXN0bzogJ1RoZSBzb2NpYWwgYm9udXMgZXhwbGFpbmVkJywKICAgICAgICBwZXJjaGU6ICdGb3IgcmVxdWlyZW1lbnRzIGFuZCBnZW5lcmFsIG9wZXJhdGlvbi4nLAogICAgICB9LAogICAgICB7CiAgICAgICAgaHJlZjogJy9lbi90cnVjY2hpL2NvbnRhdG9yZS1zdGFyYXRvLycsCiAgICAgICAgdGVzdG86ICdNZXRlciB2ZXJpZmljYXRpb24nLAogICAgICAgIHBlcmNoZTogJ1RvIGNoZWNrIHRoYXQgdGhlIGJpbGwgbWVhc3VyZXMgdGhlIGNvcnJlY3QgY29uc3VtcHRpb24uJywKICAgICAgfSwKICAgIF0sCiAgICBmb250aTogWwogICAgICB7CiAgICAgICAgbm9tZTogJ0FSRVJBIChJdGFsaWFuIGVuZXJneSByZWd1bGF0b3IpIOKAlCByZXNvbHV0aW9uIDIvMjAyNi9SL2NvbSwgdGhyZXNob2xkcyBJU0VFIChtZWFucy10ZXN0ZWQgaW5jb21lIGluZGljYXRvcikgMjAyNicsCiAgICAgICAgdXJsOiAnaHR0cHM6Ly93d3cuYXJlcmEuaXQvZmlsZWFkbWluL2FsbGVnYXRpL2RvY3MvMjYvMi0yMDI2LVItY29tLnBkZicsCiAgICAg
-ICAgY29uc3VsdGF0bywKICAgICAgfSwKICAgICAgewogICAgICAgIG5vbWU6ICdBUkVSQSAoSXRhbGlhbiBlbmVyZ3kgcmVndWxhdG9yKSDigJQgc29jaWFsIGJvbnVzLCBob3cgdG8gb2J0YWluIGl0IGFuZCBob3cgbXVjaCBpdCBhbW91bnRzIHRvJywKICAgICAgICB1cmw6ICdodHRwczovL3d3dy5hcmVyYS5pdC9jb25zdW1hdG9yaS9ib251cy1zb2NpYWxlL2JvbnVzLXNvY2lhbGUtcGVyLWRpc2FnaW8tZWNvbm9taWNvL2NvbWUtc2ktb3R0ZW5nb25vLWktYm9udXMnLAogICAgICAgIGNvbnN1bHRhdG8sCiAgICAgIH0sCiAgICBdLAogIH0sCiAgewogICAgc2x1ZzogJ2NvbnRhdG9yZS1zdGFyYXRvJywKICAgIGdydXBwbzogJ2JvbGxldHRlJywKICAgIHRpdG9sbzogJ0Egd3JvbmcgbWV0ZXI6IHlvdSBjYW4gYXNrIGZvciBhIGNoZWNrJywKICAgIGRlc2NyaXppb25lOiAnSWYgdGhlIG1ldGVyIHNlZW1zIGluYWNjdXJhdGUsIHlvdSBjYW4gYXNrIHRoZSBkaXN0cmlidXRvciB0byB2ZXJpZnkgaXQgYW5kIHN0b3AgZXN0aW1hdGVkIGJpbGxzLiBIb3cgdGhlIHByb2NlZHVyZSB3b3JrcyBhbmQgd2hhdCBpdCBjb3N0cy4nLAogICAgc29tbWFyaW86CiAgICAgICdUaGUgbWV0ZXIgY2FuIGJlIGNoZWNrZWQuIElmIGl0XCdzIGJyb2tlbiB5b3UgZG9uXCd0IHBheSBmb3IgdGhlIHRlc3Q7IGlmIGl0IGlzIHJlZ3VsYXIsIHlvdSBwYXkgaXQsIGFuZCB0aGUgYW1vdW50IGlzIGZpeGVkLicsCiAgICB2ZXJpZmljYXRvOiAn
-RGVjZW1iZXIgMTAsIDIwMjYnLAogICAgY29zYTogWwogICAgICAnQSBtZXRlciBjYW4gZmFpbCBvciBtZWFzdXJlIHBvb3JseS4gSXRcJ3Mgbm90IGEgY29mZmVlIHNob3AgaHlwb3RoZXNpczogdGhlcmUgaXMgYSB2ZXJpZmljYXRpb24gcHJvY2VkdXJlLCB3aXRoIGRlZmluZWQgdGltZXMgYW5kIHByaWNlcy4nLAogICAgICAnVGhlIHJlcXVlc3QgaXMgbWFkZSB0byBzdXBwbGllciwgd2hvIGZvcndhcmRzIGl0IHRvIHRoZSBkaXN0cmlidXRvci4gVGhlIGRpc3RyaWJ1dG9yIGNoZWNrcyBhbmQgY29tbXVuaWNhdGVzIHRoZSBvdXRjb21lLicsCiAgICAgICdUaGUgZGlmZmVyZW5jZSB0aGF0IGFsbW9zdCBubyBvbmUga25vd3M6IGlmIHRoZSBtZXRlciBpcyByZWd1bGFyIHlvdSBwYXkgZm9yIHRoZSB0ZXN0LCBpZiBpdCBpcyBmYXVsdHkgeW91IHBheSBub3RoaW5nIGFuZCBjb25zdW1wdGlvbiBpcyByZWJ1aWx0LicsCiAgICBdLAogICAgcmVnb2xhOgogICAgICAnRWxlY3RyaWNpdHk6IG91dGNvbWUgd2l0aGluIDE1IHdvcmtpbmcgZGF5cywg4oKsNTAgaWYgdGhlIG1ldGVyIGlzIHJlZ3VsYXIsIHplcm8gaWYgaXQgaXMgZmF1bHR5LiBHYXM6IG91dGNvbWUgd2l0aGluIDIwIHdvcmtpbmcgZGF5cywgY29zdCBhY2NvcmRpbmcgdG8gdGhlIGRpc3RyaWJ1dG9yXCdzIHByaWNlIGxpc3QuJywKICAgIGZ1bnppb25hOiBbCiAgICAgICdGb3IgZWxlY3RyaWNpdHkgdGhlIHJ1bGUgaXMgaW4gdGhlIFRJUUMsIHJlc29sdXRp
-b24gQVJFUkEgKEl0YWxpYW4gZW5lcmd5IHJlZ3VsYXRvcikgNjE3LzIwMjMvUi9lZWw6IHN1cHBsaWVyIHRyYW5zbWl0cyB0aGUgcmVxdWVzdCB0byB0aGUgZGlzdHJpYnV0b3Igd2l0aGluIDIgd29ya2luZyBkYXlzLCB0aGUgZGlzdHJpYnV0b3IgY29tbXVuaWNhdGVzIHRoZSBvdXRjb21lIHdpdGhpbiAxNSB3b3JraW5nIGRheXMuJywKICAgICAgJ0lmIHRoZSBtZXRlciBpcyBmYXVsdHksIHRoZSByZXBsYWNlbWVudCB0YWtlcyBwbGFjZSB3aXRoaW4gMTUgd29ya2luZyBkYXlzIGFuZCB0aGUgY29uc3VtcHRpb24gaXMgcmVjb25zdHJ1Y3RlZCB3aXRoIGEgcmVwb3J0LiBZb3UgZG9uXCd0IHBheSBmb3IgdGhlIGF1ZGl0LicsCiAgICAgICdGb3IgZ2FzLCB0aGUgUlFERyBhcHBsaWVzLCByZXNvbHV0aW9uIDU2OS8yMDE5L1IvZ2FzOiBvdXRjb21lIHdpdGhpbiAyMCB3b3JraW5nIGRheXMsIGNvc3QgYWNjb3JkaW5nIHRvIHRoZSBwcmljZSBsaXN0IHB1Ymxpc2hlZCBieSB0aGUgZGlzdHJpYnV0b3IsIHdpdGggYSBjZWlsaW5nIG9mIOKCrDUgaWYgdGhlIGJvbGxvICh0YXggc3RhbXAgb3IgY2FyIHRheCkgbWV0cmljIGhhcyBleHBpcmVkIG9yIHBlcmlvZGljIGNoZWNrcyBhcmUgbWlzc2luZy4nLAogICAgXSwKICAgIHBhc3NpOiBbCiAgICAgICdDb2xsZWN0IGV2aWRlbmNlOiBiaWxscyB3aXRoIGFub21hbG91cyBjb25zdW1wdGlvbiwgbWV0ZXIgcmVhZGluZ3MsIHBlcmlvZCBpbiB3aGljaCB0aGUgaG91c2Ugd2Fz
-IGVtcHR5LicsCiAgICAgICdTZW5kIHN1cHBsaWVyIGEgd3JpdHRlbiByZXF1ZXN0IHRvIHZlcmlmeSB0aGUgbWV0ZXIgZnJvbSB0aGUgY3VzdG9tZXIgYXJlYS4gSW5kaWNhdGUgUE9EIChlbGVjdHJpY2l0eSBzdXBwbHkgcG9pbnQgY29kZSkgb3IgUERSIChnYXMgc3VwcGx5IHBvaW50IGNvZGUpIGFuZCB0aGUgcmVhc29uLicsCiAgICAgICdBc2sgZm9yIHRoZSBjb3N0IG9mIHRoZSB0ZXN0IGluIHdyaXRpbmcgYmVmb3JlIGF1dGhvcml6aW5nIGl0OiBmb3IgZWxlY3RyaWNpdHkgaXQgaXMgZml4ZWQsIGZvciBnYXMgaXQgZGVwZW5kcyBvbiB0aGUgZGlzdHJpYnV0b3JcJ3MgcHJpY2UgbGlzdC4nLAogICAgICAnU2V0IHRoZSBkYXRlIG9mIHRoZSBjaGVjazogdGhlIGRpc3RyaWJ1dG9yIG11c3QgZ2l2ZSB5b3UgYW4gYXBwb2ludG1lbnQgYW5kIHRoZSBjdXN0b21lciBjYW4gcmVxdWVzdCBhbiBhbHRlcm5hdGl2ZSBkYXRlIHdpdGhpbiA1IGRheXMuJywKICAgICAgJ0lmIHRoZSBtZXRlciBpcyBmYXVsdHksIGFzayBmb3IgdGhlIHJlY29uc3RydWN0aW9uIG9mIGNvbnN1bXB0aW9uIGFuZCB0aGUgY29ycmVjdGlvbiBvZiBiaWxscyBmb3IgdGhlIHBlcmlvZC4gSWYgaXQgaXMgcmVndWxhciwgYXNrIGZvciB0aGUgd3JpdHRlbiB0ZXN0IHJlcG9ydC4nLAogICAgXSwKICAgIHF1YW50b1ZhbGU6IHsKICAgICAgdGlwbzogJ2RvY3VtZW50YXRvJywKICAgICAgdGVzdG86IFsKICAgICAgICAnRWxlY3RyaWNpdHk6IOKCrDUw
-IGlmIHRoZSBtZXRlciBpcyByZWd1bGFyLCBub3RoaW5nIGlmIGl0IGlzIGZhdWx0eS4gSWYgdGhlIHJlc3VsdCBhcnJpdmVzIGxhdGUgZHVlIHRvIHRoZSBkaXN0cmlidXRvciwgdGhlIGNvbXBlbnNhdGlvbiBpcyDigqw0MC4yNSBmb3IgYSBsb3cgdm9sdGFnZSBkb21lc3RpYyBjdXN0b21lci4nLAogICAgICAgICdHYXM6IHRoZSBjb3N0IGlzIGluIHRoZSBkaXN0cmlidXRvclwncyBwcmljZSBsaXN0LCB3aXRoIGEgY2VpbGluZyBvZiDigqw1IHdoZW4gdGhlIGJvbGxvICh0YXggc3RhbXAgb3IgY2FyIHRheCkgbWV0cmljIGhhcyBleHBpcmVkIG9yIHBlcmlvZGljIGNoZWNrcyBoYXZlIG5vdCBiZWVuIGNhcnJpZWQgb3V0LiBJbiBjYXNlIG9mIGRlbGF5LCBjb21wZW5zYXRpb24gb2Yg4oKsMzUgZm9yIG1ldGVycyB1cCB0byBjbGFzcyBHNi4nLAogICAgICBdLAogICAgICB0YWJlbGxhOiB7CiAgICAgICAgdGl0b2xvOiAnTWV0ZXIgdmVyaWZpY2F0aW9uOiB0aW1lcyBhbmQgY29zdHMnLAogICAgICAgIGNvbG9ubmU6IFsnaXRlbScsICdMaWdodCcsICdHYXMnXSwKICAgICAgICByaWdoZTogWwogICAgICAgICAgWydSZXN1bHQgb2YgdGhlIHZlcmlmaWNhdGlvbicsICcxNSB3b3JraW5nIGRheXMnLCAnMjAgd29ya2luZyBkYXlzJ10sCiAgICAgICAgICBbJ0Nvc3QgaWYgcmVndWxhcicsICc1MCDigqwnLCAnRGlzdHJpYnV0b3IgcHJpY2UgbGlzdCwg4oKsNSBjYXAgaW4gc29tZSBjYXNlcyddLAogICAgICAgICAgWydD
-b3N0IGlmIGJyb2tlbicsICdOb2JvZHknLCAnTm9ib2R5J10sCiAgICAgICAgICBbJ0NvbXBlbnNhdGlvbiBmb3IgZGVsYXknLCAnNDAsMjUg4oKsJywgJ+KCrDM1IHVwIHRvIEQ2J10sCiAgICAgICAgXSwKICAgICAgICBub3RhOgogICAgICAgICAgJ1NvdXJjZXM6IFRJUUMsIHJlc29sdXRpb24gNjE3LzIwMjMvUi9lZWwsIGFuZCBSUURHLCByZXNvbHV0aW9uIDU2OS8yMDE5L1IvZ2FzLiBUaGUgZ2FzIHByaWNlIGxpc3QgaXMgcHVibGlzaGVkIGJ5IHRoZSBsb2NhbCBkaXN0cmlidXRvci4nLAogICAgICB9LAogICAgfSwKICAgIGxpbWl0aTogWwogICAgICAnVGhlIGNoZWNrIGlzIG5vdCBmcmVlIGlmIHRoZSBtZXRlciB3b3JrczogdGhlIGNvc3QgaXMgYm9ybmUgYnkgdGhlIGN1c3RvbWVyIHdobyByZXF1ZXN0ZWQgaXQuJywKICAgICAgJ0l0IGlzIG5vdCBhIGJpYXNlZCBhcHByYWlzYWw6IGl0IGlzIHRoZSBkaXN0cmlidXRvclwncyB2ZXJpZmljYXRpb24sIHdpdGggYSB0ZXN0IHJlcG9ydC4gVG8gY29udGVzdCBpbiBjb3VydCB5b3UgbmVlZCBzb21ldGhpbmcgZWxzZS4nLAogICAgICAnSWYgdGhlIGhpZ2ggY29uc3VtcHRpb24gZGVwZW5kcyBvbiBhIGZhdWx0eSBhcHBsaWFuY2Ugb3Igc3lzdGVtLCB0aGUgbWV0ZXIgaXMgcmVndWxhciBhbmQgdGhlIGV4cGVuc2UgcmVtYWlucyB5b3Vycy4nLAogICAgICAnRm9yIGdhcyB0aGUgcHJpY2Ugb2YgdGhlIHRlc3QgaXMgbm90IHRoZSBzYW1lIG5hdGlvbmFsbHk6IGl0
-IGRlcGVuZHMgb24gdGhlIGRpc3RyaWJ1dG9yLCBzbyB5b3UgbXVzdCBhc2sgZmlyc3QuJywKICAgIF0sCiAgICBsaW5rOiBbCiAgICAgIHsKICAgICAgICBocmVmOiAnL2VuL2JvbGxldHRlL2JvbGxldHRhLXRyb3Bwby1hbHRhLycsCiAgICAgICAgdGVzdG86ICdCaWxsIHRvbyBoaWdoOiB3aGF0IHRvIGNoZWNrJywKICAgICAgICBwZXJjaGU6ICdUbyBydWxlIG91dCB0aGUgbW9zdCBjb21tb24gY2F1c2VzIGJlZm9yZSB0ZXN0aW5nLicsCiAgICAgIH0sCiAgICAgIHsKICAgICAgICBocmVmOiAnL2VuL3RydWNjaGkvaW5kZW5uaXp6by1hdXRvbWF0aWNvLWJvbGxldHRhLycsCiAgICAgICAgdGVzdG86ICdBdXRvbWF0aWMgY29tcGVuc2F0aW9uJywKICAgICAgICBwZXJjaGU6ICdUbyBmaW5kIG91dCB3aGF0IHlvdSBhcmUgZW50aXRsZWQgdG8gaWYgdGhlIHJlc3VsdCBhcnJpdmVzIGxhdGUuJywKICAgICAgfSwKICAgIF0sCiAgICBmb250aTogWwogICAgICB7CiAgICAgICAgbm9tZTogJ0FSRVJBIChJdGFsaWFuIGVuZXJneSByZWd1bGF0b3IpIOKAlCB2ZXJpZmljYXRpb24gb2YgdGhlIGVsZWN0cmljaXR5IG1ldGVyOiBjb3N0cywgdGltZXMgYW5kIG91dGNvbWUnLAogICAgICAgIHVybDogJ2h0dHBzOi8vd3d3LmFyZXJhLml0L2F0bGFudGUtcGVyLWlsLWNvbnN1bWF0b3JlL2VsZXR0cmljaXRhL2xhLWZvcm5pdHVyYS9pbC1jb250YXRvcmUvcXVhbGktcG9zc29uby1lc3NlcmUtaS1jb3N0aS1kZWxsYS12ZXJpZmlj
-YScsCiAgICAgICAgY29uc3VsdGF0bywKICAgICAgfSwKICAgICAgewogICAgICAgIG5vbWU6ICdBUkVSQSAoSXRhbGlhbiBlbmVyZ3kgcmVndWxhdG9yKSDigJQgZ2FzIG1ldGVyIHZlcmlmaWNhdGlvbjogcmVzdWx0cyBhbmQgY29zdHMnLAogICAgICAgIHVybDogJ2h0dHBzOi8vd3d3LmFyZXJhLml0L2F0bGFudGUtcGVyLWlsLWNvbnN1bWF0b3JlL2dhcy9sYS1mb3JuaXR1cmEvaWwtY29udGF0b3JlL3F1YWxpLXBvc3Nvbm8tZXNzZXJlLWktcmlzdWx0YXRpLWUtaS1jb3N0aS1kZWxsYS12ZXJpZmljYS1kZWwtY29udGF0b3JlJywKICAgICAgICBjb25zdWx0YXRvLAogICAgICB9LAogICAgXSwKICB9LApdOwo=
+import type { Trucco } from '../tipi';
+
+const consultato = 'December 10, 2026';
+
+export const trucchiBollette2: Trucco[] = [
+  {
+    slug: 'standby-consumi-nascosti',
+    gruppo: 'bollette',
+    titolo: 'Standby: up to 35 kWh a year',
+    descrizione: 'Appliances on standby can use up to 35 kWh per year in a home. Here is how much it costs in euros and which devices to unplug. With examples in euros and.',
+    sommario:
+      'The little red light is not free. ENEA measures from 1 to 4 watts per device in standby, every day of the year.',
+    verificato: 'December 10, 2026',
+    cosa: [
+      'An appliance in standby is not turned off: it remains connected to the network and consumes. ENEA indicates a power between 1 and 4 watts for televisions and electronic devices.',
+      'Over 24 hours, 1-4 watts become 8.8 to 35 kWh per year for each appliance. Added up across TVs, decoders, consoles, speakers and chargers, the bill is not zero.',
+      'The decoder is the worst case: it remains on or on standby for many hours a day and consumes more than a modern television.',
+    ],
+    regola:
+      'Annual consumption in kWh = watts × standby hours per day × 365 ÷ 1000. The cost is that number multiplied by your price in €/kWh.',
+    funziona: [
+      'ENEA writes that “the television or any electronic equipment in stand-by absorbs power from 1 to 4 W”. Over a year they are from 8.8 to 35 kWh per appliance.',
+      'On the energy efficiency page ENEA adds that a television left on standby consumes approximately 40% of its operating energy, on a profile of 3 hours on and 21 on standby.',
+      'A paper ARERA (Italian energy regulator) from 2009 reported a decoder at 10.7 W for 20 hours a day: 78.1 kWh per year. Today\'s decoders consume less power, but stay on for a long time.',
+    ],
+    passi: [
+      'Count the devices with the light on: TV, decoder, console, speakers, printer, battery charger left plugged in.',
+      'Look for standby power in the manual or on the label. If not there, use the ENEA data: from 1 to 4 W per device.',
+      'Do the math: watts × hours × 365 ÷ 1000. A 3 W appliance for 24 hours is 26.3 kWh per year.',
+      'Multiply by your price in €/kWh: at €0.20/kWh, 26.3 kWh is €5.26 per year for a single appliance.',
+      'Attach your TV, cable box and console to a power strip with a switch and turn it off at night. It\'s the only change needed.',
+    ],
+    quantoVale: {
+      tipo: 'documentato',
+      testo: [
+        'The starting data is ENEA: from 1 to 4 W per appliance, i.e. from 8.8 to 35 kWh per year. The value in euros depends on your price, so here the bill is an example.',
+        'With €0.20/kWh: from €1.76 to €7.00 per year per appliance. With ten devices on standby, the range ranges from €17.60 to €70.00 per year.',
+      ],
+      tabella: {
+        titolo: 'The standby account, per device',
+        colonne: ['Standby power', 'kWh per year', 'Cost at €0.20/kWh'],
+        righe: [
+          ['1W', '8.8 kWh', '1,76 €'],
+          ['2W', '17.5 kWh', '3,50 €'],
+          ['3W', '26.3 kWh', '5,26 €'],
+          ['4W', '35.0 kWh', '7,00 €'],
+        ],
+        nota:
+          'Power: ENEA, 1-4 W for electronic device in standby. The price of €0.20/kWh is a calculation example, not a market price.',
+      },
+    },
+    limiti: [
+      'This does not apply to all appliances: the refrigerator, boiler and modem must remain switched on. Turning off the router doesn\'t save money in a sensible way.',
+      'Standby consumption depends on the model and age. A ten year old television consumes more than a recent one.',
+      'The figure is small for a single appliance: the savings only become visible if you turn off multiple things for many hours.',
+      'There is no reliable ENEA or ARERA (Italian energy regulator) data on the standby consumption of battery chargers left plugged in: the numbers circulating come from private tests, not from official sources.',
+    ],
+    link: [
+      {
+        href: '/en/risparmio/consumi-elettrodomestici/',
+        testo: 'The consumption of household appliances',
+        perche: 'To calculate the cost of an appliance with your numbers.',
+      },
+      {
+        href: '/en/risparmio/ridurre-bolletta-luce/',
+        testo: 'Reduce your electricity bill',
+        perche: 'To put the savings in order of magnitude.',
+      },
+    ],
+    fonti: [
+      {
+        nome: 'ENEA — twenty tips for saving energy (standby from 1 to 4 W)',
+        url: 'https://www.media.enea.it/comunicati-e-news/archivio-anni/anno-2022/energia-caro-bollette-i-20-consigli-enea-per-risparmiare-e-aiutare-l-ambiente.html',
+        consultato,
+      },
+      {
+        nome: 'ENEA — energy efficiency, household appliances and electronic devices (standby approximately 40%)',
+        url: 'https://www.efficienzaenergetica.enea.it/servizi-per/cittadini/interventi-di-efficienza-e-risparmio-energetico-nelle-abitazioni/elettrodomestici-e-apparecchi-elettronici.html',
+        consultato,
+      },
+    ],
+  },
+  {
+    slug: 'bonus-sociale-automatico',
+    gruppo: 'bollette',
+    titolo: 'The social bonus arrives automatically',
+    descrizione: 'The social bonus for electricity and gas is not requested: it arrives automatically when you file the DSU (self-declaration for ISEE). With examples in euros.',
+    sommario:
+      'There is no bonus form. The DSU (single self-declaration for ISEE) with the ISEE (means-tested income indicator) below the threshold is enough: INPS (Italian social security institute) and the supply system will do the rest.',
+    verificato: 'December 10, 2026',
+    cosa: [
+      'The social bonus for electricity and gas is automatic from 2021: no application must be submitted at supplier. The DSU (single self-declaration for ISEE) is presented to the INPS (Italian social security institute) and the ISEE (means-tested income indicator) is obtained.',
+      'If the ISEE (means-tested income indicator) is below the threshold, INPS (Italian social security institute) transmits the data to the Integrated Information System, which recognizes the supply registered to a component of the core.',
+      'Most of the bonuses that don\'t arrive depend on only one thing: the bill is made out to a person other than the one in the family ISEE (means-tested income indicator).',
+    ],
+    regola:
+      'Threshold ISEE (means-tested income indicator) 2026: €9,796 for families with up to 3 dependent children, €20,000 with at least 4 children. The bonus lasts 12 months and is renewed with the next DSU (single self-declaration for ISEE).',
+    funziona: [
+      'The 2026 thresholds are set by resolution ARERA (Italian energy regulator) 2/2026/R/com of 20 January 2026, implementing the Ministerial Decree. 29 December 2016 and the Prime Ministerial Decree. January 21, 2025.',
+      'The automatic mechanism is in resolution 63/2021/R/com: INPS (Italian social security institute) sends the data to the SII, which verifies the heading of the supplies and communicates to supplier the relief to be applied.',
+      'The amount of the 2026 electricity bonus is €146.00 per year for households with 1-2 components, €186.15 for 3-4 components, €204.40 over 4. The gas bonus is calculated on consumption and climate zone.',
+    ],
+    passi: [
+      'Present the DSU (single self-declaration for ISEE) at the INPS (Italian social security institute): it is done online, at the CAF (tax assistance centre) or at the meter. You need the tax return and the household members\' declaration.',
+      'Check the ISEE (means-tested income indicator) attestation: it must be below the threshold and not expired.',
+      'Check that the electricity and gas bill is made out to a member of the core ISEE (means-tested income indicator). If it is registered in the name of another person, a transfer is required.',
+      'Wait for the first useful bill: the bonus appears as a discount, usually 3-4 months after the ISEE (means-tested income indicator) certification, and is valid for 12 months.',
+      'If it does not arrive, call the Energy and Environment Consumer Help Desk and ask for verification on the SII. Take with you ISEE (means-tested income indicator), POD (electricity supply point code), and PDR (gas supply point code).',
+    ],
+    quantoVale: {
+      tipo: 'documentato',
+      testo: [
+        '2026 electricity bonus for domestic supply: €146.00 per year (1-2 components), €186.15 (3-4 components), €204.40 (over 4).',
+        'The gas bonus is added and depends on consumption and the climate zone: there is no single national amount.',
+      ],
+      tabella: {
+        titolo: 'Electricity bonus 2026',
+        colonne: ['Core components', 'Annual amount'],
+        righe: [
+          ['1-2 components', '146,00 €'],
+          ['3-4 components', '186,15 €'],
+          ['Over 4 components', '204,40 €'],
+        ],
+        nota:
+          'Amounts ARERA (Italian energy regulator) for the ordinary social bonus, in force from 1 January 2026. ISEE (means-tested income indicator) below the threshold and supply registered to a member of the core are needed.',
+      },
+    },
+    limiti: [
+      'It is not applicable if the contract is made out to someone who is not part of the nucleus ISEE (means-tested income indicator): first the transfer is needed, then the recognition.',
+      'It cannot be combined with the bonus for physical discomfort on the same supply: they are two different benefits, with different requirements.',
+      'The supply must be domestic and active or suspended due to non-payment. A second home or professional use does not qualify.',
+      'There is no public ARERA (Italian energy regulator) portal to self-check the economic bonus: the verification takes place from the Help Desk or from the supplier, not from a link that doesn\'t exist.',
+    ],
+    link: [
+      {
+        href: '/en/risparmio/bonus-sociale/',
+        testo: 'The social bonus explained',
+        perche: 'For requirements and general operation.',
+      },
+      {
+        href: '/en/trucchi/contatore-starato/',
+        testo: 'Meter verification',
+        perche: 'To check that the bill measures the correct consumption.',
+      },
+    ],
+    fonti: [
+      {
+        nome: 'ARERA (Italian energy regulator) — resolution 2/2026/R/com, thresholds ISEE (means-tested income indicator) 2026',
+        url: 'https://www.arera.it/fileadmin/allegati/docs/26/2-2026-R-com.pdf',
+        consultato,
+      },
+      {
+        nome: 'ARERA (Italian energy regulator) — social bonus, how to obtain it and how much it amounts to',
+        url: 'https://www.arera.it/consumatori/bonus-sociale/bonus-sociale-per-disagio-economico/come-si-ottengono-i-bonus',
+        consultato,
+      },
+    ],
+  },
+  {
+    slug: 'contatore-starato',
+    gruppo: 'bollette',
+    titolo: 'A wrong meter: you can ask for a check',
+    descrizione: 'If the meter seems inaccurate, you can ask the distributor to verify it and stop estimated bills. How the procedure works and what it costs.',
+    sommario:
+      'The meter can be checked. If it\'s broken you don\'t pay for the test; if it is regular, you pay it, and the amount is fixed.',
+    verificato: 'December 10, 2026',
+    cosa: [
+      'A meter can fail or measure poorly. It\'s not a coffee shop hypothesis: there is a verification procedure, with defined times and prices.',
+      'The request is made to supplier, who forwards it to the distributor. The distributor checks and communicates the outcome.',
+      'The difference that almost no one knows: if the meter is regular you pay for the test, if it is faulty you pay nothing and consumption is rebuilt.',
+    ],
+    regola:
+      'Electricity: outcome within 15 working days, €50 if the meter is regular, zero if it is faulty. Gas: outcome within 20 working days, cost according to the distributor\'s price list.',
+    funziona: [
+      'For electricity the rule is in the TIQC, resolution ARERA (Italian energy regulator) 617/2023/R/eel: supplier transmits the request to the distributor within 2 working days, the distributor communicates the outcome within 15 working days.',
+      'If the meter is faulty, the replacement takes place within 15 working days and the consumption is reconstructed with a report. You don\'t pay for the audit.',
+      'For gas, the RQDG applies, resolution 569/2019/R/gas: outcome within 20 working days, cost according to the price list published by the distributor, with a ceiling of €5 if the bollo (tax stamp or car tax) metric has expired or periodic checks are missing.',
+    ],
+    passi: [
+      'Collect evidence: bills with anomalous consumption, meter readings, period in which the house was empty.',
+      'Send supplier a written request to verify the meter from the customer area. Indicate POD (electricity supply point code) or PDR (gas supply point code) and the reason.',
+      'Ask for the cost of the test in writing before authorizing it: for electricity it is fixed, for gas it depends on the distributor\'s price list.',
+      'Set the date of the check: the distributor must give you an appointment and the customer can request an alternative date within 5 days.',
+      'If the meter is faulty, ask for the reconstruction of consumption and the correction of bills for the period. If it is regular, ask for the written test report.',
+    ],
+    quantoVale: {
+      tipo: 'documentato',
+      testo: [
+        'Electricity: €50 if the meter is regular, nothing if it is faulty. If the result arrives late due to the distributor, the compensation is €40.25 for a low voltage domestic customer.',
+        'Gas: the cost is in the distributor\'s price list, with a ceiling of €5 when the bollo (tax stamp or car tax) metric has expired or periodic checks have not been carried out. In case of delay, compensation of €35 for meters up to class G6.',
+      ],
+      tabella: {
+        titolo: 'Meter verification: times and costs',
+        colonne: ['item', 'Light', 'Gas'],
+        righe: [
+          ['Result of the verification', '15 working days', '20 working days'],
+          ['Cost if regular', '50 €', 'Distributor price list, €5 cap in some cases'],
+          ['Cost if broken', 'Nobody', 'Nobody'],
+          ['Compensation for delay', '40,25 €', '€35 up to D6'],
+        ],
+        nota:
+          'Sources: TIQC, resolution 617/2023/R/eel, and RQDG, resolution 569/2019/R/gas. The gas price list is published by the local distributor.',
+      },
+    },
+    limiti: [
+      'The check is not free if the meter works: the cost is borne by the customer who requested it.',
+      'It is not a biased appraisal: it is the distributor\'s verification, with a test report. To contest in court you need something else.',
+      'If the high consumption depends on a faulty appliance or system, the meter is regular and the expense remains yours.',
+      'For gas the price of the test is not the same nationally: it depends on the distributor, so you must ask first.',
+    ],
+    link: [
+      {
+        href: '/en/bollette/bolletta-troppo-alta/',
+        testo: 'Bill too high: what to check',
+        perche: 'To rule out the most common causes before testing.',
+      },
+      {
+        href: '/en/trucchi/indennizzo-automatico-bolletta/',
+        testo: 'Automatic compensation',
+        perche: 'To find out what you are entitled to if the result arrives late.',
+      },
+    ],
+    fonti: [
+      {
+        nome: 'ARERA (Italian energy regulator) — verification of the electricity meter: costs, times and outcome',
+        url: 'https://www.arera.it/atlante-per-il-consumatore/elettricita/la-fornitura/il-contatore/quali-possono-essere-i-costi-della-verifica',
+        consultato,
+      },
+      {
+        nome: 'ARERA (Italian energy regulator) — gas meter verification: results and costs',
+        url: 'https://www.arera.it/atlante-per-il-consumatore/gas/la-fornitura/il-contatore/quali-possono-essere-i-risultati-e-i-costi-della-verifica-del-contatore',
+        consultato,
+      },
+    ],
+  },
+];
