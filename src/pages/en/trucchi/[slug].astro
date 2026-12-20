@@ -1,7 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TabellaImporti from '../../../components/en/TabellaImporti.astro';
-import IndiceLaterale from '../../../components/en/IndiceLaterale.astro';
+import IndiceGuida from '../../../components/en/IndiceGuida.astro';
+import SegnalazioneGuida from '../../../components/en/SegnalazioneGuida.astro';
 import { GRUPPI, trucchi, percorsoTrucco } from '../../../data/en/trucchi';
 import { frasiCorte } from '../../../lib/frasi';
 import { sempliciTrucchi } from '../../../data/en/semplice';
@@ -20,6 +21,11 @@ const passi = trucco.passi.map((passo) => (typeof passo === 'string' ? { titolo:
 const glossario = trucco.glossario ?? [];
 const semplice = sempliciTrucchi[trucco.slug];
 const sommario = semplice?.sommario ?? trucco.sommario;
+
+const altriTrucchi = trucchi.filter((t) => t.slug !== trucco.slug);
+const stessoGruppo = altriTrucchi.filter((t) => t.gruppo === trucco.gruppo);
+const altroGruppo = altriTrucchi.filter((t) => t.gruppo !== trucco.gruppo);
+const trucchiCollegati = [...stessoGruppo, ...altroGruppo].slice(0, 3);
 
 const indice = [
   ...(semplice ? [{ id: 'esempio', label: 'An example with numbers' }] : []),
@@ -58,6 +64,7 @@ const articoloLd = {
   jsonLd={[articoloLd]}
 >
   <article>
+    <div class="barra-avanzamento" aria-hidden="true"><span></span></div>
     <header class="contenitore-stretto articolo-testata">
       <nav aria-label="Breadcrumb" class="briciole">
         <ol>
@@ -81,6 +88,7 @@ const articoloLd = {
       </div>
     </header>
 
+    {indice.length >= 3 && <IndiceGuida voci={indice} />}
     <div class="contenitore articolo-griglia">
       <div class="articolo-corpo">
       <section class="blocco" style="margin-top:0" aria-labelledby="in-breve">
@@ -250,9 +258,23 @@ const articoloLd = {
           </p>
         </div>
       </section>
-      </div>
 
-      <IndiceLaterale voci={indice} />
+      <section class="blocco" aria-labelledby="guide-collegate">
+        <h2 id="guide-collegate">Related tips</h2>
+        <div class="link-utili" style="margin-top:16px">
+          {trucchiCollegati.map((t) => (
+            <div class="link-utile">
+              <a href={percorsoTrucco(t)}>
+                <strong>{t.titolo}</strong>
+                <span class="perche">{t.sommario}</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <SegnalazioneGuida slug={trucco.slug} />
+      </div>
     </div>
   </article>
 </Base>

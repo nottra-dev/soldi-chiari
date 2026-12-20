@@ -1,5 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import IndiceGuida from '../../../components/en/IndiceGuida.astro';
+import SegnalazioneGuida from '../../../components/en/SegnalazioneGuida.astro';
 
 const title = 'Meter self-reading: how to do it | Soldi Chiari';
 const description = 'When the self-reading is needed, by when it must be communicated, what the supplier must write on the bill and what happens if the number is wrong or arrives late.';
@@ -9,10 +11,23 @@ const breadcrumb = [
   { nome: 'Meter self-reading: how to do it', path: '/en/trucchi/autolettura-luce-gas/' },
 ];
 const jsonLd = [{"@context": "https://schema.org", "@type": "Article", "headline": "Meter self-reading: how to do it", "description": "When the self-reading is needed, by when it must be communicated, what the supplier must write on the bill and what happens if the number is wrong or arrives late.", "inLanguage": "en", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "Soldi Chiari"}, "publisher": {"@type": "Organization", "name": "Soldi Chiari"}, "mainEntityOfPage": "https://soldi-chiari.pages.dev/en/trucchi/autolettura-luce-gas/"}];
+
+const indice = [
+  { id: 'due-righe', label: 'In two lines' },
+  { id: 'esempio', label: 'An example with numbers' },
+  { id: 'parole-semplici', label: 'In simple words' },
+  { id: 'passi', label: 'What to do in practice' },
+  { id: 'quanto-vale', label: 'How much it takes and how much it is worth' },
+  { id: 'limiti', label: "When it doesn't work" },
+  { id: 'se-sbagli', label: "If you're wrong" },
+  { id: 'link-titolo', label: 'Two steps forward' },
+  { id: 'fonti', label: 'The official sources' },
+];
 ---
 
 <Base title={title} description={description} ogType='article' breadcrumb={breadcrumb} jsonLd={jsonLd}>
   <article>
+    <div class="barra-avanzamento" aria-hidden="true"><span></span></div>
     <header class='contenitore-stretto articolo-testata'>
       <nav aria-label='Path' class='briciole'>
         <ol>
@@ -33,6 +48,8 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "Article", "headline
         <p class='piccolo'>Rules and amounts change. This page is verified as of December 11, 2026: before taking action, check the official source at the bottom and your case.</p>
       </div>
     </header>
+
+    {indice.length >= 3 && <IndiceGuida voci={indice} />}
 
     <div class='contenitore-stretto' style='padding-block:40px'>
       <section class='blocco' style='margin-top:0' aria-labelledby='due-righe'>
@@ -170,6 +187,8 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "Article", "headline
           <p class='piccolo'>Information, not advice: check the official source and your case before acting. Soldi Chiari doesn't know your situation and doesn't give personalized advice.</p>
         </div>
       </section>
+
+      <SegnalazioneGuida slug="autolettura-luce-gas" />
     </div>
   </article>
 </Base>
