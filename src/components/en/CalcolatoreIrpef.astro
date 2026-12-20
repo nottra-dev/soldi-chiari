@@ -1,8 +1,9 @@
 ---
 interface Props {
   id?: string;
+  aggiornato?: string;
 }
-const { id = 'irpef' } = Astro.props;
+const { id = 'irpef', aggiornato } = Astro.props;
 
 const scaglioni = [
   { da: 0, a: 28000, aliquota: 0.23 },
@@ -147,7 +148,7 @@ const scaglioni = [
   </details>
 
     <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-    <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
+    <button type="button" class="consenso-btn" data-copia>Copy result</button>
     <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
   </div>
 
@@ -156,7 +157,7 @@ const scaglioni = [
     overtime, bonuses, benefits, dependents, other income, complex part-time, 0.30% CIGS (extraordinary wage guarantee
     fund), 1% above 56,224 EUR and contributions for apprentices and agricultural workers. Trento and Bolzano additional
     taxes may be zeroed by regional deductions not applied here. Amounts are rounded to the euro. No data is saved or sent
-    to a server: the calculation stays in the browser.
+    to a server: the calculation stays in the browser. {aggiornato && <>Last checked on {aggiornato}.</>}
   </p>
   <details class="nota-calcolo" style="margin-top:16px">
     <summary><strong>How it is calculated</strong></summary>

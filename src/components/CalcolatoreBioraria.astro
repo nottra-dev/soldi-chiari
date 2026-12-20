@@ -76,9 +76,9 @@ const fascia3 = { nome: 'F3', descrizione: 'fuori picco (notte, festivi, domenic
     const dettaglio = radice.querySelector<HTMLElement>('[data-dettaglio]');
 
     const fascia = {
-      f1: { nome: 'F1', costo: 0.34, colore: '#1f3dff' },
-      f2: { nome: 'F2', costo: 0.26, colore: '#e8a33d' },
-      f3: { nome: 'F3', costo: 0.18, colore: '#0e7c5a' },
+      f1: { nome: 'F1', descrizione: 'picco (lun-ven 8-19)', costo: 0.34, colore: '#1f3dff' },
+      f2: { nome: 'F2', descrizione: 'intermedia (lun-ven 7-8 e 19-23, sab 7-23)', costo: 0.26, colore: '#e8a33d' },
+      f3: { nome: 'F3', descrizione: 'fuori picco (notte, festivi, domeniche)', costo: 0.18, colore: '#0e7c5a' },
     };
 
     const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
@@ -129,7 +129,7 @@ const fascia3 = { nome: 'F3', descrizione: 'fuori picco (notte, festivi, domenic
             const valore = chiave === 'f1' ? f1 : chiave === 'f2' ? f2 : f3;
             const costo = chiave === 'f1' ? costo1 : chiave === 'f2' ? costo2 : costo3;
             const tr = document.createElement('div');
-            tr.innerHTML = `<span>${info.nome} (${info.descrizione})</span><span>${euro.format(costo)} (${percentuale.format(kwh > 0 ? (valore / kwh) * 100 : 0)}%)</span>`;
+            tr.innerHTML = `<span>${info.nome}: ${info.descrizione}</span><span>${euro.format(costo)} (${percentuale.format(kwh > 0 ? (valore / kwh) * 100 : 0)}%)</span>`;
             return tr;
           })
         );
