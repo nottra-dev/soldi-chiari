@@ -11,7 +11,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'Changing supplier and closing the supply are two different things. Withdrawal is free, but written communication is required to cease supply.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'It helps to understand if to change supplier you have to send a cancellation or if the new supplier will take care of it.',
       'It also serves to close the supply without penalties and without surprises on the last bill.',
@@ -129,7 +129,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'A scam doesn\'t always ask for money: sometimes it just asks for a “yes” on the phone. The rest is a contract you didn\'t sign and a higher bill.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'It helps you recognize suspicious phone offers before saying yes or sharing data.',
       'It also serves to react when you discover or an item that you don\'t recognize on your bill.',
@@ -242,7 +242,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'A deductible expense is not refunded: it reduces the tax. For many items 19% is deducted and there is a ceiling to be respected.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'It is useful to know which expenses reduce the IRPEF (Italian personal income tax) and up to what amount.',
       'It is also used to check the Form 730 (Italian annual tax return)/2026 before accepting or sending it.',
@@ -355,7 +355,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'A no-fee account isn\'t always free, and a free card can be expensive. The difference is in the conditions and how you use it.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'It helps to understand when the basic account is free and when you only pay the bollo (tax stamp or car tax).',
       'It also serves to distinguish a debit card, a balance credit card and a revolving card.',
@@ -478,7 +478,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'Two packs with the same product do not have the same price. The number that compares them is the price per kilo or per litre.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'It is used to compare two products of different formats without being fooled by the discount.',
       'It also helps to understand why the shelf price and package price are not enough.',
@@ -591,7 +591,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'A pension fund is a retirement savings that can be deducted from your income. In 2026 the annual cap has risen to €5,300.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'It helps you understand how much you can pay and how much you save in taxes.',
       'It is also useful to know how returns, TFR (end-of-service severance pay) and final performance are taxed.',
@@ -699,7 +699,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'A contract is signed in two minutes and endured for years. Before you sign, look for three things: total price, duration, and clauses that change the rules.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'It is used to recognize unbalanced clauses and costs that do not appear in the advertised price.',
       'It is also useful to know when you can withdraw and what to do if the contract contains a void clause.',
@@ -822,7 +822,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'With the first home requirements, the registration tax drops from 9% to 2%. But you need residence in the right municipality and you don\'t have to have other houses with the same benefits.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'It is used to calculate the taxes on the purchase and to understand if you qualify.',
       'It also serves to distinguish the ordinary benefits from the under 36 bonus, which is not active for the 2026 documents.',
@@ -950,7 +950,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'The CU (single tax certificate) is the summary of what the employer has paid and withheld. It is used to check the pay slip and to fill out the 730.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'It is used to understand if the income and withholdings written in the CU coincide with the pay slip.',
       'It is also used to fill in the 730 and check the balance IRPEF (Italian personal income tax).',
@@ -1063,7 +1063,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'The contribution account statement lists the accredited contributions. Checking it before retirement is to correct missing periods or errors.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'It is used to verify that each period of work is registered with the right employer and contributions.',
       'It also serves to request rectification before an error reduces your future pension.',
