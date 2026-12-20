@@ -7,7 +7,7 @@ export const bollette: Articolo[] = [
     slug: 'come-leggere-bolletta-luce',
     sezione: 'bollette',
     titolo: 'How to read your electricity bill',
-    descrizione: 'A guide to the electricity bill: POD (supply code), period, kWh and bill items. With examples and a one-minute check.',
+    descrizione: 'A guide to the electricity bill: POD (supply code), period, kWh and bill items. With examples and a one-minute check. An electricity bill. Guida',
     sommario:
       'An electricity bill always has the same structure. Find five facts and you have the rest figured out.',
     minuti: 3,
@@ -131,7 +131,7 @@ export const bollette: Articolo[] = [
     slug: 'come-leggere-bolletta-gas',
     sezione: 'bollette',
     titolo: 'How to read your gas bill',
-    descrizione: 'How to read your gas bill: Smc (standard cubic metres), meter reading, fixed fees and taxes, with a concrete example in euros.',
+    descrizione: 'How to read your gas bill: Smc (standard cubic metres), meter reading, fixed fees and taxes, with a concrete example in euros. Gas is. Guida',
     sommario: 'Gas is measured in cubic metres, not kWh. The rest of the bill starts from there.',
     minuti: 3,
     verificato: 'December 10, 2026',
@@ -242,7 +242,7 @@ export const bollette: Articolo[] = [
     slug: 'costo-al-kwh',
     sezione: 'bollette',
     titolo: 'What a kWh really costs',
-    descrizione: 'The price in the offer is not the final cost. Divide the total bill by the kWh you used to find the real cost of one kilowatt-hour.',
+    descrizione: 'The price in the offer is not the final cost. Divide the total bill by the kWh you used to find the real cost of one kilowatt-hour. Guida pratica',
     sommario:
       'The price in €/kWh on your offer is only one piece. Divide the whole bill by the kWh to find the real cost.',
     minuti: 3,
