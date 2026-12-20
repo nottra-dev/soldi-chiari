@@ -90,7 +90,8 @@ export type Articolo = {
   descrizione: string;
   sommario: string;
   minuti: number;
-  aggiornato: string;
+  verificato: string;
+  limiti?: string[];
   aCosaServe: string[];
   passi: Passo[];
   voci?: { titolo: string; elenco: Voce[] };
