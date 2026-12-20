@@ -1039,8 +1039,131 @@ export const guideNuove: Articolo[] = [
     ],
     fonti: [
       {
-        nome: 'Agenzia delle Entrate (Italian tax agency) — Form 730 (Italian annual tax return)/2026, instructions (updated 28 May 2026)',
-        url: 'https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026',
+        nome: 'Agenzia delle Entrate (Italian tax agency) — CU (single tax certificate) 2026: model and instructions (updated February 24, 2026)',
+        url: 'https://www.agenziaentrate.gov.it/portale/certificazione-unica-2026/modello-e-istruzioni',
+        consultato,
+      },
+      {
+        nome: 'Agenzia delle Entrate (Italian tax agency) — CU (single tax certificate) 2026, compilation instructions (updated as of February 24, 2026)',
+        url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/9602395/CU_istr_2026_agg+24+02.pdf/4184818b-05a3-acce-5956-70811c7d2233',
+        consultato,
+      },
+      {
+        nome: 'Agenzia delle Entrate (Italian tax agency) — CU (single tax certificate) 2026: What is it',
+        url: 'https://www.agenziaentrate.gov.it/portale/certificazione-unica-2026/che-cos-',
+        consultato,
+      },
+    ],
+  },
+  {
+    slug: 'estratto-conto-contributivo-inps',
+    sezione: 'busta-paga',
+    titolo: 'Check your INPS contribution record',
+    descrizione: 'How to open the INPS contribution statement, what it shows, how to report missing periods or errors and why it matters in Italy before you retire.',
+    sommario:
+      'The contribution account statement lists the accredited contributions. Checking it before retirement is to correct missing periods or errors.',
+    minuti: 3,
+    verificato: 'December 16, 2026',
+    aCosaServe: [
+      'It is used to verify that each period of work is registered with the right employer and contributions.',
+      'It also serves to request rectification before an error reduces your future pension.',
+    ],
+    passi: [
+      {
+        titolo: 'Access your contribution statement',
+        testo:
+          'You can consult it online on the INPS (Italian social security institute) website with your digital credentials. Alternatively, you can ask for help from the Institute\'s patronage organizations and intermediaries or from the contact center.',
+      },
+      {
+        titolo: 'Read period, type of contributions and employer',
+        testo:
+          'For each row, check the reference period, the type of contributions, the days, weeks or months credited, the salary and the employer.',
+      },
+      {
+        titolo: 'Compare with payslips and CU (single tax certificate)',
+        testo:
+          'Compare the periods with the contracts and payslips. Contributions from employees are those of the employer; the income on the CU (single tax certificate) helps you understand if the amount is plausible.',
+      },
+      {
+        titolo: 'Report missing periods or errors',
+        testo:
+          'If you find a missing period or an anomaly, use the contribution reporting service: consult the position, send the request to INPS (Italian social security institute) and follow the processing status.',
+      },
+      {
+        titolo: 'Remember the value of the bank statement',
+        testo:
+          'The online account statement is used for control purposes. Those who are close to retirement can ask for the certified account statement, which certifies the position with legal value.',
+      },
+    ],
+    errori: [
+      {
+        titolo: 'Do not check older periods',
+        testo:
+          'A missing period from ten years ago is difficult to prove. Check your bank statement every few years, not close to retirement.',
+      },
+      {
+        titolo: 'Exchanging income for contributions',
+        testo:
+          'Salary is the basis of calculation; contributions are the sums set aside. Check that both are present and consistent.',
+      },
+      {
+        titolo: 'Make a report without documents',
+        testo:
+          'The request must be accompanied by contracts, pay slips and CU (single tax certificate). Without documents, the INPS (Italian social security institute) cannot verify the period.',
+      },
+      {
+        titolo: 'Wait without following the process',
+        testo:
+          'After reporting, check the status of the case. The ordinary deadline for the provision is 30 days, unless different terms provided by law.',
+      },
+    ],
+    controllo: [
+      'You have access to the online contribution statement.',
+      'You checked the period, type of contributions, salary and employer.',
+      'You compared the data with payslips and CU (single tax certificate).',
+      'You have kept the application, attachments and receipt of the report.',
+    ],
+    link: [
+      {
+        href: '/en/busta-paga/come-leggerla/',
+        testo: 'How to read your pay slip',
+        perche: 'To find the contributions and the period in the payslips.',
+      },
+      {
+        href: '/en/busta-paga/stipendio-giusto-checklist/',
+        testo: 'Is the salary fair? The checklist',
+        perche: 'To check the items of the payslip before comparing them with the INPS (Italian social security institute).',
+      },
+      {
+        href: '/en/busta-paga/tfr/',
+        testo: 'The TFR (end-of-service severance pay): how much it matures and where it ends',
+        perche: 'To understand another item that matures during work.',
+      },
+      {
+        href: '/en/busta-paga/conguaglio-irpef/',
+        testo: 'Equalization IRPEF (Italian personal income tax): why the net changes',
+        perche: 'To compare withholdings with CU (single tax certificate).',
+      },
+      {
+        href: '/en/busta-paga/fondo-pensione/',
+        testo: 'Pension fund: contributions and taxes in 2026',
+        perche: 'To understand contributions and TFR (end-of-service severance pay) paid to the fund.',
+      },
+    ],
+    fonti: [
+      {
+        nome: 'INPS (Italian social security institute) — Consultation of contribution/social security account statement (last update 4 June 2025)',
+        url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.consultazione-estratto-conto-contributivo-previdenziale-50119.consultazione-estratto-conto-contributivo-previdenziale.html',
+        consultato,
+      },
+      {
+        nome: 'INPS (Italian social security institute) — Request the correction of your contribution account statement (contribution reporting) (last update 2 November 2026)',
+        url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.richiedere-la-rettifica-del-proprio-estratto-conto-contributivo-segnalazione-contributiva--50582.richiedere-la-rettifica-del-proprio-estratto-conto-contributivo-segnalazione-contributiva-.html',
+        consultato,
+      },
+      {
+        nome: 'INPS (Italian social security institute) — Certification Account Statement (ECOCERT)',
+        url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.55775.estratto-conto-certificativo-ecocert-ed-ecomar-.html',
         consultato,
       },
     ],

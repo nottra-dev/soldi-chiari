@@ -127,7 +127,7 @@ export const guideNuove: Articolo[] = [
     sezione: 'risparmio',
     titolo: 'Truffe e costi nascosti: come riconoscerli',
     descrizione:
-      'Come riconoscere chiamate e offerte truffa, attivazioni non richieste e costi nascosti in bolletta o nel contratto, e cosa fare subito.',
+      'Come riconoscere chiamate e offerte truffa, attivazioni non richieste e costi nascosti in bolletta o nel contratto, e cosa fare subito. Con esempi in euro e.',
     sommario:
       'Una truffa non chiede sempre soldi: a volte chiede solo un “sì” al telefono. Il resto è un contratto che non hai firmato e una bolletta più alta.',
     minuti: 3,
@@ -241,7 +241,7 @@ export const guideNuove: Articolo[] = [
     sezione: 'tasse',
     titolo: 'Spese detraibili nel 730: limiti e importi',
     descrizione:
-      'Spese detraibili nel 730/2026: sanitarie, mutuo, istruzione, sport, trasporti e assicurazioni. Limiti, importi e come controllare la CU.',
+      'Spese detraibili nel 730/2026: sanitarie, mutuo, istruzione, sport, trasporti e assicurazioni. Limiti, importi e come controllare la CU. Con esempi in euro e.',
     sommario:
       'Una spesa detraibile non si rimborsa: riduce l’imposta. Per molte voci si detrae il 19% e c’è un tetto da rispettare.',
     minuti: 3,
@@ -593,7 +593,7 @@ export const guideNuove: Articolo[] = [
     sezione: 'busta-paga',
     titolo: 'Fondo pensione: contributi e tasse nel 2026',
     descrizione:
-      'Fondo pensione nel 2026: contributi deducibili fino a 5.300 €, tassazione dal 15% al 9%, rendimenti al 20% e TFR. Con un esempio concreto.',
+      'Fondo pensione nel 2026: contributi deducibili fino a 5.300 €, tassazione dal 15% al 9%, rendimenti al 20% e TFR. Con un esempio concreto. Con esempi in euro e.',
     sommario:
       'Il fondo pensione è un risparmio per la pensione che si può dedurre dal reddito. Nel 2026 il tetto annuo è salito a 5.300 €.',
     minuti: 3,
@@ -826,7 +826,7 @@ export const guideNuove: Articolo[] = [
     sezione: 'tasse',
     titolo: 'Agevolazioni prima casa: requisiti e costi 2026',
     descrizione:
-      'Acquisto prima casa nel 2026: imposte ridotte, requisiti, pertinenze, under 36 e cosa controllare. Con esempi di costo e fonti ufficiali.',
+      'Acquisto prima casa nel 2026: imposte ridotte, requisiti, pertinenze, under 36 e cosa controllare. Con esempi di costo e fonti ufficiali. Con esempi in euro e.',
     sommario:
       'Con i requisiti prima casa, l’imposta di registro scende dal 9% al 2%. Ma serve la residenza nel comune giusto e non devi avere altre case con gli stessi benefici.',
     minuti: 3,

@@ -8,7 +8,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying a house abroad as an Italian: the 7 steps',
     descrizione:
-      'The 7 steps to buy a house abroad: from budget to deed, with costs and pitfalls. Practical guide for Italians.',
+      'The 7 steps to buy a house abroad: from budget to deed, with costs and pitfalls. Practical guide for Italians. With examples in euros and practical steps.',
     sommario:
       'Buying a house abroad takes 7 steps: budget, search, legal check, financing, contract, deed, registration.',
     minuti: 3,
@@ -111,7 +111,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'Bank account and transfers for a house abroad',
     descrizione:
-      'How to pay for a house abroad: local account, international transfers, currency exchange, costs and timelines. Practical guide.',
+      'How to pay for a house abroad: local account, international transfers, currency exchange, costs and timelines. Practical guide. With examples in euros and.',
     sommario:
       'To buy a house abroad you need a local account, international transfers and attention to currency exchange and costs.',
     minuti: 3,
@@ -204,7 +204,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'Taxes on a house abroad: what to declare in Italy',
     descrizione:
-      'RW form, IVIE (1.06%), rental income, tax credits. Guide for Italians with a house abroad and declaration duties.',
+      'RW form, IVIE (1.06%), rental income, tax credits. Guide for Italians with a house abroad and declaration duties. With examples in euros and practical steps.',
     sommario:
       'If you are resident in Italy and have a house abroad, you must declare it in the RW form and pay IVIE (1.06%).',
     minuti: 3,
@@ -302,7 +302,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'Mortgage in foreign currency: when it pays off',
     descrizione:
-      'Mortgage in foreign currency: advantages, exchange risk, when it pays off. Guide for those buying a house abroad.',
+      'Mortgage in foreign currency: advantages, exchange risk, when it pays off. Guide for those buying a house abroad. With examples in euros and practical steps.',
     sommario:
       'A mortgage in foreign currency can have lower rates, but exchange risk can cost dearly. Evaluate carefully before signing.',
     minuti: 3,
@@ -395,7 +395,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'Double taxation: how not to pay twice',
     descrizione:
-      'Double taxation on a house abroad: bilateral treaties, tax credits, how to avoid it. Practical guide with examples.',
+      'Double taxation on a house abroad: bilateral treaties, tax credits, how to avoid it. Practical guide with examples. With examples in euros and practical steps.',
     sommario:
       'Bilateral treaties avoid double taxation. But you must declare correctly and use tax credits.',
     minuti: 3,
@@ -488,7 +488,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'Buying to let abroad: where it really pays off',
     descrizione:
-      'Buy to let abroad: yields, taxes, rules by country. Guide for those buying to rent with real numbers. With real examples.',
+      'Buy to let abroad: yields, taxes, rules by country. Guide for those buying to rent with real numbers. With real examples. With examples in euros and practical.',
     sommario:
       'Buying to let abroad can give better yields, but taxes and rules vary greatly by country.',
     minuti: 3,
@@ -581,7 +581,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'Hidden costs: notary, agent, surveyor',
     descrizione:
-      'The hidden costs of buying a house abroad: notary, agent, surveyor, translations. Practical guide with full list.',
+      'The hidden costs of buying a house abroad: notary, agent, surveyor, translations. Practical guide with full list. With examples in euros and practical steps.',
     sommario:
       'Beyond the price and taxes, buying a house abroad has hidden costs: notary, agent, surveyor, translations, travel.',
     minuti: 3,
@@ -674,7 +674,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'Visas and residence: when a house makes resident',
     descrizione:
-      'Visas and tax residence: when a house abroad makes you a tax resident. Practical guide with real cases. With real examples.',
+      'Visas and tax residence: when a house abroad makes you a tax resident. Practical guide with real cases. With real examples. With examples in euros and.',
     sommario:
       'Buying a house abroad does not automatically make you a tax resident. But if you live there, the rules change.',
     minuti: 3,
@@ -767,7 +767,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'Selling a house abroad: capital gains and taxes',
     descrizione:
-      'Selling a house abroad: capital gains, taxes, FIRPTA, treaties. Practical guide for Italians selling. With real examples.',
+      'Selling a house abroad: capital gains, taxes, FIRPTA, treaties. Practical guide for Italians selling. With real examples. With examples in euros and practical.',
     sommario:
       'Selling a house abroad involves taxable capital gains. Rules vary by country. In the USA there is FIRPTA (15% withheld).',
     minuti: 3,
@@ -865,7 +865,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'International succession: who gets the house',
     descrizione:
-      'International succession for a house abroad: applicable law, heirs, taxes. Practical guide for families. With real examples.',
+      'International succession for a house abroad: applicable law, heirs, taxes. Practical guide for families. With real examples. With examples in euros and.',
     sommario:
       'International succession follows the law of the habitual residence of the deceased (EU Regulation 650/2012). But taxes vary by country.',
     minuti: 3,
@@ -958,7 +958,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'Monaco, Luxembourg, Andorra: what really changes',
     descrizione:
-      'Monaco, Luxembourg, Andorra: taxes, costs, residence. Real facts and numbers, no fairy tales. Practical guide.',
+      'Monaco, Luxembourg, Andorra: taxes, costs, residence. Real facts and numbers, no fairy tales. Practical guide. With examples in euros and practical steps.',
     sommario:
       'Monaco, Luxembourg and Andorra have special tax regimes. But entry costs are very high. Here are the facts.',
     minuti: 3,
@@ -1056,7 +1056,7 @@ export const worldTrasversali: Articolo[] = [
     sezione: 'world',
     titolo: 'The 10 costliest mistakes buying a house abroad',
     descrizione:
-      'The 10 most costly mistakes in buying a house abroad. Practical guide to avoid them with checklist. With real examples.',
+      'The 10 most costly mistakes in buying a house abroad. Practical guide to avoid them with checklist. With real examples. With examples in euros and practical.',
     sommario:
       'Here are the 10 most common and costly mistakes in buying a house abroad. Avoid them and save thousands of euros.',
     minuti: 3,
