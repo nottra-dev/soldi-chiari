@@ -1,9 +1,2 @@
 name = "soldi-chiari"
 pages_build_output_dir = "dist"
-
-# Dopo aver creato il namespace KV con:
-#   npx wrangler kv namespace create SEGNALAZIONI
-# sostituisci il valore di `id` con l'id restituito.
-[[kv_namespaces]]
-binding = "SEGNALAZIONI"
-id = "REPLACE_WITH_NAMESPACE_ID"
