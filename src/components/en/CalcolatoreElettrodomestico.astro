@@ -88,6 +88,10 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
     The calculator multiplies watts, hours, days and price. An oven or an iron draws roughly its rated power.
     A fridge switches on and off instead: use the kWh per year on its energy label, not the watts.
   </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>How to work it out</strong></summary>
+    <p style="margin-top:8px">Cost = power (W) × hours / 1000 × price per kWh. Example: 2,000 W × 1 h = 2 kWh; × €0.15 = €0.30.</p>
+  </details>
 </section>
 
 <script>
