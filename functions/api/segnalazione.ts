@@ -31,14 +31,14 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     });
   }
 
+  const entry: Segnalazione = { slug, testo, email, lang, ts: new Date().toISOString() };
+
   if (!env || !env.SEGNALAZIONI || typeof env.SEGNALAZIONI.put !== 'function') {
     return new Response(JSON.stringify({ ok: false, error: 'storage not configured' }), {
       status: 503,
       headers: { 'Content-Type': 'application/json' },
     });
   }
-
-  const entry: Segnalazione = { slug, testo, email, lang, ts: new Date().toISOString() };
 
   try {
     await env.SEGNALAZIONI.put(`${Date.now()}-${slug}`, JSON.stringify(entry));
