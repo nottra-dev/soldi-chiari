@@ -351,7 +351,7 @@ export const secrets: Articolo[] = [
     sezione: 'secrets',
     titolo: 'How the rich pay less tax legally',
     descrizione:
-      'The legal mechanisms to pay less tax: holding companies, depreciation, capital gains, trusts, tax residence. Explained in plain words.',
+      'The legal mechanisms to pay less tax: holding companies, depreciation, capital gains, trusts, tax residence. Explained in plain words. Guida',
     sommario:
       'It is not magic: it is structure. Holding companies, depreciation, capital gains, trusts and tax residence are legal tools that those with capital use to reduce tax. We explain how they work.',
     minuti: 3,
@@ -434,7 +434,7 @@ export const secrets: Articolo[] = [
     sezione: 'secrets',
     titolo: 'Panama Papers and Paradise Papers: what they were',
     descrizione:
-      'What the Panama Papers (2016) and Paradise Papers (2017) were: what they discovered, who was involved, and what changed afterwards.',
+      'What the Panama Papers (2016) and Paradise Papers (2017) were: what they discovered, who was involved, and what changed afterwards. Guida pratica',
     sommario:
       'The Panama Papers (2016) and Paradise Papers (2017) were two large document leaks. They showed how the rich and powerful used offshore companies to hide wealth and reduce tax.',
     minuti: 3,
@@ -517,7 +517,7 @@ export const secrets: Articolo[] = [
     sezione: 'secrets',
     titolo: 'Undeclared work: what you risk',
     descrizione:
-      'Undeclared work: what those who do it risk (no protections, no pension) and what those who give it risk (penalties, criminal offence). With numbers and examples.',
+      'Undeclared work: what those who do it risk (no protections, no pension) and what those who give it risk (penalties, criminal offence). With numbers and.',
     sommario:
       'Undeclared work means working without a contract and without paying contributions. Those who do it lose protections and pension. Those who give it risk heavy penalties and, in some cases, criminal charges.',
     minuti: 3,
