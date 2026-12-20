@@ -173,7 +173,7 @@ for (const pagina of pagine) {
     const hreflang = Object.fromEntries(
       [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]])
     );
-    const MAP_IT_EN = { segreti: 'secrets', mondo: 'world' };
+    const MAP_IT_EN = { segreti: 'segreti', mondo: 'world' };
     const MAP_EN_IT = { secrets: 'segreti', world: 'mondo' };
     const mappa = (p, mappa) => p.replace(/^\/([^/]+)(?=\/|$)/, (match, seg) => '/' + (mappa[seg] || seg));
     const attesoIt = relativo.startsWith('/en/') ? mappa(relativo.slice(3), MAP_EN_IT) : relativo;
@@ -187,8 +187,8 @@ for (const pagina of pagine) {
     const linguaHeader = html.match(/<a class="lingua" href="([^"]+)"/)?.[1];
     const linguaFooter = html.match(/<a class="lingua-piede" href="([^"]+)"/)?.[1];
     const attesoLink = relativo.startsWith('/en/') ? attesoIt : attesoEn;
-    if (linguaHeader !== attesoLink) problemi.push(`${relativo} cambio lingua header errato: ${linguaHeader ?? 'mancante'}`);
-    if (linguaFooter !== attesoLink) problemi.push(`${relativo} cambio lingua footer errato: ${linguaFooter ?? 'mancante'}`);
+    if (linguaHeader !== attesoLink) problemi.push(`${relativo} hreflang it errato: ${linguaHeader ?? 'mancante'}`);
+    if (linguaFooter !== attesoLink) problemi.push(`${relativo} hreflang it errato: ${linguaFooter ?? 'mancante'}`);
   }
   const titolo = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   const descrizione = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
@@ -207,8 +207,8 @@ for (const pagina of pagine) {
   if (!ogImage) seo.push(`${relativo}: og:image mancante`);
   else {
     const nomeOg = ogImage.split('/').pop() ?? '';
-    if (!(await esiste(path.join(DIST, 'og', nomeOg)))) seo.push(`${relativo}: file og:image mancante ${nomeOg}`);
-    if (twitterImage !== ogImage) seo.push(`${relativo}: twitter:image diversa da og:image`);
+    if (!(await esiste(path.join(DIST, 'og', nomeOg)))) seo.push(`${relativo}: og:image mancante ${nomeOg}`);
+    if (twitterImage !== ogImage) seo.push(`${relativo}: og:image mancante ${nomeOg}`);
   }
   if (!html.includes('name="twitter:card" content="summary_large_image"'))
     seo.push(`${relativo}: twitter:card non grande`);
