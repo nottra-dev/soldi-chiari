@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { guide, percorso } from '../data/guide';
+import { trucchi, percorsoTrucco } from '../data/trucchi';
+
+const mesi: Record<string, number> = {
+  gennaio: 1, febbraio: 2, marzo: 3, aprile: 4, maggio: 5, giugno: 6,
+  luglio: 7, agosto: 8, settembre: 9, ottobre: 10, novembre: 11, dicembre: 12,
+};
+
+const parseData = (testo: string) => {
+  const [giorno, mese, anno] = testo.trim().split(/\s+/);
+  return new Date(Number(anno), (mesi[mese.toLowerCase()] ?? 1) - 1, Number(giorno));
+};
+
+type Voce = { titolo: string; href: string; tipo: string; data: string; dataIso: string };
+
+const voci: Voce[] = [];
+
+for (const guida of guide) {
+  voci.push({ titolo: guida.titolo, href: percorso(guida), tipo: 'Guida', data: guida.verificato, dataIso: parseData(guida.verificato).toISOString().slice(0, 10) });
+}
+for (const trucco of trucchi) {
+  voci.push({ titolo: trucco.titolo, href: percorsoTrucco(trucco), tipo: 'Trucco', data: trucco.verificato, dataIso: parseData(trucco.verificato).toISOString().slice(0, 10) });
+}
+
+voci.sort((a, b) => {
+  if (a.dataIso !== b.dataIso) return b.dataIso.localeCompare(a.dataIso);
+  return a.titolo.localeCompare(b.titolo, 'it', { sensitivity: 'base' });
+});
+
+const correzioni = [
+  { data: '20 dicembre 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Corretto import da ../lib/numero a ../../lib/numero (build rotta). Aggiunta prop aggiornato e testo "Last checked on".' },
+  { data: '20 dicembre 2026', pagina: 'Tutti i calcolatori (IT ed EN)', cosa: 'Aggiunto useGrouping: "always" ai formatter euro dentro scnEsito per mostrare il separatore delle migliaia.' },
+  { data: '20 dicembre 2026', pagina: 'src/components/CalcolatoreBioraria.astro', cosa: 'Aggiunta descrizione alle fasce F1/F2/F3; corretta riga dettaglio da "F1 (picco…)" a "F1: picco…".' },
+  { data: '20 dicembre 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Pulsante "Copia risultato" tradotto in "Copy result".' },
+];
+---
+
+<Base
+  title="Correzioni e verifiche | Soldi Chiari"
+  description="Elenco delle guide e dei trucchi di Soldi Chiari con la data di ultima verifica delle fonti ufficiali, più un registro delle correzioni fatte sul sito."
+  breadcrumb={[{ nome: 'Correzioni', path: '/correzioni/' }]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Correzioni</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Correzioni</p>
+      <h1 style="margin-top:12px">Guide verificate e correzioni</h1>
+      <p class="sommario tenue" style="margin-top:16px">
+        {voci.length} guide e trucchi con una data di verifica, dalla più recente. Sotto, il registro delle correzioni fatte.
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="verifiche">
+        <h2 id="verifiche">Guide verificate</h2>
+        <p class="tenue" style="margin-top:8px">
+          Ogni riga è una pagina con la data in cui abbiamo letto le fonti ufficiali.
+        </p>
+        <ol class="lista-aggiornamenti" style="margin-top:16px">
+          {
+            voci.map((voce) => (
+              <li>
+                <span class="agg-tipo">{voce.tipo}</span>
+                <a href={voce.href}>{voce.titolo}</a>
+                <span class="piccolo tenue">Verificato il {voce.data}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="blocco" aria-labelledby="registro">
+        <h2 id="registro">Registro delle correzioni</h2>
+        <p class="tenue" style="margin-top:8px">
+          Cosa è cambiato, quando e su quale pagina.
+        </p>
+        <ol style="margin-top:16px;display:grid;gap:12px">
+          {
+            correzioni.map((c) => (
+              <li>
+                <p class="piccolo tenue" style="margin:0">{c.data}</p>
+                <p style="margin:4px 0 0"><strong>{c.pagina}</strong> — {c.cosa}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+  </article>
+</Base>
+---
