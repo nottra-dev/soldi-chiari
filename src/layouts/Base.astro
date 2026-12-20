@@ -102,7 +102,7 @@ const canonical = new URL(percorso, SITE.url).href;
 const è404 = percorso.includes('404');
 const MAP_IT_EN = { segreti: 'secrets', mondo: 'world' };
 const MAP_EN_IT = { secrets: 'segreti', world: 'mondo' };
-const mappaSegmento = (p, mappa) => p.replace(/^\/([^/]+)(?=\/|$)/, (match, seg) => '/' + (mappa[seg] || seg));
+const mappaSegmento = (p: string, mappa: Record<string, string>) => p.replace(/^\/([^/]+)(?=\/|$)/, (_match: string, seg: string) => '/' + (mappa[seg] || seg));
 const percorsoIt = isEn ? mappaSegmento(percorso.replace(/^\/en(?=\/|$)/, '') || '/', MAP_EN_IT) : percorso;
 const percorsoEn = isEn ? percorso : percorso === '/' || è404 ? '/en/' : '/en' + mappaSegmento(percorso, MAP_IT_EN);
 const percorsoItLink = isEn ? (è404 ? '/' : percorsoIt) : percorso;
