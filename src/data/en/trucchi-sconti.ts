@@ -7,7 +7,7 @@ export const trucchiSconti: Trucco[] = [
     slug: 'sconti-bolletta-veri-o-finti',
     gruppo: 'sconti',
     titolo: 'Bill discounts: real or fake?',
-    descrizione: 'Discounts on electricity and gas bills can be real or come with a new contract. How to tell them apart before you accept.',
+    descrizione: 'Discounts on electricity and gas bills can be real or come with a new contract. How to tell them apart before you accept. A real discount. Guida',
     sommario:
       'A real discount is measured on the annual expense, not on the percentage writ large. Three documents prove this in five minutes.',
     verificato: 'December 10, 2026',
@@ -83,7 +83,7 @@ export const trucchiSconti: Trucco[] = [
     slug: 'canone-conto-corrente',
     gruppo: 'sconti',
     titolo: 'Bank account fees: what is allowed',
-    descrizione: 'What your bank can charge on a current account, which fees are mandatory, how much stamp duty (bollo) costs and what you can ask for free.',
+    descrizione: 'What your bank can charge on a current account, which fees are mandatory, how much stamp duty (bollo) costs and what you can ask for free. Guida',
     sommario:
       'Only one item is imposed by law: the bollo (tax stamp or car tax). Everything else is a bank price, and can be negotiated or changed.',
     verificato: 'December 10, 2026',

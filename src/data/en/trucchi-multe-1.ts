@@ -13,7 +13,7 @@ export const trucchiMulte1: Trucco[] = [
     slug: 'verbale-oltre-90-giorni',
     gruppo: 'multe',
     titolo: 'Fines notified after 90 days',
-    descrizione: 'A fine notified more than 90 days after the offence is invalid, with some exceptions: how to tell and what to write in your appeal.',
+    descrizione: 'A fine notified more than 90 days after the offence is invalid, with some exceptions: how to tell and what to write in your appeal. Guida pratica',
     sommario:
       'The fine is not eternal: the report must arrive within 90 days. If it arrives later, ask for extinction, with the dates in hand.',
     verificato: 'December 10, 2026',
