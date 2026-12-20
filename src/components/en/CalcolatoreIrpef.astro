@@ -62,6 +62,10 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
     regional and municipal surtaxes and other deductions. Your net pay will be different. Above €200,000 of income, a rule reduces
     the benefit of the second rate. The calculator does not apply it. Updated {aggiornato}.
   </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>How to work it out</strong></summary>
+    <p style="margin-top:8px">IRPEF = sum of the brackets. Average rate = IRPEF / income. Example: €30,000 → tax €6,363.64, average rate 21.2%.</p>
+  </details>
 </section>
 
 <script>

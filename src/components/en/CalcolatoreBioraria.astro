@@ -137,6 +137,10 @@ const { id = 'calc-bioraria' } = Astro.props;
     taxes are left out: with the same total consumption they weigh the same on both plans. Prices and time bands are those of your
     offer. In the free market, a supplier can use different bands and prices from ARERA (Italian energy regulator).
   </p>
+  <details class="nota-calculo" style="margin-top:16px">
+    <summary><strong>How to work it out</strong></summary>
+    <p style="margin-top:8px">Single-rate cost = total consumption × single-rate price. Two-rate cost = F1 × F1 price + F2/F3 × F2/F3 price. The cheaper wins. Example: 1,200 kWh in F1 and 1,800 in F2/F3.</p>
+  </details>
 </section>
 
 <script>
