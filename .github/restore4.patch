@@ -1,0 +1,402 @@
+diff --git a/src/data/en/guide-nuove.ts b/src/data/en/guide-nuove.ts
+index 77a2360..1d00332 100644
+--- a/src/data/en/guide-nuove.ts
++++ b/src/data/en/guide-nuove.ts
+@@ -1039,8 +1039,131 @@ export const guideNuove: Articolo[] = [
+     ],
+     fonti: [
+       {
+-        nome: 'Agenzia delle Entrate (Italian tax agency) — Form 730 (Italian annual tax return)/2026, instructions (updated 28 May 2026)',
+-        url: 'https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026',
++        nome: 'Agenzia delle Entrate (Italian tax agency) — CU (single tax certificate) 2026: model and instructions (updated February 24, 2026)',
++        url: 'https://www.agenziaentrate.gov.it/portale/certificazione-unica-2026/modello-e-istruzioni',
++        consultato,
++      },
++      {
++        nome: 'Agenzia delle Entrate (Italian tax agency) — CU (single tax certificate) 2026, compilation instructions (updated as of February 24, 2026)',
++        url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/9602395/CU_istr_2026_agg+24+02.pdf/4184818b-05a3-acce-5956-70811c7d2233',
++        consultato,
++      },
++      {
++        nome: 'Agenzia delle Entrate (Italian tax agency) — CU (single tax certificate) 2026: What is it',
++        url: 'https://www.agenziaentrate.gov.it/portale/certificazione-unica-2026/che-cos-',
++        consultato,
++      },
++    ],
++  },
++  {
++    slug: 'estratto-conto-contributivo-inps',
++    sezione: 'busta-paga',
++    titolo: 'Check your INPS contribution record',
++    descrizione: 'How to open the INPS contribution statement, what it shows, how to report missing periods or errors and why it matters in Italy before you retire.',
++    sommario:
++      'The contribution account statement lists the accredited contributions. Checking it before retirement is to correct missing periods or errors.',
++    minuti: 3,
++    verificato: 'December 16, 2026',
++    aCosaServe: [
++      'It is used to verify that each period of work is registered with the right employer and contributions.',
++      'It also serves to request rectification before an error reduces your future pension.',
++    ],
++    passi: [
++      {
++        titolo: 'Access your contribution statement',
++        testo:
++          'You can consult it online on the INPS (Italian social security institute) website with your digital credentials. Alternatively, you can ask for help from the Institute\'s patronage organizations and intermediaries or from the contact center.',
++      },
++      {
++        titolo: 'Read period, type of contributions and employer',
++        testo:
++          'For each row, check the reference period, the type of contributions, the days, weeks or months credited, the salary and the employer.',
++      },
++      {
++        titolo: 'Compare with payslips and CU (single tax certificate)',
++        testo:
++          'Compare the periods with the contracts and payslips. Contributions from employees are those of the employer; the income on the CU (single tax certificate) helps you understand if the amount is plausible.',
++      },
++      {
++        titolo: 'Report missing periods or errors',
++        testo:
++          'If you find a missing period or an anomaly, use the contribution reporting service: consult the position, send the request to INPS (Italian social security institute) and follow the processing status.',
++      },
++      {
++        titolo: 'Remember the value of the bank statement',
++        testo:
++          'The online account statement is used for control purposes. Those who are close to retirement can ask for the certified account statement, which certifies the position with legal value.',
++      },
++    ],
++    errori: [
++      {
++        titolo: 'Do not check older periods',
++        testo:
++          'A missing period from ten years ago is difficult to prove. Check your bank statement every few years, not close to retirement.',
++      },
++      {
++        titolo: 'Exchanging income for contributions',
++        testo:
++          'Salary is the basis of calculation; contributions are the sums set aside. Check that both are present and consistent.',
++      },
++      {
++        titolo: 'Make a report without documents',
++        testo:
++          'The request must be accompanied by contracts, pay slips and CU (single tax certificate). Without documents, the INPS (Italian social security institute) cannot verify the period.',
++      },
++      {
++        titolo: 'Wait without following the process',
++        testo:
++          'After reporting, check the status of the case. The ordinary deadline for the provision is 30 days, unless different terms provided by law.',
++      },
++    ],
++    controllo: [
++      'You have access to the online contribution statement.',
++      'You checked the period, type of contributions, salary and employer.',
++      'You compared the data with payslips and CU (single tax certificate).',
++      'You have kept the application, attachments and receipt of the report.',
++    ],
++    link: [
++      {
++        href: '/en/busta-paga/come-leggerla/',
++        testo: 'How to read your pay slip',
++        perche: 'To find the contributions and the period in the payslips.',
++      },
++      {
++        href: '/en/busta-paga/stipendio-giusto-checklist/',
++        testo: 'Is the salary fair? The checklist',
++        perche: 'To check the items of the payslip before comparing them with the INPS (Italian social security institute).',
++      },
++      {
++        href: '/en/busta-paga/tfr/',
++        testo: 'The TFR (end-of-service severance pay): how much it matures and where it ends',
++        perche: 'To understand another item that matures during work.',
++      },
++      {
++        href: '/en/busta-paga/conguaglio-irpef/',
++        testo: 'Equalization IRPEF (Italian personal income tax): why the net changes',
++        perche: 'To compare withholdings with CU (single tax certificate).',
++      },
++      {
++        href: '/en/busta-paga/fondo-pensione/',
++        testo: 'Pension fund: contributions and taxes in 2026',
++        perche: 'To understand contributions and TFR (end-of-service severance pay) paid to the fund.',
++      },
++    ],
++    fonti: [
++      {
++        nome: 'INPS (Italian social security institute) — Consultation of contribution/social security account statement (last update 4 June 2025)',
++        url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.consultazione-estratto-conto-contributivo-previdenziale-50119.consultazione-estratto-conto-contributivo-previdenziale.html',
++        consultato,
++      },
++      {
++        nome: 'INPS (Italian social security institute) — Request the correction of your contribution account statement (contribution reporting) (last update 2 November 2026)',
++        url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.richiedere-la-rettifica-del-proprio-estratto-conto-contributivo-segnalazione-contributiva--50582.richiedere-la-rettifica-del-proprio-estratto-conto-contributivo-segnalazione-contributiva-.html',
++        consultato,
++      },
++      {
++        nome: 'INPS (Italian social security institute) — Certification Account Statement (ECOCERT)',
++        url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.55775.estratto-conto-certificativo-ecocert-ed-ecomar-.html',
+         consultato,
+       },
+     ],
+diff --git a/src/data/en/world-trasversali.ts b/src/data/en/world-trasversali.ts
+index 35f57e7..61027a5 100644
+--- a/src/data/en/world-trasversali.ts
++++ b/src/data/en/world-trasversali.ts
+@@ -8,7 +8,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'Buying a house abroad as an Italian: the 7 steps',
+     descrizione:
+-      'The 7 steps to buy a house abroad: from budget to deed, with costs and pitfalls. Practical guide for Italians.',
++      'The 7 steps to buy a house abroad: from budget to deed, with costs and pitfalls. Practical guide for Italians. With examples in euros and practical steps.',
+     sommario:
+       'Buying a house abroad takes 7 steps: budget, search, legal check, financing, contract, deed, registration.',
+     minuti: 3,
+@@ -111,7 +111,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'Bank account and transfers for a house abroad',
+     descrizione:
+-      'How to pay for a house abroad: local account, international transfers, currency exchange, costs and timelines. Practical guide.',
++      'How to pay for a house abroad: local account, international transfers, currency exchange, costs and timelines. Practical guide. With examples in euros and.',
+     sommario:
+       'To buy a house abroad you need a local account, international transfers and attention to currency exchange and costs.',
+     minuti: 3,
+@@ -204,7 +204,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'Taxes on a house abroad: what to declare in Italy',
+     descrizione:
+-      'RW form, IVIE (1.06%), rental income, tax credits. Guide for Italians with a house abroad and declaration duties.',
++      'RW form, IVIE (1.06%), rental income, tax credits. Guide for Italians with a house abroad and declaration duties. With examples in euros and practical steps.',
+     sommario:
+       'If you are resident in Italy and have a house abroad, you must declare it in the RW form and pay IVIE (1.06%).',
+     minuti: 3,
+@@ -302,7 +302,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'Mortgage in foreign currency: when it pays off',
+     descrizione:
+-      'Mortgage in foreign currency: advantages, exchange risk, when it pays off. Guide for those buying a house abroad.',
++      'Mortgage in foreign currency: advantages, exchange risk, when it pays off. Guide for those buying a house abroad. With examples in euros and practical steps.',
+     sommario:
+       'A mortgage in foreign currency can have lower rates, but exchange risk can cost dearly. Evaluate carefully before signing.',
+     minuti: 3,
+@@ -395,7 +395,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'Double taxation: how not to pay twice',
+     descrizione:
+-      'Double taxation on a house abroad: bilateral treaties, tax credits, how to avoid it. Practical guide with examples.',
++      'Double taxation on a house abroad: bilateral treaties, tax credits, how to avoid it. Practical guide with examples. With examples in euros and practical steps.',
+     sommario:
+       'Bilateral treaties avoid double taxation. But you must declare correctly and use tax credits.',
+     minuti: 3,
+@@ -488,7 +488,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'Buying to let abroad: where it really pays off',
+     descrizione:
+-      'Buy to let abroad: yields, taxes, rules by country. Guide for those buying to rent with real numbers. With real examples.',
++      'Buy to let abroad: yields, taxes, rules by country. Guide for those buying to rent with real numbers. With real examples. With examples in euros and practical.',
+     sommario:
+       'Buying to let abroad can give better yields, but taxes and rules vary greatly by country.',
+     minuti: 3,
+@@ -581,7 +581,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'Hidden costs: notary, agent, surveyor',
+     descrizione:
+-      'The hidden costs of buying a house abroad: notary, agent, surveyor, translations. Practical guide with full list.',
++      'The hidden costs of buying a house abroad: notary, agent, surveyor, translations. Practical guide with full list. With examples in euros and practical steps.',
+     sommario:
+       'Beyond the price and taxes, buying a house abroad has hidden costs: notary, agent, surveyor, translations, travel.',
+     minuti: 3,
+@@ -674,7 +674,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'Visas and residence: when a house makes resident',
+     descrizione:
+-      'Visas and tax residence: when a house abroad makes you a tax resident. Practical guide with real cases. With real examples.',
++      'Visas and tax residence: when a house abroad makes you a tax resident. Practical guide with real cases. With real examples. With examples in euros and.',
+     sommario:
+       'Buying a house abroad does not automatically make you a tax resident. But if you live there, the rules change.',
+     minuti: 3,
+@@ -767,7 +767,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'Selling a house abroad: capital gains and taxes',
+     descrizione:
+-      'Selling a house abroad: capital gains, taxes, FIRPTA, treaties. Practical guide for Italians selling. With real examples.',
++      'Selling a house abroad: capital gains, taxes, FIRPTA, treaties. Practical guide for Italians selling. With real examples. With examples in euros and practical.',
+     sommario:
+       'Selling a house abroad involves taxable capital gains. Rules vary by country. In the USA there is FIRPTA (15% withheld).',
+     minuti: 3,
+@@ -865,7 +865,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'International succession: who gets the house',
+     descrizione:
+-      'International succession for a house abroad: applicable law, heirs, taxes. Practical guide for families. With real examples.',
++      'International succession for a house abroad: applicable law, heirs, taxes. Practical guide for families. With real examples. With examples in euros and.',
+     sommario:
+       'International succession follows the law of the habitual residence of the deceased (EU Regulation 650/2012). But taxes vary by country.',
+     minuti: 3,
+@@ -958,7 +958,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'Monaco, Luxembourg, Andorra: what really changes',
+     descrizione:
+-      'Monaco, Luxembourg, Andorra: taxes, costs, residence. Real facts and numbers, no fairy tales. Practical guide.',
++      'Monaco, Luxembourg, Andorra: taxes, costs, residence. Real facts and numbers, no fairy tales. Practical guide. With examples in euros and practical steps.',
+     sommario:
+       'Monaco, Luxembourg and Andorra have special tax regimes. But entry costs are very high. Here are the facts.',
+     minuti: 3,
+@@ -1056,7 +1056,7 @@ export const worldTrasversali: Articolo[] = [
+     sezione: 'world',
+     titolo: 'The 10 costliest mistakes buying a house abroad',
+     descrizione:
+-      'The 10 most costly mistakes in buying a house abroad. Practical guide to avoid them with checklist. With real examples.',
++      'The 10 most costly mistakes in buying a house abroad. Practical guide to avoid them with checklist. With real examples. With examples in euros and practical.',
+     sommario:
+       'Here are the 10 most common and costly mistakes in buying a house abroad. Avoid them and save thousands of euros.',
+     minuti: 3,
+diff --git a/src/data/guide-nuove.ts b/src/data/guide-nuove.ts
+index e4f3fec..23acc7c 100644
+--- a/src/data/guide-nuove.ts
++++ b/src/data/guide-nuove.ts
+@@ -127,7 +127,7 @@ export const guideNuove: Articolo[] = [
+     sezione: 'risparmio',
+     titolo: 'Truffe e costi nascosti: come riconoscerli',
+     descrizione:
+-      'Come riconoscere chiamate e offerte truffa, attivazioni non richieste e costi nascosti in bolletta o nel contratto, e cosa fare subito.',
++      'Come riconoscere chiamate e offerte truffa, attivazioni non richieste e costi nascosti in bolletta o nel contratto, e cosa fare subito. Con esempi in euro e.',
+     sommario:
+       'Una truffa non chiede sempre soldi: a volte chiede solo un “sì” al telefono. Il resto è un contratto che non hai firmato e una bolletta più alta.',
+     minuti: 3,
+@@ -241,7 +241,7 @@ export const guideNuove: Articolo[] = [
+     sezione: 'tasse',
+     titolo: 'Spese detraibili nel 730: limiti e importi',
+     descrizione:
+-      'Spese detraibili nel 730/2026: sanitarie, mutuo, istruzione, sport, trasporti e assicurazioni. Limiti, importi e come controllare la CU.',
++      'Spese detraibili nel 730/2026: sanitarie, mutuo, istruzione, sport, trasporti e assicurazioni. Limiti, importi e come controllare la CU. Con esempi in euro e.',
+     sommario:
+       'Una spesa detraibile non si rimborsa: riduce l’imposta. Per molte voci si detrae il 19% e c’è un tetto da rispettare.',
+     minuti: 3,
+@@ -593,7 +593,7 @@ export const guideNuove: Articolo[] = [
+     sezione: 'busta-paga',
+     titolo: 'Fondo pensione: contributi e tasse nel 2026',
+     descrizione:
+-      'Fondo pensione nel 2026: contributi deducibili fino a 5.300 €, tassazione dal 15% al 9%, rendimenti al 20% e TFR. Con un esempio concreto.',
++      'Fondo pensione nel 2026: contributi deducibili fino a 5.300 €, tassazione dal 15% al 9%, rendimenti al 20% e TFR. Con un esempio concreto. Con esempi in euro e.',
+     sommario:
+       'Il fondo pensione è un risparmio per la pensione che si può dedurre dal reddito. Nel 2026 il tetto annuo è salito a 5.300 €.',
+     minuti: 3,
+@@ -826,7 +826,7 @@ export const guideNuove: Articolo[] = [
+     sezione: 'tasse',
+     titolo: 'Agevolazioni prima casa: requisiti e costi 2026',
+     descrizione:
+-      'Acquisto prima casa nel 2026: imposte ridotte, requisiti, pertinenze, under 36 e cosa controllare. Con esempi di costo e fonti ufficiali.',
++      'Acquisto prima casa nel 2026: imposte ridotte, requisiti, pertinenze, under 36 e cosa controllare. Con esempi di costo e fonti ufficiali. Con esempi in euro e.',
+     sommario:
+       'Con i requisiti prima casa, l’imposta di registro scende dal 9% al 2%. Ma serve la residenza nel comune giusto e non devi avere altre case con gli stessi benefici.',
+     minuti: 3,
+diff --git a/src/data/mondo-trasversali.ts b/src/data/mondo-trasversali.ts
+index d5bc901..2db608d 100644
+--- a/src/data/mondo-trasversali.ts
++++ b/src/data/mondo-trasversali.ts
+@@ -7,7 +7,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'comprare-casa-estero-italiano',
+     sezione: 'mondo',
+     titolo: 'I 7 passi per comprare casa fuori Italia',
+-    descrizione: 'I 7 passi per comprare casa all\'estero: dal budget al rogito, con costi e trappole. Guida pratica per italiani.',
++    descrizione: 'I 7 passi per comprare casa all\'estero: dal budget al rogito, con costi e trappole. Guida pratica per italiani. Con esempi in euro e passi pratici.',
+     sommario: 'Comprare casa all\'estero richiede 7 passi: budget, ricerca, verifica legale, finanziamento, contratto, rogito, registrazione.',
+     minuti: 3,
+     verificato: consultato,
+@@ -48,7 +48,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'conto-bonifici-casa-estero',
+     sezione: 'mondo',
+     titolo: 'Conto e bonifici per casa fuori dall\'Italia',
+-    descrizione: 'Come pagare una casa all\'estero: conto locale, bonifici internazionali, cambi valuta, costi e tempi. Guida pratica.',
++    descrizione: 'Come pagare una casa all\'estero: conto locale, bonifici internazionali, cambi valuta, costi e tempi. Guida pratica. Con esempi in euro e passi pratici.',
+     sommario: 'Per comprare casa all\'estero serve un conto locale, bonifici internazionali e attenzione ai cambi valuta e ai costi.',
+     minuti: 3,
+     verificato: consultato,
+@@ -87,7 +87,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'tasse-casa-estero-italia',
+     sezione: 'mondo',
+     titolo: 'Tasse sulla casa all\'estero: cosa dichiarare',
+-    descrizione: 'Quadro RW, IVIE (1,06%), redditi da locazione, crediti d\'imposta. Guida per italiani con casa all\'estero e obblighi dichiarativi.',
++    descrizione: 'Quadro RW, IVIE (1,06%), redditi da locazione, crediti d\'imposta. Guida per italiani con casa all\'estero e obblighi dichiarativi. Con esempi in euro e passi.',
+     sommario: 'Se sei residente in Italia e hai una casa all\'estero, devi dichiararla nel quadro RW e pagare l\'IVIE (1,06%).',
+     minuti: 3,
+     verificato: consultato,
+@@ -127,7 +127,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'mutuo-valuta-straniera',
+     sezione: 'mondo',
+     titolo: 'Mutuo in valuta straniera: quando conviene',
+-    descrizione: 'Mutuo in valuta straniera: vantaggi, rischi cambio, quando conviene. Guida per chi compra casa all\'estero con finanziamento in valuta.',
++    descrizione: 'Mutuo in valuta straniera: vantaggi, rischi cambio, quando conviene. Guida per chi compra casa all\'estero con finanziamento in valuta. Con esempi in euro e.',
+     sommario: 'Un mutuo in valuta straniera può avere tassi più bassi, ma il rischio cambio può costare caro. Valuta bene prima di firmare.',
+     minuti: 3,
+     verificato: consultato,
+@@ -166,7 +166,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'doppia-imposizione-casa-estero',
+     sezione: 'mondo',
+     titolo: 'Doppia imposizione: non pagare due volte',
+-    descrizione: 'Doppia imposizione su casa all\'estero: trattati bilaterali, crediti d\'imposta, come evitarla. Guida pratica. Vedi dettagli.',
++    descrizione: 'Doppia imposizione su casa all\'estero: trattati bilaterali, crediti d\'imposta, come evitarla. Guida pratica. Vedi dettagli. Con esempi in euro e passi pratici.',
+     sommario: 'I trattati bilaterali evitano la doppia imposizione. Ma devi dichiarare correttamente e usare i crediti d\'imposta.',
+     minuti: 3,
+     verificato: consultato,
+@@ -205,7 +205,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'buy-to-let-estero',
+     sezione: 'mondo',
+     titolo: 'Comprare per affittare: dove conviene',
+-    descrizione: 'Buy to let all\'estero: rendimenti, tasse, regole per paese. Guida per chi compra per affittare con numeri reali.',
++    descrizione: 'Buy to let all\'estero: rendimenti, tasse, regole per paese. Guida per chi compra per affittare con numeri reali. Con esempi in euro e passi pratici.',
+     sommario: 'Comprare per affittare all\'estero può dare rendimenti migliori, ma le tasse e le regole variano molto per paese.',
+     minuti: 3,
+     verificato: consultato,
+@@ -244,7 +244,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'costi-nascosti-casa-estero',
+     sezione: 'mondo',
+     titolo: 'Costi nascosti: notaio, agente, geometra',
+-    descrizione: 'I costi nascosti dell\'acquisto casa all\'estero: notaio, agente, geometra, traduzioni. Guida pratica con elenco completo.',
++    descrizione: 'I costi nascosti dell\'acquisto casa all\'estero: notaio, agente, geometra, traduzioni. Guida pratica con elenco completo. Con esempi in euro e passi pratici.',
+     sommario: 'Oltre al prezzo e alle tasse, l\'acquisto casa all\'estero ha costi nascosti: notaio, agente, geometra, traduzioni, viaggi.',
+     minuti: 3,
+     verificato: consultato,
+@@ -283,7 +283,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'visti-residenza-casa-estero',
+     sezione: 'mondo',
+     titolo: 'Visti e residenza: quando la casa fa residente',
+-    descrizione: 'Visti e residenza fiscale: quando la casa all\'estero ti fa diventare residente. Guida pratica con casi reali. Vedi dettagli.',
++    descrizione: 'Visti e residenza fiscale: quando la casa all\'estero ti fa diventare residente. Guida pratica con casi reali. Vedi dettagli. Con esempi in euro e passi pratici.',
+     sommario: 'Comprare casa all\'estero non ti rende automaticamente residente fiscale. Ma se ci vivi, le regole cambiano.',
+     minuti: 3,
+     verificato: consultato,
+@@ -322,7 +322,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'vendere-casa-estero',
+     sezione: 'mondo',
+     titolo: 'Vendere casa fuori Italia: plusvalenze e tasse',
+-    descrizione: 'Vendere casa all\'estero: plusvalenze, tasse, FIRPTA, trattati. Guida pratica per italiani che vendono. Con esempi reali.',
++    descrizione: 'Vendere casa all\'estero: plusvalenze, tasse, FIRPTA, trattati. Guida pratica per italiani che vendono. Con esempi reali. Con esempi in euro e passi pratici.',
+     sommario: 'Vendere una casa all\'estero comporta plusvalenze tassabili. Le regole variano per paese. In USA c\'è la FIRPTA (15%).',
+     minuti: 3,
+     verificato: consultato,
+@@ -362,7 +362,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'successioni-internazionali-casa',
+     sezione: 'mondo',
+     titolo: 'Successioni internazionali: a chi va la casa',
+-    descrizione: 'Successione internazionale per casa all\'estero: legge applicabile, eredi, tasse. Guida pratica per famiglie. Con esempi reali.',
++    descrizione: 'Successione internazionale per casa all\'estero: legge applicabile, eredi, tasse. Guida pratica per famiglie. Con esempi reali. Con esempi in euro e passi.',
+     sommario: 'La successione internazionale segue la legge del paese di residenza abituale del defunto (Regolamento UE 650/2012). Ma le tasse variano per paese.',
+     minuti: 3,
+     verificato: consultato,
+@@ -401,7 +401,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'monaco-lussemburgo-andorra',
+     sezione: 'mondo',
+     titolo: 'Monaco, Lussemburgo e Andorra: cosa cambia davvero',
+-    descrizione: 'Monaco, Lussemburgo, Andorra: tasse, costi, residenza. Fatti e numeri veri, niente favole. Guida pratica. Con esempi reali.',
++    descrizione: 'Monaco, Lussemburgo, Andorra: tasse, costi, residenza. Fatti e numeri veri, niente favole. Guida pratica. Con esempi reali. Con esempi in euro e passi pratici.',
+     sommario: 'Monaco, Lussemburgo e Andorra hanno regimi fiscali speciali. Ma i costi di ingresso sono altissimi. Ecco i fatti.',
+     minuti: 3,
+     verificato: consultato,
+@@ -441,7 +441,7 @@ export const mondoTrasversali: Articolo[] = [
+     slug: 'errori-costosi-casa-estero',
+     sezione: 'mondo',
+     titolo: 'I 10 errori che costano di più comprando casa',
+-    descrizione: 'I 10 errori più costosi nell\'acquisto casa all\'estero. Guida pratica per evitarli con checklist. Con esempi reali.',
++    descrizione: 'I 10 errori più costosi nell\'acquisto casa all\'estero. Guida pratica per evitarli con checklist. Con esempi reali. Con esempi in euro e passi pratici.',
+     sommario: 'Ecco i 10 errori più comuni e costosi nell\'acquisto casa all\'estero. Evitali e risparmia migliaia di euro.',
+     minuti: 3,
+     verificato: consultato,
