@@ -145,7 +145,7 @@ export const spiegazioniNuoveA: Record<string, Spiegazione> = {
       'Scammers don\'t always ask for money right away. Sometimes they want a registered “yes”, a code or card details. With that consent they activate a contract or charge for services.',
       'The Postal Police reports false telephone offers. An operator can introduce themselves as your supplier and record your response. Then the contract arrives in the mail or appears on the bill.',
       'Even a bill can hide unwanted costs. Look for optional services, such as assistance or home protection, that you have not activated. The law bans unsolicited commercial calls for electricity and gas from June 2026.',
-      'Example: on your bill you find a item of €4.90 per month for assistance you didn\'t ask for. Ask for details and deactivation immediately. If the contract has not been requested, you can withdraw within 14 days and report the case.',
+      'Example: on your bill you find an item of €4.90 per month for assistance you didn\'t ask for. Ask for details and deactivation immediately. If the contract has not been requested, you can withdraw within 14 days and report the case.',
     ],
     glossario: [
       {
@@ -345,7 +345,7 @@ export const spiegazioniNuoveA: Record<string, Spiegazione> = {
       'You have kept receipts, invoices and proof of payment.',
     ],
     quantoCiVuole: [
-      'With the documents already sorted, the check takes about half an hour. The more complex itemss, such as the mortgage, require a few more minutes.',
+      'With the documents already sorted, the check takes about half an hour. The more complex items, such as the mortgage, require a few more minutes.',
       'The 19% deduction is calculated on the eligible part. With €1,000 of healthcare costs above the deductible, the deduction is €190.',
       'If your income exceeds €75,000, the calculation of the overall ceiling requires more attention. Have the result checked.',
     ],
