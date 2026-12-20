@@ -4,24 +4,24 @@ import IndiceGuida from '../../../components/en/IndiceGuida.astro';
 import SegnalazioneGuida from '../../../components/en/SegnalazioneGuida.astro';
 
 const title = 'Meter self-reading: how to do it | Soldi Chiari';
-const description = 'When the self-reading is needed, by when it must be communicated, what the supplier must write on the bill and what happens if the number is wrong or arrives late.';
+const description = 'When the self-reading is needed, by when it must be communicated, what the supplier must write on the bill and what happens if the number is wrong or.';
 const breadcrumb = [
   { nome: 'Tips', path: '/en/trucchi/' },
   { nome: 'Bills', path: '/en/trucchi/#gruppo-bollette' },
   { nome: 'Meter self-reading: how to do it', path: '/en/trucchi/autolettura-luce-gas/' },
 ];
-const jsonLd = [{"@context": "https://schema.org", "@type": "Article", "headline": "Meter self-reading: how to do it", "description": "When the self-reading is needed, by when it must be communicated, what the supplier must write on the bill and what happens if the number is wrong or arrives late.", "inLanguage": "en", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "Soldi Chiari"}, "publisher": {"@type": "Organization", "name": "Soldi Chiari"}, "mainEntityOfPage": "https://soldi-chiari.pages.dev/en/trucchi/autolettura-luce-gas/"}];
+const jsonLd = [{"@context": "https://schema.org", "@type": "Article", "headline": "Meter self-reading: how to do it", "description": "When the self-reading is needed, by when it must be communicated, what the supplier must write on the bill and what happens if the number is wrong or arrives late.", "inLanguage": "en", "datePublished": "2026-12-01", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "NOTTRA"}, "publisher": {"@type": "Organization", "name": "Soldi Chiari"}, "mainEntityOfPage": "https://soldi-chiari.pages.dev/en/trucchi/autolettura-luce-gas/"}];
 
 const indice = [
   { id: 'due-righe', label: 'In two lines' },
   { id: 'esempio', label: 'An example with numbers' },
-  { id: 'parole-semplici', label: 'In simple words' },
+  { id: 'parole-semplici', label: 'In plain words' },
   { id: 'passi', label: 'What to do in practice' },
-  { id: 'quanto-vale', label: 'How much it takes and how much it is worth' },
-  { id: 'limiti', label: "When it doesn't work" },
-  { id: 'se-sbagli', label: "If you're wrong" },
-  { id: 'link-titolo', label: 'Two steps forward' },
-  { id: 'fonti', label: 'The official sources' },
+  { id: 'quanto-vale', label: 'How long it takes and what it is worth' },
+  { id: 'limiti', label: 'When it does not work' },
+  { id: 'se-sbagli', label: 'If you get it wrong' },
+  { id: 'link-titolo', label: 'Where to go next' },
+  { id: 'fonti', label: 'Official sources' },
 ];
 ---
 
@@ -117,74 +117,74 @@ const indice = [
       <section class='blocco' aria-labelledby='limiti'>
         <h2 id='limiti'>When it doesn't work</h2>
         <ul class='lista-frecce' style='margin-top:16px'>
-          <li>If the meter is remote-read, the self-reading is not necessary:  the data arrives on its own.</li>
-          <li>The channels and dates are decided by supplier within the rules ARERA (Italian energy regulator): here there is no valid list for everyone.</li>
-          <li>An incorrect self-reading does not cancel the debt: the next bill corrects it, and the balance arrives anyway.</li>
-          <li>The self-reading is not valid as a complaint: if the consumption seems wrong to you, a separate verification or rectification request is needed.</li>
+          <li>If the meter is remotely read, the self-reading is not needed: the data arrives on its own.</li>
+          <li>The channels and dates are decided by the supplier within the ARERA rules: there is no list valid for everyone here.</li>
+          <li>A wrong self-reading does not erase the debt: the next bill corrects it, and the balance arrives anyway.</li>
+          <li>The self-reading does not count as a complaint: if the consumption seems wrong to you, a separate request for verification or rectification is needed.</li>
         </ul>
       </section>
 
       <section class='blocco' aria-labelledby='se-sbagli'>
-        <h2 id='se-sbagli'>If you're wrong</h2>
+        <h2 id='se-sbagli'>If you get it wrong</h2>
         <div style='margin-top:16px;display:grid;gap:20px'>
           <div>
-            <h3 style='font-size:1.15rem'>Enter the number after the window</h3>
-            <p class='tenue' style='margin-top:4px'>The reading can be used for the following period or not be considered: the bill remains on the estimate. Check the date written on the invoice.</p>
+            <h3 style='font-size:1.15rem'>You send the number after the window</h3>
+            <p class='tenue' style='margin-top:4px'>The reading can be used for the following period or not considered: the bill remains on the estimate. Check the date written on the invoice.</p>
           </div>
           <div>
-            <h3 style='font-size:1.15rem'>Enter an additional digit</h3>
-            <p class='tenue' style='margin-top:4px'>A number one order of magnitude larger is "clearly wrong": the supplier discards it and returns to the estimate. Always proofread before sending.</p>
+            <h3 style='font-size:1.15rem'>Typing one digit more</h3>
+            <p class='tenue' style='margin-top:4px'>A number of an order of magnitude greater is "clearly incorrect": the supplier discards it and returns to the estimate. Always reread before sending.</p>
           </div>
           <div>
-            <h3 style='font-size:1.15rem'>Confuse electricity and gas</h3>
-            <p class='tenue' style='margin-top:4px'>The two meters are read in different units: kWh for electricity, cubic meters for gas. Inserting one into the other throws both bills out of place.</p>
+            <h3 style='font-size:1.15rem'>Confusing light and gas</h3>
+            <p class='tenue' style='margin-top:4px'>The two meters are read in different units: kWh for light, cubic meters for gas. Entering one into the other throws both bills off place.</p>
           </div>
         </div>
       </section>
 
       <section class='blocco' aria-labelledby='link-titolo'>
-        <h2 id='link-titolo'>Two steps forward</h2>
+        <h2 id='link-titolo'>Where to go next</h2>
         <div class='link-utili' style='margin-top:16px'>
           <div class='link-utile'>
             <a href='/en/calcolatori/bolletta/'>
-              <strong>How much does the energy you consume cost</strong>
-              <span class='perche'>To give a consumer price that you read on the meter.</span>
+              <strong>How much the energy you consume costs</strong>
+              <span class='perche'>To give a price to the consumption you read on the meter.</span>
             </a>
           </div>
           <div class='link-utile'>
             <a href='/en/trucchi/bolletta-stimata-rettifica/'>
-              <strong>Estimated bill: how to request a correction</strong>
-              <span class='perche'>For when the reading doesn't arrive or the balance doesn't add up.</span>
+              <strong>Estimated bill: how to ask for rectification</strong>
+              <span class='perche'>For when the reading does not arrive or the balance does not add up.</span>
             </a>
           </div>
           <div class='link-utile'>
             <a href='/en/trucchi/contatore-starato/'>
-              <strong>The calibrated meter</strong>
-              <span class='perche'>To understand if the problem is the reading or the meter.</span>
+              <strong>The faulty meter</strong>
+              <span class='perche'>To understand whether the problem is the reading or the meter.</span>
             </a>
           </div>
         </div>
       </section>
 
       <section class='blocco' aria-labelledby='fonti'>
-        <h2 id='fonti'>The official sources</h2>
-        <p class='tenue' style='margin-top:8px'>Every issue of this page comes from here. If an amount changes, the source is the place to check it.</p>
+        <h2 id='fonti'>Official sources</h2>
+        <p class='tenue' style='margin-top:8px'>Every number on this page comes from here. If an amount changes, the source is the place to check it.</p>
         <ul class='fonti' style='margin-top:16px'>
           <li>
-            <a href='https://www.arera.it/atlante-per-il-consumatore/elettricita/la-bolletta/letture-e-consumi/e-consentita-lautolettura-del-contatore' rel='noopener'>ARERA — È consentita l’autolettura del contatore? (energia elettrica)</a>
-            <span class='consultato'>Accessed 11 December 2026</span>
+            <a href='https://www.arera.it/atlante-per-il-consumatore/elettricita/la-bolletta/letture-e-consumi/e-consentita-lautolettura-del-contatore' rel='noopener'>ARERA — Is self-reading of the meter allowed? (electricity)</a>
+            <span class='consultato'>Consulted on December 11, 2026</span>
           </li>
           <li>
-            <a href='https://www.arera.it/atlante-per-il-consumatore/gas/la-bolletta/letture-e-consumi/e-consentita-lautolettura-del-contatore' rel='noopener'>ARERA — È consentita l’autolettura del contatore? (gas)</a>
-            <span class='consultato'>Accessed 11 December 2026</span>
+            <a href='https://www.arera.it/atlante-per-il-consumatore/gas/la-bolletta/letture-e-consumi/e-consentita-lautolettura-del-contatore' rel='noopener'>ARERA — Is self-reading of the meter allowed? (gas)</a>
+            <span class='consultato'>Consulted on December 11, 2026</span>
           </li>
           <li>
-            <a href='https://www.arera.it/atlante-per-il-consumatore/gas/la-bolletta/letture-e-consumi/che-cosa-succede-se-non-viene-effettuata-la-lettura-del-contatore' rel='noopener'>ARERA (Italian energy regulator) — What happens if the meter is not read?</a>
-            <span class='consultato'>Accessed 11 December 2026</span>
+            <a href='https://www.arera.it/atlante-per-il-consumatore/gas/la-bolletta/letture-e-consumi/che-cosa-succede-se-non-viene-effettuata-la-lettura-del-contatore' rel='noopener'>ARERA — What happens if the meter is not read?</a>
+            <span class='consultato'>Consulted on December 11, 2026</span>
           </li>
         </ul>
         <div class='avviso' style='margin-top:24px'>
-          <p class='piccolo'>Information, not advice: check the official source and your case before acting. Soldi Chiari doesn't know your situation and doesn't give personalized advice.</p>
+          <p class='piccolo'>Information, not advice: check the official source and your case before acting. Soldi Chiari does not know your situation and does not give personalized advice.</p>
         </div>
       </section>
 
