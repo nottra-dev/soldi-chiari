@@ -157,7 +157,7 @@ export const trucchiSconti: Trucco[] = [
       },
       {
         nome: 'Agenzia delle Entrate (Italian tax agency) — tax of bollo (tax stamp or car tax) on the current account',
-        url: 'https://www.fiscooggi.it/portale/-/imposta-di-bollo-su-conto-corrente',
+        url: 'https://agenziaentrate.gov.it/portale/documents/20143/299337/Circolare+48+imposta+bollo_cir48e+del+21+12+12.pdf/82024aae-3b12-b5e2-6800-9fc7a939dd8b',
         consultato,
       },
     ],
