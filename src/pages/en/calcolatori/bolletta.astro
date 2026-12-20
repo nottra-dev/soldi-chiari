@@ -191,7 +191,7 @@ const jsonLd = [
       <section class="blocco" aria-labelledby="faq">
         <h2 id="faq">Common questions</h2>
         <div style="margin-top:20px;display:grid;gap:20px">
-          {jsonLd[1].mainEntity.map((voce) => (
+          {(jsonLd[1] as { mainEntity: any[] }).mainEntity.map((voce) => (
             <div>
               <h3 style="font-size:1.15rem">{voce.name}</h3>
               <p class="tenue" style="margin-top:6px">{voce.acceptedAnswer.text}</p>
