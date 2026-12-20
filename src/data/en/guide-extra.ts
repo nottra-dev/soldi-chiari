@@ -9,7 +9,7 @@ export const guideExtra: Articolo[] = [
     sommario:
       'A flyer does not always tell the truth about a discount. A store brand is not always worse. Here is how to compare prices with little effort.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'For anyone who shops every week and wants to spend less without wasting time.',
       'It helps you see whether a flyer discount is real and whether a store brand is worth it.',
@@ -107,7 +107,7 @@ export const guideExtra: Articolo[] = [
     sommario:
       'Streaming, gym, cloud, magazines: subscriptions renew on their own. A ten-minute check can save you hundreds of euros a year.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'For anyone who cannot remember all their active subscriptions and sees odd charges on their account.',
       'It helps you cancel before the automatic renewal and keep proof of the cancellation.',
@@ -195,7 +195,7 @@ export const guideExtra: Articolo[] = [
     sommario:
       'A yearly pass usually costs less than twelve monthly ones. And in your 730 (annual tax return) you can get back 19% of the cost, up to €47.50 a year.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'For anyone who takes the bus, train or metro every day and wants to know which pass is best.',
       'It also helps you get part of the cost back through your tax return.',
@@ -277,7 +277,7 @@ export const guideExtra: Articolo[] = [
     sommario:
       'Rent is not the only cost of a home. Bills, building fees and internet can add a lot to your monthly total. Check everything before you sign.',
     minuti: 3,
-    aggiornato: 'December 16, 2026',
+    verificato: 'December 16, 2026',
     aCosaServe: [
       'For anyone looking for a home to rent who wants to know what it really costs each month.',
       'For anyone who has just moved and wants to check bills and contracts.',

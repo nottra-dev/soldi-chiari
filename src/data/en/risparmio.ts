@@ -11,7 +11,7 @@ export const risparmio: Articolo[] = [
     sommario:
       'You cannot control much of the bill. The rest depends on three or four habits, and you can change them.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you see where you really use energy, before buying anything new.',
       'It also helps you tell savings on consumption apart from savings on price.',
@@ -92,7 +92,7 @@ export const risparmio: Articolo[] = [
     sommario:
       'Watts are not consumption. Consumption is power over time, and you pay it in kWh.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you see how much it costs to keep an appliance running, before using or buying it.',
       'It also helps you read the energy label without confusing watts and kWh.',
@@ -173,7 +173,7 @@ export const risparmio: Articolo[] = [
     sommario:
       'You do not need a separate application. You need a valid ISEE (means-tested income indicator) and a supply registered to someone in the household.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you see whether you are entitled to the bonus and why it sometimes does not arrive even with a low ISEE (means-tested income indicator).',
       'It is also useful to know how much it is worth, so you can spot it on the bill.',
@@ -264,7 +264,7 @@ export const risparmio: Articolo[] = [
     sommario:
       'A checking account is only cheap if you know how many times you use each service. The rest is marketing.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you work out the real annual cost of the account, not just the fee.',
       'It also helps you see which document lists all the expense items.',
@@ -365,7 +365,7 @@ export const risparmio: Articolo[] = [
     sommario:
       'Two columns, two dates, many lines. Once you understand the order of the columns, a statement takes two minutes to read.',
     minuti: 3,
-    aggiornato: 'December 10, 2026',
+    verificato: 'December 10, 2026',
     aCosaServe: [
       'It helps you see why the available balance does not match the accounting one.',
       'It also helps you find charges you do not recognise before they become a problem.',
