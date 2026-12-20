@@ -7,7 +7,7 @@ export const guideNuove: Articolo[] = [
     slug: 'disdetta-recesso-luce-gas',
     sezione: 'bollette',
     titolo: 'Cancel electricity and gas contracts',
-    descrizione: 'How to cancel an electricity or gas contract: notice, withdrawal without penalty, final bill and switching to a new supplier.',
+    descrizione: 'How to cancel an electricity or gas contract: notice, withdrawal without penalty, final bill and switching to a new supplier. Changing. Guida',
     sommario:
       'Changing supplier and closing the supply are two different things. Withdrawal is free, but written communication is required to cease supply.',
     minuti: 3,
@@ -125,7 +125,7 @@ export const guideNuove: Articolo[] = [
     slug: 'truffe-e-costi-nascosti',
     sezione: 'risparmio',
     titolo: 'Scams and hidden costs in bills',
-    descrizione: 'How to recognise phone scams, fake offers and hidden costs on electricity and gas bills, and how to complain or report them.',
+    descrizione: 'How to recognise phone scams, fake offers and hidden costs on electricity and gas bills, and how to complain or report them. A scam. Guida pratica',
     sommario:
       'A scam doesn\'t always ask for money: sometimes it just asks for a “yes” on the phone. The rest is a contract you didn\'t sign and a higher bill.',
     minuti: 3,
@@ -238,7 +238,7 @@ export const guideNuove: Articolo[] = [
     slug: 'spese-detraibili-730',
     sezione: 'tasse',
     titolo: 'Deductible expenses in Form 730',
-    descrizione: 'Which expenses you can deduct in Form 730 (Italian tax return), the main limits and how to keep receipts and payment records.',
+    descrizione: 'Which expenses you can deduct in Form 730 (Italian tax return), the main limits and how to keep receipts and payment records. A deductible. Guida',
     sommario:
       'A deductible expense is not refunded: it reduces the tax. For many items 19% is deducted and there is a ceiling to be respected.',
     minuti: 3,
@@ -351,7 +351,7 @@ export const guideNuove: Articolo[] = [
     slug: 'conti-e-carte-senza-costi',
     sezione: 'risparmio',
     titolo: 'Free bank accounts and cards',
-    descrizione: 'When a bank account or card really has no costs: fixed fees, stamp duty (bollo), withdrawals, and what to check before you open one.',
+    descrizione: 'When a bank account or card really has no costs: fixed fees, stamp duty (bollo), withdrawals, and what to check before you open one. Guida pratica',
     sommario:
       'A no-fee account isn\'t always free, and a free card can be expensive. The difference is in the conditions and how you use it.',
     minuti: 3,
@@ -474,7 +474,7 @@ export const guideNuove: Articolo[] = [
     slug: 'risparmiare-sulla-spesa',
     sezione: 'risparmio',
     titolo: 'Save on groceries with unit prices',
-    descrizione: 'How to compare the unit price per kilo or litre, read expiry dates and cut your grocery bill without buying less food.',
+    descrizione: 'How to compare the unit price per kilo or litre, read expiry dates and cut your grocery bill without buying less food. Two packs with the. Guida',
     sommario:
       'Two packs with the same product do not have the same price. The number that compares them is the price per kilo or per litre.',
     minuti: 3,
@@ -587,7 +587,7 @@ export const guideNuove: Articolo[] = [
     slug: 'fondo-pensione',
     sezione: 'busta-paga',
     titolo: 'Pension fund: contributions and tax',
-    descrizione: 'How a supplementary pension fund works in Italy: how much you pay in, employer contributions, tax deduction and the 2026 rules.',
+    descrizione: 'How a supplementary pension fund works in Italy: how much you pay in, employer contributions, tax deduction and the 2026 rules. A pension. Guida',
     sommario:
       'A pension fund is a retirement savings that can be deducted from your income. In 2026 the annual cap has risen to €5,300.',
     minuti: 3,
@@ -695,7 +695,7 @@ export const guideNuove: Articolo[] = [
     slug: 'errori-nei-contratti',
     sezione: 'risparmio',
     titolo: 'Errors in contracts and hidden costs',
-    descrizione: 'What to check in electricity, gas and phone contracts before signing: hidden costs, unclear clauses, withdrawal and how to complain.',
+    descrizione: 'What to check in electricity, gas and phone contracts before signing: hidden costs, unclear clauses, withdrawal and how to complain. Guida pratica',
     sommario:
       'A contract is signed in two minutes and endured for years. Before you sign, look for three things: total price, duration, and clauses that change the rules.',
     minuti: 3,
@@ -818,7 +818,7 @@ export const guideNuove: Articolo[] = [
     slug: 'agevolazioni-prima-casa',
     sezione: 'tasse',
     titolo: 'First-home tax benefits in 2026',
-    descrizione: 'First-home tax benefits: who is entitled, the registration tax and deduction for mortgage interest, with the main requirements and limits.',
+    descrizione: 'First-home tax benefits: who is entitled, the registration tax and deduction for mortgage interest, with the main requirements and limits. Guida',
     sommario:
       'With the first home requirements, the registration tax drops from 9% to 2%. But you need residence in the right municipality and you don\'t have to have other houses with the same benefits.',
     minuti: 3,
@@ -946,7 +946,7 @@ export const guideNuove: Articolo[] = [
     slug: 'certificazione-unica',
     sezione: 'busta-paga',
     titolo: 'How to read your CU tax certificate',
-    descrizione: 'How to read the CU (single tax certificate): income, deductions, withheld tax and why it matters when you file your tax return.',
+    descrizione: 'How to read the CU (single tax certificate): income, deductions, withheld tax and why it matters when you file your tax return. The CU. Guida',
     sommario:
       'The CU (single tax certificate) is the summary of what the employer has paid and withheld. It is used to check the pay slip and to fill out the 730.',
     minuti: 3,
@@ -1039,131 +1039,8 @@ export const guideNuove: Articolo[] = [
     ],
     fonti: [
       {
-        nome: 'Agenzia delle Entrate (Italian tax agency) — CU (single tax certificate) 2026: model and instructions (updated February 24, 2026)',
-        url: 'https://www.agenziaentrate.gov.it/portale/certificazione-unica-2026/modello-e-istruzioni',
-        consultato,
-      },
-      {
-        nome: 'Agenzia delle Entrate (Italian tax agency) — CU (single tax certificate) 2026, compilation instructions (updated as of February 24, 2026)',
-        url: 'https://www.agenziaentrate.gov.it/portale/documents/20143/9602395/CU_istr_2026_agg+24+02.pdf/4184818b-05a3-acce-5956-70811c7d2233',
-        consultato,
-      },
-      {
-        nome: 'Agenzia delle Entrate (Italian tax agency) — CU (single tax certificate) 2026: What is it',
-        url: 'https://www.agenziaentrate.gov.it/portale/certificazione-unica-2026/che-cos-',
-        consultato,
-      },
-    ],
-  },
-  {
-    slug: 'estratto-conto-contributivo-inps',
-    sezione: 'busta-paga',
-    titolo: 'Check your INPS contribution record',
-    descrizione: 'How to read your INPS contribution statement, check that your working years are correct and ask for a correction when something is missing.',
-    sommario:
-      'The contribution account statement lists the accredited contributions. Checking it before retirement is to correct missing periods or errors.',
-    minuti: 3,
-    verificato: 'December 16, 2026',
-    aCosaServe: [
-      'It is used to verify that each period of work is registered with the right employer and contributions.',
-      'It also serves to request rectification before an error reduces your future pension.',
-    ],
-    passi: [
-      {
-        titolo: 'Access your contribution statement',
-        testo:
-          'You can consult it online on the INPS (Italian social security institute) website with your digital credentials. Alternatively, you can ask for help from the Institute\'s patronage organizations and intermediaries or from the contact center.',
-      },
-      {
-        titolo: 'Read period, type of contributions and employer',
-        testo:
-          'For each row, check the reference period, the type of contributions, the days, weeks or months credited, the salary and the employer.',
-      },
-      {
-        titolo: 'Compare with payslips and CU (single tax certificate)',
-        testo:
-          'Compare the periods with the contracts and payslips. Contributions from employees are those of the employer; the income on the CU (single tax certificate) helps you understand if the amount is plausible.',
-      },
-      {
-        titolo: 'Report missing periods or errors',
-        testo:
-          'If you find a missing period or an anomaly, use the contribution reporting service: consult the position, send the request to INPS (Italian social security institute) and follow the processing status.',
-      },
-      {
-        titolo: 'Remember the value of the bank statement',
-        testo:
-          'The online account statement is used for control purposes. Those who are close to retirement can ask for the certified account statement, which certifies the position with legal value.',
-      },
-    ],
-    errori: [
-      {
-        titolo: 'Do not check older periods',
-        testo:
-          'A missing period from ten years ago is difficult to prove. Check your bank statement every few years, not close to retirement.',
-      },
-      {
-        titolo: 'Exchanging income for contributions',
-        testo:
-          'Salary is the basis of calculation; contributions are the sums set aside. Check that both are present and consistent.',
-      },
-      {
-        titolo: 'Make a report without documents',
-        testo:
-          'The request must be accompanied by contracts, pay slips and CU (single tax certificate). Without documents, the INPS (Italian social security institute) cannot verify the period.',
-      },
-      {
-        titolo: 'Wait without following the process',
-        testo:
-          'After reporting, check the status of the case. The ordinary deadline for the provision is 30 days, unless different terms provided by law.',
-      },
-    ],
-    controllo: [
-      'You have access to the online contribution statement.',
-      'You checked the period, type of contributions, salary and employer.',
-      'You compared the data with payslips and CU (single tax certificate).',
-      'You have kept the application, attachments and receipt of the report.',
-    ],
-    link: [
-      {
-        href: '/en/busta-paga/come-leggerla/',
-        testo: 'How to read your pay slip',
-        perche: 'To find the contributions and the period in the payslips.',
-      },
-      {
-        href: '/en/busta-paga/stipendio-giusto-checklist/',
-        testo: 'Is the salary fair? The checklist',
-        perche: 'To check the items of the payslip before comparing them with the INPS (Italian social security institute).',
-      },
-      {
-        href: '/en/busta-paga/tfr/',
-        testo: 'The TFR (end-of-service severance pay): how much it matures and where it ends',
-        perche: 'To understand another item that matures during work.',
-      },
-      {
-        href: '/en/busta-paga/conguaglio-irpef/',
-        testo: 'Equalization IRPEF (Italian personal income tax): why the net changes',
-        perche: 'To compare withholdings with CU (single tax certificate).',
-      },
-      {
-        href: '/en/busta-paga/fondo-pensione/',
-        testo: 'Pension fund: contributions and taxes in 2026',
-        perche: 'To understand contributions and TFR (end-of-service severance pay) paid to the fund.',
-      },
-    ],
-    fonti: [
-      {
-        nome: 'INPS (Italian social security institute) — Consultation of contribution/social security account statement (last update 4 June 2025)',
-        url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.consultazione-estratto-conto-contributivo-previdenziale-50119.consultazione-estratto-conto-contributivo-previdenziale.html',
-        consultato,
-      },
-      {
-        nome: 'INPS (Italian social security institute) — Request the correction of your contribution account statement (contribution reporting) (last update 2 November 2026)',
-        url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.richiedere-la-rettifica-del-proprio-estratto-conto-contributivo-segnalazione-contributiva--50582.richiedere-la-rettifica-del-proprio-estratto-conto-contributivo-segnalazione-contributiva-.html',
-        consultato,
-      },
-      {
-        nome: 'INPS (Italian social security institute) — Certification Account Statement (ECOCERT)',
-        url: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.55775.estratto-conto-certificativo-ecocert-ed-ecomar-.html',
+        nome: 'Agenzia delle Entrate (Italian tax agency) — Form 730 (Italian annual tax return)/2026, instructions (updated 28 May 2026)',
+        url: 'https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026',
         consultato,
       },
     ],
