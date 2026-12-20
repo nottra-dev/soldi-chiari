@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import ConfrontoSituazioni from '../components/ConfrontoSituazioni.astro';
+
+const title = 'Confronto tra situazioni economiche | Soldi Chiari';
+const description = 'Confronta due situazioni economiche: stipendi, bollette, affitti, abbonamenti. Tabella affiancata e spiegazione delle differenze.';
+const breadcrumb = [{ nome: 'Confronto situazioni', path: '/confronto-situazioni/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Confronto tra situazioni economiche', description: 'Tabella affiancata e differenze.', url: 'https://soldi-chiari.pages.dev/confronto-situazioni/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Percorso" class="briciole"><ol><li><a href="/">Home</a></li><li aria-current="page">Confronto situazioni</li></ol></nav>
+      <p class="occhiello">Strumento</p>
+      <h1 style="margin-top:12px">Confronto tra due situazioni economiche</h1>
+      <p class="sommario tenue" style="margin-top:16px">Scegli due situazioni preimpostate o libere: vedi la tabella affiancata e la spiegazione delle differenze.</p>
+      <p class="meta-riga"><span>Calcolo locale</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><ConfrontoSituazioni /></div>
+      <section class="blocco" aria-labelledby="come">
+        <h2 id="come">Come usarlo</h2>
+        <p class="prosa" style="margin-top:12px">Scegli il tipo di confronto, inserisci i valori per la situazione A e per la B. Il calcolatore fa la tabella affiancata e spiega a parole le differenze principali e cosa conviene fare. Controlla anche gli oneri non inclusi (spese condominiali, trasporti, tempo).</p>
+      </section>
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">Calcolatori correlati</h2>
+        <div class="link-utili" style="margin-top:16px">
+          <div class="link-utile"><a href="/calcolatori/spese-mensili/"><strong>Spese mensili</strong><span class="perche">Dove vanno i soldi.</span></a></div>
+          <div class="link-utile"><a href="/calcolatori/confronto-offerte/"><strong>Confronto offerte luce e gas</strong><span class="perche">La più conveniente.</span></a></div>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,93 @@
+---
+interface Props { id?: string; }
+const { id = 'calc-confronto-situazioni' } = Astro.props;
+---
+<section class="calcolatore" data-confronto-situazioni aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Strumento</p>
+  <h2 id={`${id}-titolo`}>Confronto tra due situazioni</h2>
+  <p class="piccolo tenue" style="margin-top:8px">Scegli il tipo di confronto e inserisci i valori per la situazione A e per la B. Vedi la tabella affiancata e la differenza.</p>
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-tipo`}>Tipo di confronto</label>
+      <select id={`${id}-tipo`} name="tipo">
+        <option value="stipendi" selected>Due stipendi netti</option>
+        <option value="bollette">Due bollette</option>
+        <option value="affitti">Due affitti con spese</option>
+        <option value="abbonamenti">Due abbonamenti</option>
+      </select>
+    </div>
+  </form>
+  <div data-inputs style="margin-top:16px"></div>
+  <div class="risultato" aria-live="polite" aria-atomic="true" style="margin-top:16px">
+    <div class="dettaglio" data-tabella></div>
+    <p class="piccolo tenue" data-spiegazione style="margin-top:12px"></p>
+  </div>
+</section>
+<script>
+      const radice = document.querySelector<HTMLElement>('[data-confronto-situazioni]')!;
+  if (radice) {
+    const tipo = radice.querySelector<HTMLSelectElement>('[name="tipo"]');
+    const inputs = radice.querySelector<HTMLElement>('[data-inputs]');
+    const tabella = radice.querySelector<HTMLElement>('[data-tabella]');
+    const spieg = radice.querySelector<HTMLElement>('[data-spiegazione]');
+    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+    function num(v: string){ const x = parseFloat(String(v).replace(',','.')); return Number.isFinite(x) ? x : 0; }
+    const schemi = {
+      stipendi: [
+        { k:'netto', label:'Stipendio netto mensile (€)', defA:1800, defB:2200 },
+      ],
+      bollette: [
+        { k:'costo', label:'Costo annuo della bolletta (€)', defA:1200, defB:900 },
+      ],
+      affitti: [
+        { k:'affitto', label:'Affitto mensile (€)', defA:700, defB:900 },
+        { k:'spese', label:'Spese mensili (€)', defA:150, defB:120 },
+      ],
+      abbonamenti: [
+        { k:'costo', label:'Costo mensile (€)', defA:40, defB:25 },
+      ],
+    };
+    function renderInputs() {
+      const t = tipo?.value || 'stipendi';
+      const campi = schemi[t as keyof typeof schemi];
+      let html = '<div class="campi">';
+      campi.forEach((c: any) => {
+        html += `<div class="campo"><label>${c.label} — A</label><input name="a_${c.k}" type="text" inputmode="decimal" value="${c.defA}" /></div>`;
+        html += `<div class="campo"><label>${c.label} — B</label><input name="b_${c.k}" type="text" inputmode="decimal" value="${c.defB}" /></div>`;
+      });
+      html += '</div>';
+      if (inputs) inputs.innerHTML = html;
+      inputs?.querySelectorAll('input').forEach((el) => el.addEventListener('input', calcola));
+      calcola();
+    }
+    function calcola() {
+      const t = tipo?.value || 'stipendi';
+      const campi = schemi[t as keyof typeof schemi];
+      let totA = 0, totB = 0;
+      campi.forEach((c: any) => {
+        const va = num(radice.querySelector<HTMLInputElement>(`[name="a_${c.k}"]`)?.value || '');
+        const vb = num(radice.querySelector<HTMLInputElement>(`[name="b_${c.k}"]`)?.value || '');
+        totA += va; totB += vb;
+      });
+      // for affitti annualize monthly
+      const annuoA = t === 'affitti' ? totA * 12 : (t === 'bollette' ? totA : (t === 'abbonamenti' ? totA * 12 : totA * 12));
+      const annuoB = t === 'affitti' ? totB * 12 : (t === 'bollette' ? totB : (t === 'abbonamenti' ? totB * 12 : totB * 12));
+      const diff = annuoB - annuoA;
+      if (tabella) tabella.innerHTML = `
+        <div><span>Situazione A (annuo)</span><span>${euro.format(annuoA)}</span></div>
+        <div><span>Situazione B (annuo)</span><span>${euro.format(annuoB)}</span></div>
+        <div><span>Differenza annua (B − A)</span><span>${euro.format(diff)}</span></div>
+      `;
+      if (spieg) {
+        let testo = '';
+        if (t === 'stipendi') testo = diff > 0 ? `Con la situazione B guadagni ${euro.format(diff)} in più all'anno.` : (diff < 0 ? `Con la situazione A guadagni ${euro.format(-diff)} in più all'anno.` : 'Le due situazioni sono equivalenti.');
+        else if (t === 'bollette') testo = diff < 0 ? `La situazione B costa ${euro.format(-diff)} in meno all'anno: conviene.` : (diff > 0 ? `La situazione A costa ${euro.format(diff)} in meno all'anno: conviene.` : 'Costo uguale.');
+        else if (t === 'affitti') testo = diff < 0 ? `La situazione B costa ${euro.format(-diff)} in meno all'anno.` : (diff > 0 ? `La situazione A costa ${euro.format(diff)} in meno all'anno.` : 'Costo uguale.');
+        else testo = diff < 0 ? `La situazione B costa ${euro.format(-diff)} in meno all'anno.` : (diff > 0 ? `La situazione A costa ${euro.format(diff)} in meno all'anno.` : 'Costo uguale.');
+        spieg.textContent = testo + ' Controlla anche gli oneri non inclusi (spese condominiali, trasporti, tempo).';
+      }
+    }
+    tipo?.addEventListener('change', renderInputs);
+    renderInputs();
+  }
+</script>

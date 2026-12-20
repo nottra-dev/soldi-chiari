@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import ConfrontoSituazioni from '../../components/en/ConfrontoSituazioni.astro';
+
+const title = 'Compare economic situations | Soldi Chiari';
+const description = 'Compare two economic situations: salaries, bills, rents, subscriptions. Side-by-side table and explanation of the differences.';
+const breadcrumb = [{ nome: 'Compare situations', path: '/en/confronto-situazioni/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Compare economic situations', description: 'Side-by-side table and differences.', url: 'https://soldi-chiari.pages.dev/en/confronto-situazioni/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Breadcrumb" class="briciole"><ol><li><a href="/en/">Home</a></li><li aria-current="page">Compare situations</li></ol></nav>
+      <p class="occhiello">Tool</p>
+      <h1 style="margin-top:12px">Compare two economic situations</h1>
+      <p class="sommario tenue" style="margin-top:16px">Choose two preset or free situations: see the side-by-side table and the explanation of the differences.</p>
+      <p class="meta-riga"><span>Local calculation</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><ConfrontoSituazioni /></div>
+      <section class="blocco" aria-labelledby="come">
+        <h2 id="come">How to use it</h2>
+        <p class="prosa" style="margin-top:12px">Choose the type of comparison, enter the values for situation A and for B. The calculator builds the side-by-side table and explains the main differences and what is worth doing. Also check charges not included (condominium fees, transport, time).</p>
+      </section>
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">Related calculators</h2>
+        <div class="link-utili" style="margin-top:16px">
+          <div class="link-utile"><a href="/en/calcolatori/spese-mensili/"><strong>Monthly spending</strong><span class="perche">Where the money goes.</span></a></div>
+          <div class="link-utile"><a href="/en/calcolatori/confronto-offerte/"><strong>Compare offers</strong><span class="perche">Electricity and gas.</span></a></div>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
