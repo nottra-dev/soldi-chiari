@@ -14,7 +14,7 @@ export const trucchiMulte1: Trucco[] = [
     gruppo: 'multe',
     titolo: 'Verbale oltre 90 giorni: cosa succede',
     descrizione:
-      'Se il verbale arriva oltre 90 giorni dall’accertamento, l’obbligo di pagare si estingue. I termini per residenti all’estero, i casi particolari e come si fa valere.',
+      'Se il verbale arriva oltre 90 giorni dall’accertamento, l’obbligo di pagare si estingue. I termini per residenti all’estero, i casi particolari e come si.',
     sommario:
       'La multa non è eterna: il verbale deve arrivare entro 90 giorni. Se arriva dopo, chiedi l’estinzione, con le date in mano.',
     verificato: '10 dicembre 2026',

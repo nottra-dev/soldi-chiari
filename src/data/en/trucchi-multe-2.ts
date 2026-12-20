@@ -7,7 +7,7 @@ export const trucchiMulte2: Trucco[] = [
     slug: 'autovelox-omologazione',
     gruppo: 'multe',
     titolo: 'Speed cameras: approval is not enough',
-    descrizione: 'A speed camera must be approved, not only approved in principle, to issue fines. What the rules say and how to check the record.',
+    descrizione: 'A speed camera must be approved, not only approved in principle, to issue fines. What the rules say and how to check the record. For the. Guida',
     sommario:
       'For the Supreme Court, approval is not enough: a speed camera also needs type approval. Many fines have been cancelled for this reason.',
     verificato: 'December 10, 2026',
@@ -83,7 +83,7 @@ export const trucchiMulte2: Trucco[] = [
     slug: 'sconto-30-per-cento',
     gruppo: 'multe',
     titolo: 'Pay the fine 30% less in five days',
-    descrizione: 'If you pay a traffic fine within 5 days of notification, you get a 30% discount and no points are added to your licence.',
+    descrizione: 'If you pay a traffic fine within 5 days of notification, you get a 30% discount and no points are added to your licence. Five days for the. Guida',
     sommario:
       'Five days for the 30% discount, sixty to pay the minimum. Afterwards, the report becomes an enforceable title for half of the maximum.',
     verificato: 'December 10, 2026',

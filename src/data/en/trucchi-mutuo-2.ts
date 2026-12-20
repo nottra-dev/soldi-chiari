@@ -7,7 +7,7 @@ export const trucchiMutuo2: Trucco[] = [
     slug: 'rinegoziare-mutuo',
     gruppo: 'mutuo',
     titolo: 'Renegotiate your mortgage',
-    descrizione: 'How to ask your bank to change the terms of your mortgage without a new contract: what you can negotiate and what to check.',
+    descrizione: 'How to ask your bank to change the terms of your mortgage without a new contract: what you can negotiate and what to check. Renegotiating. Guida',
     sommario:
       'Renegotiating costs little and does not involve the notary. But it is not a right: you need the bank\'s yes and a convincing proposal.',
     verificato: 'December 10, 2026',
@@ -78,7 +78,7 @@ export const trucchiMutuo2: Trucco[] = [
     slug: 'interessi-mutuo-detrazione',
     gruppo: 'mutuo',
     titolo: '19% tax break on mortgage interest',
-    descrizione: 'Mortgage interest on your first home is 19% deductible, up to €4,000 per year. Who is entitled, which documents you need and limits.',
+    descrizione: 'Mortgage interest on your first home is 19% deductible, up to €4,000 per year. Who is entitled, which documents you need and limits. Guida pratica',
     sommario:
       'The interest on the first home loan is worth 19%, but only up to €4,000. The maximum recoverable is €760 per year.',
     verificato: 'December 10, 2026',
