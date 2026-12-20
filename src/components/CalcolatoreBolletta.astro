@@ -109,7 +109,7 @@ const { id = 'calc-bolletta' } = Astro.props;
     const scnUso = radice.querySelector<HTMLSelectElement>('[name="scn-uso"]');
     const scnEsito = radice.querySelector<HTMLElement>('[data-scenario-esito]');
 
-    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+    const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
 
     const errore = (nome: string, testo: string) => {
       const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);

@@ -111,7 +111,7 @@ const { id = 'calc-elettrodomestico' } = Astro.props;
     const cellaGiorno = pannello.querySelector<HTMLElement>('[data-giorno]');
     const cellaAnno = pannello.querySelector<HTMLElement>('[data-anno]');
     const cellaKwh = pannello.querySelector<HTMLElement>('[data-kwh]');
-    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
 
     const campo = (nome: string) => pannello.querySelector<HTMLInputElement>(`[name="${nome}"]`);
 
