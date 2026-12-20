@@ -137,6 +137,10 @@ const { id = 'calc-bioraria' } = Astro.props;
     imposte non entrano: con gli stessi consumi totali pesano uguale su tutte e due le tariffe. Prezzi e fasce sono
     quelli della tua offerta: nel mercato libero il fornitore può usare fasce e prezzi diversi da quelli di ARERA.
   </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>Come si calcola</strong></summary>
+    <p style="margin-top:8px">Costo monoraria = consumo totale × prezzo monoraria. Costo bioraria = F1 × prezzo F1 + F23 × prezzo F23. Conviene la più bassa. Esempio: 1.200 kWh in F1 e 1.800 in F2/F3.</p>
+  </details>
 </section>
 
 <script>

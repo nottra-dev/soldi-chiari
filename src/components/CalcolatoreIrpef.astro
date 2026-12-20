@@ -63,6 +63,10 @@ const { id = 'calc-irpef', aggiornato } = Astro.props;
     diverso. Sopra 200.000 € di reddito una regola riduce il vantaggio della seconda aliquota: qui non è calcolata.
     Aggiornato al {aggiornato}.
   </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>Come si calcola</strong></summary>
+    <p style="margin-top:8px">IRPEF = somma degli scaglioni. Aliquota media = IRPEF / reddito. Esempio: 30.000 € → imposta 6.363,64 €, aliquota media 21,2%.</p>
+  </details>
 </section>
 
 <script>
