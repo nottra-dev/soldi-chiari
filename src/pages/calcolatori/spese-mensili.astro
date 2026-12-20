@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import CalcolatoreSpeseMensili from '../../components/CalcolatoreSpeseMensili.astro';
 
 const title = 'Spese mensili: dove vanno i soldi | Soldi Chiari';
-const description = 'Calcola il totale delle spese mensili per categoria, le percentuali e il confronto con la regola 50/30/20. Il conto resta nel browser.';
+const description = 'Calcola il totale delle spese mensili per categoria, le percentuali e il confronto con la regola 50/30/20. Il conto resta nel browser. Guida';
 const breadcrumb = [{ nome: 'Calcolatori', path: '/calcolatori/' }, { nome: 'Spese mensili', path: '/calcolatori/spese-mensili/' }];
-const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calcolatore delle spese mensili', description: 'Totale, percentuali e confronto con la regola 50/30/20.', url: 'https://soldi-chiari.pages.dev/calcolatori/spese-mensili/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calcolatore delle spese mensili', description: 'Totale, percentuali e confronto con la regola 50/30/20. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi reali, controlli', url: 'https://soldi-chiari.pages.dev/calcolatori/spese-mensili/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'it-IT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
 ---
 <Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
   <article>
