@@ -13,7 +13,7 @@ export const tasse: Articolo[] = [
     slug: 'come-si-calcola-irpef',
     sezione: 'tasse',
     titolo: 'How IRPEF is calculated: the brackets',
-    descrizione: 'How IRPEF (Italian personal income tax) is calculated in brackets: 23%, 33% and 43%, deductions and the average rate, with an example.',
+    descrizione: 'How IRPEF (Italian personal income tax) is calculated in brackets: 23%, 33% and 43%, deductions and the average rate, with an example. Guida',
     sommario:
       'IRPEF (Italian personal income tax) is not calculated with a single rate. Your income is split into pieces and each piece has its own rate.',
     minuti: 3,
@@ -90,7 +90,7 @@ export const tasse: Articolo[] = [
     slug: 'addizionali',
     sezione: 'tasse',
     titolo: 'Regional and municipal surcharges',
-    descrizione: 'What regional and municipal surcharges are, how they add to IRPEF (income tax), how the exemption thresholds work and where to check them.',
+    descrizione: 'What regional and municipal surcharges are, how they add to IRPEF (income tax), how the exemption thresholds work and where to check them. Guida',
     sommario:
       'IRPEF (Italian personal income tax) is not the only income tax. Region and municipality each add a share, with different rules.',
     minuti: 3,
@@ -170,7 +170,7 @@ export const tasse: Articolo[] = [
     slug: 'chi-deve-dichiarare',
     sezione: 'tasse',
     titolo: 'Who must file an Italian tax return',
-    descrizione: 'Who must file an Italian tax return, when no tax is due, and which income types, withholdings and deadlines you should check.',
+    descrizione: 'Who must file an Italian tax return, when no tax is due, and which income types, withholdings and deadlines you should check. Only one. Guida',
     sommario:
       'Only one employer and no other income: you often do not have to file. Other times the duty is there, even if the employer has already withheld the taxes.',
     minuti: 3,
@@ -251,7 +251,7 @@ export const tasse: Articolo[] = [
     slug: '730-precompilato',
     sezione: 'tasse',
     titolo: 'The pre-filled Form 730, step by step',
-    descrizione: 'How the pre-filled Form 730 (Italian tax return) works, how to accept or edit it, the deadlines and what to check before you send it.',
+    descrizione: 'How the pre-filled Form 730 (Italian tax return) works, how to accept or edit it, the deadlines and what to check before you send it. Guida pratica',
     sommario:
       'The Agenzia delle Entrate (Italian tax agency) prepares the return with the data it already has. Your job is to check, not to copy.',
     minuti: 3,
