@@ -16,6 +16,7 @@ interface Props {
 
 const { title, description, ogType = 'website', breadcrumb = [], jsonLd = [], noindex = false, ultimaModifica } = Astro.props;
 const percorso = Astro.url.pathname;
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
 const isEn = percorso === '/en' || percorso.startsWith('/en/');
 const T = isEn
   ? {
@@ -172,98 +173,35 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
     <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title={T.rssTitolo} href="/rss.xml" />
 
+    <slot name="head" />
     <!-- Il carattere è servito dal sito: nessuna richiesta a Google Fonts. -->
+    {adsenseClient && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`} crossorigin="anonymous"></script>}
+
     {dati.map((dato) => <script type="application/ld+json" set:html={JSON.stringify(dato)} />)}
   </head>
   <body>
-    <a class="salto" href="#contenuto">{T.salto}</a>
-
+    <a href="#contenuto" class="salto">{T.salto}</a>
     <header class="testata">
-      <div class="contenitore testata-interna">
-        <a class="marchio" href={isEn ? '/en/' : '/'}>Soldi<span>Chiari</span></a>
-        <div class="testata-destra">
-          <nav class="nav" aria-label={T.nav}>
-            {
-              NAV.map((voce) => {
-                const href = isEn ? (voce.href === '/segreti/' ? '/en/secrets/' : voce.href === '/mondo/' ? '/en/world/' : `/en${voce.href}`) : voce.href;
-                const pagina = percorso === href;
-                const sezione = !pagina && percorso.startsWith(href);
-                return (
-                  <a href={href} aria-current={pagina ? 'page' : sezione ? 'true' : undefined}>
-                    {voce.label}
-                  </a>
-                );
-              })
-            }
-          </nav>
-          <RicercaGlobale lingua={isEn ? 'en' : 'it'} />
-          <a
-            class="lingua"
-            href={isEn ? percorsoItLink : percorsoEn}
-            hreflang={isEn ? 'it' : 'en'}
-            lang={isEn ? 'it' : 'en'}
-            aria-label={`${T.cambiaLingua}: ${isEn ? 'Italiano' : 'English'}`}
-          >
-            {isEn ? 'Italiano' : 'English'}
+      <div class="contenitore testata-griglia">
+        <a href={isEn ? '/en/' : '/'} class="marchio-link" aria-label={T.marchioHome}>
+          <span class="marchio">Soldi<span>Chiari</span></span>
+        </a>
+        <nav aria-label={T.nav} class="navigazione">
+          {NAV.map((voce) => (
+            <a href={isEn ? `/en${voce.href}` : voce.href}>{voce.label}</a>
+          ))}
+        </nav>
+        <div class="testata-azioni">
+          <a class="lingua" href={isEn ? percorsoItLink : percorsoEn} hreflang={isEn ? 'it' : 'en'} lang={isEn ? 'it' : 'en'}>
+            {isEn ? 'IT' : 'EN'}
           </a>
+          <button type="button" class="apri-ricerca link-bottone" aria-label="Search" aria-haspopup="dialog">{isEn ? 'Search' : 'Cerca'}</button>
         </div>
       </div>
     </header>
-
-    <style is:global>
-      .testata-destra {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 4px 24px;
-      }
-
-      @media (max-width: 699px) {
-        .testata-destra {
-          display: contents;
-        }
-
-        .testata-destra .nav {
-          order: 3;
-          flex: 1 1 100%;
-        }
-
-        .testata-interna > [data-apri-ricerca] {
-          order: 2;
-          margin-left: auto;
-        }
-      }
-
-      .lingua {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 6px 10px;
-        font-size: 0.875rem;
-        font-weight: 600;
-        color: var(--carta);
-        border: 1px solid var(--tenue);
-        border-radius: var(--r);
-        text-decoration: none;
-      }
-
-      .lingua:hover {
-        border-color: var(--oro);
-        color: var(--oro);
-      }
-
-      .piede .lingua-piede {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        font-weight: 600;
-      }
-    </style>
-
     <main id="contenuto">
       <slot />
     </main>
-
     <footer class="piede">
       <div class="contenitore piede-griglia">
         <div>
@@ -328,230 +266,90 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
       id="consenso"
       class="consenso"
       role="dialog"
-      aria-labelledby="consenso-titolo"
-      aria-describedby="consenso-testo"
+      aria-modal="true"
+      aria-label={T.consensoAlt}
       hidden
     >
-      <div class="consenso-interno">
-        <p id="consenso-titolo" class="consenso-titolo">{T.consensoAlt}</p>
-        <p id="consenso-testo" class="consenso-testo">
-          {T.consensoTesto} <a href={isEn ? '/en/cookie/' : '/cookie/'}>{T.consensoLink}</a>{T.consensoFine}
-        </p>
-        <div class="consenso-bottoni">
-          <button type="button" class="consenso-btn" data-consenso="granted">{T.accetta}</button>
-          <button type="button" class="consenso-btn" data-consenso="denied">{T.rifiuta}</button>
+      <div class="consenso-contenuto">
+        <p class="piccolo" style="margin:0 0 4px;font-weight:600">{T.consensoAlt}</p>
+        <p class="piccolo tenue" style="margin:0 0 12px">{T.consensoTesto} <a href={isEn ? '/en/cookie/' : '/cookie/'}>{T.consensoLink}</a> {T.consensoFine}</p>
+        <div class="consenso-azioni">
+          <button type="button" class="bottone-primario" data-consenso-accetta>{T.accetta}</button>
+          <button type="button" class="bottone-secondario" data-consenso-rifiuta>{T.rifiuta}</button>
         </div>
       </div>
     </div>
 
     <script is:inline>
-      document.addEventListener('click', async function (evento) {
-        var bottone = evento.target.closest('[data-copia]');
-        if (!bottone) return;
-        var calcolatore = bottone.closest('.calcolatore');
-        var risultato = calcolatore ? calcolatore.querySelector('[data-risultato]') : null;
-        var testo = risultato ? (risultato.textContent || '').trim() : '';
-        var esito = calcolatore ? calcolatore.querySelector('[data-copia-esito]') : null;
-        var inInglese = document.documentElement.lang === 'en';
-        var nomiCalcolatori = { bolletta: 'bolletta', gas: 'gas', bioraria: 'bioraria', isee: 'isee', mutuo: 'mutuo', stipendio: 'stipendio', irpef: 'irpef', elettrodomestico: 'elettrodomestici' };
-        var nomeCalcolatore = '';
-        if (calcolatore) {
-          for (var chiave in nomiCalcolatori) {
-            if (calcolatore.hasAttribute('data-calcolatore-' + chiave)) { nomeCalcolatore = nomiCalcolatori[chiave]; break; }
-          }
-        }
-        try {
-          if (navigator.clipboard) await navigator.clipboard.writeText(testo);
-          if (esito) esito.textContent = inInglese ? 'Copied' : 'Copiato';
-        } catch (e) {
-          if (esito) esito.textContent = inInglese ? 'Not copied' : 'Non copiato';
-        }
-        if (nomeCalcolatore && testo && testo !== '—' && typeof window.nottraTrack === 'function') {
-          window.nottraTrack('copia_risultato', { calcolatore: nomeCalcolatore });
-        }
-        setTimeout(function () { if (esito) esito.textContent = ''; }, 2000);
-      });
-    </script>
-    <script is:inline>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/sw.js').catch(function () {});
-        });
-      }
-    </script>
-    <script is:inline>
       (function () {
+        var CONSENSO_KEY = 'nottra-consent';
         var GA_ID = 'G-GGCT5RKW4X';
-        var CHIAVE = 'nottra-consent';
         var banner = document.getElementById('consenso');
-        var caricato = false;
-        window.nottraTrack = function (nome, parametri) {
-          if (window.__nottraAnalyticsLoaded !== true) return;
-          if (typeof window.gtag !== 'function') return;
-          window.gtag('event', nome, parametri || {});
-        };
+        var accettaBtn = banner && banner.querySelector('[data-consenso-accetta]');
+        var rifiutaBtn = banner && banner.querySelector('[data-consenso-rifiuta]');
+        var apriBtns = document.querySelectorAll('.apri-consenso');
+        var apriRicerca = document.querySelector('.apri-ricerca');
+        var dialog = document.getElementById('ricerca-dialog');
 
-        function leggi() {
+        function leggiConsenso() {
           try {
-            var grezzo = localStorage.getItem(CHIAVE);
-            if (!grezzo) return null;
-            var dati = JSON.parse(grezzo);
-            if (dati && (dati.scelta === 'granted' || dati.scelta === 'denied')) return dati.scelta;
-            return null;
+            return JSON.parse(localStorage.getItem(CONSENSO_KEY) || 'null');
           } catch (e) {
             return null;
           }
         }
 
-        function scrivi(scelta) {
+        function salvaConsenso(valore) {
           try {
-            localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: new Date().toISOString() }));
+            localStorage.setItem(CONSENSO_KEY, JSON.stringify({ v: valore, t: Date.now() }));
           } catch (e) {}
         }
 
-        function mostra() {
-          if (!banner) return;
-          banner.hidden = false;
-          var primo = banner.querySelector('[data-consenso="granted"]');
-          if (primo) primo.focus();
-        }
-
-        function nascondi() {
-          if (banner) banner.hidden = true;
-        }
-
-        function caricaGa() {
-          if (caricato) return;
-          caricato = true;
-          window.dataLayer = window.dataLayer || [];
-          window.gtag = function () {
-            window.dataLayer.push(arguments);
-          };
-          window.gtag('consent', 'default', {
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied',
-            analytics_storage: 'denied',
-          });
+        function caricaGA() {
+          if (window.__gaCaricato) return;
+          window.__gaCaricato = true;
           var s = document.createElement('script');
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
           document.head.appendChild(s);
-          window.gtag('js', new Date());
-          window.gtag('consent', 'update', {
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied',
-            analytics_storage: 'granted',
-          });
-          window.gtag('config', GA_ID, { anonymize_ip: true });
-          window.__nottraAnalyticsLoaded = true;
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', GA_ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
         }
 
-        function pulisciCookieGa() {
-          var biscotti = document.cookie ? document.cookie.split(';') : [];
-          var parti = location.hostname.split('.');
-          biscotti.forEach(function (voce) {
-            var nome = voce.split('=')[0].trim();
-            if (nome.indexOf('_ga') !== 0) return;
-            document.cookie = nome + '=; Max-Age=0; path=/';
-            for (var i = 0; i < parti.length - 1; i += 1) {
-              var dominio = '.' + parti.slice(i).join('.');
-              document.cookie = nome + '=; Max-Age=0; path=/; domain=' + dominio;
-            }
-          });
+        function applicaConsenso(valore) {
+          if (valore === 'accetta') caricaGA();
         }
 
-        function fermaGa() {
-          window.__nottraAnalyticsLoaded = false;
-          if (typeof window.gtag === 'function') {
-            window.gtag('consent', 'update', {
-              ad_storage: 'denied',
-              ad_user_data: 'denied',
-              ad_personalization: 'denied',
-              analytics_storage: 'denied',
-            });
-          }
-          pulisciCookieGa();
-        }
-
-        function applica(scelta) {
-          scrivi(scelta);
-          nascondi();
-          if (scelta === 'granted') {
-            if (caricato && typeof window.gtag === 'function') {
-              window.gtag('consent', 'update', {
-                ad_storage: 'denied',
-                ad_user_data: 'denied',
-                ad_personalization: 'denied',
-                analytics_storage: 'granted',
-              });
-            } else {
-              caricaGa();
-            }
-          } else {
-            fermaGa();
-          }
-        }
-
-        function avvia() {
-          var scelta = leggi();
-          if (scelta === 'granted') caricaGa();
-          if (scelta === null) mostra();
-        }
-
-        document.addEventListener('click', function (evento) {
-          var bottone = evento.target.closest('[data-consenso]');
-          if (bottone) {
-            applica(bottone.getAttribute('data-consenso'));
-            return;
-          }
-          var apri = evento.target.closest('.apri-consenso');
-          if (apri) {
-            evento.preventDefault();
-            mostra();
-          }
-        });
-
-        document.addEventListener('keydown', function (evento) {
-          if (evento.key === 'Escape' && banner && !banner.hidden && leggi() !== null) nascondi();
-        });
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', avvia);
+        var stato = leggiConsenso();
+        if (!stato) {
+          if (banner) banner.hidden = false;
         } else {
-          avvia();
+          applicaConsenso(stato.v);
         }
-      })();
-    </script>
-    <script is:inline>
-      (function () {
-        var nomi = { bolletta: 'bolletta', gas: 'gas', bioraria: 'bioraria', isee: 'isee', mutuo: 'mutuo', stipendio: 'stipendio', irpef: 'irpef', elettrodomestico: 'elettrodomestici' };
-        function nomeDi(calcolatore) {
-          for (var chiave in nomi) {
-            if (calcolatore.hasAttribute('data-calcolatore-' + chiave)) return nomi[chiave];
-          }
-          return '';
-        }
+
+        if (accettaBtn)
+          accettaBtn.addEventListener('click', function () {
+            salvaConsenso('accetta');
+            if (banner) banner.hidden = true;
+            applicaConsenso('accetta');
+          });
+        if (rifiutaBtn)
+          rifiutaBtn.addEventListener('click', function () {
+            salvaConsenso('rifiuta');
+            if (banner) banner.hidden = true;
+          });
+        apriBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (banner) banner.hidden = false;
+          });
+        });
+
+        // Ricerca globale
         function avvia() {
-          var calcolatori = document.querySelectorAll('.calcolatore');
-          for (var i = 0; i < calcolatori.length; i += 1) {
-            (function (calcolatore) {
-              var nome = nomeDi(calcolatore);
-              var uscita = calcolatore.querySelector('[data-risultato]');
-              if (!nome || !uscita) return;
-              var inviato = false;
-              function controlla() {
-                if (inviato) return;
-                var testo = (uscita.textContent || '').trim();
-                if (!testo || testo === '—' || testo === '-') return;
-                inviato = true;
-                if (typeof window.nottraTrack === 'function') window.nottraTrack('calcolatore_uso', { calcolatore: nome });
-              }
-              new MutationObserver(controlla).observe(uscita, { childList: true, characterData: true, subtree: true });
-              controlla();
-            })(calcolatori[i]);
-          }
+          if (typeof window.inizializzaRicerca === 'function') window.inizializzaRicerca();
         }
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia);
         else avvia();
