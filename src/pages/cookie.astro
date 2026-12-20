@@ -1,1 +1,105 @@
-PLACEHOLDER
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Cookie | Soldi Chiari"
+  description="Cookie di Soldi Chiari: Google Analytics parte solo se accetti il banner. Cosa resta nel browser, i cookie _ga e come cambiare scelta."
+  breadcrumb={[{ nome: 'Cookie', path: '/cookie/' }]}
+>
+  <div class="contenitore-stretto" style="padding-block:48px">
+    <h1>Cookie</h1>
+    <p class="sommario tenue" style="margin-top:12px">
+      Il sito non usa cookie di profilazione. Google Analytics parte solo dopo l’Accetta. Le checklist restano nel
+      browser.
+    </p>
+
+    <section class="blocco">
+      <h2>Cosa resta nel browser</h2>
+      <ul class="voci" style="margin-top:16px">
+        <li class="voce">
+          <span class="voce-nome num">nottra-consent</span>
+          <span class="voce-significato">
+            La scelta fatta sul banner: accetta o rifiuta, con data e ora. Tipo: tecnico, in localStorage. Durata: fino a
+            quando non cancelli i dati del sito.
+          </span>
+          <span class="voce-esito" data-esito="non-evitabile">Tecnico</span>
+        </li>
+        <li class="voce">
+          <span class="voce-nome num">sc-checklist</span>
+          <span class="voce-significato">
+            Quali caselle hai spuntato nelle checklist. Tipo: tecnico, in localStorage. Durata: fino a quando non cancelli
+            i dati del sito.
+          </span>
+          <span class="voce-esito" data-esito="non-evitabile">Tecnico</span>
+        </li>
+        <li class="voce">
+          <span class="voce-nome num">_ga, _ga_G-GGCT5RKW4X</span>
+          <span class="voce-significato">
+            Google Analytics: un numero casuale per distinguere un browser e contare le visite. Tipo: statistico. Durata:
+            di norma fino a 2 anni. Si installa solo se premi Accetta.
+          </span>
+          <span class="voce-esito" data-esito="dipende">Solo se accetti</span>
+        </li>
+      </ul>
+      <p class="piccolo tenue" style="margin-top:12px">
+        Le checklist e la scelta sul banner non identificano nessuno e non vengono inviate a noi. I cookie statistici
+        servono a contare le visite e l’uso di calcolatori e pulsanti principali, solo dopo consenso; la pubblicità personalizzata è disattivata.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Cosa non facciamo</h2>
+      <ul class="lista-frecce" style="margin-top:12px">
+        <li>Nessuno strumento di analisi prima del tuo consenso.</li>
+        <li>Nessuna newsletter e nessun modulo che invii dati.</li>
+        <li>
+          Nessuna richiesta a Google Fonts o ad altri server di caratteri: il carattere arriva insieme al sito.
+        </li>
+      </ul>
+    </section>
+
+    <section class="blocco">
+      <h2>Pubblicità</h2>
+      <p style="margin-top:12px">
+        Il sito può mostrare annunci di Google AdSense come fornitore terzo. Google usa cookie, tra cui DoubleClick, per
+        mostrare annunci in base alle visite precedenti a questo o ad altri siti. La pubblicità personalizzata si
+        disattiva su <a href="https://adssettings.google.com" rel="noopener">https://adssettings.google.com</a> e su
+        <a href="https://www.youronlinechoices.eu" rel="noopener">https://www.youronlinechoices.eu</a>. Il dettaglio è
+        nella pagina <a href="/privacy/">privacy</a>.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Come funziona il banner</h2>
+      <p style="margin-top:12px">
+        Alla prima visita compare un banner in fondo alla pagina. Con Accetta carichiamo Google Analytics. Con Rifiuta
+        non parte nulla. La scelta resta in memoria e non ti chiediamo di nuovo.
+      </p>
+      <p style="margin-top:12px">
+        Puoi cambiare scelta dal link «Preferenze cookie» in fondo a ogni pagina. Se rifiuti, cancelliamo i cookie
+        statistici già presenti e fermiamo il caricamento. Per eliminarli del tutto puoi usare anche le impostazioni del
+        browser.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Chi tratta i dati</h2>
+      <p style="margin-top:12px">
+        Il titolare è il progetto editoriale Soldi Chiari, parte di NOTTRA (il progetto di cui Soldi Chiari fa parte). Il
+        fornitore di hosting è Cloudflare. Le
+        statistiche, se accettate, sono gestite da Google Ireland Limited. Per richieste scrivi a
+        <a href="mailto:contact@nottra.is-a.dev">contact@nottra.is-a.dev</a>. Il dettaglio è nella pagina
+        <a href="/privacy/">privacy</a>.
+      </p>
+    </section>
+
+    <section class="blocco">
+      <h2>Link esterni</h2>
+      <p style="margin-top:12px">
+        I link alle fonti ufficiali portano a siti di terzi, con le loro regole su cookie e dati. Quando esci da Soldi
+        Chiari valgono le informative di quei siti.
+      </p>
+    </section>
+  </div>
+</Base>
