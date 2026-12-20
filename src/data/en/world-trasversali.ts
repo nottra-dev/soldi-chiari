@@ -12,7 +12,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'Buying a house abroad takes 7 steps: budget, search, legal check, financing, contract, deed, registration.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand the 7 steps of buying abroad.',
       'It also helps you know what costs and pitfalls to expect.',
@@ -115,7 +115,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'To buy a house abroad you need a local account, international transfers and attention to currency exchange and costs.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand how to pay for a house abroad.',
       'It also helps you know the costs and timelines of international transfers.',
@@ -208,7 +208,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'If you are resident in Italy and have a house abroad, you must declare it in the RW form and pay IVIE (1.06%).',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand the RW form and IVIE (1.06%).',
       'It also helps you know how to declare rental income.',
@@ -306,7 +306,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'A mortgage in foreign currency can have lower rates, but exchange risk can cost dearly. Evaluate carefully before signing.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand the advantages and risks of a foreign currency mortgage.',
       'It also helps you know when it pays off and when not.',
@@ -399,7 +399,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'Bilateral treaties avoid double taxation. But you must declare correctly and use tax credits.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand how bilateral treaties avoid double taxation.',
       'It also helps you know how to use tax credits.',
@@ -492,7 +492,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'Buying to let abroad can give better yields, but taxes and rules vary greatly by country.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand yields and taxes for buy to let.',
       'It also helps you know the rules by country.',
@@ -585,7 +585,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'Beyond the price and taxes, buying a house abroad has hidden costs: notary, agent, surveyor, translations, travel.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand the hidden costs of buying.',
       'It also helps you know how much extra budget you need.',
@@ -678,7 +678,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'Buying a house abroad does not automatically make you a tax resident. But if you live there, the rules change.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand when a house makes you a tax resident.',
       'It also helps you know the differences by country.',
@@ -771,7 +771,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'Selling a house abroad involves taxable capital gains. Rules vary by country. In the USA there is FIRPTA (15% withheld).',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand capital gains and taxes on sale.',
       'It also helps you know how FIRPTA works in the USA.',
@@ -869,7 +869,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'International succession follows the law of the habitual residence of the deceased (EU Regulation 650/2012). But taxes vary by country.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand the law applicable to succession.',
       'It also helps you know taxes by country.',
@@ -962,7 +962,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'Monaco, Luxembourg and Andorra have special tax regimes. But entry costs are very high. Here are the facts.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand the tax regimes of Monaco, Luxembourg, Andorra.',
       'It also helps you know the real entry costs.',
@@ -1060,7 +1060,7 @@ export const worldTrasversali: Articolo[] = [
     sommario:
       'Here are the 10 most common and costly mistakes in buying a house abroad. Avoid them and save thousands of euros.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you know the 10 most costly mistakes.',
       'It also helps you know how to avoid them.',
