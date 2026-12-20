@@ -507,26 +507,24 @@ export const initAssistant = (lang: AssistantLang) => {
 
   const quickButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-quick]'));
   quickButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const mode = button.dataset.mode;
-      if (mode) setMode(mode);
-      const fill = button.dataset.fill;
-      const immediate = button.dataset.send;
-      if (typeof immediate === 'string' && immediate) {
-        input.value = immediate.slice(0, MAX_MESSAGE);
-        updateCount();
-        void send(immediate, 'rapida');
-        return;
-      }
-      let value = fill ?? '';
-      if (value && !/\s$/.test(value)) value += ' ';
-      input.value = value.slice(0, MAX_MESSAGE);
+    const mode = button.dataset.mode;
+    if (mode) setMode(mode);
+    const fill = button.dataset.fill;
+    const immediate = button.dataset.send;
+    if (typeof immediate === 'string' && immediate) {
+      input.value = immediate.slice(0, MAX_MESSAGE);
       updateCount();
-      setHint('');
-      input.focus();
-      input.setSelectionRange(input.value.length, input.value.length);
-      announce(ui.quickFilled);
-    });
+      void send(immediate, 'rapida');
+      return;
+    }
+    let value = fill ?? '';
+    if (value && !/\s$/.test(value)) value += ' ';
+    input.value = value.slice(0, MAX_MESSAGE);
+    updateCount();
+    setHint('');
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+    announce(ui.quickFilled);
   });
 
   const helpDialog = document.getElementById('chat-help-dialog') as HTMLDialogElement | null;
