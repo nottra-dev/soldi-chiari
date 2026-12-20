@@ -5,7 +5,8 @@ import Checklist from '../../components/Checklist.astro';
 import CalcolatoreBolletta from '../../components/CalcolatoreBolletta.astro';
 import CalcolatoreIrpef from '../../components/CalcolatoreIrpef.astro';
 import CalcolatoreElettrodomestico from '../../components/CalcolatoreElettrodomestico.astro';
-import IndiceLaterale from '../../components/IndiceLaterale.astro';
+import IndiceGuida from '../../components/IndiceGuida.astro';
+import SegnalazioneGuida from '../../components/SegnalazioneGuida.astro';
 import { guide, percorso, sezioneDi } from '../../data/guide';
 import { spiegazioneDi } from '../../data/spiegazioni';
 import { sempliciGuide } from '../../data/semplice';
@@ -22,6 +23,17 @@ const sezione = sezioneDi(guida.sezione);
 const s = spiegazioneDi(guida.slug);
 const semplice = sempliciGuide[guida.slug];
 const tabella = s.tabella ?? guida.tabella;
+
+const altreGuide = guide.filter((g) => g.slug !== guida.slug);
+const stessaSezione = altreGuide.filter((g) => g.sezione === guida.sezione);
+const altreSezioni = altreGuide.filter((g) => g.sezione !== guida.sezione);
+const guideCollegate = [...stessaSezione, ...altreSezioni].slice(0, 3);
+const calcolatoreLink =
+  guida.widget === 'bolletta'
+    ? '/calcolatori/bolletta/'
+    : guida.widget === 'irpef'
+      ? '/calcolatori/stipendio-netto/'
+      : null;
 
 const indice = [
   ...(semplice ? [{ id: 'esempio', label: 'Un esempio con numeri' }] : []),
@@ -76,6 +88,7 @@ const faqLd = s.faq?.length
   jsonLd={faqLd ? [articoloLd, faqLd] : [articoloLd]}
 >
   <article>
+    <div class="barra-avanzamento" aria-hidden="true"><span></span></div>
     <header class="contenitore-stretto articolo-testata">
       <nav aria-label="Percorso" class="briciole">
         <ol>
@@ -94,6 +107,7 @@ const faqLd = s.faq?.length
       </p>
     </header>
 
+    {indice.length >= 3 && <IndiceGuida voci={indice} />}
     <div class="contenitore articolo-griglia">
       <div class="articolo-corpo">
         <section class="blocco" style="margin-top:0" aria-labelledby="in-breve">
@@ -300,9 +314,31 @@ const faqLd = s.faq?.length
             </p>
           </div>
         </section>
-      </div>
 
-      <IndiceLaterale voci={indice} />
+        <section class="blocco" aria-labelledby="guide-collegate">
+          <h2 id="guide-collegate">Guide collegate</h2>
+          <div class="link-utili" style="margin-top:16px">
+            {guideCollegate.map((g) => (
+              <div class="link-utile">
+                <a href={percorso(g)}>
+                  <strong>{g.titolo}</strong>
+                  <span class="perche">{g.sommario}</span>
+                </a>
+              </div>
+            ))}
+            {calcolatoreLink && (
+              <div class="link-utile">
+                <a href={calcolatoreLink}>
+                  <strong>Calcolatore</strong>
+                  <span class="perche">Fai il conto con i tuoi numeri.</span>
+                </a>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <SegnalazioneGuida slug={guida.slug} />
+      </div>
     </div>
   </article>
 </Base>

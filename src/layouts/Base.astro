@@ -368,6 +368,24 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
     </script>
     <script is:inline>
       (function () {
+        var span = document.querySelector('.barra-avanzamento > span');
+        if (!span) return;
+        function aggiorna() {
+          var h = document.documentElement;
+          var scrolled = h.scrollTop || document.body.scrollTop || 0;
+          var total = (h.scrollHeight || document.body.scrollHeight) - (h.clientHeight || window.innerHeight);
+          var pct = total > 0 ? (scrolled / total * 100) : 0;
+          if (pct < 0) pct = 0;
+          if (pct > 100) pct = 100;
+          span.style.width = pct + '%';
+        }
+        window.addEventListener('scroll', aggiorna, { passive: true });
+        window.addEventListener('resize', aggiorna);
+        aggiorna();
+      })();
+    </script>
+    <script is:inline>
+      (function () {
         var isEn = document.documentElement.lang === 'en';
         var txtClear = isEn ? 'Clear saved data' : 'Cancella dati salvati';
         var txtPrint = isEn ? 'Save as PDF' : 'Salva in PDF';

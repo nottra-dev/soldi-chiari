@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import IndiceGuida from '../../components/IndiceGuida.astro';
+import SegnalazioneGuida from '../../components/SegnalazioneGuida.astro';
 
 const title = 'Autolettura: come si fa e cosa succede se sbagli | Soldi Chiari';
 const description = 'Quando serve l’autolettura, entro quando va comunicata, cosa deve scrivere il fornitore in bolletta e cosa succede se il numero è sbagliato o arriva tardi.';
@@ -9,10 +11,23 @@ const breadcrumb = [
   { nome: 'Autolettura: come si fa e cosa succede se sbagli', path: '/trucchi/autolettura-luce-gas/' },
 ];
 const jsonLd = [{"@context": "https://schema.org", "@type": "Article", "headline": "Autolettura: come si fa e cosa succede se sbagli", "description": "Quando serve l’autolettura, entro quando va comunicata, cosa deve scrivere il fornitore in bolletta e cosa succede se il numero è sbagliato o arriva tardi.", "inLanguage": "it-IT", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "Soldi Chiari"}, "publisher": {"@type": "Organization", "name": "Soldi Chiari"}, "mainEntityOfPage": "https://soldi-chiari.pages.dev/trucchi/autolettura-luce-gas/"}];
+
+const indice = [
+  { id: 'due-righe', label: 'In due righe' },
+  { id: 'esempio', label: 'Un esempio con numeri' },
+  { id: 'parole-semplici', label: 'In parole semplici' },
+  { id: 'passi', label: 'Cosa fare in pratica' },
+  { id: 'quanto-vale', label: 'Quanto ci vuole e quanto vale' },
+  { id: 'limiti', label: 'Quando non funziona' },
+  { id: 'se-sbagli', label: 'Se sbagli' },
+  { id: 'link-titolo', label: 'Due passi avanti' },
+  { id: 'fonti', label: 'Le fonti ufficiali' },
+];
 ---
 
 <Base title={title} description={description} ogType='article' breadcrumb={breadcrumb} jsonLd={jsonLd}>
   <article>
+    <div class="barra-avanzamento" aria-hidden="true"><span></span></div>
     <header class='contenitore-stretto articolo-testata'>
       <nav aria-label='Percorso' class='briciole'>
         <ol>
@@ -33,6 +48,8 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "Article", "headline
         <p class='piccolo'>Norme e importi cambiano. Questa pagina è verificata al 11 dicembre 2026: prima di agire, controlla la fonte ufficiale in fondo e il tuo caso.</p>
       </div>
     </header>
+
+    {indice.length >= 3 && <IndiceGuida voci={indice} />}
 
     <div class='contenitore-stretto' style='padding-block:40px'>
       <section class='blocco' style='margin-top:0' aria-labelledby='due-righe'>
@@ -170,6 +187,8 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "Article", "headline
           <p class='piccolo'>Informazione, non consulenza: verifica la fonte ufficiale e il tuo caso prima di agire. Soldi Chiari non conosce la tua situazione e non dà consigli personalizzati.</p>
         </div>
       </section>
+
+      <SegnalazioneGuida slug="autolettura-luce-gas" />
     </div>
   </article>
 </Base>
