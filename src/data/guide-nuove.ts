@@ -12,7 +12,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'Cambiare fornitore e chiudere la fornitura sono due cose diverse. Il recesso è gratuito, ma per cessare la fornitura serve una comunicazione scritta.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a capire se per cambiare fornitore devi mandare una disdetta o se ci pensa il nuovo fornitore.',
       'Serve anche a chiudere la fornitura senza penali e senza sorprese sull’ultima bolletta.',
@@ -131,7 +131,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'Una truffa non chiede sempre soldi: a volte chiede solo un “sì” al telefono. Il resto è un contratto che non hai firmato e una bolletta più alta.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a riconoscere le offerte telefoniche sospette prima di dire sì o condividere dati.',
       'Serve anche a reagire quando scopri un contratto non richiesto o una voce che non riconosci in bolletta.',
@@ -245,7 +245,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'Una spesa detraibile non si rimborsa: riduce l’imposta. Per molte voci si detrae il 19% e c’è un tetto da rispettare.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a sapere quali spese riducono l’IRPEF e fino a quale importo.',
       'Serve anche a controllare il Modello 730/2026 prima di accettarlo o inviarlo.',
@@ -359,7 +359,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'Un conto senza canone non è sempre gratis, e una carta gratuita può costare cara. La differenza sta nelle condizioni e in come la usi.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a capire quando il conto di base è gratuito e quando paghi solo il bollo.',
       'Serve anche a distinguere carta di debito, carta di credito a saldo e carta revolving.',
@@ -483,7 +483,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'Due confezioni con lo stesso prodotto non hanno lo stesso prezzo. Il numero che le mette a confronto è il prezzo al chilo o al litro.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a confrontare due prodotti di formati diversi senza farsi ingannare dallo sconto.',
       'Serve anche a capire perché il prezzo dello scaffale e quello della confezione non bastano.',
@@ -597,7 +597,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'Il fondo pensione è un risparmio per la pensione che si può dedurre dal reddito. Nel 2026 il tetto annuo è salito a 5.300 €.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a capire quanto puoi versare e quanto risparmi di imposte.',
       'Serve anche a sapere come vengono tassati rendimenti, TFR e prestazione finale.',
@@ -706,7 +706,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'Un contratto si firma in due minuti e si subisce per anni. Prima di firmare, cerca tre cose: prezzo totale, durata e clausole che cambiano le regole.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a riconoscere clausole sbilanciate e costi che non compaiono nel prezzo pubblicizzato.',
       'Serve anche a sapere quando puoi recedere e cosa fare se il contratto contiene una clausola nulla.',
@@ -830,7 +830,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'Con i requisiti prima casa, l’imposta di registro scende dal 9% al 2%. Ma serve la residenza nel comune giusto e non devi avere altre case con gli stessi benefici.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a calcolare le imposte dell’acquisto e a capire se hai i requisiti.',
       'Serve anche a distinguere le agevolazioni ordinarie dal bonus under 36, che non risulta attivo per gli atti del 2026.',
@@ -959,7 +959,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'La Certificazione Unica è il riepilogo di quello che il datore ha pagato e trattenuto. Serve per controllare la busta paga e per compilare il 730.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a capire se i redditi e le ritenute scritti nella CU coincidono con la busta paga.',
       'Serve anche a compilare il 730 e a controllare il conguaglio IRPEF.',
@@ -1073,7 +1073,7 @@ export const guideNuove: Articolo[] = [
     sommario:
       'L’estratto conto contributivo elenca i contributi accreditati. Controllarlo prima della pensione serve a correggere periodi mancanti o errori.',
     minuti: 3,
-    aggiornato: '16 dicembre 2026',
+    verificato: '16 dicembre 2026',
     aCosaServe: [
       'Serve a verificare che ogni periodo di lavoro sia registrato con il datore e i contributi giusti.',
       'Serve anche a chiedere la rettifica prima che un errore riduca la futura pensione.',
