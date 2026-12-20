@@ -1,0 +1,81 @@
+---
+interface Props { id?: string; }
+const { id = 'calc-aumento-stipendio' } = Astro.props;
+---
+<section class="calcolatore" data-calcolatore-aumento-stipendio aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>Salary increase simulator</h2>
+  <p class="piccolo tenue" style="margin-top:8px">Enter your current and new gross salary (RAL). The calculator estimates monthly net pay (on 12 or 14 months) and the difference, with 2026 IRPEF and INPS at 9.19%.</p>
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo"><label for={`${id}-ral-att`}>Current gross salary (€)</label><input id={`${id}-ral-att`} name="ralAtt" type="text" inputmode="decimal" placeholder="30000" /></div>
+    <div class="campo"><label for={`${id}-ral-nuova`}>New gross salary (€)</label><input id={`${id}-ral-nuova`} name="ralNuova" type="text" inputmode="decimal" placeholder="35000" /></div>
+    <div class="campo">
+      <label for={`${id}-mens`}>Months paid</label>
+      <select id={`${id}-mens`} name="mens">
+        <option value="12" selected>12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+      </select>
+    </div>
+  </form>
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale"><span class="valore" data-risultato>—</span><span class="piccolo tenue">yearly net difference</span></div>
+    <div class="dettaglio" data-dettaglio></div>
+  </div>
+  <details class="nota-calcolo" style="margin-top:16px"><summary><strong>How to work it out</strong></summary>
+    <p style="margin-top:8px">INPS contributions = gross salary × 9.19%. IRPEF taxable base = gross salary − contributions. IRPEF = 2026 brackets (23% up to €28,000, 35% from €28,001 to €50,000, 43% above). A work-dependent tax credit of about €1,955 is subtracted. Regional and local surcharges estimated at 2.5% overall. Net yearly pay = gross salary − contributions − IRPEF − surcharges. Monthly net = net yearly / months paid. Example: from €30,000 to €35,000 gross, net yearly pay rises by about €3,200, that is about €267 a month on 12 months.</p>
+  </details>
+</section>
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+      const radice = document.querySelector<HTMLElement>('[data-calcolatore-aumento-stipendio]')!;
+  if (radice) {
+    const ralAtt = radice.querySelector<HTMLInputElement>('[name="ralAtt"]');
+    const ralNuova = radice.querySelector<HTMLInputElement>('[name="ralNuova"]');
+    const mens = radice.querySelector<HTMLSelectElement>('[name="mens"]');
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const dett = radice.querySelector<HTMLElement>('[data-dettaglio]');
+    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    function irpef(imponibile: number) {
+      let imposta = 0;
+      const s1 = Math.min(imponibile, 28000);
+      imposta += s1 * 0.23;
+      if (imponibile > 28000) {
+        const s2 = Math.min(imponibile, 50000) - 28000;
+        imposta += s2 * 0.35;
+      }
+      if (imponibile > 50000) {
+        imposta += (imponibile - 50000) * 0.43;
+      }
+      return imposta;
+    }
+    function nettoAnnuo(ral: number) {
+      const contributi = ral * 0.0919;
+      const imponibile = ral - contributi;
+      const imp = irpef(imponibile);
+      const detrazione = 1955;
+      const addizionali = imponibile * 0.025;
+      return ral - contributi - Math.max(0, imp - detrazione) - addizionali;
+    }
+    function calcola() {
+      const a = numeroItaliano(ralAtt?.value || '');
+      const b = numeroItaliano(ralNuova?.value || '');
+      const m = Number(mens?.value || 12);
+      if (!Number.isFinite(a) || a < 0 || !Number.isFinite(b) || b < 0) { if (uscita) uscita.textContent = '—'; if (dett) dett.innerHTML = ''; return; }
+      const nettoA = nettoAnnuo(a);
+      const nettoB = nettoAnnuo(b);
+      const diffAnnuo = nettoB - nettoA;
+      const diffMensile = diffAnnuo / m;
+      if (uscita) uscita.textContent = euro.format(diffAnnuo);
+      if (dett) dett.innerHTML = `
+        <div><span>Current monthly net</span><span>${euro.format(nettoA / m)}</span></div>
+        <div><span>New monthly net</span><span>${euro.format(nettoB / m)}</span></div>
+        <div><span>Monthly difference</span><span>${euro.format(diffMensile)}</span></div>
+        <div><span>Yearly difference</span><span>${euro.format(diffAnnuo)}</span></div>
+      `;
+    }
+    [ralAtt, ralNuova].forEach((el) => el?.addEventListener('input', calcola));
+    mens?.addEventListener('change', calcola);
+    calcola();
+  }
+</script>

@@ -1,0 +1,52 @@
+---
+interface Props { id?: string; }
+const { id = 'calc-risparmio-annuale' } = Astro.props;
+---
+<section class="calcolatore" data-calcolatore-risparmio-annuale aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>How much you save in a year</h2>
+  <p class="piccolo tenue" style="margin-top:8px">Choose whether you set aside an amount every week or every month. The calculator works out the yearly total and, if you want, adds simple interest.</p>
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-freq`}>Frequency</label>
+      <select id={`${id}-freq`} name="freq">
+        <option value="settimanale" selected>Weekly</option>
+        <option value="mensile">Monthly</option>
+      </select>
+    </div>
+    <div class="campo"><label for={`${id}-importo`}>Amount set aside (€)</label><input id={`${id}-importo`} name="importo" type="text" inputmode="decimal" placeholder="50" /></div>
+    <div class="campo"><label for={`${id}-tasso`}>Gross yearly interest (%) — optional</label><input id={`${id}-tasso`} name="tasso" type="text" inputmode="decimal" placeholder="2" /></div>
+  </form>
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale"><span class="valore" data-risultato>—</span><span class="piccolo tenue">yearly amount set aside</span></div>
+    <div class="dettaglio" data-dettaglio></div>
+  </div>
+  <details class="nota-calcolo" style="margin-top:16px"><summary><strong>How to work it out</strong></summary>
+    <p style="margin-top:8px">Weekly: amount × 52. Monthly: amount × 12. With simple interest: capital × rate × years / 100, added to the capital. Example: €50 a week for a year = €2,600; at 2% gross you add €52 of interest, total €2,652.</p>
+  </details>
+</section>
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-risparmio-annuale]');
+  if (radice) {
+    const freq = radice.querySelector<HTMLSelectElement>('[name="freq"]');
+    const imp = radice.querySelector<HTMLInputElement>('[name="importo"]');
+    const tasso = radice.querySelector<HTMLInputElement>('[name="tasso"]');
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const dett = radice.querySelector<HTMLElement>('[data-dettaglio]');
+    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    function calcola() {
+      const i = numeroItaliano(imp?.value || '');
+      const t = numeroItaliano(tasso?.value || '');
+      if (!Number.isFinite(i) || i < 0) { if (uscita) uscita.textContent = '—'; if (dett) dett.innerHTML = ''; return; }
+      const periodi = freq?.value === 'mensile' ? 12 : 52;
+      const capitale = i * periodi;
+      const interesse = (Number.isFinite(t) && t >= 0) ? capitale * t / 100 : 0;
+      if (uscita) uscita.textContent = euro.format(capitale + interesse);
+      if (dett) dett.innerHTML = `<div><span>Amount paid in</span><span>${euro.format(capitale)}</span></div><div><span>Gross interest (${Number.isFinite(t)?t:0}%)</span><span>${euro.format(interesse)}</span></div><div><span>Total</span><span>${euro.format(capitale + interesse)}</span></div>`;
+    }
+    [freq, imp, tasso].forEach((el) => el?.addEventListener('input', calcola));
+    freq?.addEventListener('change', calcola);
+    calcola();
+  }
+</script>

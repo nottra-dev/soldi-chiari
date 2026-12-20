@@ -1,0 +1,134 @@
+---
+interface Props {
+  id?: string;
+}
+const { id = 'calc-spese-mensili' } = Astro.props;
+---
+<section class="calcolatore" data-calcolatore-spese-mensili aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>Your monthly spending</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Enter what you spend in each category per month. The calculator totals it, shows percentages and compares with the 50/30/20 rule.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo"><label for={`${id}-casa`}>Housing (rent or mortgage)</label><input id={`${id}-casa`} name="casa" type="text" inputmode="decimal" placeholder="800" /></div>
+    <div class="campo"><label for={`${id}-bollette`}>Bills</label><input id={`${id}-bollette`} name="bollette" type="text" inputmode="decimal" placeholder="150" /></div>
+    <div class="campo"><label for={`${id}-cibo`}>Food and groceries</label><input id={`${id}-cibo`} name="cibo" type="text" inputmode="decimal" placeholder="400" /></div>
+    <div class="campo"><label for={`${id}-trasporti`}>Transport</label><input id={`${id}-trasporti`} name="trasporti" type="text" inputmode="decimal" placeholder="120" /></div>
+    <div class="campo"><label for={`${id}-svago`}>Leisure</label><input id={`${id}-svago`} name="svago" type="text" inputmode="decimal" placeholder="200" /></div>
+    <div class="campo"><label for={`${id}-debiti`}>Debts (instalments)</label><input id={`${id}-debiti`} name="debiti" type="text" inputmode="decimal" placeholder="100" /></div>
+    <div class="campo"><label for={`${id}-altro`}>Other</label><input id={`${id}-altro`} name="altro" type="text" inputmode="decimal" placeholder="50" /></div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-risultato>—</span>
+      <span class="piccolo tenue">monthly total</span>
+    </div>
+    <div class="dettaglio" data-dettaglio></div>
+    <svg data-grafico width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Spending by category chart" style="margin-top:16px"></svg>
+    <p class="piccolo tenue" data-grafico-testo style="margin-top:8px"></p>
+    <div data-scenario style="margin-top:16px"></div>
+  </div>
+
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>How to work it out</strong></summary>
+    <p style="margin-top:8px">Add up the spending in every category: that is your monthly total. Multiply by 12 for the yearly total. Each category divided by the total gives its percentage. The 50/30/20 rule splits net income into 50% needs, 30% wants, 20% saving: here needs are housing + bills + food + transport, wants are leisure + other, saving is what is left. Example: 800 + 150 + 400 + 120 + 200 + 100 + 50 = €1,820 per month, that is €21,840 per year.</p>
+  </details>
+</section>
+
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+
+      const radice = document.querySelector<HTMLElement>('[data-calcolatore-spese-mensili]')!;
+  if (radice) {
+    const nomi = ['casa','bollette','cibo','trasporti','svago','debiti','altro'];
+    const etichette: Record<string, string> = { casa:'Housing', bollette:'Bills', cibo:'Food', trasporti:'Transport', svago:'Leisure', debiti:'Debts', altro:'Other' };
+    const colori = ['#0e7c5a','#1f3dff','#e8a33d','#8f2f1f','#565851','#0b0b0a','#c9c6bc'];
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const dettaglio = radice.querySelector<HTMLElement>('[data-dettaglio]');
+    const grafico = radice.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = radice.querySelector<HTMLElement>('[data-grafico-testo]');
+    const scenario = radice.querySelector<HTMLElement>('[data-scenario]');
+    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+
+    function valori(): Record<string, number> {
+      const o: Record<string, number> = {};
+      nomi.forEach((n) => {
+        const el = radice.querySelector<HTMLInputElement>(`[name="${n}"]`);
+        o[n] = numeroItaliano(el?.value || '');
+      });
+      return o;
+    }
+
+    function calcola() {
+      const v = valori();
+      const validi = nomi.every((n) => Number.isFinite(v[n]) && v[n] >= 0);
+      if (!validi) {
+        if (uscita) uscita.textContent = '—';
+        if (dettaglio) dettaglio.innerHTML = '';
+        if (grafico) grafico.innerHTML = '';
+        if (scenario) scenario.innerHTML = '';
+        return;
+      }
+      const totale = nomi.reduce((s, n) => s + v[n], 0);
+      if (uscita) uscita.textContent = euro.format(totale);
+
+      if (dettaglio) {
+        dettaglio.innerHTML = nomi.map((n) => {
+          const p = totale > 0 ? (v[n] / totale * 100) : 0;
+          return `<div><span>${etichette[n]}</span><span>${euro.format(v[n])} (${p.toFixed(1)}%)</span></div>`;
+        }).join('') + `<div><span>Yearly total</span><span>${euro.format(totale * 12)}</span></div>`;
+      }
+
+      if (grafico) {
+        const cx = 110, cy = 110, r = 80, inner = 45;
+        let angolo = -Math.PI / 2;
+        const parti = nomi.map((n, i) => ({ n, val: v[n], col: colori[i] })).filter((p) => p.val > 0);
+        const tot = parti.reduce((s, p) => s + p.val, 0);
+        let svg = '';
+        if (tot > 0) {
+          parti.forEach((p) => {
+            const a = (p.val / tot) * Math.PI * 2;
+            const x1 = cx + r * Math.cos(angolo);
+            const y1 = cy + r * Math.sin(angolo);
+            angolo += a;
+            const x2 = cx + r * Math.cos(angolo);
+            const y2 = cy + r * Math.sin(angolo);
+            const large = a > Math.PI ? 1 : 0;
+            svg += `<path d="M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} L ${cx + inner*Math.cos(angolo)} ${cy + inner*Math.sin(angolo)} A ${inner} ${inner} 0 ${large} 0 ${cx + inner*Math.cos(angolo-a)} ${cy + inner*Math.sin(angolo-a)} Z" fill="${p.col}" />`;
+          });
+        }
+        svg += `<text x="${cx}" y="${cy}" text-anchor="middle" font-family="monospace" font-size="12" fill="#0e1116">${euro.format(totale)}</text>`;
+        grafico.innerHTML = svg;
+        grafico.setAttribute('aria-label', 'Spending chart: ' + parti.map((p) => `${etichette[p.n]} ${euro.format(p.val)}`).join(', '));
+      }
+      if (graficoTesto) {
+        graficoTesto.textContent = 'Each slice is a category; the centre is the total.';
+      }
+
+      if (scenario) {
+        const bisogni = v.casa + v.bollette + v.cibo + v.trasporti;
+        const desideri = v.svago + v.altro;
+        scenario.innerHTML = `
+          <div class="dettaglio">
+            <div><span>Needs (housing, bills, food, transport)</span><span>${euro.format(bisogni)}</span></div>
+            <div><span>Wants (leisure, other)</span><span>${euro.format(desideri)}</span></div>
+            <div><span>Debts</span><span>${euro.format(v.debiti)}</span></div>
+          </div>
+          <p class="piccolo tenue" style="margin-top:8px">
+            The 50/30/20 rule: 50% of net income for needs, 30% for wants, 20% for saving.
+            ${bisogni > totale * 0.5 ? `Needs exceed 50% by ${euro.format(bisogni - totale * 0.5)}.` : 'Needs are within 50%.'}
+          </p>
+        `;
+      }
+    }
+
+    nomi.forEach((n) => {
+      const el = radice.querySelector<HTMLInputElement>(`[name="${n}"]`);
+      el?.addEventListener('input', calcola);
+    });
+    calcola();
+  }
+</script>

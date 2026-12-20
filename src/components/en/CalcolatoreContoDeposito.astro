@@ -1,0 +1,57 @@
+---
+interface Props { id?: string; }
+const { id = 'calc-conto-deposito' } = Astro.props;
+---
+<section class="calcolatore" data-calcolatore-conto-deposito aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calculator</p>
+  <h2 id={`${id}-titolo`}>Deposit account interest</h2>
+  <p class="piccolo tenue" style="margin-top:8px">Capital, gross rate and duration: see gross interest, the 26% withholding tax, stamp duty if due and the final net amount.</p>
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo"><label for={`${id}-capitale`}>Capital (€)</label><input id={`${id}-capitale`} name="capitale" type="text" inputmode="decimal" placeholder="10000" /></div>
+    <div class="campo"><label for={`${id}-tasso`}>Gross yearly rate (%)</label><input id={`${id}-tasso`} name="tasso" type="text" inputmode="decimal" placeholder="3" /></div>
+    <div class="campo"><label for={`${id}-mesi`}>Duration (months)</label><input id={`${id}-mesi`} name="mesi" type="text" inputmode="numeric" placeholder="12" /></div>
+    <div class="campo">
+      <label for={`${id}-bollo`}>Stamp duty of 0.20% per year</label>
+      <select id={`${id}-bollo`} name="bollo">
+        <option value="si" selected>Yes, due</option>
+        <option value="no">No, exempt</option>
+      </select>
+    </div>
+  </form>
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale"><span class="valore" data-risultato>—</span><span class="piccolo tenue">final net amount</span></div>
+    <div class="dettaglio" data-dettaglio></div>
+  </div>
+  <details class="nota-calcolo" style="margin-top:16px"><summary><strong>How to work it out</strong></summary>
+    <p style="margin-top:8px">Gross interest = capital × rate × months / 12 / 100. Withholding tax = gross interest × 26%. Stamp duty (if due) = capital × 0.20% × months / 12. Final net amount = capital + gross interest − withholding tax − stamp duty. Example: €10,000 at 3% for 12 months = €300 gross; withholding tax €78; stamp duty €20; final net amount €10,202.</p>
+  </details>
+</section>
+<script>
+  import { numeroItaliano } from '../../lib/numero';
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-conto-deposito]');
+  if (radice) {
+    const cap = radice.querySelector<HTMLInputElement>('[name="capitale"]');
+    const tasso = radice.querySelector<HTMLInputElement>('[name="tasso"]');
+    const mesi = radice.querySelector<HTMLInputElement>('[name="mesi"]');
+    const bollo = radice.querySelector<HTMLSelectElement>('[name="bollo"]');
+    const uscita = radice.querySelector<HTMLElement>('[data-risultato]');
+    const dett = radice.querySelector<HTMLElement>('[data-dettaglio]');
+    const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    function calcola() {
+      const c = numeroItaliano(cap?.value || '');
+      const t = numeroItaliano(tasso?.value || '');
+      const m = numeroItaliano(mesi?.value || '');
+      if (!Number.isFinite(c) || c < 0 || !Number.isFinite(t) || t < 0 || !Number.isFinite(m) || m <= 0) { if (uscita) uscita.textContent = '—'; if (dett) dett.innerHTML = ''; return; }
+      const interessiLordi = c * t * m / 12 / 100;
+      const ritenuta = interessiLordi * 0.26;
+      const bolloDovuto = bollo?.value === 'si' ? c * 0.002 * m / 12 : 0;
+      const nettoFinale = c + interessiLordi - ritenuta - bolloDovuto;
+      const interessiNetti = interessiLordi - ritenuta - bolloDovuto;
+      if (uscita) uscita.textContent = euro.format(nettoFinale);
+      if (dett) dett.innerHTML = `<div><span>Gross interest</span><span>${euro.format(interessiLordi)}</span></div><div><span>Withholding tax 26%</span><span>${euro.format(ritenuta)}</span></div><div><span>Stamp duty 0.20%</span><span>${euro.format(bolloDovuto)}</span></div><div><span>Net interest</span><span>${euro.format(interessiNetti)}</span></div><div><span>Final net amount</span><span>${euro.format(nettoFinale)}</span></div>`;
+    }
+    [cap, tasso, mesi].forEach((el) => el?.addEventListener('input', calcola));
+    bollo?.addEventListener('change', calcola);
+    calcola();
+  }
+</script>
