@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { guide, percorso } from '../../data/en/guide';
 import { trucchi, percorsoTrucco } from '../../data/en/trucchi';
+import { daRicontrollare, DATA_CONTROLLO_EN } from '../../data/scadenze';
 
 const mesi: Record<string, number> = {
   january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
@@ -28,6 +29,8 @@ voci.sort((a, b) => {
   if (a.dataIso !== b.dataIso) return b.dataIso.localeCompare(a.dataIso);
   return a.titolo.localeCompare(b.titolo, 'it', { sensitivity: 'base' });
 });
+
+const scadenze = daRicontrollare('en');
 
 const correzioni = [
   { data: 'December 20, 2026', pagina: 'src/components/en/CalcolatoreIrpef.astro', cosa: 'Fixed import from ../lib/numero to ../../lib/numero (broken build). Added aggiornato prop and "Last checked on" text.' },
@@ -91,6 +94,51 @@ const correzioni = [
             ))
           }
         </ol>
+      </section>
+
+      <section class="blocco" aria-labelledby="da-ricontrollare">
+        <h2 id="da-ricontrollare">Due for review</h2>
+        <p class="tenue" style="margin-top:8px">
+          This section shows when a page was last checked and when it needs checking again: 90 days after the
+          verification date.
+        </p>
+        {
+          scadenze.length === 0 ? (
+            <p class="tenue" style="margin-top:16px">
+              All pages have been checked in the last 90 days. Check on {DATA_CONTROLLO_EN}.
+            </p>
+          ) : (
+            <div
+              class="tabella-scorrimento"
+              role="region"
+              aria-labelledby="da-ricontrollare-tabella"
+              tabindex="0"
+              style="margin-top:16px"
+            >
+              <table>
+                <caption id="da-ricontrollare-tabella">
+                  Pages with a check date older than 90 days
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Page</th>
+                    <th scope="col">Verification date</th>
+                    <th scope="col" class="num">Days elapsed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {scadenze.map((voce) => (
+                    <tr>
+                      <th scope="row"><a href={voce.url}>{voce.titolo}</a></th>
+                      <td>{voce.data}</td>
+                      <td class="num">{voce.giorni} days</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        }
       </section>
     </div>
   </article>
