@@ -42,8 +42,8 @@ for (const guida of guide) {
     titolo: guida.titolo,
     href: percorso(guida),
     tipo: 'Guida',
-    data: guida.aggiornato,
-    dataIso: parseData(guida.aggiornato).toISOString().slice(0, 10),
+    data: guida.verificato,
+    dataIso: parseData(guida.verificato).toISOString().slice(0, 10),
   });
 }
 
