@@ -1,1 +1,419 @@
-PLACEHOLDER
+---
+interface Props {
+  id?: string;
+}
+const { id = 'stip' } = Astro.props;
+
+const regioni = [
+  { id: 'abruzzo', nome: 'Abruzzo', scaglioni: [1.67, 1.67, 2.87, 3.33] },
+  { id: 'basilicata', nome: 'Basilicata', scaglioni: [1.23, 1.23, 1.23, 1.23] },
+  { id: 'calabria', nome: 'Calabria', scaglioni: [1.73, 1.73, 1.73, 1.73] },
+  { id: 'campania', nome: 'Campania', scaglioni: [1.73, 2.96, 3.2, 3.33] },
+  { id: 'emilia-romagna', nome: 'Emilia-Romagna', scaglioni: [1.33, 1.93, 2.78, 3.33] },
+  { id: 'friuli-venezia-giulia', nome: 'Friuli-Venezia Giulia', scaglioni: [0.7, 1.23, 1.23, 1.23] },
+  { id: 'lazio', nome: 'Lazio', scaglioni: [1.73, 1.73, 3.33, 3.33] },
+  { id: 'liguria', nome: 'Liguria', scaglioni: [1.23, 1.23, 3.18, 3.23] },
+  { id: 'lombardia', nome: 'Lombardia', scaglioni: [1.23, 1.58, 1.72, 1.73] },
+  { id: 'marche', nome: 'Marche', scaglioni: [1.23, 1.53, 1.7, 1.73] },
+  { id: 'molise', nome: 'Molise', scaglioni: [2.03, 2.23, 3.63, 3.63] },
+  { id: 'piemonte', nome: 'Piemonte', scaglioni: [1.62, 2.68, 3.31, 3.33] },
+  { id: 'puglia', nome: 'Puglia', scaglioni: [1.33, 2.13, 3.23, 3.33] },
+  { id: 'sardegna', nome: 'Sardegna', scaglioni: [1.23, 1.23, 1.23, 1.23] },
+  { id: 'sicilia', nome: 'Sicilia', scaglioni: [1.23, 1.23, 1.23, 1.23] },
+  { id: 'toscana', nome: 'Toscana', scaglioni: [1.42, 1.43, 3.32, 3.33] },
+  { id: 'umbria', nome: 'Umbria', scaglioni: [1.23, 1.23, 3.12, 3.33] },
+  { id: 'valle-aosta', nome: 'Valle d’Aosta', scaglioni: [0, 1.23, 1.23, 1.23] },
+  { id: 'veneto', nome: 'Veneto', scaglioni: [1.23, 1.23, 1.23, 1.23] },
+  { id: 'bolzano', nome: 'P.A. Bolzano', scaglioni: [1.23, 1.23, 1.23, 1.73] },
+  { id: 'trento', nome: 'P.A. Trento', scaglioni: [1.23, 1.23, 1.23, 1.73] },
+];
+---
+
+<section class="calcolatore" data-calcolatore-stipendio aria-labelledby={`${id}-titolo`}>
+  <p class="occhiello">Calcolatore</p>
+  <h2 id={`${id}-titolo`}>Dalla RAL al netto in busta paga</h2>
+  <p class="piccolo tenue" style="margin-top:8px">
+    Scrivi la retribuzione annua lorda (RAL), cioè lo stipendio lordo di un anno. Scegli la regione di residenza e
+    quante mensilità hai. Il sito stima il netto. Tutto il calcolo resta nel tuo browser.
+  </p>
+
+  <form class="campi" autocomplete="off" novalidate>
+    <div class="campo">
+      <label for={`${id}-ral`}>Retribuzione annua lorda (RAL), in euro</label>
+      <span class="aiuto" id={`${id}-ral-aiuto`}>Il lordo annuo, tredicesima inclusa. Esempio: 30000</span>
+      <input
+        id={`${id}-ral`}
+        name="ral"
+        type="text"
+        inputmode="decimal"
+        placeholder="30000"
+        aria-describedby={`${id}-ral-aiuto ${id}-ral-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-ral-errore`} data-errore="ral" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-mensilita`}>Mensilità</label>
+      <span class="aiuto" id={`${id}-mensilita-aiuto`}>Quante mensilità prevede il tuo contratto</span>
+      <select id={`${id}-mensilita`} name="mensilita" aria-describedby={`${id}-mensilita-aiuto`}>
+        <option value="12">12</option>
+        <option value="13" selected>13</option>
+        <option value="14">14</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-regione`}>Regione di residenza fiscale</label>
+      <span class="aiuto" id={`${id}-regione-aiuto`}>Serve per l’addizionale regionale. Conta la residenza, non la sede del lavoro</span>
+      <select id={`${id}-regione`} name="regione" aria-describedby={`${id}-regione-aiuto ${id}-regione-errore`}>
+        <option value="" selected>Scegli la regione</option>
+        {regioni.map((regione) => <option value={regione.id}>{regione.nome}</option>)}
+      </select>
+      <span class="piccolo errore" id={`${id}-regione-errore`} data-errore="regione" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-contratto`}>Tipo di contratto</label>
+      <span class="aiuto" id={`${id}-contratto-aiuto`}>Cambia il minimo della detrazione, non l’aliquota</span>
+      <select id={`${id}-contratto`} name="contratto" aria-describedby={`${id}-contratto-aiuto`}>
+        <option value="indeterminato" selected>Tempo indeterminato</option>
+        <option value="determinato">Tempo determinato</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-giorni`}>Giorni lavorati nell’anno</label>
+      <span class="aiuto" id={`${id}-giorni-aiuto`}>365 se hai lavorato tutto l’anno. La detrazione si riduce con i giorni</span>
+      <input
+        id={`${id}-giorni`}
+        name="giorni"
+        type="text"
+        inputmode="numeric"
+        value="365"
+        placeholder="365"
+        aria-describedby={`${id}-giorni-aiuto ${id}-giorni-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-giorni-errore`} data-errore="giorni" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-comunale`}>Addizionale comunale, in percentuale</label>
+      <span class="aiuto" id={`${id}-comunale-aiuto`}>Di norma 0,8. Controlla l’aliquota del tuo Comune</span>
+      <input
+        id={`${id}-comunale`}
+        name="comunale"
+        type="text"
+        inputmode="decimal"
+        value="0,8"
+        placeholder="0,8"
+        aria-describedby={`${id}-comunale-aiuto ${id}-comunale-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-comunale-errore`} data-errore="comunale" role="alert" hidden></span>
+    </div>
+
+    <div class="campo">
+      <label for={`${id}-soglia`}>Soglia di esonero comunale, in euro</label>
+      <span class="aiuto" id={`${id}-soglia-aiuto`}>Se il tuo Comune la prevede. 0 se non c’è</span>
+      <input
+        id={`${id}-soglia`}
+        name="soglia"
+        type="text"
+        inputmode="decimal"
+        value="0"
+        placeholder="0"
+        aria-describedby={`${id}-soglia-aiuto ${id}-soglia-errore`}
+      />
+      <span class="piccolo errore" id={`${id}-soglia-errore`} data-errore="soglia" role="alert" hidden></span>
+    </div>
+  </form>
+
+  <div class="risultato" aria-live="polite" aria-atomic="true">
+    <div class="risultato-principale">
+      <span class="valore" data-risultato>—</span>
+      <span class="piccolo tenue">netto stimato in un anno</span>
+    </div>
+    <div class="dettaglio">
+      <div><span>Netto mensile medio</span><span data-mensile>—</span></div>
+      <div><span>Stipendio lordo (RAL)</span><span data-ral>—</span></div>
+      <div><span>Contributi INPS a tuo carico (9,19%)</span><span data-inps>—</span></div>
+      <div><span>Imponibile fiscale</span><span data-imponibile>—</span></div>
+      <div><span>IRPEF lorda</span><span data-lorda>—</span></div>
+      <div><span>Detrazioni (lavoro, cuneo, 65 €)</span><span data-detrazioni>—</span></div>
+      <div><span>IRPEF netta</span><span data-irpef-netta>—</span></div>
+      <div><span>Addizionale regionale</span><span data-regionale>—</span></div>
+      <div><span>Addizionale comunale</span><span data-comunale>—</span></div>
+    </div>
+  </div>
+
+  <svg data-grafico width="100%" height="110" viewBox="0 0 320 110" role="img" aria-label="Grafico stipendio" style="margin-top:16px;max-width:320px"></svg>
+  <p class="piccolo tenue" data-grafico-testo style="margin-top:8px"></p>
+
+  <details style="margin-top:16px" data-scenario-blocco>
+    <summary><strong>Confronta con scenario B</strong></summary>
+    <form class="campi" autocomplete="off" novalidate style="margin-top:12px">
+      <div class="campo"><label for="scn-stip-ral">RAL scenario B (€)</label><input name="scn-ral" type="text" inputmode="decimal" placeholder="30000" /></div>
+    </form>
+    <p class="piccolo tenue" data-scenario-esito aria-live="polite" style="margin-top:8px"></p>
+  </details>
+
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button type="button" class="consenso-btn" data-copia>Copia risultato</button>
+    <span class="piccolo tenue" data-copia-esito aria-live="polite"></span>
+  </div>
+
+<p class="nota-calcolo">
+    Stima con le regole del 2026. Lo scarto tipico è dell’1-3%. Il conto non include conguaglio, straordinari, premi,
+    benefit, familiari a carico, altri redditi, part-time con orari complessi, lo 0,30% CIGS (cassa integrazione
+    guadagni straordinaria), l’1% sopra 56.224 € e i contributi di apprendisti e agricoli. Le addizionali di Trento e
+    Bolzano possono azzerarsi con detrazioni regionali che qui non sono applicate. Gli importi sono arrotondati
+    all’euro. Nessun dato viene salvato o inviato a un server: il calcolo resta nel browser.
+  </p>
+  <details class="nota-calcolo" style="margin-top:16px">
+    <summary><strong>Come si calcola</strong></summary>
+    <p style="margin-top:8px">Contributi INPS = RAL × 9,19%. Imponibile = RAL − contributi. IRPEF a scaglioni 2026. Detrazione lavoro dipendente. Netto = RAL − contributi − IRPEF − addizionali. Esempio: RAL 30.000 € → netto annuo circa 23.426 €.</p>
+  </details>
+</section>
+
+<script type="application/json" data-aliquote-regioni set:html={JSON.stringify(regioni)} />
+
+<script>
+  import { numeroItaliano } from '../lib/numero';
+
+  const radice = document.querySelector<HTMLElement>('[data-calcolatore-stipendio]');
+  if (radice) {
+    const opzioni: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', useGrouping: 'always' };
+    const euro = new Intl.NumberFormat('it-IT', { ...opzioni, maximumFractionDigits: 0 });
+    const euroCentesimi = new Intl.NumberFormat('it-IT', opzioni);
+    const percento = new Intl.NumberFormat('it-IT', { style: 'percent', maximumFractionDigits: 1 });
+    const numero = numeroItaliano;
+
+    const datiRegioni = (() => {
+      const tag = document.querySelector<HTMLScriptElement>('[data-aliquote-regioni]');
+      try {
+        return JSON.parse(tag?.textContent ?? '[]') as { id: string; nome: string; scaglioni: number[] }[];
+      } catch {
+        return [];
+      }
+    })();
+
+    const campo = (nome: string) => radice.querySelector<HTMLInputElement>(`[name="${nome}"]`);
+    const select = (nome: string) => radice.querySelector<HTMLSelectElement>(`[name="${nome}"]`);
+    const cella = (nome: string) => radice.querySelector<HTMLElement>(`[data-${nome}]`);
+
+    const ralInput = campo('ral');
+    const giorniInput = campo('giorni');
+    const comunaleInput = campo('comunale');
+    const sogliaInput = campo('soglia');
+    const mensilitaSelect = select('mensilita');
+    const regioneSelect = select('regione');
+    const contrattoSelect = select('contratto');
+
+    const uscita = cella('risultato');
+    const grafico = radice.querySelector<SVGSVGElement>('[data-grafico]');
+    const graficoTesto = radice.querySelector<HTMLElement>('[data-grafico-testo]');
+    const scnRal = radice.querySelector<HTMLInputElement>('[name="scn-ral"]');
+    const scnEsito = radice.querySelector<HTMLElement>('[data-scenario-esito]');
+
+    const errore = (nome: string, testo: string) => {
+      const nodo = radice.querySelector<HTMLElement>(`[data-errore="${nome}"]`);
+      const input = campo(nome);
+      if (nodo) {
+        nodo.textContent = testo;
+        nodo.hidden = testo === '';
+      }
+      if (input) {
+        if (testo) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+    };
+
+    const impostaLorda = (base: number) => {
+      const primo = Math.min(base, 28000);
+      const secondo = Math.min(Math.max(base - 28000, 0), 22000);
+      const terzo = Math.max(base - 50000, 0);
+      return primo * 0.23 + secondo * 0.33 + terzo * 0.43;
+    };
+
+    const detrazioneLavoro = (reddito: number, giorni: number, determinato: boolean) => {
+      let annua: number;
+      if (reddito <= 15000) annua = 1955;
+      else if (reddito <= 28000) annua = 1910 + (1190 * (28000 - reddito)) / 13000;
+      else if (reddito <= 50000) annua = (1910 * (50000 - reddito)) / 22000;
+      else annua = 0;
+
+      let spettante = (annua * giorni) / 365;
+      if (reddito <= 15000) {
+        const minimo = determinato ? 1380 : 690;
+        spettante = Math.max(spettante, Math.min(minimo, annua));
+      }
+      return Math.max(spettante, 0);
+    };
+
+    const ulterioreDetrazione = (reddito: number, giorni: number) => {
+      if (reddito <= 20000 || reddito > 40000) return 0;
+      const annua = reddito <= 32000 ? 1000 : (1000 * (40000 - reddito)) / 8000;
+      return (annua * giorni) / 365;
+    };
+
+    const sommaEsente = (reddito: number, giorni: number) => {
+      if (reddito > 20000 || giorni <= 0) return 0;
+      const annualizzato = (reddito * 365) / giorni;
+      const percentuale = annualizzato <= 8500 ? 0.071 : annualizzato <= 15000 ? 0.053 : 0.048;
+      return reddito * percentuale;
+    };
+
+    const addizionaleRegionale = (base: number, scaglioni: number[]) => {
+      const soglie = [15000, 28000, 50000, Number.POSITIVE_INFINITY];
+      let totale = 0;
+      let precedente = 0;
+      for (let i = 0; i < 4; i += 1) {
+        const tetto = Math.min(base, soglie[i]);
+        const parte = tetto - precedente;
+        if (parte > 0) totale += (parte * scaglioni[i]) / 100;
+        precedente = tetto;
+        if (base <= soglie[i]) break;
+      }
+      return totale;
+    };
+
+    const scrivi = (nome: string, valore: string) => {
+      const nodo = cella(nome);
+      if (nodo) nodo.textContent = valore;
+    };
+
+    const svuota = () => {
+      if (uscita) uscita.textContent = '—';
+      for (const nome of ['mensile', 'ral', 'inps', 'imponibile', 'lorda', 'detrazioni', 'irpef-netta', 'regionale', 'comunale']) {
+        scrivi(nome, '—');
+      }
+    };
+
+    const calcola = () => {
+      const ral = numero(ralInput?.value ?? '');
+      const giorni = numero(giorniInput?.value ?? '');
+      const comunale = numero(comunaleInput?.value ?? '');
+      const soglia = numero(sogliaInput?.value ?? '');
+
+      errore('ral', '');
+      errore('regione', '');
+      errore('giorni', '');
+      errore('comunale', '');
+      errore('soglia', '');
+
+      if (ralInput?.value.trim() !== '' && (Number.isNaN(ral) || ral <= 0 || ral > 1000000)) {
+        errore('ral', 'Inserisci un lordo annuo tra 1 e 1.000.000 di euro.');
+      }
+      if (giorniInput?.value.trim() !== '' && (!Number.isInteger(giorni) || giorni < 1 || giorni > 365)) {
+        errore('giorni', 'Inserisci un numero intero di giorni tra 1 e 365.');
+      }
+      if (comunaleInput?.value.trim() !== '' && (Number.isNaN(comunale) || comunale < 0 || comunale > 0.9)) {
+        errore('comunale', 'Inserisci un’aliquota tra 0 e 0,9%.');
+      }
+      if (sogliaInput?.value.trim() !== '' && (Number.isNaN(soglia) || soglia < 0 || soglia > 50000)) {
+        errore('soglia', 'Inserisci una soglia tra 0 e 50.000 €.');
+      }
+
+      const regioneScelta = datiRegioni.find((r) => r.id === regioneSelect?.value);
+      if (!regioneScelta && ralInput?.value.trim() !== '') {
+        errore('regione', 'Scegli la regione: serve per l’addizionale regionale.');
+      }
+
+      const valido =
+        !Number.isNaN(ral) &&
+        ral > 0 &&
+        ral <= 1000000 &&
+        regioneScelta !== undefined &&
+        Number.isInteger(giorni) &&
+        giorni >= 1 &&
+        giorni <= 365 &&
+        !Number.isNaN(comunale) &&
+        comunale >= 0 &&
+        comunale <= 0.9 &&
+        !Number.isNaN(soglia) &&
+        soglia >= 0 &&
+        soglia <= 50000;
+
+      if (!valido) {
+        svuota();
+        return;
+      }
+
+      const mensilita = Number(mensilitaSelect?.value ?? 13);
+      const determinato = contrattoSelect?.value === 'determinato';
+      const regione = regioneScelta ?? datiRegioni[0];
+      const scaglioni = regione ? regione.scaglioni : [1.23, 1.23, 1.23, 1.23];
+
+      const stima = (ralVal: number) => {
+        const contributi = ralVal * 0.0919;
+        const reddito = ralVal - contributi;
+        const esente = sommaEsente(reddito, giorni);
+        const imponibile = reddito - esente;
+        const lorda = impostaLorda(imponibile);
+        let detrazioni = detrazioneLavoro(reddito, giorni, determinato);
+        if (reddito > 25000 && reddito <= 35000) detrazioni += 65;
+        detrazioni += ulterioreDetrazione(reddito, giorni);
+        detrazioni = Math.min(detrazioni, lorda);
+        const netta = Math.max(lorda - detrazioni, 0);
+        const regionale = addizionaleRegionale(imponibile, scaglioni);
+        const comunaleImporto = imponibile > soglia ? (imponibile * comunale) / 100 : 0;
+        const nettoAnno = ralVal - contributi - netta - regionale - comunaleImporto;
+        const trattenute = ralVal - nettoAnno;
+        return { nettoAnno, trattenute, lordoMensile: ralVal / mensilita, mensile: nettoAnno / mensilita, contributi, imponibile, lorda, detrazioni, netta, regionale, comunaleImporto };
+      };
+
+      const res = stima(ral);
+
+      if (uscita) uscita.textContent = euro.format(res.nettoAnno);
+      scrivi('mensile', euro.format(res.mensile));
+      scrivi('ral', euro.format(ral));
+      scrivi('inps', euroCentesimi.format(res.contributi));
+      scrivi('imponibile', euro.format(res.imponibile));
+      scrivi('lorda', euroCentesimi.format(res.lorda));
+      scrivi('detrazioni', euroCentesimi.format(res.detrazioni));
+      scrivi('irpef-netta', euroCentesimi.format(res.netta));
+      scrivi('regionale', euroCentesimi.format(res.regionale));
+      scrivi('comunale', euroCentesimi.format(res.comunaleImporto));
+
+      if (grafico) {
+        const valori = [res.mensile, res.trattenute / mensilita, res.lordoMensile];
+        const etichette = ['Netto mensile', 'Trattenute', 'Lordo mensile'];
+        const colori = ['#0e7c5a', '#8f2f1f', '#1f3dff'];
+        const max = Math.max(...valori, 1);
+        let y = 8;
+        let svg = '';
+        valori.forEach((v, i) => {
+          const w = Math.round((v / max) * 190);
+          svg += `<text x="92" y="${y + 12}" text-anchor="end" font-size="11" fill="#565851">${etichette[i]}</text>`;
+          svg += `<rect x="100" y="${y}" width="${w}" height="16" fill="${colori[i]}" rx="2" />`;
+          svg += `<text x="${100 + w + 6}" y="${y + 12}" font-size="11" fill="#0e1116">${euro.format(v)}</text>`;
+          y += 30;
+        });
+        grafico.innerHTML = svg;
+        grafico.setAttribute('aria-label', `Netto mensile ${euro.format(res.mensile)}, trattenute ${euro.format(res.trattenute / mensilita)}, lordo mensile ${euro.format(res.lordoMensile)}`);
+      }
+      if (graficoTesto) graficoTesto.textContent = 'Barre proporzionali ai tre valori.';
+
+      if (scnRal && scnEsito) {
+        const grezzo = scnRal.value.trim();
+        const sr = grezzo === '' ? NaN : numeroItaliano(grezzo);
+        if (Number.isFinite(sr) && sr > 0 && sr <= 1000000) {
+          const rb = stima(sr);
+          const diff = res.mensile - rb.mensile;
+          const pct = res.mensile > 0 ? (diff / res.mensile) * 100 : 0;
+          scnEsito.textContent = diff > 0
+            ? `Con lo scenario B il netto mensile è ${euro.format(rb.mensile)}: ${euro.format(Math.abs(diff))} in meno (${percento.format(pct / 100)}).`
+            : (diff < 0 ? `Con lo scenario B il netto mensile è ${euro.format(rb.mensile)}: ${euro.format(Math.abs(diff))} in più (${percento.format(Math.abs(pct) / 100)}).` : `I due scenari hanno lo stesso netto mensile (${euro.format(rb.mensile)}).`);
+        } else {
+          scnEsito.textContent = '';
+        }
+      }
+    };
+
+    [ralInput, giorniInput, comunaleInput, sogliaInput].forEach((input) => input?.addEventListener('input', calcola));
+    [mensilitaSelect, regioneSelect, contrattoSelect].forEach((campoSelect) =>
+      campoSelect?.addEventListener('change', calcola)
+    );
+    scnRal?.addEventListener('input', calcola);
+    calcola();
+  }
+</script>
