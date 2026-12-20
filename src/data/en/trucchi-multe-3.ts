@@ -7,7 +7,7 @@ export const trucchiMulte3: Trucco[] = [
     slug: 'multa-vecchio-indirizzo',
     gruppo: 'multe',
     titolo: 'Fine sent to your old address',
-    descrizione: 'If the fine reaches an old address that you never updated, the notification can be invalid. What the law says and how to appeal.',
+    descrizione: 'If the fine reaches an old address that you never updated, the notification can be invalid. What the law says and how to appeal. The fine. Guida',
     sommario:
       'The fine follows the address that appears in the registers, not the one you remember. If the registers are updated and the notification is regular, the report remains valid.',
     verificato: 'December 11, 2026',
@@ -96,7 +96,7 @@ export const trucchiMulte3: Trucco[] = [
     slug: 'rateizzare-multa',
     gruppo: 'multe',
     titolo: 'Pay a fine in instalments',
-    descrizione: 'You can pay a traffic fine in up to eight instalments if the amount is at least €200, or up to twelve with a higher amount.',
+    descrizione: 'You can pay a traffic fine in up to eight instalments if the amount is at least €200, or up to twelve with a higher amount. It is not a. Guida',
     sommario:
       'It is not a negotiation with the Municipality: it is a procedure written in the law, with income thresholds and a maximum number of installments.',
     verificato: 'December 11, 2026',
