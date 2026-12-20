@@ -12,7 +12,7 @@ export const worldPaesi: Articolo[] = [
     sommario:
       'In the USA, closing costs add 2-5% to the price. Property tax is annual and varies by state and county. Non-residents pay 30% withholding on rents and 15% FIRPTA on sale.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand closing costs (2-5%) and property tax.',
       'It also helps you understand how mortgages work for foreigners.',
@@ -110,7 +110,7 @@ export const worldPaesi: Articolo[] = [
     sommario:
       'In the UK, non-residents pay +2% SDLT on top of standard rates. Council tax is annual and varies by band and council. Mortgages for foreigners require 25-40% deposit and minimum income of 75,000 £.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand SDLT for non-residents (+2%).',
       'It also helps you understand council tax and mortgages.',
@@ -203,7 +203,7 @@ export const worldPaesi: Articolo[] = [
     sommario:
       'In Germany, Grunderwerbsteuer varies from 3.5% (Bavaria) to 6.5% (Brandenburg, NRW). From 2025 the Grundsteuer has been reformed. Mortgages for foreigners require Schufa and provable income.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand Grunderwerbsteuer by Land (3.5-6.5%).',
       'It also helps you understand the new Grundsteuer from 2025.',
@@ -301,7 +301,7 @@ export const worldPaesi: Articolo[] = [
     sommario:
       'In Spain ITP is regional: Madrid 6%, Catalonia 10-13%, Valencia 9-11%. IBI is on cadastral value. Non-residents get mortgages with LTV 60-70%.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand regional ITP and the difference between used and new.',
       'It also helps you understand how IBI and mortgages work.',
@@ -404,7 +404,7 @@ export const worldPaesi: Articolo[] = [
     sommario:
       'In France the DMTO varies by department (5.81-6.32%). The taxe foncière is on cadastral value. Mortgages follow HCSF rules (35% effort, 25 years max).',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand DMTO (droits de mutation) by department.',
       'It also helps you understand how taxe foncière and mortgages work.',
@@ -502,7 +502,7 @@ export const worldPaesi: Articolo[] = [
     sommario:
       'From 25 May 2026 non-residents pay flat IMT 7.5% in Portugal. Annual IMI is 0.3-0.45% on cadastral value (VPT).',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand IMT for non-residents (7.5% flat from 25 May 2026).',
       'It also helps you understand IMI and the exceptions.',
@@ -600,7 +600,7 @@ export const worldPaesi: Articolo[] = [
     sommario:
       'In the Netherlands overdrachtsbelasting is 2% if the house is your main residence, 8% if it is an investment. Annual OZB is on WOZ value.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand overdrachtsbelasting (2% or 8%).',
       'It also helps you understand how OZB and mortgages work.',
@@ -698,7 +698,7 @@ export const worldPaesi: Articolo[] = [
     sommario:
       'In Switzerland Lex Koller limits foreign purchases. Transfer tax is cantonal (1-3.3%). Annual property tax is 0.01-0.3%.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand Lex Koller (permit for foreigners).',
       'It also helps you understand cantonal transfer and annual taxes.',
@@ -801,7 +801,7 @@ export const worldPaesi: Articolo[] = [
     sommario:
       'In Dubai the DLD (Dubai Land Department) costs 4%. Service charges are annual. The Golden Visa lasts 10 years for investments ≥2M AED.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand purchase costs in Dubai (DLD 4%).',
       'It also helps you understand service charges and the Golden Visa.',
@@ -904,7 +904,7 @@ export const worldPaesi: Articolo[] = [
     sommario:
       'In Italy the purchase is managed by the notary. Registration taxes range from 2% (first home) to 9% (second home). IMU is annual.',
     minuti: 3,
-    aggiornato: consultato,
+    verificato: consultato,
     aCosaServe: [
       'It helps you understand registration taxes (2-9%).',
       'It also helps you understand how the notary and IMU work.',
