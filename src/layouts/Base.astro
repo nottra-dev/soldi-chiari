@@ -17,7 +17,7 @@ interface Props {
 
 const { title, description, ogType = 'website', breadcrumb = [], jsonLd = [], noindex = false, ultimaModifica } = Astro.props;
 const percorso = Astro.url.pathname;
-const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-4453162899893043';
 const isEn = percorso === '/en' || percorso.startsWith('/en/');
 const NAV = isEn ? NAV_EN : NAV_IT;
 const T = isEn
@@ -49,7 +49,7 @@ const T = isEn
       parteDi: 'Soldi Chiari is part of',
       consensoAlt: 'Cookies and visit measurement',
       consensoTesto:
-        'I use Google Analytics to count visits and see which pages are useful. No advertising, no profiling. You can accept or decline: the site works the same. Details on the',
+        'I use Google Analytics to count visits and see which pages are useful, and Google AdSense to show ads, only if you accept. No profiling. You can accept or decline: the site works the same. Details on the',
       consensoLink: 'cookie',
       consensoFine: 'page.',
       accetta: 'Accept',
@@ -88,7 +88,7 @@ const T = isEn
       parteDi: 'Soldi Chiari fa parte di',
       consensoAlt: 'Cookie e misure delle visite',
       consensoTesto:
-        'Uso Google Analytics per contare le visite e capire quali pagine servono. Niente pubblicità, niente profilazione. Puoi accettare o rifiutare: il sito funziona uguale. Dettagli nella pagina',
+        'Uso Google Analytics per contare le visite e capire quali pagine servono, e Google AdSense per mostrare annunci, solo se accetti. Niente profilazione. Puoi accettare o rifiutare: il sito funziona uguale. Dettagli nella pagina',
       consensoLink: 'cookie',
       consensoFine: '.',
       accetta: 'Accetta',
@@ -177,7 +177,6 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
 
     <slot name="head" />
     <!-- Il carattere è servito dal sito: nessuna richiesta a Google Fonts. -->
-    {adsenseClient && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`} crossorigin="anonymous"></script>}
 
     {dati.map((dato) => <script type="application/ld+json" set:html={JSON.stringify(dato)} />)}
   </head>
@@ -271,6 +270,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
       role="dialog"
       aria-modal="true"
       aria-label={T.consensoAlt}
+      data-adsense-client={adsenseClient}
       hidden
     >
       <div class="consenso-contenuto">
@@ -288,6 +288,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
         var CONSENSO_KEY = 'nottra-consent';
         var GA_ID = 'G-GGCT5RKW4X';
         var banner = document.getElementById('consenso');
+        var ADS = banner ? banner.getAttribute('data-adsense-client') || '' : '';
         var accettaBtn = banner && banner.querySelector('[data-consenso-accetta]');
         var rifiutaBtn = banner && banner.querySelector('[data-consenso-rifiuta]');
         var apriBtns = document.querySelectorAll('.apri-consenso');
@@ -311,19 +312,55 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
         function caricaGA() {
           if (window.__gaCaricato) return;
           window.__gaCaricato = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+          });
+          window.gtag('consent', 'update', {
+            ad_storage: ADS ? 'granted' : 'denied',
+            ad_user_data: ADS ? 'granted' : 'denied',
+            ad_personalization: ADS ? 'granted' : 'denied',
+            analytics_storage: 'granted',
+          });
+          window.gtag('js', new Date());
+          window.gtag('config', GA_ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
           var s = document.createElement('script');
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
           document.head.appendChild(s);
-          window.dataLayer = window.dataLayer || [];
-          function gtag() { window.dataLayer.push(arguments); }
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('config', GA_ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+        }
+
+        function caricaAds() {
+          if (!ADS || window.__adsCaricato) return;
+          window.__adsCaricato = true;
+          window.adsbygoogle = window.adsbygoogle || [];
+          var s = document.createElement('script');
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS;
+          s.addEventListener('load', function () {
+            var slot = document.querySelectorAll('ins.adsbygoogle');
+            for (var i = 0; i < slot.length; i += 1) {
+              try { window.adsbygoogle.push({}); } catch (e) {}
+            }
+          });
+          document.head.appendChild(s);
+        }
+
+        function rimuoviAds() {
+          var script = document.querySelectorAll('script[src*="adsbygoogle.js"]');
+          for (var i = 0; i < script.length; i += 1) script[i].remove();
+          try { window.adsbygoogle = undefined; } catch (e) {}
+          window.__adsCaricato = false;
         }
 
         function applicaConsenso(valore) {
-          if (valore === 'accetta') caricaGA();
+          if (valore === 'accetta') { caricaGA(); caricaAds(); }
+          else { rimuoviAds(); }
         }
 
         var stato = leggiConsenso();
@@ -343,6 +380,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
           rifiutaBtn.addEventListener('click', function () {
             salvaConsenso('rifiuta');
             if (banner) banner.hidden = true;
+            rimuoviAds();
           });
         apriBtns.forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -365,6 +403,41 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
         if (typeof window.nottraTrack === 'function') window.nottraTrack('stampa_guida');
         window.print();
       });
+    </script>
+    <script is:inline>
+      document.addEventListener('click', async function (evento) {
+        var bottone = evento.target.closest('[data-copia]');
+        if (!bottone) return;
+        var calcolatore = bottone.closest('.calcolatore');
+        var risultato = calcolatore ? calcolatore.querySelector('[data-risultato]') : null;
+        var testo = risultato ? (risultato.textContent || '').trim() : '';
+        var esito = calcolatore ? calcolatore.querySelector('[data-copia-esito]') : null;
+        var inInglese = document.documentElement.lang === 'en';
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(testo);
+          else {
+            var ta = document.createElement('textarea');
+            ta.value = testo;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          if (esito) esito.textContent = inInglese ? 'Copied' : 'Copiato';
+        } catch (e) {
+          if (esito) esito.textContent = inInglese ? 'Not copied' : 'Non copiato';
+        }
+        setTimeout(function () { if (esito) esito.textContent = ''; }, 2000);
+      });
+    </script>
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
     </script>
     <script is:inline>
       (function () {
