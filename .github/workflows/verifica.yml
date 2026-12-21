@@ -29,5 +29,8 @@ jobs:
       - name: Link checker
         run: npm run links
 
+      - name: Date e fonti ufficiali
+        run: npm run fonti
+
       - name: Axe, overflow, calcolatori e leggibilità
         run: npm run verifica
