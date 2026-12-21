@@ -136,7 +136,7 @@ for (const pagina of pagine) {
   if (!hasNumbers(testo)) continue;
 
   const motivi = [];
-  const low = text.toLowerCase();
+  const low = testo.toLowerCase();
   const hasVer = isEn ? low.includes('verified') : low.includes('verificato');
   const data = parseDate(testo, isEn);
   if (!hasVer || !data) motivi.push('data di verifica mancante o non riconosciuta');
