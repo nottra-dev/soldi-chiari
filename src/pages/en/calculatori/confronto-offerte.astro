@@ -1,0 +1,47 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CalcolatoreConfrontoOfferte from '../../../components/en/CalcolatoreConfrontoOfferte.astro';
+
+const title = 'Offer comparison | Soldi Chiari';
+const description = 'Compare two electricity or gas offers: see which is cheaper and the yearly difference. Arera, canone RAI and variable costs.';
+const breadcrumb = [{ nome: 'Calculators', path: '/en/calcolatori/' }, { nome: 'Offer comparison', path: '/en/calculatori/confronto-offerte/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Offer comparison calculator', description: 'Compare two electricity or gas offers. Arera, canone RAQ, variable costs. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi reali,', url: 'https://soldi-chiari.pages.dev/en/calcolatori/confronto-offerte/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Breadcrumb" class="briciole"><ol><li><a href="/en/">Home</a></li><li><a href="/en/calcolatori/">Calculators</a></li><li aria-current="page">Offer comparison</li></ol></nav>
+      <p class="occhiello">Calculator</p>
+      <h1 style="margin-top:12px">Compare two electricity or gas offers</h1>
+      <p class="sommario tenue" style="margin-top:16px">Enter two offers: see which is cheaper and the yearly difference.</p>
+      <p class="meta-riga"><span>Estimate</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalculatoreConfrontoOfferte /></div>
+      <section class="blocco" aria-labelledby="avviso"><h2 id="avviso">Avviso</h2><p class="prosa" style="margin-top:12px">The comparison does not include system charges, taxes and variable access costs, nor the RATH canon. For an official comparison use the <a href="https://www.arera.it">ARERA Offerte Portal</a> with your annual consumption.</p></section>
+      <section class="blocco" data-glossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">Lifetime difficulties</h2>
+        <p class="tenue" style="margin-top:8px">The simple calculator, meant for those who have never used it.</p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          <div>
+            <dt style="font-weight:600">RAI canon</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              Television licence: 90 € a year in 2026, in 10 instalments of 9 € in the light bill. Paid by those who have a TV. <a href="/glossario/#rai">See in glossary</a>.
+            </dd>
+          </div>
+          <div>
+            <dt style="font-weight:600">ARERA</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ci">
+              The authority that regulates electricity, gas and water. Sets the tariff structure and the offer rules. <a href="/glossario/#arera">See in glossary</a>.
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Sources</h2><ul class="fonti" style="margin-top:16px">
+        <li><a href="https://www.arera.it">ARERA</a> — tariff structure and offer rules. <span class="consultato">Verified December 20, 2026</span></li>
+        <li><a href="https://www.canone.rai.it">Canone RAI</a> — 90 € a year in 2026. <span class="consultato">Verified December 20, 2026</span></li>
+      </ul></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Related calculators</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/en/calcolatori/bolletta-input-elettricita/"><strong>Bill cost</strong><span class="perche">Euro per kWh.</span></a></div><div class="link-utile"><a href="/en/calculatori/bioraria-monoraria/"><strong>Time-of-use tariff</strong><span class="perche">Which tariff is cheaper.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>
