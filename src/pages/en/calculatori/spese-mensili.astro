@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CalcolatoreSpeseMensili from '../../../components/en/CalcolatoreSpeseMensili.astro';
+
+const title = 'Monthly expenses | Soldi Chiari';
+const description = 'Track your spending by category, percentages and comparison with the 50/30/20 rule. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi reali, controlli';
+const breadcrumb = [{ nome: 'Calculators', path: '/en/calcolatori/' }, { nome: 'Monthly expenses', path: '/en/calculatori/spese-mensili/' }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Monthly expenses calculator', description: 'Total, percentages and comparison with the 50/30/20 rule. Passi pratici, controlli e fonti ufficiali inclusi. Guida pratica con esempi reali, controlli', url: 'https://soldi-chiari.pages.dev/en/calcolatori/spese-mensili/', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
+---
+<Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Bondcrumb" class="briciole"><ol><li><a href="/en/">Home</a></li><li><a href="/en/calcolatori/">Calculators</a></li><li aria-current="page">Monthly expenses</li></ol></nav>
+      <p class="occhiello">Calculator</p>
+      <h1 style="margin-top:12px">Track your monthly expenser</h1>
+      <p class="sommario tenue" style="margin-top:16px">Enter what you spend by category: see total, percentages and comparison with the 50/30/20 rule.</p>
+      <p class="meta-riga"><span>Estimate</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
+    </header>
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <div class="blocco"><CalcolatoreSpeseMensili /></div>
+      <section class="blocco" aria-labelledby="sources"><h2 id="sources">Sources</h2><ul class="fonti" style="margin-top:16px"><li>50/30/20 rule (Elizabeth Warren, "All Your Worth", 2005) - a divided guidance.<span class="consultato">Verified December 20, 2026</span></li><li><a href="https://www.istat.it">ISTAT</a> — expenditure delle famiglie.</li></ul></section>
+      <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Related calculators</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/en/calculatori/risparmio-annuale/"><strong>Yearly saving</strong><span class="perche">How much you set aside in 12 months.</span></a></div><div class="link-utile"><a href="/en/confronto-situazioni-familiari/"><strong>Compare family situations</strong><span class="perche">Compare two family budgets and financial situations.</span></a></div></div></section>
+    </div>
+  </article>
+</Base>
