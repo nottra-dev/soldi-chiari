@@ -311,4 +311,92 @@ export const spiegazioniSecrets: Record<string, Spiegazione> = {
     ],
     professionista: ['If you have received a communication from the Agency.'],
   },
+  'condoni-e-rottamazioni': {
+    dueRighe: 'An amnesty does not cancel the debt: it makes it payable in instalments without penalties and interest. The rules change with every budget law.',
+    paroleSemplici: [
+      'A settlement (definizione agevolata) lets you pay tax debts by paying only the capital and notification costs, without penalties, interest and fees.',
+      'The quinquies plan (L. 199/2025) covers debts from 2000 to 2023. Apply by 30 April 2026, pay in one sum by 31 July 2026 or in up to 54 two-monthly instalments over 9 years, with 3% interest from 1 August 2026.',
+      'The quater plan (L. 197/2022) covers debts from 2000 to 30 June 2022, with up to 18 instalments and 2% interest from 1 November 2023.',
+      'If you miss one payment (or two, even non-consecutive, or the last), you lose the benefit: payments already made count as a down payment, limitation periods restart and enforcement resumes.',
+      'Saldo e stralcio (for people with income up to 20,000 euro) was from 2018 and is now archived. Debts that lapsed under it re-enter the quinquies plan.',
+    ],
+    glossario: [
+      { termine: 'Settlement', spiegazione: 'A plan that lets you pay tax debts without penalties and interest.' },
+      { termine: 'Capital', spiegazione: 'The main amount of the debt, without penalties and interest.' },
+      { termine: 'Fee', spiegazione: 'The commission of the collection agent.' },
+      { termine: 'Forfeiture', spiegazione: 'Losing the benefit for missed payment.' },
+    ],
+    passi: [
+      { titolo: 'Understand the settlement', testo: 'You pay only capital and costs, without penalties and interest.' },
+      { titolo: 'Know the quinquies plan', testo: 'Debts 2000-2023, apply by 30 April 2026, up to 54 instalments.' },
+      { titolo: 'Know the quater plan', testo: 'Debts 2000-30 June 2022, up to 18 instalments.' },
+      { titolo: 'Know what you lose', testo: 'Missing two instalments loses the benefit.' },
+    ],
+    controlli: [
+      'You know the settlement pays only capital and costs.',
+      'You know the 2026 quinquies deadlines.',
+      'You know what you lose if you miss two instalments.',
+    ],
+    quantoCiVuole: ['Reading this guide: 3 minutes.'],
+    quandoNo: [
+      'If you are looking for ways not to pay: you will not find them here.',
+      'If you have a complex personal case: talk to a professional.',
+    ],
+    seSbagli: [
+      { titolo: 'Confusing quater and quinquies', testo: 'Re-read the guide and check which applies to your debt.' },
+      { titolo: 'Thinking the amnesty cancels the debt', testo: 'Remember: the capital stays due.' },
+    ],
+    faq: [
+      { domanda: 'Does the amnesty cancel the debt?', risposta: 'No. It makes the debt payable in instalments, without penalties and interest. The capital stays due.' },
+      { domanda: 'What is the quinquies deadline?', risposta: 'Apply by 30 April 2026; pay in one sum by 31 July 2026 or in instalments until 2035.' },
+      { domanda: 'What happens if I miss a payment?', risposta: 'If you miss two instalments (even non-consecutive) or the last, you lose the benefit and enforcement resumes.' },
+      { domanda: 'Does saldo e stralcio still exist?', risposta: 'No. It was from 2018 and is archived. Debts that lapsed under it re-enter the quinquies plan.' },
+    ],
+    professionista: ['If you have received a communication from the Agency.', 'If you need to regularise a past position.'],
+  },
+  'iva-e-scontrino': {
+    dueRighe: 'VAT is a consumption tax that the shopkeeper collects and pays. The electronic receipt makes collection traceable.',
+    paroleSemplici: [
+      'The standard rate is 22%. The reduced rates are 10% (gas, domestic electricity, medicines), 5% (some foods) and 4% (bread, pasta, fruit, vegetables).',
+      'The shopkeeper charges VAT to the customer, pays it to the state and deducts the VAT paid to suppliers. The difference is the VAT debt.',
+      'Since 2021 the paper receipt has been replaced by the commercial document, issued with an electronic cash register. Takings are stored and sent to the tax office every day.',
+      'If you pay by card and show your lottery code, you take part in weekly, monthly and annual draws (up to 5 million euro).',
+      'The 2026 penalties: omitted VAT return 120% (75% if late), unfaithful return 70%, missing invoice 90% with a 500 euro minimum.',
+      'In a carousel, fake companies are created that issue false invoices for non-existent VAT. The tax police uncovered cases worth hundreds of millions of euro in 2026.',
+    ],
+    glossario: [
+      { termine: 'VAT', spiegazione: 'Value added tax, a consumption tax.' },
+      { termine: 'Electronic cash register', spiegazione: 'A device that issues the electronic receipt and sends data to the tax office.' },
+      { termine: 'Reverse charge', spiegazione: 'A mechanism where VAT is paid by the customer, not the supplier.' },
+      { termine: 'Carousel', spiegazione: 'VAT fraud with fake companies issuing false invoices.' },
+    ],
+    passi: [
+      { titolo: 'Know the rates', testo: 'Standard 22%, reduced 10%, 5%, 4%.' },
+      { titolo: 'Understand the mechanism', testo: 'The shopkeeper collects, pays and deducts.' },
+      { titolo: 'Know the electronic receipt', testo: 'Commercial document with electronic cash register.' },
+      { titolo: 'Understand the lottery', testo: 'Lottery code and card payment.' },
+      { titolo: 'Know the penalties', testo: 'Omitted return 120%, unfaithful 70%, missing invoice 90%.' },
+    ],
+    controlli: [
+      'You know the four VAT rates.',
+      'You know how the electronic receipt works.',
+      'You know the main 2026 penalties.',
+    ],
+    quantoCiVuole: ['Reading this guide: 3 minutes.'],
+    quandoNo: [
+      'If you are looking for ways to evade VAT: you will not find them here.',
+      'If you have a complex personal case: talk to a professional.',
+    ],
+    seSbagli: [
+      { titolo: 'Thinking VAT is a cost for the shopkeeper', testo: 'Remember: VAT is borne by the final consumer.' },
+      { titolo: 'Thinking the lottery is automatic', testo: 'You must show the lottery code and pay by card.' },
+    ],
+    faq: [
+      { domanda: 'What is VAT?', risposta: 'A consumption tax that the shopkeeper collects from the customer and pays to the state.' },
+      { domanda: 'What are the VAT rates in Italy?', risposta: 'Standard 22%, reduced 10%, 5% and 4%.' },
+      { domanda: 'How does the receipt lottery work?', risposta: 'You pay by card, show your lottery code and take part in draws up to 5 million euro.' },
+      { domanda: 'What happens if I do not issue a receipt?', risposta: 'A penalty of 70% of the tax, minimum 300 euro.' },
+    ],
+    professionista: ['If you run a business and need to manage VAT.', 'If you have received a notice from the Agency.'],
+  },
 };
