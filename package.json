@@ -15,7 +15,8 @@
     "verify": "npm run build && npm run links && npm run verifica",
     "test:assistente": "node scripts/test-assistente.mjs",
     "og": "node scripts/og-images.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "fonti": "node scripts/date-fonti.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",
