@@ -314,4 +314,92 @@ export const spiegazioniSegreti: Record<string, Spiegazione> = {
     ],
     professionista: ['Se hai ricevuto una comunicazione dall’Agenzia.'],
   },
+  'condoni-e-rottamazioni': {
+    dueRighe: 'Il condono non cancella il debito: lo rende pagabile a rate senza sanzioni e interessi. Le regole cambiano ad ogni legge di bilancio.',
+    paroleSemplici: [
+      'La rottamazione (definizione agevolata) ti permette di pagare le cartelle versando solo il capitale e le spese di notifica, senza sanzioni, interessi e aggio.',
+      'La rottamazione quinquies (L. 199/2025) copre i carichi dal 2000 al 2023. Domanda entro il 30 aprile 2026, pagamento unico entro il 31 luglio 2026 o fino a 54 rate bimestrali in 9 anni, con interesse del 3% dal 1 agosto 2026.',
+      'La rottamazione quater (L. 197/2022) copre i carichi dal 2000 al 30 giugno 2022, con massimo 18 rate e interesse del 2% dal 1 novembre 2023.',
+      'Se non paghi una rata (o ne salti due, oppure l\'ultima), perdi il beneficio: i versamenti già fatti contano come acconto, ripartono i termini di prescrizione e riprendono i pignoramenti.',
+      'Il saldo e stralcio (ISEE fino a 20.000 euro) era del 2018 e oggi è archiviato. I debiti decaduti rientrano nella quinquies.',
+    ],
+    glossario: [
+      { termine: 'Rottamazione', spiegazione: 'Definizione agevolata che permette di pagare le cartelle senza sanzioni e interessi.' },
+      { termine: 'Capitale', spiegazione: 'L\'importo principale del debito, senza sanzioni e interessi.' },
+      { termine: 'Aggio', spiegazione: 'Commissione dell\'agente della riscossione.' },
+      { termine: 'Decadenza', spiegazione: 'Perdita del beneficio per mancato pagamento.' },
+    ],
+    passi: [
+      { titolo: 'Capire la rottamazione', testo: 'Paghi solo capitale e spese, senza sanzioni e interessi.' },
+      { titolo: 'Conoscere la quinquies', testo: 'Carichi 2000-2023, domanda entro 30 aprile 2026, fino a 54 rate.' },
+      { titolo: 'Conoscere la quater', testo: 'Carichi 2000-30 giugno 2022, massimo 18 rate.' },
+      { titolo: 'Sapere cosa perdi', testo: 'Saltando due rate perdi il beneficio.' },
+    ],
+    controlli: [
+      'Sai che la rottamazione paga solo capitale e spese.',
+      'Conosci le scadenze 2026 della quinquies.',
+      'Sai cosa perdi se salti due rate.',
+    ],
+    quantoCiVuole: ['Leggere questa guida: 3 minuti.'],
+    quandoNo: [
+      'Se cerchi istruzioni per non pagare: non le troverai qui.',
+      'Se hai un caso personale complesso: rivolgiti a un professionista.',
+    ],
+    seSbagli: [
+      { titolo: 'Confondi quater e quinquies', testo: 'Rileggi la guida e verifica quale si applica alla tua cartella.' },
+      { titolo: 'Pensi che il condono cancelli il debito', testo: 'Ricorda: il capitale resta dovuto.' },
+    ],
+    faq: [
+      { domanda: 'Il condono cancella il debito?', risposta: 'No. Rende il debito pagabile a rate, senza sanzioni e interessi. Il capitale resta dovuto.' },
+      { domanda: 'Qual è la scadenza della rottamazione quinquies?', risposta: 'Domanda entro il 30 aprile 2026; pagamento unico entro il 31 luglio 2026 o rate fino al 2035.' },
+      { domanda: 'Cosa succede se salto una rata?', risposta: 'Se salti due rate (anche non consecutive) o l\'ultima, perdi il beneficio e ripartono i pignoramenti.' },
+      { domanda: 'Il saldo e stralcio esiste ancora?', risposta: 'No. Era del 2018 ed è archiviato. I debiti decaduti rientrano nella quinquies.' },
+    ],
+    professionista: ['Se hai ricevuto una comunicazione dall\'Agenzia.', 'Se devi regolarizzare una posizione pregressa.'],
+  },
+  'iva-e-scontrino': {
+    dueRighe: 'L\'IVA è un\'imposta sul consumo che il commerciante riscuote e versa. Lo scontrino elettronico rende la riscossione tracciabile.',
+    paroleSemplici: [
+      'L\'aliquota ordinaria è il 22%. Le ridotte sono il 10% (gas, elettricità domestica, farmaci), il 5% (alcuni alimenti) e il 4% (pane, pasta, frutta, verdura).',
+      'Il commerciante addebita l\'IVA al cliente, la versa allo Stato e detrae quella pagata ai fornitori. La differenza è il debito IVA.',
+      'Dal 2021 lo scontrino cartaceo è sostituito dal documento commerciale, emesso con registratore telematico. I corrispettivi vengono memorizzati e trasmessi all\'Agenzia ogni giorno.',
+      'Se paghi con carta e dai il codice lotteria, partecipi a estrazioni settimanali, mensili e annuali (fino a 5 milioni di euro).',
+      'Le sanzioni 2026: omessa dichiarazione IVA 120% (75% se in ritardo), dichiarazione infedele 70%, mancata fattura 90% con minimo 500 euro.',
+      'Nel carosello si creano società fittizie che emettono fatture false per IVA inesistente. La Guardia di Finanza ha scoperto casi da centinaia di milioni nel 2026.',
+    ],
+    glossario: [
+      { termine: 'IVA', spiegazione: 'Imposta sul valore aggiunto, tassa sul consumo.' },
+      { termine: 'Registratore telematico', spiegazione: 'Apparecchio che emette lo scontrino elettronico e trasmette i dati al Fisco.' },
+      { termine: 'Reverse charge', spiegazione: 'Meccanismo per cui l\'IVA è versata dal cliente, non dal fornitore.' },
+      { termine: 'Carosello', spiegazione: 'Frode IVA con società fittizie che emettono fatture false.' },
+    ],
+    passi: [
+      { titolo: 'Conoscere le aliquote', testo: 'Ordinaria 22%, ridotte 10%, 5%, 4%.' },
+      { titolo: 'Capire il meccanismo', testo: 'Il commerciante riscuote, versa e detrae.' },
+      { titolo: 'Conoscere lo scontrino elettronico', testo: 'Documento commerciale con registratore telematico.' },
+      { titolo: 'Capire la lotteria', testo: 'Codice lotteria e pagamento con carta.' },
+      { titolo: 'Conoscere le sanzioni', testo: 'Omessa dichiarazione 120%, infedele 70%, mancata fattura 90%.' },
+    ],
+    controlli: [
+      'Conosci le quattro aliquote IVA.',
+      'Sai come funziona lo scontrino elettronico.',
+      'Conosci le sanzioni principali del 2026.',
+    ],
+    quantoCiVuole: ['Leggere questa guida: 3 minuti.'],
+    quandoNo: [
+      'Se cerchi istruzioni per evadere l\'IVA: non le troverai qui.',
+      'Se hai un caso personale complesso: rivolgiti a un professionista.',
+    ],
+    seSbagli: [
+      { titolo: 'Pensi che l\'IVA sia un costo del commerciante', testo: 'Ricorda: l\'IVA è a carico del consumatore finale.' },
+      { titolo: 'Credi che la lotteria sia automatica', testo: 'Devi mostrare il codice lotteria e pagare con carta.' },
+    ],
+    faq: [
+      { domanda: 'Cos\'è l\'IVA?', risposta: 'Un\'imposta sul consumo che il commerciante riscuote dal cliente e versa allo Stato.' },
+      { domanda: 'Quali sono le aliquote IVA in Italia?', risposta: 'Ordinaria 22%, ridotte 10%, 5% e 4%.' },
+      { domanda: 'Come funziona la lotteria degli scontrini?', risposta: 'Paghi con carta, mostri il codice lotteria, partecipi a estrazioni fino a 5 milioni di euro.' },
+      { domanda: 'Cosa succede se non emetto lo scontrino?', risposta: 'Sanzione del 70% dell\'imposta, minimo 300 euro.' },
+    ],
+    professionista: ['Se hai un\'attività e devi gestire l\'IVA.', 'Se hai ricevuto un avviso dall\'Agenzia.'],
+  },
 };
