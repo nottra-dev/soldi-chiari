@@ -50,6 +50,10 @@
         "spiegazione": "The total cost of the credit, including expenses. To compare two quotes you need this, not the installment alone."
       },
       {
+        "termine": "APR",
+        "spiegazione": "Annual percentage rate: the total annual cost of the credit, fees included. Compare two quotes on this, not on the monthly payment alone."
+      },
+      {
         "termine": "IRPEF",
         "spiegazione": "Income tax. It is used to understand the interest deduction on the first home."
       },
@@ -192,6 +196,16 @@
       {
         "termine": "Smc",
         "spiegazione": "The standard cubic meter, the unit of measurement of gas used in bills."
+      }
+    ]
+  },
+  {
+    "href": "/en/calcolatori/confronto-offerte/",
+    "titolo": "Compare offers",
+    "voci": [
+      {
+        "termine": "RAI",
+        "spiegazione": "The Italian TV licence fee: 90 € per year in 2026, in 10 monthly instalments of 9 € on the electricity bill. Paid by anyone who owns a television set."
       }
     ]
   }

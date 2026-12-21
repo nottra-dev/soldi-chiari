@@ -194,5 +194,15 @@
         "spiegazione": "Lo standard metro cubo, l’unità di misura del gas usata nelle bollette."
       }
     ]
+  },
+  {
+    "href": "/calcolatori/confronto-offerte/",
+    "titolo": "Confronto offerte luce e gas",
+    "voci": [
+      {
+        "termine": "RAI",
+        "spiegazione": "Il canone televisivo: 90 € all’anno nel 2026, in 10 rate da 9 € nella bolletta della luce. Lo paga chi ha un televisore."
+      }
+    ]
   }
 ]

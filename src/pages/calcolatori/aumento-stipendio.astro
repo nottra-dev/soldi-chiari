@@ -18,6 +18,19 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
       <div class="blocco"><CalcolatoreAumentoStipendio /></div>
+      <section class="blocco" data-glossario aria-labelledby="parole-difficili">
+        <h2 id="parole-difficili">Le parole difficili</h2>
+        <p class="tenue" style="margin-top:8px">La sigla del calcolatore, spiegata come a chi non l’ha mai sentita.</p>
+        <dl style="margin-top:20px;display:grid;gap:16px">
+          <div>
+            <dt style="font-weight:600">RAL</dt>
+            <dd class="tenue" style="margin-top:4px;max-width:60ch">
+              La retribuzione annua lorda: lo stipendio di dodici mesi prima di tasse e contributi. Le mensilità in più
+              si aggiungono a parte. <a href="/glossario/#ral">Vedi nel glossario</a>.
+            </dd>
+          </div>
+        </dl>
+      </section>
       <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Fonti</h2><ul class="fonti" style="margin-top:16px">
         <li>Agenzia delle Entrate — aliquote IRPEF 2026.<span class="consultato">Verificato il 20 dicembre 2026</span></li>
         <li>INPS — aliquote contributive, quota IVS del lavoratore 9,19%.</li>
