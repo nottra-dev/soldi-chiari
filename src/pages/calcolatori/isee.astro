@@ -1,19 +1,87 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CalcolatoreIsee from '../../components/CalcolatoreIsee.astro';
+import BlocchiChiave from '../../components/BlocchiChiave.astro';
+import { pagineChiave } from '../../data/pagine-chiave';
+
+const chiave = pagineChiave['isee'];
 
 const title = "ISEE: calcolo e stima | Soldi Chiari";
 const description = "Stima l’ISEE ordinario con nucleo, redditi e patrimoni: franchigie e scala di equivalenza. Il valore ufficiale lo dà solo l’INPS con la DSU online.";
 const breadcrumb = [{"nome": "Calcolatori", "path": "/calcolatori/"}, {"nome": "ISEE", "path": "/calcolatori/isee/"}];
-const jsonLd = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calcolatore ISEE ordinario", "description": "Stima l’ISEE ordinario con nucleo, redditi e patrimoni: franchigie e scala di equivalenza. Il valore ufficiale lo dà solo l’INPS con la DSU online.", "url": "https://soldi-chiari.pages.dev/calcolatori/isee/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "it-IT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Soldi Chiari"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Il numero che vedo è il mio ISEE vero?", "acceptedAnswer": {"@type": "Answer", "text": "No, è una stima. L’ISEE ufficiale nasce solo dalla DSU elaborata dall’INPS, che controlla i dati con Agenzia delle Entrate e INPS e applica tutte le regole del caso tuo. Sui nuclei semplici lo scarto tipico è di qualche centinaio di euro. Può essere molto più grande se hai redditi da lavoro autonomo, persone in struttura o figli in affido."}}, {"@type": "Question", "name": "Perché con più persone in famiglia l’ISEE scende?", "acceptedAnswer": {"@type": "Answer", "text": "Perché il conto si divide per la scala di equivalenza. Vale 1 per una persona, 1,57 per due, 2,04 per tre, 2,46 per quattro e 2,85 per cinque. Sale di 0,35 per ogni persona dopo la quinta. Lo stesso reddito diviso per un numero più grande dà un valore più basso."}}, {"@type": "Question", "name": "Quanto conta il conto in banca?", "acceptedAnswer": {"@type": "Answer", "text": "Poco, ma conta. Il patrimonio pesa per il 20% nel conto e i primi 6.000 € sono franchi, con 2.000 € in più per ogni componente dopo il primo fino a 10.000 €. Cento euro in più sul conto alzano il conto di 20 €, che divisi per la scala valgono una decina di euro di ISEE: con tre persone, circa 10 €."}}, {"@type": "Question", "name": "La casa di proprietà entra nel calcolo?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, ma con una soglia alta. Se ci vivi dentro, il valore ai fini IMU non pesa sotto i 52.500 €. La soglia sale di 2.500 € per ogni figlio dopo il secondo. Sopra la soglia conta solo per due terzi della parte che supera. Il mutuo residuo si toglie prima."}}, {"@type": "Question", "name": "Quali redditi devo scrivere?", "acceptedAnswer": {"@type": "Answer", "text": "Quelli di due anni prima rispetto alla data della DSU, al lordo delle imposte: stipendi e assimilati, pensioni, lavoro autonomo, affitti, assegni di mantenimento, altri redditi esenti. Qui puoi metterli in tre gruppi: lavoro dipendente, pensione, altri redditi."}}]}];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calcolatore ISEE ordinario",
+    "description": "Stima l’ISEE ordinario con nucleo, redditi e patrimoni: franchigie e scala di equivalenza. Il valore ufficiale lo dà solo l’INPS con la DSU online.",
+    "url": "https://soldi-chiari.pages.dev/calcolatori/isee/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "it-IT",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Soldi Chiari"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Il numero che vedo è il mio ISEE vero?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, è una stima. L’ISEE ufficiale nasce solo dalla DSU elaborata dall’INPS, che controlla i dati con Agenzia delle Entrate e INPS e applica tutte le regole del caso tuo. Sui nuclei semplici lo scarto tipico è di qualche centinaio di euro. Può essere molto più grande se hai redditi da lavoro autonomo, persone in struttura o figli in affido."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Perché con più persone in famiglia l’ISEE scende?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Perché il conto si divide per la scala di equivalenza. Vale 1 per una persona, 1,57 per due, 2,04 per tre, 2,46 per quattro e 2,85 per cinque. Sale di 0,35 per ogni persona dopo la quinta. Lo stesso reddito diviso per un numero più grande dà un valore più basso."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto conta il conto in banca?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Poco, ma conta. Il patrimonio pesa per il 20% nel conto e i primi 6.000 € sono franchi, con 2.000 € in più per ogni componente dopo il primo fino a 10.000 €. Cento euro in più sul conto alzano il conto di 20 €, che divisi per la scala valgono una decina di euro di ISEE: con tre persone, circa 10 €."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "La casa di proprietà entra nel calcolo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sì, ma con una soglia alta. Se ci vivi dentro, il valore ai fini IMU non pesa sotto i 52.500 €. La soglia sale di 2.500 € per ogni figlio dopo il secondo. Sopra la soglia conta solo per due terzi della parte che supera. Il mutuo residuo si toglie prima."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quali redditi devo scrivere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Quelli di due anni prima rispetto alla data della DSU, al lordo delle imposte: stipendi e assimilati, pensioni, lavoro autonomo, affitti, assegni di mantenimento, altri redditi esenti. Qui puoi metterli in tre gruppi: lavoro dipendente, pensione, altri redditi."
+        }
+      }
+    ]
+  }
+];
 ---
 
 <Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
   <article>
-<header class="contenitore-stretto articolo-testata"> <nav aria-label="Percorso" class="briciole"> <ol> <li><a href="/">Home</a></li> <li><a href="/calcolatori/">Calcolatori</a></li> <li aria-current="page">ISEE</li> </ol> </nav> <p class="occhiello">Calcolatore</p> <h1 style="margin-top:12px">Quanto vale il tuo ISEE, più o meno</h1> <p class="sommario tenue" style="margin-top:16px">Inserisci quante persone siete, i redditi e i patrimoni: vedi il numero che userebbero le agevolazioni. È una stima, e ti diciamo dove può sbagliare.</p> <p class="meta-riga"> <span>Stima, non attestazione</span> <span>Verificato l’11 dicembre 2026</span> <span>Fonti ufficiali</span> </p> </header> <div class="contenitore-stretto" style="padding-block:40px"> <section class="blocco" style="margin-top:0" aria-labelledby="due-righe"> <h2 id="due-righe">In due righe</h2> <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
-L’ISEE è un numero che dice quanto è “pesante” la tua famiglia per le agevolazioni. Somma redditi e
-          patrimoni, poi divide per quante persone ci sono.
-</p> </section> <section class="blocco" aria-labelledby="parole-semplici"> <h2 id="parole-semplici">In parole semplici</h2> <div class="prosa" style="margin-top:16px"> <p>
+<header class="contenitore-stretto articolo-testata"> <nav aria-label="Percorso" class="briciole"> <ol> <li><a href="/">Home</a></li> <li><a href="/calcolatori/">Calcolatori</a></li> <li aria-current="page">ISEE</li> </ol> </nav> <p class="occhiello">Calcolatore</p> <h1 style="margin-top:12px">Quanto vale il tuo ISEE, più o meno</h1> <p class="sommario tenue" style="margin-top:16px">Inserisci quante persone siete, i redditi e i patrimoni: vedi il numero che userebbero le agevolazioni. È una stima, e ti diciamo dove può sbagliare.</p> <p class="meta-riga"> <span>Stima, non attestazione</span> <span>Verificato l’11 dicembre 2026</span> <span>Fonti ufficiali</span> </p> </header> <div class="contenitore-stretto" style="padding-block:40px"> <BlocchiChiave chiave={chiave} lang="it" parti={['inBreve']} /> <section class="blocco" aria-labelledby="parole-semplici"> <h2 id="parole-semplici">In parole semplici</h2> <div class="prosa" style="margin-top:16px"> <p>
 Due famiglie con lo stesso reddito ma con un numero diverso di persone non hanno lo stesso ISEE. La famiglia
             più grande ottiene un numero più basso, perché lo stesso denaro deve bastare a più persone.
 </p> <p>
@@ -41,7 +109,9 @@ La parte che non si conta. Sui conti correnti, per esempio, i primi 6.000 € no
 Le persone che vivono con te e quelle sposate, anche se vivono altrove. Non è solo chi sta in casa.
 </dd> </div> <div> <dt style="font-weight:600">IMU</dt> <dd class="tenue" style="margin-top:4px;max-width:60ch">
 L’imposta municipale propria, che si paga sulle case di proprietà. Nell’ISEE conta il valore dell’immobile ai fini IMU.
-</dd> </div> </dl> </section> <div class="blocco"> <CalcolatoreIsee /> </div> <section class="blocco" aria-labelledby="come"> <h2 id="come">Come si calcola, anche senza JavaScript</h2> <div class="prosa" style="margin-top:16px"> <p>Il conto ha cinque passaggi. Puoi rifarlo con una calcolatrice.</p> <p> <strong>1.</strong> Somma i redditi. <strong>2.</strong> Togli le franchigie: il 20% del lavoro dipendente
+</dd> </div> </dl> </section> <div class="blocco"> <CalcolatoreIsee /> </div>
+
+      <BlocchiChiave chiave={chiave} lang="it" parti={['strumento', 'aChi', 'esempio', 'dati']} /> <section class="blocco" aria-labelledby="come"> <h2 id="come">Come si calcola, anche senza JavaScript</h2> <div class="prosa" style="margin-top:16px"> <p>Il conto ha cinque passaggi. Puoi rifarlo con una calcolatrice.</p> <p> <strong>1.</strong> Somma i redditi. <strong>2.</strong> Togli le franchigie: il 20% del lavoro dipendente
             fino a 3.000 €, oppure il 20% della pensione fino a 1.000 €, più l’affitto dichiarato fino a 7.000 €.
 </p> <p> <strong>3.</strong> Togli al patrimonio mobiliare la franchigia: 6.000 € più 2.000 € per ogni componente
             dopo il primo, fino a 10.000 €. <strong>4.</strong> Somma reddito e 20% del patrimonio: hai l’ISE.
@@ -56,7 +126,7 @@ Cambia la scala di equivalenza e quindi tutto il risultato. Controlla chi risult
 I conti correnti si guardano al 31 dicembre dell’anno prima. Un saldo di due anni fa dà un numero sbagliato.
 </p> </div> <div> <h3 style="font-size:1.15rem">Metti l’affitto se vivi in casa di proprietà</h3> <p class="tenue" style="margin-top:4px">
 La detrazione dell’affitto e quella della casa di proprietà sono alternative: se ne usa una sola.
-</p> </div> </div> </section> <section class="blocco" aria-labelledby="faq"> <h2 id="faq">Domande frequenti</h2> <div style="margin-top:20px;display:grid;gap:20px"> <div> <h3 style="font-size:1.15rem">Il numero che vedo è il mio ISEE vero?</h3> <p class="tenue" style="margin-top:6px">No, è una stima. L’ISEE ufficiale nasce solo dalla DSU elaborata dall’INPS, che controlla i dati con Agenzia delle Entrate e INPS e applica tutte le regole del caso tuo. Sui nuclei semplici lo scarto tipico è di qualche centinaio di euro. Può essere molto più grande se hai redditi da lavoro autonomo, persone in struttura o figli in affido.</p> </div><div> <h3 style="font-size:1.15rem">Perché con più persone in famiglia l’ISEE scende?</h3> <p class="tenue" style="margin-top:6px">Perché il conto si divide per la scala di equivalenza. Vale 1 per una persona, 1,57 per due, 2,04 per tre, 2,46 per quattro e 2,85 per cinque. Sale di 0,35 per ogni persona dopo la quinta. Lo stesso reddito diviso per un numero più grande dà un valore più basso.</p> </div><div> <h3 style="font-size:1.15rem">Quanto conta il conto in banca?</h3> <p class="tenue" style="margin-top:6px">Poco, ma conta. Il patrimonio pesa per il 20% nel conto e i primi 6.000 € sono franchi, con 2.000 € in più per ogni componente dopo il primo fino a 10.000 €. Cento euro in più sul conto alzano il conto di 20 €, che divisi per la scala valgono una decina di euro di ISEE: con tre persone, circa 10 €.</p> </div><div> <h3 style="font-size:1.15rem">La casa di proprietà entra nel calcolo?</h3> <p class="tenue" style="margin-top:6px">Sì, ma con una soglia alta. Se ci vivi dentro, il valore ai fini IMU non pesa sotto i 52.500 €. La soglia sale di 2.500 € per ogni figlio dopo il secondo. Sopra la soglia conta solo per due terzi della parte che supera. Il mutuo residuo si toglie prima. <strong>Attenzione:</strong> dal 1° gennaio 2026 esiste un ISEE diverso. Si usa solo per cinque prestazioni: Assegno di inclusione, Supporto per la formazione e il lavoro, Assegno unico, bonus asilo nido e bonus nuovi nati. In quel caso la soglia della casa sale a 91.500 €. Nei comuni capoluogo delle città metropolitane sale a 120.000 €. Cambiano anche le maggiorazioni per figli: 0,10 con due figli, 0,25 con tre, 0,40 con quattro, 0,55 con cinque o più. Questo calcolatore stima l’ISEE ordinario.</p> </div><div> <h3 style="font-size:1.15rem">Quali redditi devo scrivere?</h3> <p class="tenue" style="margin-top:6px">Quelli di due anni prima rispetto alla data della DSU, al lordo delle imposte: stipendi e assimilati, pensioni, lavoro autonomo, affitti, assegni di mantenimento, altri redditi esenti. Qui puoi metterli in tre gruppi: lavoro dipendente, pensione, altri redditi.</p> </div> </div> </section> <section class="blocco" aria-labelledby="link-titolo"> <h2 id="link-titolo">Le guide collegate</h2> <div class="link-utili" style="margin-top:16px"> <div class="link-utile"> <a href="/calcolatori/stipendio-netto/"> <strong>Stipendio netto dalla RAL</strong> <span class="perche">Per passare dal lordo al netto prima di compilare la DSU.</span> </a> </div><div class="link-utile"> <a href="/trucchi/bonus-sociale-automatico/"> <strong>Il bonus sociale luce e gas</strong> <span class="perche">Una delle agevolazioni che si aprono con un ISEE basso.</span> </a> </div><div class="link-utile"> <a href="/tasse/come-si-calcola-irpef/"> <strong>Come si calcola l’IRPEF</strong> <span class="perche">Per capire da dove nascono i redditi che dichiari.</span> </a> </div> </div> </section> <section class="blocco" aria-labelledby="fonti"> <h2 id="fonti">Le fonti</h2> <ul class="fonti" style="margin-top:16px"> <li> <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.del.consiglio.dei.ministri:2013-12-05;159" rel="noopener">DPCM 5 dicembre 2013, n. 159 — regolamento ISEE (art. 4 e art. 5)</a> <span class="consultato">Consultata il 11 dicembre 2026</span> </li><li> <a href="https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49936.tipologie-di-isee.html" rel="noopener">INPS — tipologie di ISEE</a> <span class="consultato">Consultata il 11 dicembre 2026</span> </li><li> <a href="https://www.lavoro.gov.it/strumenti-e-servizi/isee-istruzioni-2026" rel="noopener">Ministero del Lavoro — istruzioni per la compilazione della DSU 2026</a> <span class="consultato">Consultata l’11 dicembre 2026</span> </li> <li> <a href="https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15133/Allegati/16520_Messaggio-numero-102-del-12-01-2026.pdf" rel="noopener">INPS — messaggio 12 gennaio 2026, n. 102: nuovo ISEE per specifiche prestazioni familiari e per l’inclusione (soglia casa 91.500 €)</a> <span class="consultato">Consultata il 13 dicembre 2026</span> </li> </ul> <div class="avviso" style="margin-top:24px"> <p class="piccolo">
+</p> </div> </div> </section> <BlocchiChiave chiave={chiave} lang="it" parti={['faq']} /> <section class="blocco" aria-labelledby="link-titolo"> <h2 id="link-titolo">Le guide collegate</h2> <div class="link-utili" style="margin-top:16px"> <div class="link-utile"> <a href="/calcolatori/stipendio-netto/"> <strong>Stipendio netto dalla RAL</strong> <span class="perche">Per passare dal lordo al netto prima di compilare la DSU.</span> </a> </div><div class="link-utile"> <a href="/trucchi/bonus-sociale-automatico/"> <strong>Il bonus sociale luce e gas</strong> <span class="perche">Una delle agevolazioni che si aprono con un ISEE basso.</span> </a> </div><div class="link-utile"> <a href="/tasse/come-si-calcola-irpef/"> <strong>Come si calcola l’IRPEF</strong> <span class="perche">Per capire da dove nascono i redditi che dichiari.</span> </a> </div> </div> </section> <section class="blocco" aria-labelledby="fonti"> <h2 id="fonti">Le fonti</h2> <ul class="fonti" style="margin-top:16px"> <li> <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.del.consiglio.dei.ministri:2013-12-05;159" rel="noopener">DPCM 5 dicembre 2013, n. 159 — regolamento ISEE (art. 4 e art. 5)</a> <span class="consultato">Consultata il 11 dicembre 2026</span> </li><li> <a href="https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49936.tipologie-di-isee.html" rel="noopener">INPS — tipologie di ISEE</a> <span class="consultato">Consultata il 11 dicembre 2026</span> </li><li> <a href="https://www.lavoro.gov.it/strumenti-e-servizi/isee-istruzioni-2026" rel="noopener">Ministero del Lavoro — istruzioni per la compilazione della DSU 2026</a> <span class="consultato">Consultata l’11 dicembre 2026</span> </li> <li> <a href="https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15133/Allegati/16520_Messaggio-numero-102-del-12-01-2026.pdf" rel="noopener">INPS — messaggio 12 gennaio 2026, n. 102: nuovo ISEE per specifiche prestazioni familiari e per l’inclusione (soglia casa 91.500 €)</a> <span class="consultato">Consultata il 13 dicembre 2026</span> </li> </ul> <div class="avviso" style="margin-top:24px"> <p class="piccolo">
 Informazione, non consulenza: qui c’è una stima fatta con le regole pubbliche. Per l’attestazione vera
             presenta la DSU all’INPS, anche tramite un CAF, e controlla l’esito.
 </p> </div> </section> </div>

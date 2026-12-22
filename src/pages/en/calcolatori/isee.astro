@@ -1,6 +1,10 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreIsee from '../../../components/en/CalcolatoreIsee.astro';
+import BlocchiChiave from '../../../components/BlocchiChiave.astro';
+import { pagineChiave } from '../../../data/en/pagine-chiave';
+
+const chiave = pagineChiave['isee'];
 
 const title = 'ISEE estimate: income, assets and family | Soldi Chiari';
 const description =
@@ -105,13 +109,7 @@ const jsonLd = [
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
-      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
-        <h2 id="due-righe">In two lines</h2>
-        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
-          The ISEE (means-tested income indicator) is a number that shows how much support your household needs. You add
-          income and assets, then divide by the number of people.
-        </p>
-      </section>
+      <BlocchiChiave chiave={chiave} lang="en" parti={['inBreve']} />
 
       <section class="blocco" aria-labelledby="parole-semplici">
         <h2 id="parole-semplici">In plain words</h2>
@@ -193,6 +191,8 @@ const jsonLd = [
         <CalcolatoreIsee />
       </div>
 
+      <BlocchiChiave chiave={chiave} lang="en" parti={['strumento', 'aChi', 'esempio', 'dati']} />
+
       <section class="blocco" aria-labelledby="come">
         <h2 id="come">How to work it out, even without JavaScript</h2>
         <div class="prosa" style="margin-top:16px">
@@ -262,25 +262,7 @@ const jsonLd = [
         </div>
       </section>
 
-      <section class="blocco" aria-labelledby="faq">
-        <h2 id="faq">Common questions</h2>
-        <div style="margin-top:20px;display:grid;gap:20px">
-          {(jsonLd[1] as { mainEntity: any[] }).mainEntity.map((voce) => (
-            <div>
-              <h3 style="font-size:1.15rem">{voce.name}</h3>
-              <p class="tenue" style="margin-top:6px">{voce.acceptedAnswer.text}</p>
-            </div>
-          ))}
-        </div>
-        <div class="avviso" style="margin-top:24px">
-          <p class="piccolo">
-            <strong>Watch out:</strong> from 1 January 2026 a separate ISEE (means-tested income indicator) exists for five
-            benefits: Inclusion Allowance, Support for Training and Work, Single Allowance, nursery bonus and newborn bonus.
-            For that one, the home threshold is €91,500, or €120,000 in the capitals of metropolitan cities. This calculator
-            estimates the standard ISEE (means-tested income indicator).
-          </p>
-        </div>
-      </section>
+      <BlocchiChiave chiave={chiave} lang="en" parti={['faq']} />
 
       <section class="blocco" aria-labelledby="link-titolo">
         <h2 id="link-titolo">Guides that go with this</h2>

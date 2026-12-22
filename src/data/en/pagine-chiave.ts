@@ -1,6 +1,14 @@
 import type { PaginaChiave } from '../tipi';
+import { pagineChiaveParte2A } from './pagine-chiave-parte2-a';
+import { pagineChiaveParte2B1 } from './pagine-chiave-parte2-b1';
+import { pagineChiaveParte2B2 } from './pagine-chiave-parte2-b2';
+import { pagineChiaveParte2C } from './pagine-chiave-parte2-c';
 
 export const pagineChiave: Record<string, PaginaChiave> = {
+  ...pagineChiaveParte2A,
+  ...pagineChiaveParte2B1,
+  ...pagineChiaveParte2B2,
+  ...pagineChiaveParte2C,
   'come-leggere-bolletta-luce': {
     inBreve: {
       lead:
