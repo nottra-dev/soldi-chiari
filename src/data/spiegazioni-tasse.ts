@@ -286,8 +286,9 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
 
   '730-precompilato': {
     dueRighe:
-      'Il 730 precompilato è una dichiarazione già compilata dall’Agenzia delle Entrate. Tu la controlli, la correggi e la invii.',
+      'Aggiornato per il 2027. Il 730 precompilato è una dichiarazione già compilata dall’Agenzia delle Entrate. Tu la controlli, la correggi e la invii.',
     paroleSemplici: [
+      'Al 22 dicembre 2026 l’Agenzia delle Entrate non ha ancora pubblicato il calendario della precompilata 2027. Le bozze del modello 730/2027 sono online, ma possono cambiare.',
       'L’Agenzia delle Entrate prepara il modello con i dati che riceve: stipendi, pensioni, spese mediche, interessi del mutuo.',
       'Tu entri, leggi e decidi se accettare o modificare. Non devi ricopiare i numeri che lo Stato ha già.',
       'Esempio: il modello riporta 700 € di spese mediche. Se ne hai altre, le aggiungi e l’imposta scende.',
@@ -324,6 +325,11 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
     ],
     passi: [
       {
+        titolo: 'Controlla il calendario 2027',
+        testo:
+          'Al 22 dicembre 2026 il calendario della precompilata 2027 non è ancora pubblicato. Il 30 settembre era il termine del 2026: non usare quelle date per il 2027.',
+      },
+      {
         titolo: 'Entra con la tua identità digitale',
         testo:
           'Apri il sito dell’Agenzia delle Entrate e accedi con le credenziali che usi per i servizi pubblici.',
@@ -348,6 +354,7 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       'I redditi elencati corrispondono alle buste paga.',
       'Le spese mediche sono complete.',
       'Gli interessi del mutuo sono indicati.',
+      'Hai controllato il calendario ufficiale 2027.',
       'Hai la ricevuta dell’invio.',
     ],
     quantoCiVuole: [
@@ -375,7 +382,7 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       {
         titolo: 'Non invii entro la scadenza',
         testo:
-          'Puoi inviare in ritardo con una sanzione ridotta. Aspettare la lettera dell’Agenzia costa di più.',
+          'Controlla prima le date ufficiali del 2027. Se invii in ritardo puoi pagare una sanzione ridotta. Aspettare la lettera dell’Agenzia costa di più.',
       },
     ],
   },
