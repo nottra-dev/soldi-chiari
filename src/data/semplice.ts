@@ -85,7 +85,7 @@ export const sempliciGuide: Record<string, TestoSemplice> = {
       'Lavori tutto l’anno con un solo datore e non hai altri redditi: di solito basta la busta paga. Se aggiungi un secondo lavoro da 2.000 €, controlla se devi fare il 730.',
   },
   '730-precompilato': {
-    sommario: 'L’Agenzia delle Entrate prepara la dichiarazione con i dati che ha già. Tu devi controllare e aggiungere ciò che manca.',
+    sommario: 'Aggiornato per il 2027. L’Agenzia delle Entrate prepara la dichiarazione con i dati che ha già. Tu devi controllare e aggiungere ciò che manca.',
     esempio:
       'Nella precompilata ci sono le spese del medico, ma manca la scuola da 1.000 €. Aggiungi la spesa e la detrazione del 19% ti fa recuperare 190 €.',
   },
@@ -291,5 +291,35 @@ export const sempliciTrucchi: Record<string, TestoSemplice> = {
     sommario: 'L’unico costo imposto per legge è il bollo. Il canone e le altre voci sono prezzi della banca.',
     esempio:
       'Canone 6 € al mese: 72 € all’anno. Se un altro conto costa 3 € al mese, risparmi 36 € all’anno. Confronta anche bonifici, prelievi e carta.',
+  },
+  'isee-2027-dsu': {
+    sommario: 'L’ISEE 2026 scade il 31 dicembre 2026. Dal 1° gennaio 2027 si fa una DSU nuova, con i redditi del 2025.',
+    esempio:
+      'Marco presenta la DSU il 15 gennaio 2027. L’ISEE vale fino al 31 dicembre 2027. Se presenta la DSU entro il 30 giugno 2027, per l’Assegno unico recupera gli arretrati da marzo.',
+  },
+  'legge-di-bilancio-2027': {
+    sommario: 'Le misure 2027 non sono ancora in Gazzetta Ufficiale. Il testo può cambiare fino alla pubblicazione.',
+    esempio:
+      'Reddito 55.000 €. Con il secondo scaglione al 33% fino a 55.000 €, il risparmio massimo è 500 € l’anno. Vale solo per il 2027.',
+  },
+  'bollette-gennaio-2027': {
+    sommario: 'Bolletta di gennaio: guarda consumo e totale, poi confronta le offerte sullo stesso consumo annuo.',
+    esempio:
+      'Bolletta luce: 85 € per 260 kWh. 85 diviso 260 fa circa 0,33 € per kWh. Se l’offerta scrive 0,15 € per kWh, la differenza sono le altre voci.',
+  },
+  'canone-rai-2027': {
+    sommario: 'Il canone resta a 90 € l’anno, in 10 rate da 9 €. Chi non ha la TV deve inviare il Quadro A entro il 31 gennaio 2027.',
+    esempio:
+      'Canone 90 € in 10 rate: 9 € al mese da gennaio a ottobre. Se non hai la TV e invii il Quadro A il 20 gennaio 2027, non paghi nulla per tutto l’anno.',
+  },
+  'mutui-tassi-2027': {
+    sommario: 'La BCE ha alzato i tassi il 17 dicembre 2026. Guarda il TAEG e simula la rata con un tasso più alto.',
+    esempio:
+      'Mutuo 120.000 € a 25 anni. Con tasso nominale al 3% la rata è circa 569 €. Al 3,25% sale a circa 585 €, cioè 16 € in più al mese.',
+  },
+  'iniziare-2027-risparmiando': {
+    sommario: 'Metti da parte una somma fissa il giorno dello stipendio. Anche 50 € al mese fanno 600 € in un anno.',
+    esempio:
+      'Stipendio netto 1.600 €. Spese fisse 950 €, risparmio automatico 150 €, spese variabili 500 €. Totale 1.600 €.',
   },
 };
