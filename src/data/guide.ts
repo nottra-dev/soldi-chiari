@@ -7,6 +7,7 @@ import { tasse } from './tasse';
 import { risparmio } from './risparmio';
 import { guideNuove } from './guide-nuove';
 import { guideExtra } from './guide-extra';
+import { guide2027 } from './guide-2027';
 import { segreti } from './segreti';
 import { mondo } from './mondo';
 
@@ -18,6 +19,7 @@ export const guide: Articolo[] = [
   ...risparmio,
   ...guideNuove,
   ...guideExtra,
+  ...guide2027,
   ...segreti,
   ...mondo,
 ];
