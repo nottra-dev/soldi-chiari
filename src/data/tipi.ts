@@ -41,6 +41,22 @@ export type Fonte = {
 
 export type Widget = 'bolletta' | 'irpef' | 'elettrodomestico';
 
+export type PaginaChiave = {
+  inBreve: { lead: string; punti: string[] };
+  aChiServe: string[];
+  aChiNo: string[];
+  esempio: { titolo: string; righe: string[]; totale?: string; nota?: string };
+  dati: {
+    titolo: string;
+    colonne: string[];
+    righe: string[][];
+    nota?: string;
+    fonte: { nome: string; url: string; verificato: string };
+  };
+  faq: { domanda: string; risposta: string }[];
+  strumento?: { href: string; nome: string; perche: string };
+};
+
 export type Spiegazione = {
   dueRighe: string;
   paroleSemplici: string[];
