@@ -1,6 +1,10 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreMutuo from '../../../components/en/CalcolatoreMutuo.astro';
+import BlocchiChiave from '../../../components/BlocchiChiave.astro';
+import { pagineChiave } from '../../../data/en/pagine-chiave';
+
+const chiave = pagineChiave['rata-mutuo'];
 import { calcolatoreDi, percorsoCalcolatore } from '../../../data/en/calcolatori';
 
 const calc = calcolatoreDi('rata-mutuo');
@@ -22,7 +26,7 @@ const applicazioneLd = {
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: calc.faq.map((voce) => ({
+  mainEntity: chiave.faq.map((voce) => ({
     '@type': 'Question',
     name: voce.domanda,
     acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
@@ -59,12 +63,7 @@ const faqLd = {
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
-      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
-        <h2 id="due-righe">In two lines</h2>
-        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
-          The monthly payment depends on three numbers: how much you borrow, for how many years and at what rate. The term changes the cost more than you might think.
-        </p>
-      </section>
+      <BlocchiChiave chiave={chiave} lang="en" parti={['inBreve']} />
 
       <section class="blocco" aria-labelledby="parole-semplici">
         <h2 id="parole-semplici">In plain words</h2>
@@ -127,6 +126,8 @@ const faqLd = {
         <CalcolatoreMutuo />
       </div>
 
+      <BlocchiChiave chiave={chiave} lang="en" parti={['strumento', 'aChi', 'esempio', 'dati']} />
+
       <section class="blocco" aria-labelledby="formula">
         <h2 id="formula">How to work it out, even without JavaScript</h2>
         <div class="prosa" style="margin-top:16px">
@@ -186,21 +187,7 @@ const faqLd = {
         </div>
       </section>
 
-      <section class="blocco" aria-labelledby="faq">
-        <h2 id="faq">Common questions</h2>
-        <div style="margin-top:20px;display:grid;gap:20px">
-          {
-            calc.faq.map((voce) => (
-              <div>
-                <h3 style="font-size:1.15rem">{voce.domanda}</h3>
-                <p class="tenue" style="margin-top:6px">
-                  {voce.risposta}
-                </p>
-              </div>
-            ))
-          }
-        </div>
-      </section>
+      <BlocchiChiave chiave={chiave} lang="en" parti={['faq']} />
 
       <section class="blocco" aria-labelledby="link-titolo">
         <h2 id="link-titolo">Guides that go with this</h2>
