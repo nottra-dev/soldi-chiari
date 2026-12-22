@@ -92,7 +92,7 @@ export const tasse: Articolo[] = [
     sezione: 'tasse',
     titolo: 'Addizionali regionali e comunali',
     descrizione:
-      'Cosa sono le addizionali IRPEF, chi le decide, come si pagano in busta paga e come controllare le aliquote della tua regione e del tuo comune.',
+      'Cosa sono le addizionali IRPEF, chi le decide, come si pagano in busta paga e come controllare le aliquote della tua regione e del tuo comune. Guida',
     sommario:
       'L’IRPEF non è l’unica imposta sul reddito. Regione e comune aggiungono una quota, con regole diverse per ognuno.',
     minuti: 3,
@@ -255,16 +255,21 @@ export const tasse: Articolo[] = [
     sezione: 'tasse',
     titolo: 'Il 730 precompilato, senza sorprese',
     descrizione:
-      'Come funziona il 730 precompilato: cosa contiene, cosa puoi modificare, quando conviene accettarlo e cosa succede se i dati sono sbagliati. Guida',
+      '730 precompilato 2027: come funziona, cosa contiene, cosa puoi modificare e cosa preparare in attesa del calendario ufficiale. Con esempi e fonti.',
     sommario:
-      'L’Agenzia delle Entrate prepara la dichiarazione con i dati che già ha. Il tuo lavoro è controllare, non ricopiare.',
+      'Aggiornato per il 2027. L’Agenzia delle Entrate prepara la dichiarazione con i dati che già ha. Il tuo lavoro è controllare, non ricopiare. Il calendario 2027 non è ancora pubblicato.',
     minuti: 3,
-    verificato: '10 dicembre 2026',
+    verificato: '22 dicembre 2026',
     aCosaServe: [
       'Serve a capire da dove arrivano i dati e quali devi inserire tu.',
       'Serve anche a scegliere fra accettare il modello così com’è e modificarlo.',
     ],
     passi: [
+      {
+        titolo: 'Controlla il calendario 2027',
+        testo:
+          'Al 22 dicembre 2026 l’Agenzia delle Entrate non ha ancora pubblicato il calendario della precompilata 2027. Il 30 settembre 2026 era il termine per il 2026: per il 2027 controlla la pagina ufficiale.',
+      },
       {
         titolo: 'Apri il modello e leggi i dati già presenti',
         testo:
@@ -301,7 +306,7 @@ export const tasse: Articolo[] = [
       },
       {
         titolo: 'Cercare la data della scadenza qui',
-        testo: 'Le scadenze cambiano ogni anno. Controlla il calendario ufficiale dell’Agenzia delle Entrate.',
+        testo: 'Le scadenze cambiano ogni anno. Al 22 dicembre 2026 il calendario 2027 non è ancora pubblicato: controlla il sito dell’Agenzia delle Entrate.',
       },
     ],
     controllo: [
@@ -333,6 +338,16 @@ export const tasse: Articolo[] = [
       },
     ],
     fonti: [
+      {
+        nome: 'Agenzia delle Entrate — La dichiarazione precompilata',
+        url: 'https://www.agenziaentrate.gov.it/portale/la-dichiarazione-precompilata-20261',
+        consultato,
+      },
+      {
+        nome: 'Agenzia delle Entrate — Info, assistenza e calendario della precompilata',
+        url: 'https://www.agenziaentrate.gov.it/portale/info-assistenza-e-calendario2',
+        consultato,
+      },
       {
         nome: 'Agenzia delle Entrate — Modello 730/2026, istruzioni',
         url: 'https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026',
