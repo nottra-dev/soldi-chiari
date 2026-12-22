@@ -85,7 +85,7 @@ export const sempliciGuide: Record<string, TestoSemplice> = {
       'You work all year for one employer and have no other income: your payslip is usually enough. If you add a second job worth €2,000, check whether you need a 730 (Italian annual tax return).',
   },
   '730-precompilato': {
-    sommario: 'The Agenzia delle Entrate (Italian tax agency) fills in the return with the data it already has. Your job is to check it and add what is missing.',
+    sommario: 'Updated for 2027. The Agenzia delle Entrate (Italian tax agency) fills in the return with the data it already has. Your job is to check it and add what is missing.',
     esempio:
       'The pre-filled return shows your doctor\'s bills, but not the €1,000 school fee. Add it, and the 19% deduction gives you €190 back.',
   },
@@ -291,5 +291,35 @@ export const sempliciTrucchi: Record<string, TestoSemplice> = {
     sommario: 'Only one charge is set by law: the bollo (tax stamp on the account). The monthly fee and the rest are just the bank\'s prices.',
     esempio:
       'Fee €6 a month: €72 a year. If another account costs €3 a month, you save €36 a year. Compare transfers, withdrawals and cards too.',
+  },
+  'isee-2027-dsu': {
+    sommario: 'The 2026 ISEE expires on December 31, 2026. From January 1, 2027 you file a new DSU, with 2025 income.',
+    esempio:
+      'Marco files the DSU on January 15, 2027. The ISEE is valid until December 31, 2027. If he files the DSU by June 30, 2027, he gets the single child allowance arrears from March.',
+  },
+  'legge-di-bilancio-2027': {
+    sommario: 'The 2027 measures are not in the Official Gazette yet. The text can change until publication.',
+    esempio:
+      'Income €55,000. With the second bracket at 33% up to €55,000, the maximum saving is €500 a year. It applies to 2027 only.',
+  },
+  'bollette-gennaio-2027': {
+    sommario: 'January bill: look at consumption and total, then compare offers on the same yearly consumption.',
+    esempio:
+      'Electricity bill: €85 for 260 kWh. 85 divided by 260 is about €0.33 per kWh. If the offer says €0.15 per kWh, the difference is the other items.',
+  },
+  'canone-rai-2027': {
+    sommario: 'The TV fee stays at €90 a year, in 10 instalments of €9. With no TV you must send Quadro A by January 31, 2027.',
+    esempio:
+      'TV fee €90 in 10 instalments: €9 a month from January to October. If you have no TV and send Quadro A on January 20, 2027, you pay nothing for the whole year.',
+  },
+  'mutui-tassi-2027': {
+    sommario: 'The ECB raised rates on December 17, 2026. Look at the APR and simulate the payment with a higher rate.',
+    esempio:
+      'A €120,000 mortgage over 25 years. With a 3% nominal rate the payment is about €569. At 3.25% it rises to about €585, that is €16 more a month.',
+  },
+  'iniziare-2027-risparmiando': {
+    sommario: 'Set aside a fixed amount on payday. Even €50 a month is €600 in a year.',
+    esempio:
+      'Net salary €1,600. Fixed costs €950, automatic saving €150, variable spending €500. Total €1,600.',
   },
 };
