@@ -46,7 +46,7 @@ const T = isEn
       anno: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
       footer:
         'Independent editorial project. The content explains how to read documents and make calculations: it is not tax or legal advice.',
-      parteDi: 'Soldi Chiari is part of',
+      parteDi: 'Soldi Chiari is part of the',
       consensoAlt: 'Cookies and visit measurement',
       consensoTesto:
         'I use Google Analytics to count visits and see which pages are useful, and Google AdSense to show ads, only if you accept. No profiling. You can accept or decline: the site works the same. Details on the',
@@ -85,7 +85,7 @@ const T = isEn
       anno: new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }),
       footer:
         'Progetto editoriale indipendente. I contenuti spiegano come si leggono documenti e calcoli: non sono consulenza fiscale o legale.',
-      parteDi: 'Soldi Chiari fa parte di',
+      parteDi: 'Soldi Chiari fa parte dell’ecosistema',
       consensoAlt: 'Cookie e misure delle visite',
       consensoTesto:
         'Uso Google Analytics per contare le visite e capire quali pagine servono, e Google AdSense per mostrare annunci, solo se accetti. Niente profilazione. Puoi accettare o rifiutare: il sito funziona uguale. Dettagli nella pagina',
@@ -251,7 +251,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
             © {new Date().getFullYear()} Soldi Chiari. {T.footer}
           </p>
           <p class="piccolo tenue" style="margin-top:8px">
-            {T.parteDi} <a href="https://nottra.is-a.dev">NOTTRA</a> · <a
+            {T.parteDi} <a href="https://nottra.is-a.dev">NOTTRA</a>{isEn ? ' ecosystem' : ''} · <a
               href="mailto:contact@nottra.is-a.dev">contact@nottra.is-a.dev</a
             >
           </p>

@@ -1,9 +1,12 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreStipendio from '../../../components/en/CalcolatoreStipendio.astro';
+import DatiChiave from '../../../components/DatiChiave.astro';
 import { calcolatoreDi, percorsoCalcolatore } from '../../../data/en/calcolatori';
+import { pagineChiave } from '../../../data/en/pagine-chiave';
 
 const calc = calcolatoreDi('stipendio-netto');
+const chiave = pagineChiave['stipendio-netto'];
 
 const applicazioneLd = {
   '@context': 'https://schema.org',
@@ -22,7 +25,7 @@ const applicazioneLd = {
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: calc.faq.map((voce) => ({
+  mainEntity: chiave.faq.map((voce) => ({
     '@type': 'Question',
     name: voce.domanda,
     acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
@@ -31,7 +34,7 @@ const faqLd = {
 ---
 
 <Base
-  title="Net salary 2026: calculate it from [[Q1]] | Soldi Chiari"
+  title="Net salary 2026: calculate it from RAL | Soldi Chiari"
   description={calc.descrizione}
   breadcrumb={[
     { nome: 'Calculators', path: '/en/calcolatori/' },
@@ -53,17 +56,51 @@ const faqLd = {
       <p class="sommario tenue" style="margin-top:16px">{calc.sommario}</p>
       <p class="meta-riga">
         <span>Estimate, not a payslip</span>
-        <span>Verified on{calc.verificato}</span>
+        <span>Verified on {calc.verificato}</span>
         <span>Official sources</span>
       </p>
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
-      <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
-        <h2 id="due-righe">In two lines</h2>
-        <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
-          The RAL (gross annual salary) is the yearly gross figure in your contract. Net pay is what arrives in your bank account, after contributions and taxes.
-        </p>
+      <section class="blocco" style="margin-top:0" aria-labelledby="in-breve">
+        <h2 id="in-breve">In short</h2>
+        <div class="in-breve-box" style="margin-top:12px">
+          <p class="in-breve-lead">{chiave.inBreve.lead}</p>
+          <ul class="lista-punti">
+            {chiave.inBreve.punti.map((punto) => <li>{punto}</li>)}
+          </ul>
+        </div>
+        {
+          chiave.strumento && (
+            <div class="strumento-box">
+              <div class="strumento-testo">
+                <strong>{chiave.strumento.nome}</strong>
+                <span class="strumento-perche">{chiave.strumento.perche}</span>
+              </div>
+              <a class="strumento-link" href={chiave.strumento.href}>
+                Open the guide <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          )
+        }
+      </section>
+
+      <section class="blocco" aria-labelledby="a-chi-serve">
+        <h2 id="a-chi-serve">Who it is for / who it is not for</h2>
+        <div class="a-chi-serve">
+          <div class="si">
+            <h3>Who it is for</h3>
+            <ul class="lista-frecce" style="margin-top:8px">
+              {chiave.aChiServe.map((riga) => <li>{riga}</li>)}
+            </ul>
+          </div>
+          <div class="no">
+            <h3>Who it is not for</h3>
+            <ul class="lista-frecce" style="margin-top:8px">
+              {chiave.aChiNo.map((riga) => <li>{riga}</li>)}
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section class="blocco" aria-labelledby="parole-semplici">
@@ -159,6 +196,16 @@ const faqLd = {
         </div>
       </section>
 
+      <section class="blocco" aria-labelledby="esempio">
+        <h2 id="esempio">An example in euros</h2>
+        <div class="esempio-euro">
+          <p><strong>{chiave.esempio.titolo}</strong></p>
+          {chiave.esempio.righe.map((riga) => <p>{riga}</p>)}
+          {chiave.esempio.totale && <p class="totale">{chiave.esempio.totale}</p>}
+          {chiave.esempio.nota && <p class="piccolo tenue">{chiave.esempio.nota}</p>}
+        </div>
+      </section>
+
       <section class="blocco" aria-labelledby="limiti">
         <h2 id="limiti">When it does not work</h2>
         <ul class="lista-frecce" style="margin-top:16px">
@@ -197,11 +244,18 @@ const faqLd = {
         </div>
       </section>
 
+      <section class="blocco" aria-labelledby="tabella-titolo">
+        <h2 id="tabella-titolo">Key figures, with the source</h2>
+        <div style="margin-top:16px">
+          <DatiChiave dati={chiave.dati} lang="en" />
+        </div>
+      </section>
+
       <section class="blocco" aria-labelledby="faq">
         <h2 id="faq">Common questions</h2>
         <div style="margin-top:20px;display:grid;gap:20px">
           {
-            calc.faq.map((voce) => (
+            chiave.faq.map((voce) => (
               <div>
                 <h3 style="font-size:1.15rem">{voce.domanda}</h3>
                 <p class="tenue" style="margin-top:6px">

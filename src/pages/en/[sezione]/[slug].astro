@@ -7,9 +7,11 @@ import CalcolatoreIrpef from '../../../components/en/CalcolatoreIrpef.astro';
 import CalcolatoreElettrodomestico from '../../../components/en/CalcolatoreElettrodomestico.astro';
 import IndiceGuida from '../../../components/en/IndiceGuida.astro';
 import SegnalazioneGuida from '../../../components/en/SegnalazioneGuida.astro';
+import DatiChiave from '../../../components/DatiChiave.astro';
 import { guide, percorso, sezioneDi } from '../../../data/en/guide';
 import { spiegazioneDi } from '../../../data/en/spiegazioni';
 import { sempliciGuide } from '../../../data/en/semplice';
+import { pagineChiave } from '../../../data/en/pagine-chiave';
 
 export function getStaticPaths() {
   return guide.map((guida) => ({
@@ -22,7 +24,9 @@ const { guida } = Astro.props;
 const sezione = sezioneDi(guida.sezione);
 const s = spiegazioneDi(guida.slug);
 const semplice = sempliciGuide[guida.slug];
-const tabella = s.tabella ?? guida.tabella;
+const chiave = pagineChiave[guida.slug];
+const faq = chiave?.faq ?? s.faq;
+const tabella = chiave ? undefined : (s.tabella ?? guida.tabella);
 
 const altreGuide = guide.filter((g) => g.slug !== guida.slug);
 const stessaSezione = altreGuide.filter((g) => g.sezione === guida.sezione);
@@ -36,18 +40,22 @@ const calcolatoreLink =
       : null;
 
 const indice = [
-  ...(semplice ? [{ id: 'esempio', label: 'An example with numbers' }] : []),
+  ...(chiave ? [{ id: 'a-chi-serve', label: 'Who it is for and who it is not for' }] : []),
+  ...(!chiave && semplice ? [{ id: 'esempio', label: 'An example with numbers' }] : []),
   { id: 'parole-semplici', label: 'In plain words' },
   { id: 'parole-difficili', label: 'Hard words explained' },
   { id: 'passi', label: 'What to do' },
+  ...(chiave ? [{ id: 'esempio', label: 'An example in euros' }] : []),
   { id: 'quanto-ci-vuole', label: 'How long it takes and what it is worth' },
   { id: 'quando-non-funziona', label: 'When it does not work' },
   { id: 'se-sbagli', label: 'If you get it wrong' },
-  ...(tabella ? [{ id: 'tabella-titolo', label: 'The numbers in a table' }] : []),
+  ...(chiave || tabella
+    ? [{ id: 'tabella-titolo', label: chiave ? 'Key figures, with the source' : 'The numbers in a table' }]
+    : []),
   ...(s.professionista && s.professionista.length > 0
     ? [{ id: 'professionista', label: 'When you need a professional' }]
     : []),
-  ...(s.faq && s.faq.length > 0 ? [{ id: 'faq', label: 'Common questions' }] : []),
+  ...(faq && faq.length > 0 ? [{ id: 'faq', label: 'Common questions' }] : []),
   { id: 'link-titolo', label: 'Where to go next' },
   { id: 'fonti', label: 'Official sources' },
 ];
@@ -65,11 +73,11 @@ const articoloLd = {
   mainEntityOfPage: `https://soldi-chiari.pages.dev${percorso(guida)}`,
 };
 
-const faqLd = s.faq?.length
+const faqLd = faq?.length
   ? {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: s.faq.map((voce) => ({
+      mainEntity: faq.map((voce) => ({
         '@type': 'Question',
         name: voce.domanda,
         acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
@@ -114,16 +122,59 @@ const faqLd = s.faq?.length
         <section class="blocco" style="margin-top:0" aria-labelledby="in-breve">
           <h2 id="in-breve">In short</h2>
           <div class="in-breve-box" style="margin-top:12px">
-            <p class="in-breve-lead">{s.dueRighe}</p>
+            <p class="in-breve-lead">{chiave?.inBreve.lead ?? s.dueRighe}</p>
             <ul class="lista-punti">
-              <li><strong>In practice:</strong> {s.passi[0]?.titolo}</li>
-              <li><strong>Watch out:</strong> {s.quandoNo[0]}</li>
+              {
+                chiave ? (
+                  chiave.inBreve.punti.map((punto) => <li>{punto}</li>)
+                ) : (
+                  <>
+                    <li><strong>In practice:</strong> {s.passi[0]?.titolo}</li>
+                    <li><strong>Watch out:</strong> {s.quandoNo[0]}</li>
+                  </>
+                )
+              }
             </ul>
           </div>
+          {
+            chiave?.strumento && (
+              <div class="strumento-box">
+                <div class="strumento-testo">
+                  <strong>{chiave.strumento.nome}</strong>
+                  <span class="strumento-perche">{chiave.strumento.perche}</span>
+                </div>
+                <a class="strumento-link" href={chiave.strumento.href}>
+                  Open the tool <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            )
+          }
         </section>
 
         {
-          semplice && (
+          chiave && (
+            <section class="blocco" aria-labelledby="a-chi-serve">
+              <h2 id="a-chi-serve">Who it is for / who it is not for</h2>
+              <div class="a-chi-serve">
+                <div class="si">
+                  <h3>Who it is for</h3>
+                  <ul class="lista-frecce" style="margin-top:8px">
+                    {chiave.aChiServe.map((riga) => <li>{riga}</li>)}
+                  </ul>
+                </div>
+                <div class="no">
+                  <h3>Who it is not for</h3>
+                  <ul class="lista-frecce" style="margin-top:8px">
+                    {chiave.aChiNo.map((riga) => <li>{riga}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          !chiave && semplice && (
             <section class="blocco" aria-labelledby="esempio">
               <h2 id="esempio">An example with numbers</h2>
               <p class="riquadro" style="margin-top:16px">{semplice.esempio}</p>
@@ -182,6 +233,20 @@ const faqLd = s.faq?.length
         </section>
 
         {
+          chiave && (
+            <section class="blocco" aria-labelledby="esempio">
+              <h2 id="esempio">An example in euros</h2>
+              <div class="esempio-euro">
+                <p><strong>{chiave.esempio.titolo}</strong></p>
+                {chiave.esempio.righe.map((riga) => <p>{riga}</p>)}
+                {chiave.esempio.totale && <p class="totale">{chiave.esempio.totale}</p>}
+                {chiave.esempio.nota && <p class="piccolo tenue">{chiave.esempio.nota}</p>}
+              </div>
+            </section>
+          )
+        }
+
+        {
           guida.widget === 'bolletta' && (
             <div class="blocco">
               <CalcolatoreBolletta />
@@ -234,11 +299,11 @@ const faqLd = s.faq?.length
         </section>
 
         {
-          tabella && (
+          (chiave || tabella) && (
             <section class="blocco" aria-labelledby="tabella-titolo">
-              <h2 id="tabella-titolo">The numbers in a table</h2>
+              <h2 id="tabella-titolo">{chiave ? 'Key figures, with the source' : 'The numbers in a table'}</h2>
               <div style="margin-top:16px">
-                <TabellaImporti tabella={tabella} />
+                {chiave ? <DatiChiave dati={chiave.dati} lang="en" /> : tabella && <TabellaImporti tabella={tabella} />}
               </div>
             </section>
           )
@@ -256,11 +321,11 @@ const faqLd = s.faq?.length
         }
 
         {
-          s.faq && s.faq.length > 0 && (
+          faq && faq.length > 0 && (
             <section class="blocco" aria-labelledby="faq">
               <h2 id="faq">Common questions</h2>
               <div style="margin-top:16px;display:grid;gap:20px">
-                {s.faq.map((voce) => (
+                {faq.map((voce) => (
                   <div>
                     <h3 style="font-size:1.15rem">{voce.domanda}</h3>
                     <p class="tenue" style="margin-top:4px">

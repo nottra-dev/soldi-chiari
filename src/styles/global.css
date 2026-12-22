@@ -618,6 +618,110 @@ svg {
   background: var(--verde);
 }
 
+/* A chi serve / A chi no */
+.a-chi-serve {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (min-width: 640px) {
+  .a-chi-serve {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.a-chi-serve > div {
+  border: 1px solid var(--riga);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  background: #fff;
+}
+
+.a-chi-serve .si {
+  border-top: 3px solid var(--verde);
+}
+
+.a-chi-serve .no {
+  border-top: 3px solid var(--ambra);
+}
+
+.a-chi-serve h3 {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+/* Esempio in euro dentro le guide */
+.esempio-euro {
+  border-left: 3px solid var(--verde);
+  background: #f6faf7;
+  padding: 16px 20px;
+  border-radius: 0 var(--r) var(--r) 0;
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.esempio-euro p {
+  margin: 0;
+}
+
+.esempio-euro .totale {
+  font-weight: 600;
+}
+
+/* Strumento collegato in cima alla guida */
+.strumento-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--riga);
+  border-top: 3px solid var(--verde);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  background: #fff;
+  margin-top: 16px;
+}
+
+.strumento-box .strumento-testo {
+  min-width: min(100%, 16rem);
+  flex: 1 1 16rem;
+}
+
+.strumento-box .strumento-perche {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--tenue);
+}
+
+.strumento-box a.strumento-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--verde);
+  border-radius: var(--r);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Fonte della tabella dati chiave */
+.dati-chiave-fonte {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  color: var(--tenue);
+}
+
+.dati-chiave-fonte a {
+  overflow-wrap: anywhere;
+}
+
 /* Articolo con indice laterale su desktop */
 .articolo-griglia {
   display: grid;

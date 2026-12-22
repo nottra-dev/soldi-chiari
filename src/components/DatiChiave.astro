@@ -1,0 +1,46 @@
+---
+import type { PaginaChiave } from '../data/tipi';
+
+interface Props {
+  dati: PaginaChiave['dati'];
+  lang?: 'it' | 'en';
+}
+
+const { dati, lang = 'it' } = Astro.props;
+const id = dati.titolo.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const T =
+  lang === 'en'
+    ? { verificato: 'Verified on', fonte: 'Official source' }
+    : { verificato: 'Verificato il', fonte: 'Fonte ufficiale' };
+---
+
+<div class="tabella-scorrimento" role="region" aria-labelledby={id} tabindex="0">
+  <table>
+    <caption id={id}>{dati.titolo}</caption>
+    <thead>
+      <tr>
+        {dati.colonne.map((colonna) => <th scope="col">{colonna}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        dati.righe.map((riga) => (
+          <tr>
+            {riga.map((cella, i) =>
+              i === 0 ? (
+                <th scope="row">{cella}</th>
+              ) : (
+                <td>{cella}</td>
+              )
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+{dati.nota && <p class="nota-calcolo">{dati.nota}</p>}
+<p class="dati-chiave-fonte">
+  <strong>{T.verificato} {dati.fonte.verificato}.</strong>{' '}
+  {T.fonte}: <a href={dati.fonte.url} rel="noopener">{dati.fonte.nome}</a>
+</p>
