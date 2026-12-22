@@ -3,6 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import TabellaImporti from '../../../components/en/TabellaImporti.astro';
 import IndiceGuida from '../../../components/en/IndiceGuida.astro';
 import SegnalazioneGuida from '../../../components/en/SegnalazioneGuida.astro';
+import BlocchiChiave from '../../../components/BlocchiChiave.astro';
+import { pagineChiave } from '../../../data/en/pagine-chiave';
 import { GRUPPI, trucchi, percorsoTrucco } from '../../../data/en/trucchi';
 import { frasiCorte } from '../../../lib/frasi';
 import { sempliciTrucchi } from '../../../data/en/semplice';
@@ -21,6 +23,7 @@ const passi = trucco.passi.map((passo) => (typeof passo === 'string' ? { titolo:
 const glossario = trucco.glossario ?? [];
 const semplice = sempliciTrucchi[trucco.slug];
 const sommario = semplice?.sommario ?? trucco.sommario;
+const chiave = pagineChiave[trucco.slug];
 
 const altriTrucchi = trucchi.filter((t) => t.slug !== trucco.slug);
 const stessoGruppo = altriTrucchi.filter((t) => t.gruppo === trucco.gruppo);
@@ -28,14 +31,17 @@ const altroGruppo = altriTrucchi.filter((t) => t.gruppo !== trucco.gruppo);
 const trucchiCollegati = [...stessoGruppo, ...altroGruppo].slice(0, 3);
 
 const indice = [
-  ...(semplice ? [{ id: 'esempio', label: 'An example with numbers' }] : []),
+  ...(chiave ? [{ id: 'a-chi-serve', label: 'Who it is for and who it is not for' }] : []),
+  ...(semplice && !chiave ? [{ id: 'esempio', label: 'An example with numbers' }] : []),
+  ...(chiave ? [{ id: 'esempio', label: 'An example in euros' }] : []),
   { id: 'parole-semplici', label: 'In plain words' },
   ...(glossario.length > 0 ? [{ id: 'parole-difficili', label: 'Hard words explained' }] : []),
   { id: 'passi', label: 'What to do' },
   { id: 'quanto-vale', label: 'How long it takes and what it is worth' },
   { id: 'limiti', label: 'When it does not work' },
   ...(trucco.seSbagli && trucco.seSbagli.length > 0 ? [{ id: 'se-sbagli', label: 'If you get it wrong' }] : []),
-  ...(trucco.quantoVale.tabella ? [{ id: 'tabella-titolo', label: 'The numbers in a table' }] : []),
+  ...(chiave || trucco.quantoVale.tabella ? [{ id: 'tabella-titolo', label: chiave ? 'Key figures, with the source' : 'The numbers in a table' }] : []),
+  ...(chiave && chiave.faq.length > 0 ? [{ id: 'faq', label: 'Common questions' }] : []),
   { id: 'link-titolo', label: 'Where to go next' },
   { id: 'fonti', label: 'Official sources' },
 ];
@@ -52,6 +58,18 @@ const articoloLd = {
   publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
   mainEntityOfPage: `https://soldi-chiari.pages.dev${percorsoTrucco(trucco)}`,
 };
+
+const faqLd = chiave?.faq.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: chiave.faq.map((voce) => ({
+        '@type': 'Question',
+        name: voce.domanda,
+        acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
+      })),
+    }
+  : null;
 
 const howToLd = {
   '@context': 'https://schema.org',
@@ -76,7 +94,7 @@ const howToLd = {
     { nome: 'Tips', path: '/en/trucchi/' },
     { nome: trucco.titolo, path: percorsoTrucco(trucco) },
   ]}
-  jsonLd={[articoloLd, howToLd]}
+  jsonLd={faqLd ? [articoloLd, howToLd, faqLd] : [articoloLd, howToLd]}
 >
   <article>
     <div class="barra-avanzamento" aria-hidden="true"><span></span></div>
@@ -106,19 +124,23 @@ const howToLd = {
     {indice.length >= 3 && <IndiceGuida voci={indice} />}
     <div class="contenitore articolo-griglia">
       <div class="articolo-corpo">
-      <section class="blocco" style="margin-top:0" aria-labelledby="in-breve">
-        <h2 id="in-breve">In short</h2>
-        <div class="in-breve-box" style="margin-top:12px">
-          <p class="in-breve-lead">{frasiCorte(sommario)}</p>
-          <ul class="lista-punti">
-            <li><strong>The rule:</strong> {frasiCorte(trucco.regola)}</li>
-            <li><strong>Watch out:</strong> {frasiCorte(trucco.limiti[0])}</li>
-          </ul>
-        </div>
-      </section>
+      {chiave ? (
+        <BlocchiChiave chiave={chiave} lang="en" parti={['inBreve', 'strumento']} />
+      ) : (
+        <section class="blocco" style="margin-top:0" aria-labelledby="in-breve">
+          <h2 id="in-breve">In short</h2>
+          <div class="in-breve-box" style="margin-top:12px">
+            <p class="in-breve-lead">{frasiCorte(sommario)}</p>
+            <ul class="lista-punti">
+              <li><strong>The rule:</strong> {frasiCorte(trucco.regola)}</li>
+              <li><strong>Watch out:</strong> {frasiCorte(trucco.limiti[0])}</li>
+            </ul>
+          </div>
+        </section>
+      )}
 
       {
-        semplice && (
+        semplice && !chiave && (
           <section class="blocco" aria-labelledby="esempio">
             <h2 id="esempio">An example with numbers</h2>
             <p class="riquadro" style="margin-top:16px">{semplice.esempio}</p>
@@ -222,8 +244,12 @@ const howToLd = {
         )
       }
 
+      {chiave && (
+        <BlocchiChiave chiave={chiave} lang="en" parti={['aChi', 'esempio', 'dati', 'faq']} />
+      )}
+
       {
-        trucco.quantoVale.tabella && (
+        !chiave && trucco.quantoVale.tabella && (
           <section class="blocco" aria-labelledby="tabella-titolo">
             <h2 id="tabella-titolo">The numbers in a table</h2>
             <div style="margin-top:16px">
