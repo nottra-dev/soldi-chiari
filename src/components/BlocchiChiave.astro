@@ -1,0 +1,141 @@
+---
+import type { PaginaChiave } from '../data/tipi';
+import DatiChiave from './DatiChiave.astro';
+
+interface Props {
+  chiave: PaginaChiave;
+  lang?: 'it' | 'en';
+  parti?: ('inBreve' | 'aChi' | 'esempio' | 'dati' | 'faq' | 'strumento')[];
+  dopoInBreve?: boolean;
+}
+
+const { chiave, lang = 'it', parti, dopoInBreve = false } = Astro.props;
+const attive = parti ?? ['inBreve', 'aChi', 'esempio', 'dati', 'faq', 'strumento'];
+const mostra = (p: string) => attive.includes(p as never);
+
+const T =
+  lang === 'en'
+    ? {
+        inBreve: 'In short',
+        aChi: 'Who it is for / who it is not for',
+        aChiSi: 'Who it is for',
+        aChiNo: 'Who it is not for',
+        esempio: 'An example in euros',
+        dati: 'Key figures, with the source',
+        faq: 'Common questions',
+        apri: 'Open the tool',
+      }
+    : {
+        inBreve: 'In breve',
+        aChi: 'A chi serve / A chi no',
+        aChiSi: 'A chi serve',
+        aChiNo: 'A chi no',
+        esempio: 'Un esempio in euro',
+        dati: 'I dati chiave, con la fonte',
+        faq: 'Domande frequenti',
+        apri: 'Apri lo strumento',
+      };
+---
+
+{
+  mostra('inBreve') && (
+    <section class="blocco" style={dopoInBreve ? '' : 'margin-top:0'} aria-labelledby="in-breve">
+      <h2 id="in-breve">{T.inBreve}</h2>
+      <div class="in-breve-box" style="margin-top:12px">
+        <p class="in-breve-lead">{chiave.inBreve.lead}</p>
+        <ul class="lista-punti">
+          {chiave.inBreve.punti.map((punto) => (
+            <li>{punto}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+{
+  mostra('strumento') && chiave.strumento && (
+    <div class="strumento-box">
+      <div class="strumento-testo">
+        <strong>{chiave.strumento.nome}</strong>
+        <span class="strumento-perche">{chiave.strumento.perche}</span>
+      </div>
+      <a class="strumento-link" href={chiave.strumento.href}>
+        {T.apri} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  )
+}
+
+{
+  mostra('aChi') && (
+    <section class="blocco" aria-labelledby="a-chi-serve">
+      <h2 id="a-chi-serve">{T.aChi}</h2>
+      <div class="a-chi-serve">
+        <div class="si">
+          <h3>{T.aChiSi}</h3>
+          <ul class="lista-frecce" style="margin-top:8px">
+            {chiave.aChiServe.map((riga) => (
+              <li>{riga}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="no">
+          <h3>{T.aChiNo}</h3>
+          <ul class="lista-frecce" style="margin-top:8px">
+            {chiave.aChiNo.map((riga) => (
+              <li>{riga}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  mostra('esempio') && (
+    <section class="blocco" aria-labelledby="esempio">
+      <h2 id="esempio">{T.esempio}</h2>
+      <div class="esempio-euro">
+        <p>
+          <strong>{chiave.esempio.titolo}</strong>
+        </p>
+        {chiave.esempio.righe.map((riga) => (
+          <p>{riga}</p>
+        ))}
+        {chiave.esempio.totale && <p class="totale">{chiave.esempio.totale}</p>}
+        {chiave.esempio.nota && <p class="piccolo tenue">{chiave.esempio.nota}</p>}
+      </div>
+    </section>
+  )
+}
+
+{
+  mostra('dati') && (
+    <section class="blocco" aria-labelledby="tabella-titolo">
+      <h2 id="tabella-titolo">{T.dati}</h2>
+      <div style="margin-top:16px">
+        <DatiChiave dati={chiave.dati} lang={lang} />
+      </div>
+    </section>
+  )
+}
+
+{
+  mostra('faq') && chiave.faq.length > 0 && (
+    <section class="blocco" aria-labelledby="faq">
+      <h2 id="faq">{T.faq}</h2>
+      <div style="margin-top:16px;display:grid;gap:20px">
+        {chiave.faq.map((voce) => (
+          <div>
+            <h3 style="font-size:1.15rem">{voce.domanda}</h3>
+            <p class="tenue" style="margin-top:4px">
+              {voce.risposta}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
