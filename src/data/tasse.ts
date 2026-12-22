@@ -92,7 +92,7 @@ export const tasse: Articolo[] = [
     sezione: 'tasse',
     titolo: 'Addizionali regionali e comunali',
     descrizione:
-      'Cosa sono le addizionali IRPEF, chi le decide, come si pagano in busta paga e come controllare le aliquote della tua regione e del tuo comune. Guida',
+      'Cosa sono le addizionali IRPEF, chi le decide, come si pagano in busta paga e come controllare le aliquote della tua regione e del tuo comune.',
     sommario:
       'L’IRPEF non è l’unica imposta sul reddito. Regione e comune aggiungono una quota, con regole diverse per ognuno.',
     minuti: 3,
