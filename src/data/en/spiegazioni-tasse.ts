@@ -245,7 +245,7 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       {
         titolo: 'Check the deadline',
         testo:
-          'The dates change every year. Mark it on your calendar and prepare the documents a month in advance.',
+          'The dates change every year. Mark it on your calendar and prepare the documents in advance.',
       },
     ],
     controlli: [
@@ -286,8 +286,9 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
 
   '730-precompilato': {
     dueRighe:
-      'The Form 730 (Italian annual tax return) is a return already completed by the Agenzia delle Entrate (Italian tax agency). You check it, correct it and send it.',
+      'Updated for 2027. The Form 730 (Italian annual tax return) is a return already completed by the Agenzia delle Entrate (Italian tax agency). You check it, correct it and send it.',
     paroleSemplici: [
+      'As of December 22, 2026 the Agenzia delle Entrate (Italian tax agency) has not yet published the pre-filled calendar for 2027. Drafts of the 730/2027 form are online, but they can change.',
       'The Agenzia delle Entrate (Italian tax agency) prepares the form with the data it receives: salaries, pensions, medical expenses, mortgage interest.',
       'You go in, read it and decide whether to accept or change it. You do not have to copy the numbers the state already has.',
       'Example: the form reports €700 in medical expenses. If you have more, you add them and the tax goes down.',
@@ -324,6 +325,11 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
     ],
     passi: [
       {
+        titolo: 'Check the 2027 calendar',
+        testo:
+          'As of December 22, 2026 the pre-filled calendar for 2027 is not published yet. September 30 was the 2026 deadline: do not use those dates for 2027.',
+      },
+      {
         titolo: 'Log in with your digital identity',
         testo:
           'Open the Agenzia delle Entrate (Italian tax agency) website and log in with the credentials you use for public services.',
@@ -348,6 +354,7 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       'The incomes listed match the payslips.',
       'Medical bills are complete.',
       'Mortgage interest is shown.',
+      'You checked the official 2027 calendar.',
       'You have the filing receipt.',
     ],
     quantoCiVuole: [
@@ -375,7 +382,7 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       {
         titolo: 'You do not file by the deadline',
         testo:
-          'You can file late with a reduced penalty. Waiting for the letter from the Agency costs more.',
+          'Check the official 2027 dates first. If you file late you may pay a reduced penalty. Waiting for the letter from the Agency costs more.',
       },
     ],
   },
