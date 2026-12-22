@@ -196,7 +196,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
           <a class="lingua" href={isEn ? percorsoItLink : percorsoEn} hreflang={isEn ? 'it' : 'en'} lang={isEn ? 'it' : 'en'}>
             {isEn ? 'IT' : 'EN'}
           </a>
-          <button type="button" class="apri-ricerca link-bottone" aria-haspopup="dialog">{isEn ? 'Search' : 'Cerca'}</button>
+          <RicercaGlobale lingua={isEn ? 'en' : 'it'} />
         </div>
       </div>
     </header>

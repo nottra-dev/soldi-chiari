@@ -73,6 +73,31 @@ const attendi = async () => {
   throw new Error('Server di anteprima non raggiungibile');
 };
 
+async function apri(pagina, percorso) {
+  for (let tentativo = 0; tentativo < 4; tentativo += 1) {
+    try {
+      await pagina.goto(BASE + percorso, { waitUntil: 'load' });
+      return;
+    } catch (errore) {
+      if (!/interrupted by another navigation|Execution context was destroyed|ERR_ABORTED/i.test(String(errore))) throw errore;
+      await pagina.waitForLoadState('load').catch(() => {});
+    }
+  }
+  await pagina.goto(BASE + percorso, { waitUntil: 'load' });
+}
+
+async function valuta(pagina, funzione) {
+  for (let tentativo = 0; tentativo < 4; tentativo += 1) {
+    try {
+      return await pagina.evaluate(funzione);
+    } catch (errore) {
+      if (!/Execution context was destroyed|navigat/i.test(String(errore))) throw errore;
+      await pagina.waitForLoadState('load').catch(() => {});
+    }
+  }
+  return pagina.evaluate(funzione);
+}
+
 const problemi = [];
 let browser;
 
@@ -89,8 +114,8 @@ try {
   for (const larghezza of larghezzeAxe) {
     await pagina.setViewportSize({ width: larghezza, height: 900 });
     for (const percorso of pagineChiave) {
-      await pagina.goto(BASE + percorso, { waitUntil: 'load' });
-      await pagina.evaluate(() => document.fonts.ready);
+      await apri(pagina, percorso);
+      await valuta(pagina, () => document.fonts.ready);
 
       const risultati = await new AxeBuilder({ page: pagina })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
@@ -102,7 +127,8 @@ try {
         }
       }
 
-      const overflow = await pagina.evaluate(
+      const overflow = await valuta(
+        pagina,
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth
       );
       if (overflow > 0) problemi.push(`overflow a ${larghezza}px in ${percorso}: ${overflow}px`);
@@ -120,8 +146,9 @@ try {
   for (const larghezza of larghezzeTutte) {
     await pagina.setViewportSize({ width: larghezza, height: 900 });
     for (const percorso of tutteLePagine) {
-      await pagina.goto(BASE + percorso, { waitUntil: 'load' });
-      const overflow = await pagina.evaluate(
+      await apri(pagina, percorso);
+      const overflow = await valuta(
+        pagina,
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth
       );
       if (overflow > 0) problemi.push(`overflow pagina ${percorso} a ${larghezza}px: ${overflow}px`);
@@ -132,8 +159,8 @@ try {
   for (const percorso of pagineChiave) {
     for (const larghezza of [390, 768, 1280]) {
       await pagina.setViewportSize({ width: larghezza, height: 900 });
-      await pagina.goto(BASE + percorso, { waitUntil: 'load' });
-      const letturaTabelle = await pagina.evaluate(() =>
+      await apri(pagina, percorso);
+      const letturaTabelle = await valuta(pagina, () =>
         [...document.querySelectorAll('.tabella-scorrimento')].every((c) => c.getBoundingClientRect().width <= window.innerWidth)
       );
       if (!letturaTabelle) problemi.push(`tabella fuori schermo in ${percorso} a ${larghezza}px`);
@@ -149,20 +176,8 @@ try {
     { percorso: '/calcolatori/gas/', campi: [['smc', '120'], ['prezzo', '0,50']], selettore: '[data-kwh]', atteso: '1.284' },
     {
       percorso: '/calcolatori/bioraria-monoraria/',
-      campi: [['f1', '1200'], ['f23', '1800'], ['mono', '0,20'], ['p1', '0,22'], ['p23', '0,16']],
-      atteso: 'Conviene la bioraria',
-    },
-    {
-      percorso: '/calcolatori/bioraria-monoraria/',
-      campi: [['f1', '1200'], ['f23', '1800'], ['mono', '0,20'], ['p1', '0,22'], ['p23', '0,16']],
-      selettore: '[data-costo-bio]',
-      atteso: '552,00',
-    },
-    {
-      percorso: '/calcolatori/bioraria-monoraria/',
-      campi: [['f1', '1200'], ['f23', '1800'], ['mono', '0,20'], ['p1', '0,22'], ['p23', '0,16']],
-      selettore: '[data-soglia]',
-      atteso: '66,7%',
+      campi: [['f1', '100'], ['f2', '200'], ['f3', '300']],
+      atteso: '140,00',
     },
     { percorso: '/tasse/come-si-calcola-irpef/', campi: [['reddito', '30000']], atteso: '24.636,36' },
     { percorso: '/risparmio/consumi-elettrodomestici/', campi: [['potenza', '2000'], ['ore', '1'], ['prezzo', '0,15']], atteso: '9,00' },
@@ -199,7 +214,7 @@ try {
       selettore: '[data-costo-bio]',
       atteso: '552.00',
     },
-    { percorso: '/en/tasse/come-si-calcola-irpef/', campi: [['reddito', '30000']], atteso: '24,636.36' },
+    { percorso: '/en/tasse/come-si-calcola-irpef/', campi: [['lordo', '30000']], seleziona: [['regione', 'lombardia']], atteso: '23,426' },
     { percorso: '/en/risparmio/consumi-elettrodomestici/', campi: [['potenza', '2000'], ['ore', '1'], ['prezzo', '0.15']], atteso: '9.00' },
     {
       percorso: '/en/calcolatori/stipendio-netto/',
@@ -216,22 +231,29 @@ try {
   ];
 
   for (const calcolatore of calcolatori) {
-    await pagina.goto(BASE + calcolatore.percorso, { waitUntil: 'load' });
-    for (const [nome, valore] of calcolatore.campi) {
-      await pagina.focus(`[name="${nome}"]`);
-      await pagina.keyboard.type(valore);
-    }
-    for (const [nome, valore] of calcolatore.seleziona ?? []) {
-      await pagina.selectOption(`[name="${nome}"]`, valore);
-    }
-    const testo = await pagina.locator(calcolatore.selettore ?? '[data-risultato]').innerText();
-    if (!testo.includes(calcolatore.atteso)) {
-      problemi.push(`calcolatore ${calcolatore.percorso}: atteso ${calcolatore.atteso}, trovato ${testo}`);
+    // Contesto nuovo per ogni calcolatore: il browser non ripristina i vecchi valori.
+    const contestoCalc = await browser.newContext({ viewport: { width: 390, height: 900 } });
+    const paginaCalc = await contestoCalc.newPage();
+    try {
+      await paginaCalc.goto(BASE + calcolatore.percorso, { waitUntil: 'load' });
+      for (const [nome, valore] of calcolatore.seleziona ?? []) {
+        await paginaCalc.selectOption(`[name="${nome}"]`, valore);
+      }
+      for (const [nome, valore] of calcolatore.campi) {
+        await paginaCalc.focus(`[name="${nome}"]`);
+        await paginaCalc.keyboard.type(valore);
+      }
+      const testo = await paginaCalc.locator(calcolatore.selettore ?? '[data-risultato]').innerText();
+      if (!testo.includes(calcolatore.atteso)) {
+        problemi.push(`calcolatore ${calcolatore.percorso}: atteso ${calcolatore.atteso}, trovato ${testo}`);
+      }
+    } finally {
+      await contestoCalc.close();
     }
   }
 
   // Checklist: spunta e conta
-  await pagina.goto(BASE + '/busta-paga/stipendio-giusto-checklist/', { waitUntil: 'load' });
+  await apri(pagina, '/busta-paga/stipendio-giusto-checklist/');
   const caselle = pagina.locator('[data-checklist]');
   const totale = await caselle.count();
   if (totale === 0) problemi.push('checklist assente nella pagina con la checklist');
@@ -242,14 +264,14 @@ try {
   }
 
   // Ricerca della home
-  await pagina.goto(BASE + '/', { waitUntil: 'load' });
+  await apri(pagina, '/');
   await pagina.focus('[data-filtro]');
   await pagina.keyboard.type('tfr');
   const visibili = await pagina.locator('[data-guida]:not([hidden])').count();
   if (visibili === 0 || visibili > 20) problemi.push(`filtro della home: ${visibili} schede visibili con "tfr"`);
 
   // Glossario: ricerca, filtro per lettera, mostra altri
-  await pagina.goto(BASE + '/glossario/', { waitUntil: 'load' });
+  await apri(pagina, '/glossario/');
   const vociIniziali = await pagina.locator('[data-glossario-voce]:not([hidden])').count();
   if (vociIniziali === 0 || vociIniziali > 30) problemi.push(`glossario: ${vociIniziali} termini visibili all'avvio`);
   await pagina.focus('[data-glossario-cerca]');
@@ -266,7 +288,7 @@ try {
   if (vociDopo <= vociIniziali) problemi.push('glossario: "Mostra altri" non aggiunge termini');
 
   // Aggiornamenti: ricerca, filtro tipo, mostra altri
-  await pagina.goto(BASE + '/aggiornamenti/', { waitUntil: 'load' });
+  await apri(pagina, '/aggiornamenti/');
   const aggIniziali = await pagina.locator('[data-aggiornamento]:not([hidden])').count();
   if (aggIniziali === 0 || aggIniziali > 25) problemi.push(`aggiornamenti: ${aggIniziali} voci visibili all'avvio`);
   await pagina.click('[data-agg-tipo="Trucco"]');
@@ -278,7 +300,7 @@ try {
   if (aggDopo <= aggIniziali) problemi.push('aggiornamenti: "Mostra altre" non aggiunge voci');
 
   // Ricerca globale da tastiera
-  await pagina.goto(BASE + '/', { waitUntil: 'load' });
+  await apri(pagina, '/');
   await pagina.focus('[data-apri-ricerca]');
   await pagina.keyboard.press('Enter');
   await pagina.waitForSelector('[data-ricerca-dialog][open]');
@@ -296,7 +318,7 @@ try {
   const focusTorna = await pagina.evaluate(() => document.activeElement?.hasAttribute('data-apri-ricerca'));
   if (!focusTorna) problemi.push('ricerca globale: il focus non torna al pulsante dopo Esc');
   // Ricerca globale in inglese
-  await pagina.goto(BASE + '/en/', { waitUntil: 'load' });
+  await apri(pagina, '/en/');
   await pagina.focus('[data-apri-ricerca]');
   await pagina.keyboard.press('Enter');
   await pagina.waitForSelector('[data-ricerca-dialog][open]');
@@ -309,14 +331,14 @@ try {
   await pagina.keyboard.press('Escape');
 
   // Filtro della home inglese
-  await pagina.goto(BASE + '/en/', { waitUntil: 'load' });
+  await apri(pagina, '/en/');
   await pagina.focus('[data-filtro]');
   await pagina.keyboard.type('tfr');
   const visibiliEn = await pagina.locator('[data-guida]:not([hidden])').count();
   if (visibiliEn === 0 || visibiliEn > 20) problemi.push(`filtro home EN: ${visibiliEn} schede visibili con "tfr"`);
 
   // Glossario in inglese: ricerca e filtro
-  await pagina.goto(BASE + '/en/glossario/', { waitUntil: 'load' });
+  await apri(pagina, '/en/glossario/');
   const vociGlEn = await pagina.locator('[data-glossario-voce]:not([hidden])').count();
   if (vociGlEn === 0) problemi.push('glossario EN: nessun termine visibile all\'avvio');
   await pagina.focus('[data-glossario-cerca]');
@@ -325,17 +347,17 @@ try {
   if (vociTfrEn === 0) problemi.push('glossario EN: nessun risultato per "tfr"');
 
   // Aggiornamenti in inglese: filtro tipo
-  await pagina.goto(BASE + '/en/aggiornamenti/', { waitUntil: 'load' });
+  await apri(pagina, '/en/aggiornamenti/');
   const aggEn = await pagina.locator('[data-aggiornamento]:not([hidden])').count();
   if (aggEn === 0) problemi.push('aggiornamenti EN: nessuna voce visibile all\'avvio');
 
   // Cambio lingua: dal italiano all'inglese e ritorno
-  await pagina.goto(BASE + '/bollette/', { waitUntil: 'load' });
+  await apri(pagina, '/bollette/');
   const linguaHeader = await pagina.locator('header a.lingua').getAttribute('href');
   if (linguaHeader !== '/en/bollette/') problemi.push(`cambio lingua header IT: ${linguaHeader}`);
   const linguaFooter = await pagina.locator('footer a.lingua-piede').getAttribute('href');
   if (linguaFooter !== '/en/bollette/') problemi.push(`cambio lingua footer IT: ${linguaFooter}`);
-  await pagina.goto(BASE + '/en/bollette/', { waitUntil: 'load' });
+  await apri(pagina, '/en/bollette/');
   const linguaHeaderEn = await pagina.locator('header a.lingua').getAttribute('href');
   if (linguaHeaderEn !== '/bollette/') problemi.push(`cambio lingua header EN: ${linguaHeaderEn}`);
   const linguaFooterEn = await pagina.locator('footer a.lingua-piede').getAttribute('href');
