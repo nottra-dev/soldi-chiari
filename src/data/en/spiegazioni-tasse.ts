@@ -245,7 +245,7 @@ export const spiegazioniTasse: Record<string, Spiegazione> = {
       {
         titolo: 'Check the deadline',
         testo:
-          'The dates change every year. Mark it on your calendar and prepare the documents in advance.',
+          'The dates change every year. Mark it on your calendar and prepare the documents a month in advance.',
       },
     ],
     controlli: [

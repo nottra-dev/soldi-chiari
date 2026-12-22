@@ -251,16 +251,21 @@ export const tasse: Articolo[] = [
     slug: '730-precompilato',
     sezione: 'tasse',
     titolo: 'The pre-filled Form 730, step by step',
-    descrizione: 'How the pre-filled Form 730 (Italian tax return) works, how to accept or edit it, the deadlines and what to check before you send it. Guida pratica',
+    descrizione: 'Pre-filled Form 730 for 2027: how it works, what it contains, what you can edit and what to prepare while waiting for the official calendar.',
     sommario:
-      'The Agenzia delle Entrate (Italian tax agency) prepares the return with the data it already has. Your job is to check, not to copy.',
+      'Updated for 2027. The Agenzia delle Entrate (Italian tax agency) prepares the return with the data it already has. Your job is to check, not to copy. The 2027 calendar is not published yet.',
     minuti: 3,
-    verificato: 'December 10, 2026',
+    verificato: 'December 22, 2026',
     aCosaServe: [
       'It helps you understand where the data comes from and which parts you must enter yourself.',
       'It also helps you choose between accepting the form as it is and changing it.',
     ],
     passi: [
+      {
+        titolo: 'Check the 2027 calendar',
+        testo:
+          'As of December 22, 2026 the Agenzia delle Entrate (Italian tax agency) has not yet published the 2027 pre-filled calendar. September 30, 2026 was the deadline for 2026: for 2027 check the official page.',
+      },
       {
         titolo: 'Open the form and read the data already there',
         testo:
@@ -297,7 +302,7 @@ export const tasse: Articolo[] = [
       },
       {
         titolo: 'Looking for the deadline here',
-        testo: 'Deadlines change every year. Check the official Agenzia delle Entrate (Italian tax agency) calendar.',
+        testo: 'Deadlines change every year. As of December 22, 2026 the 2027 calendar is not published yet: check the Agenzia delle Entrate (Italian tax agency) website.',
       },
     ],
     controllo: [
@@ -329,6 +334,16 @@ export const tasse: Articolo[] = [
       },
     ],
     fonti: [
+      {
+        nome: 'Agenzia delle Entrate (Italian tax agency) — The pre-filled tax return (Italian)',
+        url: 'https://www.agenziaentrate.gov.it/portale/la-dichiarazione-precompilata-20261',
+        consultato,
+      },
+      {
+        nome: 'Agenzia delle Entrate — Pre-filled return info, help and calendar (Italian)',
+        url: 'https://www.agenziaentrate.gov.it/portale/info-assistenza-e-calendario2',
+        consultato,
+      },
       {
         nome: 'Agenzia delle Entrate (Italian tax agency) — Form 730 (Italian annual tax return)/2026, instructions',
         url: 'https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026',
