@@ -23,7 +23,7 @@ const { id = 'calc-aumento-stipendio' } = Astro.props;
     <div class="dettaglio" data-dettaglio></div>
   </div>
   <details class="nota-calcolo" style="margin-top:16px"><summary><strong>Come si calcola</strong></summary>
-    <p style="margin-top:8px">Contributi INPS = RAL × 9,19%. Imponibile IRPEF = RAL − contributi. IRPEF = scaglioni 2026 (23% fino a 28.000 €, 35% da 28.001 a 50.000 €, 43% oltre). Si sottrae una detrazione per lavoro dipendente di circa 1.955 €. Addizionali regionali e comunali stimati al 2,5% complessivo. Netto annuo = RAL − contributi − IRPEF − addizionali. Netto mensile = netto annuo / mensilità. Esempio: da 30.000 a 35.000 € di RAL, il netto annuo sale di circa 3.200 €, cioè circa 267 € al mese su 12 mensilità.</p>
+    <p style="margin-top:8px">Contributi INPS = RAL × 9,19%. Imponibile IRPEF = RAL − contributi. IRPEF = scaglioni 2026 (23% fino a 28.000 €, 33% da 28.001 a 50.000 €, 43% oltre). Si sottrae una detrazione per lavoro dipendente di circa 1.955 €. Addizionali regionali e comunali stimati al 2,5% complessivo. Netto annuo = RAL − contributi − IRPEF − addizionali. Netto mensile = netto annuo / mensilità. Esempio: da 30.000 a 35.000 € di RAL, il netto annuo sale di circa 3.200 €, cioè circa 267 € al mese su 12 mensilità.</p>
   </details>
 </section>
 <script>
@@ -42,7 +42,7 @@ const { id = 'calc-aumento-stipendio' } = Astro.props;
       imposta += s1 * 0.23;
       if (imponibile > 28000) {
         const s2 = Math.min(imponibile, 50000) - 28000;
-        imposta += s2 * 0.35;
+        imposta += s2 * 0.33;
       }
       if (imponibile > 50000) {
         imposta += (imponibile - 50000) * 0.43;

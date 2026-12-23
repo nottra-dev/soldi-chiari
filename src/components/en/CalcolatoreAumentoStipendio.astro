@@ -23,7 +23,7 @@ const { id = 'calc-aumento-stipendio' } = Astro.props;
     <div class="dettaglio" data-dettaglio></div>
   </div>
   <details class="nota-calcolo" style="margin-top:16px"><summary><strong>How to work it out</strong></summary>
-    <p style="margin-top:8px">INPS contributions = gross salary × 9.19%. IRPEF taxable base = gross salary − contributions. IRPEF = 2026 brackets (23% up to €28,000, 35% from €28,001 to €50,000, 43% above). A work-dependent tax credit of about €1,955 is subtracted. Regional and local surcharges estimated at 2.5% overall. Net yearly pay = gross salary − contributions − IRPEF − surcharges. Monthly net = net yearly / months paid. Example: from €30,000 to €35,000 gross, net yearly pay rises by about €3,200, that is about €267 a month on 12 months.</p>
+    <p style="margin-top:8px">INPS contributions = gross salary × 9.19%. IRPEF taxable base = gross salary − contributions. IRPEF = 2026 brackets (23% up to €28,000, 33% from €28,001 to €50,000, 43% above). A work-dependent tax credit of about €1,955 is subtracted. Regional and local surcharges estimated at 2.5% overall. Net yearly pay = gross salary − contributions − IRPEF − surcharges. Monthly net = net yearly / months paid. Example: from €30,000 to €35,000 gross, net yearly pay rises by about €3,200, that is about €267 a month on 12 months.</p>
   </details>
 </section>
 <script>
@@ -42,7 +42,7 @@ const { id = 'calc-aumento-stipendio' } = Astro.props;
       imposta += s1 * 0.23;
       if (imponibile > 28000) {
         const s2 = Math.min(imponibile, 50000) - 28000;
-        imposta += s2 * 0.35;
+        imposta += s2 * 0.33;
       }
       if (imponibile > 50000) {
         imposta += (imponibile - 50000) * 0.43;
