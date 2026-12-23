@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreMutuo from '../../../components/en/CalcolatoreMutuo.astro';
+import PrimaDiIniziare from '../../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../../components/CosaFareDopo.astro';
 import BlocchiChiave from '../../../components/BlocchiChiave.astro';
 import { pagineChiave } from '../../../data/en/pagine-chiave';
 
@@ -63,6 +65,7 @@ const faqLd = {
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="rata-mutuo" lang="en" style="margin-top:0;margin-bottom:var(--s7)" />
       <BlocchiChiave chiave={chiave} lang="en" parti={['inBreve']} />
 
       <section class="blocco" aria-labelledby="parole-semplici">
@@ -125,6 +128,8 @@ const faqLd = {
       <div class="blocco">
         <CalcolatoreMutuo />
       </div>
+
+      <CosaFareDopo slug="rata-mutuo" lang="en" />
 
       <BlocchiChiave chiave={chiave} lang="en" parti={['strumento', 'aChi', 'esempio', 'dati']} />
 

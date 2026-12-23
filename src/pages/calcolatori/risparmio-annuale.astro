@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CalcolatoreRisparmioAnnuale from '../../components/CalcolatoreRisparmioAnnuale.astro';
+import PrimaDiIniziare from '../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../components/CosaFareDopo.astro';
 
 const title = 'Risparmio annuale: quanto metti da parte | Soldi Chiari';
 const description = 'Calcola quanto metti da parte in 12 mesi da un importo settimanale o mensile, con interesse semplice opzionale. Il conto resta nel browser. Guida';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Calcolo locale</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="risparmio-annuale" lang="it" style="margin-top:0" />
       <div class="blocco"><CalcolatoreRisparmioAnnuale /></div>
+      <CosaFareDopo slug="risparmio-annuale" lang="it" />
       <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Fonti</h2><ul class="fonti" style="margin-top:16px"><li>Interesse semplice: capitale × tasso × anni / 100.<span class="consultato">Verificato il 20 dicembre 2026</span></li><li><a href="https://www.bancaditalia.it">Banca d'Italia</a> — tassi di interesse.</li></ul></section>
       <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Calcolatori correlati</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/calcolatori/spese-mensili/"><strong>Spese mensili</strong><span class="perche">Dove vanno i soldi ogni mese.</span></a></div><div class="link-utile"><a href="/calcolatori/conto-deposito/"><strong>Conto deposito</strong><span class="perche">Interessi netti sul risparmio.</span></a></div></div></section>
     </div>

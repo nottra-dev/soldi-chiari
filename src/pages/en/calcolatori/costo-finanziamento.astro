@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreCostoFinanziamento from '../../../components/en/CalcolatoreCostoFinanziamento.astro';
+import PrimaDiIniziare from '../../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../../components/CosaFareDopo.astro';
 
 const title = 'Real cost of a loan | Soldi Chiari';
 const description = 'Work out the payment, the total paid and the cost of a loan from the amount, APR and number of instalments. Stays in your browser. Guida pratica';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Local calculation</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="costo-finanziamento" lang="en" style="margin-top:0" />
       <div class="blocco"><CalcolatoreCostoFinanziamento /></div>
+      <CosaFareDopo slug="costo-finanziamento" lang="en" />
       <section class="blocco" data-glossario aria-labelledby="parole-difficili">
         <h2 id="parole-difficili">Hard words explained</h2>
         <p class="tenue" style="margin-top:8px">The acronym used by the calculator, explained for first-time readers.</p>

@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CalcolatoreStipendio from '../../components/CalcolatoreStipendio.astro';
+import PrimaDiIniziare from '../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../components/CosaFareDopo.astro';
 import DatiChiave from '../../components/DatiChiave.astro';
 import { calcolatoreDi, percorsoCalcolatore } from '../../data/calcolatori';
 import { pagineChiave } from '../../data/pagine-chiave';
@@ -62,6 +64,7 @@ const faqLd = {
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="stipendio-netto" lang="it" style="margin-top:0;margin-bottom:var(--s7)" />
       <section class="blocco" style="margin-top:0" aria-labelledby="in-breve">
         <h2 id="in-breve">In breve</h2>
         <div class="in-breve-box" style="margin-top:12px">
@@ -168,6 +171,8 @@ const faqLd = {
       <div class="blocco">
         <CalcolatoreStipendio />
       </div>
+
+      <CosaFareDopo slug="stipendio-netto" lang="it" />
 
       <section class="blocco" aria-labelledby="formula">
         <h2 id="formula">Come si calcola, anche senza JavaScript</h2>

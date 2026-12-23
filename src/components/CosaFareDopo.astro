@@ -1,0 +1,52 @@
+---
+import { blocchiCalcolatoriIt, blocchiCalcolatoriEn } from '../data/blocchi-calcolatori';
+
+interface Props {
+  slug: string;
+  lang?: 'it' | 'en';
+  style?: string;
+}
+
+const { slug, lang = 'it', style } = Astro.props;
+const blocco = lang === 'en' ? blocchiCalcolatoriEn[slug] : blocchiCalcolatoriIt[slug];
+const titolo = lang === 'en' ? 'What to do after the result' : 'Cosa fare dopo il risultato';
+const etichettaLink = lang === 'en' ? 'Guides and tools' : 'Guide e strumenti';
+const notaPredefinita =
+  lang === 'en'
+    ? 'Information, not advice: the result is an estimate and Soldi Chiari does not know your situation.'
+    : 'Informazione, non consulenza: il risultato è una stima e Soldi Chiari non conosce la tua situazione.';
+---
+
+{
+  blocco && (
+    <section class="blocco" style={style} aria-labelledby="cosa-fare-dopo">
+      <h2 id="cosa-fare-dopo">{titolo}</h2>
+      <div style="display:grid;gap:24px">
+        {blocco.dopo.casi.map((caso) => (
+          <div>
+            <h3 style="font-size:1.15rem">{caso.titolo}</h3>
+            <ul class="lista-frecce" style="margin-top:12px">
+              {caso.azioni.map((azione) => (
+                <li>{azione}</li>
+              ))}
+            </ul>
+            {caso.link.length > 0 && (
+              <p class="piccolo tenue" style="margin-top:12px">
+                <strong>{etichettaLink}:</strong>{' '}
+                {caso.link.map((link, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a href={link.href}>{link.testo}</a>
+                  </>
+                ))}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="avviso" style="margin-top:24px">
+        <p class="piccolo">{blocco.dopo.nota ?? notaPredefinita}</p>
+      </div>
+    </section>
+  )
+}

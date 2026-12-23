@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CalcolatoreIsee from '../../components/CalcolatoreIsee.astro';
+import PrimaDiIniziare from '../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../components/CosaFareDopo.astro';
 import BlocchiChiave from '../../components/BlocchiChiave.astro';
 import { pagineChiave } from '../../data/pagine-chiave';
 
@@ -81,7 +83,7 @@ const jsonLd = [
 
 <Base title={title} description={description} breadcrumb={breadcrumb} jsonLd={jsonLd}>
   <article>
-<header class="contenitore-stretto articolo-testata"> <nav aria-label="Percorso" class="briciole"> <ol> <li><a href="/">Home</a></li> <li><a href="/calcolatori/">Calcolatori</a></li> <li aria-current="page">ISEE</li> </ol> </nav> <p class="occhiello">Calcolatore</p> <h1 style="margin-top:12px">Quanto vale il tuo ISEE, più o meno</h1> <p class="sommario tenue" style="margin-top:16px">Inserisci quante persone siete, i redditi e i patrimoni: vedi il numero che userebbero le agevolazioni. È una stima, e ti diciamo dove può sbagliare.</p> <p class="meta-riga"> <span>Stima, non attestazione</span> <span>Verificato l’11 dicembre 2026</span> <span>Fonti ufficiali</span> </p> </header> <div class="contenitore-stretto" style="padding-block:40px"> <BlocchiChiave chiave={chiave} lang="it" parti={['inBreve']} /> <section class="blocco" aria-labelledby="parole-semplici"> <h2 id="parole-semplici">In parole semplici</h2> <div class="prosa" style="margin-top:16px"> <p>
+<header class="contenitore-stretto articolo-testata"> <nav aria-label="Percorso" class="briciole"> <ol> <li><a href="/">Home</a></li> <li><a href="/calcolatori/">Calcolatori</a></li> <li aria-current="page">ISEE</li> </ol> </nav> <p class="occhiello">Calcolatore</p> <h1 style="margin-top:12px">Quanto vale il tuo ISEE, più o meno</h1> <p class="sommario tenue" style="margin-top:16px">Inserisci quante persone siete, i redditi e i patrimoni: vedi il numero che userebbero le agevolazioni. È una stima, e ti diciamo dove può sbagliare.</p> <p class="meta-riga"> <span>Stima, non attestazione</span> <span>Verificato l’11 dicembre 2026</span> <span>Fonti ufficiali</span> </p> </header> <div class="contenitore-stretto" style="padding-block:40px"> <PrimaDiIniziare slug="isee" lang="it" style="margin-top:0;margin-bottom:var(--s7)" /> <BlocchiChiave chiave={chiave} lang="it" parti={['inBreve']} /> <section class="blocco" aria-labelledby="parole-semplici"> <h2 id="parole-semplici">In parole semplici</h2> <div class="prosa" style="margin-top:16px"> <p>
 Due famiglie con lo stesso reddito ma con un numero diverso di persone non hanno lo stesso ISEE. La famiglia
             più grande ottiene un numero più basso, perché lo stesso denaro deve bastare a più persone.
 </p> <p>
@@ -110,6 +112,7 @@ Le persone che vivono con te e quelle sposate, anche se vivono altrove. Non è s
 </dd> </div> <div> <dt style="font-weight:600">IMU</dt> <dd class="tenue" style="margin-top:4px;max-width:60ch">
 L’imposta municipale propria, che si paga sulle case di proprietà. Nell’ISEE conta il valore dell’immobile ai fini IMU.
 </dd> </div> </dl> </section> <div class="blocco"> <CalcolatoreIsee /> </div>
+      <CosaFareDopo slug="isee" lang="it" />
 
       <BlocchiChiave chiave={chiave} lang="it" parti={['strumento', 'aChi', 'esempio', 'dati']} /> <section class="blocco" aria-labelledby="come"> <h2 id="come">Come si calcola, anche senza JavaScript</h2> <div class="prosa" style="margin-top:16px"> <p>Il conto ha cinque passaggi. Puoi rifarlo con una calcolatrice.</p> <p> <strong>1.</strong> Somma i redditi. <strong>2.</strong> Togli le franchigie: il 20% del lavoro dipendente
             fino a 3.000 €, oppure il 20% della pensione fino a 1.000 €, più l’affitto dichiarato fino a 7.000 €.

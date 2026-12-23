@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CalcolatoreContoDeposito from '../../components/CalcolatoreContoDeposito.astro';
+import PrimaDiIniziare from '../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../components/CosaFareDopo.astro';
 
 const title = 'Interessi del conto deposito | Soldi Chiari';
 const description = 'Calcola gli interessi di un conto deposito: capitale, tasso lordo, durata, ritenuta 26% e bollo 0,20%. Vedi il netto finale. Il conto resta nel browser.';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Calcolo locale</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="conto-deposito" lang="it" style="margin-top:0" />
       <div class="blocco"><CalcolatoreContoDeposito /></div>
+      <CosaFareDopo slug="conto-deposito" lang="it" />
       <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Fonti</h2><ul class="fonti" style="margin-top:16px"><li><a href="https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef15">Agenzia delle Entrate — ritenuta del 26% sui redditi da capitale</a>.<span class="consultato">Verificato il 20 dicembre 2026</span></li><li>Imposta di bollo dello 0,20% annuo sulle consistenze (salvo esenzioni).</li></ul></section>
       <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Calcolatori correlati</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/calcolatori/risparmio-annuale/"><strong>Risparmio annuale</strong><span class="perche">Quanto metti da parte in 12 mesi.</span></a></div><div class="link-utile"><a href="/calcolatori/costo-finanziamento/"><strong>Costo di un finanziamento</strong><span class="perche">Rata e costo del credito.</span></a></div></div></section>
     </div>

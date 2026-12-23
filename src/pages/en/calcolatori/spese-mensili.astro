@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreSpeseMensili from '../../../components/en/CalcolatoreSpeseMensili.astro';
+import PrimaDiIniziare from '../../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../../components/CosaFareDopo.astro';
 
 const title = 'Monthly spending: where the money goes | Soldi Chiari';
 const description = 'Add up monthly spending by category, see percentages and compare with the 50/30/20 rule. The calculation stays in your browser. Passi pratic.';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Local calculation</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="spese-mensili" lang="en" style="margin-top:0" />
       <div class="blocco"><CalcolatoreSpeseMensili /></div>
+      <CosaFareDopo slug="spese-mensili" lang="en" />
       <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Sources</h2><ul class="fonti" style="margin-top:16px"><li>50/30/20 rule (Elizabeth Warren, "All Your Worth", 2005) — reference material.<span class="consultato">Verified December 20, 2026</span></li><li><a href="https://www.istat.it">ISTAT</a> — household spending.</li></ul></section>
       <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Related calculators</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/en/calcolatori/risparmio-annuale/"><strong>Yearly saving</strong><span class="perche">How much you set aside in 12 months.</span></a></div><div class="link-utile"><a href="/en/confronto-situazioni/"><strong>Compare situations</strong><span class="perche">Compare two household budgets.</span></a></div></div></section>
     </div>

@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CalcolatoreBolletta from '../../components/CalcolatoreBolletta.astro';
+import PrimaDiIniziare from '../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../components/CosaFareDopo.astro';
 
 const title = "Bolletta: costo da kWh e prezzo | Soldi Chiari";
 const description = "Calcola la spesa per l’energia da kWh consumati e prezzo al kWh, con IVA al 10% o al 22%. Il conto resta nel browser e non salva dati. Guida";
@@ -13,7 +15,7 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "WebApplication", "n
 <header class="contenitore-stretto articolo-testata"> <nav aria-label="Percorso" class="briciole"> <ol> <li><a href="/">Home</a></li> <li><a href="/calcolatori/">Calcolatori</a></li> <li aria-current="page">Bolletta</li> </ol> </nav> <p class="occhiello">Calcolatore</p> <h1 style="margin-top:12px">Quanto costa davvero l’energia che consumi</h1> <p class="sommario tenue" style="margin-top:16px">
 kWh e prezzo al kWh: vedi la spesa per la materia energia e l’IVA. Serve per capire il consumo, non per indovinare
         l’importo esatto della prossima bolletta.
-</p> <p class="meta-riga"> <span>Conto della sola energia</span> <span>Verificato l’11 dicembre 2026</span> <span>Fonti ufficiali</span> </p> </header> <div class="contenitore-stretto" style="padding-block:40px"> <section class="blocco" style="margin-top:0" aria-labelledby="due-righe"> <h2 id="due-righe">In due righe</h2> <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
+</p> <p class="meta-riga"> <span>Conto della sola energia</span> <span>Verificato l’11 dicembre 2026</span> <span>Fonti ufficiali</span> </p> </header> <div class="contenitore-stretto" style="padding-block:40px"> <PrimaDiIniziare slug="bolletta" lang="it" style="margin-top:0;margin-bottom:var(--s7)" /> <section class="blocco" style="margin-top:0" aria-labelledby="due-righe"> <h2 id="due-righe">In due righe</h2> <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
 La bolletta è kWh per prezzo, più l’IVA. Tutto il resto — trasporto, oneri, imposte — si aggiunge dopo.
 </p> </section> <section class="blocco" aria-labelledby="parole-semplici"> <h2 id="parole-semplici">In parole semplici</h2> <div class="prosa" style="margin-top:16px"> <p>Se consumi 250 kWh e paghi 0,15 € al kWh, la materia energia costa 37,50 €. Con l’IVA al 10% arrivi a 41,25 €.</p> <p>
 In bolletta però trovi anche il trasporto, gli oneri di sistema e le imposte. Per questo il totale vero è più
@@ -36,7 +38,8 @@ Una tariffa con due prezzi: uno di giorno, uno più basso la sera e nel fine set
 L’imposta sul valore aggiunto. In bolletta si applica al 10% per la casa e al 22% per gli altri usi.
 </dd> </div> <div> <dt style="font-weight:600">Smc</dt> <dd class="tenue" style="margin-top:4px;max-width:60ch">
 Lo standard metro cubo, l’unità di misura del gas usata nelle bollette.
-</dd> </div> </dl> </section> <div class="blocco"> <CalcolatoreBolletta /> </div> <section class="blocco" aria-labelledby="come"> <h2 id="come">Come si calcola, anche senza JavaScript</h2> <div class="prosa" style="margin-top:16px"> <p><strong>1.</strong> Moltiplica i kWh per il prezzo al kWh: hai la spesa per la materia energia.</p> <p><strong>2.</strong> Aggiungi l’IVA: 10% per la casa, 22% per gli altri usi.</p> <p>
+</dd> </div> </dl> </section> <div class="blocco"> <CalcolatoreBolletta /> </div>
+      <CosaFareDopo slug="bolletta" lang="it" /> <section class="blocco" aria-labelledby="come"> <h2 id="come">Come si calcola, anche senza JavaScript</h2> <div class="prosa" style="margin-top:16px"> <p><strong>1.</strong> Moltiplica i kWh per il prezzo al kWh: hai la spesa per la materia energia.</p> <p><strong>2.</strong> Aggiungi l’IVA: 10% per la casa, 22% per gli altri usi.</p> <p>
 Esempio: 250 kWh × 0,15 € = 37,50 €. IVA 10% = 3,75 €. Totale della sola energia: 41,25 €. Per avere il
             totale della bolletta devi aggiungere trasporto, oneri e imposte, che trovi nelle voci successive della
             fattura.

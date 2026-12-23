@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreAumentoStipendio from '../../../components/en/CalcolatoreAumentoStipendio.astro';
+import PrimaDiIniziare from '../../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../../components/CosaFareDopo.astro';
 
 const title = 'Salary increase simulator | Soldi Chiari';
 const description = 'Simulate a salary increase: current and new gross salary, monthly net on 12 or 14 months, yearly and monthly net difference. 2026 IRPEF and INPS.';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Estimate</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="aumento-stipendio" lang="en" style="margin-top:0" />
       <div class="blocco"><CalcolatoreAumentoStipendio /></div>
+      <CosaFareDopo slug="aumento-stipendio" lang="en" />
       <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Sources</h2><ul class="fonti" style="margin-top:16px">
         <li><a href="https://www.agenziaentrate.gov.it/portale/aliquote-e-calcolo-dell-irpef9">Agenzia delle Entrate (Italian tax agency) — 2026 IRPEF rates</a>.<span class="consultato">Verified December 20, 2026</span></li>
         <li>INPS (Italian social security) — contribution rates, IVS employee share 9.19%.</li>
