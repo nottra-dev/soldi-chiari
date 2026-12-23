@@ -5,6 +5,8 @@ import Checklist from '../../components/Checklist.astro';
 import CalcolatoreBolletta from '../../components/CalcolatoreBolletta.astro';
 import CalcolatoreIrpef from '../../components/CalcolatoreIrpef.astro';
 import CalcolatoreElettrodomestico from '../../components/CalcolatoreElettrodomestico.astro';
+import PrimaDiIniziare from '../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../components/CosaFareDopo.astro';
 import IndiceGuida from '../../components/IndiceGuida.astro';
 import SegnalazioneGuida from '../../components/SegnalazioneGuida.astro';
 import DatiChiave from '../../components/DatiChiave.astro';
@@ -255,16 +257,24 @@ const faqLd = faq?.length
         }
         {
           guida.widget === 'irpef' && (
-            <div class="blocco">
-              <CalcolatoreIrpef aggiornato={guida.verificato} />
-            </div>
+            <>
+              <PrimaDiIniziare slug="come-si-calcola-irpef" lang="it" />
+              <div class="blocco">
+                <CalcolatoreIrpef aggiornato={guida.verificato} />
+              </div>
+              <CosaFareDopo slug="come-si-calcola-irpef" lang="it" />
+            </>
           )
         }
         {
           guida.widget === 'elettrodomestico' && (
-            <div class="blocco">
-              <CalcolatoreElettrodomestico />
-            </div>
+            <>
+              <PrimaDiIniziare slug="consumi-elettrodomestici" lang="it" />
+              <div class="blocco">
+                <CalcolatoreElettrodomestico />
+              </div>
+              <CosaFareDopo slug="consumi-elettrodomestici" lang="it" />
+            </>
           )
         }
 

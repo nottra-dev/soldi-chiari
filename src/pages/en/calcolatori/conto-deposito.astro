@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreContoDeposito from '../../../components/en/CalcolatoreContoDeposito.astro';
+import PrimaDiIniziare from '../../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../../components/CosaFareDopo.astro';
 
 const title = 'Deposit account interest | Soldi Chiari';
 const description = 'Work out the interest on a deposit account: capital, gross rate, duration, 26% withholding tax and 0.20% stamp duty. See the final net amount. Stays in.';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Local calculation</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="conto-deposito" lang="en" style="margin-top:0" />
       <div class="blocco"><CalcolatoreContoDeposito /></div>
+      <CosaFareDopo slug="conto-deposito" lang="en" />
       <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Sources</h2><ul class="fonti" style="margin-top:16px"><li><a href="https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef15">Agenzia delle Entrate (Italian tax agency) — 26% withholding tax on capital income</a>.<span class="consultato">Verified December 20, 2026</span></li><li>Stamp duty of 0.20% per year on balances (subject to exemptions).</li></ul></section>
       <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Related calculators</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/en/calcolatori/risparmio-annuale/"><strong>Yearly saving</strong><span class="perche">How much you set aside in 12 months.</span></a></div><div class="link-utile"><a href="/en/calcolatori/costo-finanziamento/"><strong>Cost of a loan</strong><span class="perche">Payment and cost of credit.</span></a></div></div></section>
     </div>

@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreBolletta from '../../../components/en/CalcolatoreBolletta.astro';
+import PrimaDiIniziare from '../../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../../components/CosaFareDopo.astro';
 
 const title = 'Electricity bill: cost per kWh and VAT | Soldi Chiari';
 const description =
@@ -89,6 +91,7 @@ const jsonLd = [
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="bolletta" lang="en" style="margin-top:0;margin-bottom:var(--s7)" />
       <section class="blocco" style="margin-top:0" aria-labelledby="due-righe">
         <h2 id="due-righe">In two lines</h2>
         <p class="prosa" style="margin-top:12px;font-size:1.15rem;max-width:52ch">
@@ -164,6 +167,8 @@ const jsonLd = [
       <div class="blocco">
         <CalcolatoreBolletta />
       </div>
+
+      <CosaFareDopo slug="bolletta" lang="en" />
 
       <section class="blocco" aria-labelledby="come">
         <h2 id="come">How to work it out, even without JavaScript</h2>

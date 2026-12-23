@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CalcolatoreSpeseMensili from '../../components/CalcolatoreSpeseMensili.astro';
+import PrimaDiIniziare from '../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../components/CosaFareDopo.astro';
 
 const title = 'Spese mensili: dove vanno i soldi | Soldi Chiari';
 const description = 'Calcola il totale delle spese mensili per categoria, le percentuali e il confronto con la regola 50/30/20. Il conto resta nel browser. Guida';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Calcolo locale</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="spese-mensili" lang="it" style="margin-top:0" />
       <div class="blocco"><CalcolatoreSpeseMensili /></div>
+      <CosaFareDopo slug="spese-mensili" lang="it" />
       <section class="blocco" aria-labelledby="fonti">
         <h2 id="fonti">Fonti</h2>
         <ul class="fonti" style="margin-top:16px">

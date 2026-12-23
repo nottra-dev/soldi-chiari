@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreRisparmioAnnuale from '../../../components/en/CalcolatoreRisparmioAnnuale.astro';
+import PrimaDiIniziare from '../../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../../components/CosaFareDopo.astro';
 
 const title = 'Yearly saving: how much you set aside | Soldi Chiari';
 const description = 'Work out how much you set aside in 12 months from a weekly or monthly amount, with optional simple interest. The calculation stays in your browser.';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Local calculation</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="risparmio-annuale" lang="en" style="margin-top:0" />
       <div class="blocco"><CalcolatoreRisparmioAnnuale /></div>
+      <CosaFareDopo slug="risparmio-annuale" lang="en" />
       <section class="blocco" aria-labelledby="fonti"><h2 id="fonti">Sources</h2><ul class="fonti" style="margin-top:16px"><li>Simple interest: capital × rate × years / 100.<span class="consultato">Verified December 20, 2026</span></li><li><a href="https://www.bancaditalia.it">Bank of Italy</a> — interest rates.</li></ul></section>
       <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Related calculators</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/en/calcolatori/spese-mensili/"><strong>Monthly spending</strong><span class="perche">Where the money goes each month.</span></a></div><div class="link-utile"><a href="/en/calcolatori/conto-deposito/"><strong>Deposit account</strong><span class="perche">Net interest on savings.</span></a></div></div></section>
     </div>

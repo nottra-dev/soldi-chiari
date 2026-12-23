@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CalcolatoreCostoFinanziamento from '../../components/CalcolatoreCostoFinanziamento.astro';
+import PrimaDiIniziare from '../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../components/CosaFareDopo.astro';
 
 const title = 'Costo reale di un finanziamento | Soldi Chiari';
 const description = 'Calcola la rata, il totale pagato e il costo di un finanziamento da importo, TAEG e numero di rate. Il conto resta nel browser. Passi pratic.';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Calcolo locale</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="costo-finanziamento" lang="it" style="margin-top:0" />
       <div class="blocco"><CalcolatoreCostoFinanziamento /></div>
+      <CosaFareDopo slug="costo-finanziamento" lang="it" />
       <section class="blocco" data-glossario aria-labelledby="parole-difficili">
         <h2 id="parole-difficili">Le parole difficili</h2>
         <p class="tenue" style="margin-top:8px">La sigla del calcolatore, spiegata come a chi non l’ha mai sentita.</p>

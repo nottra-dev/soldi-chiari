@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreConfrontoOfferte from '../../../components/en/CalcolatoreConfrontoOfferte.astro';
+import PrimaDiIniziare from '../../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../../components/CosaFareDopo.astro';
 
 const title = 'Compare electricity and gas offers | Soldi Chiari';
 const description = 'Compare two electricity and gas offers: prices, fixed charge and yearly consumption. See the cheaper one and the yearly difference. Stays in your browser.';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Estimate</span><span>Verified December 20, 2026</span><span>Official sources</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="confronto-offerte" lang="en" style="margin-top:0" />
       <div class="blocco"><CalcolatoreConfrontoOfferte /></div>
+      <CosaFareDopo slug="confronto-offerte" lang="en" />
       <section class="blocco" aria-labelledby="avviso"><h2 id="avviso">Notice</h2><p class="prosa" style="margin-top:12px">The comparison does not include system charges, taxes and excise duties, nor the TV licence (canone RAI). For an official comparison use the <a href="https://www.arera.it">ARERA (Italian energy regulator) Offers Portal</a> with your yearly consumption.</p></section>
       <section class="blocco" aria-labelledby="link-titolo"><h2 id="link-titolo">Related calculators</h2><div class="link-utili" style="margin-top:16px"><div class="link-utile"><a href="/en/calcolatori/bolletta/"><strong>Electricity bill cost</strong><span class="perche">kWh and price.</span></a></div><div class="link-utile"><a href="/en/calcolatori/bioraria-monoraria/"><strong>Two-rate or single-rate</strong><span class="perche">Which plan costs less.</span></a></div></div></section>
     </div>

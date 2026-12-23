@@ -1,0 +1,30 @@
+---
+import { blocchiCalcolatoriIt, blocchiCalcolatoriEn } from '../data/blocchi-calcolatori';
+
+interface Props {
+  slug: string;
+  lang?: 'it' | 'en';
+  style?: string;
+}
+
+const { slug, lang = 'it', style } = Astro.props;
+const blocco = lang === 'en' ? blocchiCalcolatoriEn[slug] : blocchiCalcolatoriIt[slug];
+const titolo = lang === 'en' ? 'Before you start' : 'Prima di iniziare';
+const etichettaTempo = lang === 'en' ? 'Time needed' : 'Tempo necessario';
+---
+
+{
+  blocco && (
+    <section class="blocco" style={style} aria-labelledby="prima-di-iniziare">
+      <h2 id="prima-di-iniziare">{titolo}</h2>
+      <div class="riquadro">
+        {blocco.prima.righe.map((riga) => (
+          <p>{riga}</p>
+        ))}
+        <p class="piccolo tenue" style="margin-top:12px">
+          <strong>{etichettaTempo}:</strong> {blocco.prima.tempo}
+        </p>
+      </div>
+    </section>
+  )
+}

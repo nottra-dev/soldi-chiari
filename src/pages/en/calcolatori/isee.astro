@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CalcolatoreIsee from '../../../components/en/CalcolatoreIsee.astro';
+import PrimaDiIniziare from '../../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../../components/CosaFareDopo.astro';
 import BlocchiChiave from '../../../components/BlocchiChiave.astro';
 import { pagineChiave } from '../../../data/en/pagine-chiave';
 
@@ -109,6 +111,7 @@ const jsonLd = [
     </header>
 
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="isee" lang="en" style="margin-top:0;margin-bottom:var(--s7)" />
       <BlocchiChiave chiave={chiave} lang="en" parti={['inBreve']} />
 
       <section class="blocco" aria-labelledby="parole-semplici">
@@ -190,6 +193,8 @@ const jsonLd = [
       <div class="blocco">
         <CalcolatoreIsee />
       </div>
+
+      <CosaFareDopo slug="isee" lang="en" />
 
       <BlocchiChiave chiave={chiave} lang="en" parti={['strumento', 'aChi', 'esempio', 'dati']} />
 

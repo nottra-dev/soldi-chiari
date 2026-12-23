@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CalcolatoreAumentoStipendio from '../../components/CalcolatoreAumentoStipendio.astro';
+import PrimaDiIniziare from '../../components/PrimaDiIniziare.astro';
+import CosaFareDopo from '../../components/CosaFareDopo.astro';
 
 const title = 'Simulatore aumento dello stipendio | Soldi Chiari';
 const description = 'Simula un aumento di stipendio: RAL attuale e nuova RAL, netto mensile su 12 o 14 mensilità, differenza netta annua e mensile. IRPEF 2026 e INPS.';
@@ -17,7 +19,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', n
       <p class="meta-riga"><span>Stima</span><span>Verificato il 20 dicembre 2026</span><span>Fonti ufficiali</span></p>
     </header>
     <div class="contenitore-stretto" style="padding-block:40px">
+      <PrimaDiIniziare slug="aumento-stipendio" lang="it" style="margin-top:0" />
       <div class="blocco"><CalcolatoreAumentoStipendio /></div>
+      <CosaFareDopo slug="aumento-stipendio" lang="it" />
       <section class="blocco" data-glossario aria-labelledby="parole-difficili">
         <h2 id="parole-difficili">Le parole difficili</h2>
         <p class="tenue" style="margin-top:8px">La sigla del calcolatore, spiegata come a chi non l’ha mai sentita.</p>
