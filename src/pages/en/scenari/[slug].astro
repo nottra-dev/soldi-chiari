@@ -1,0 +1,166 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { scenari } from '../../../data/en/scenari';
+
+export function getStaticPaths() {
+  return scenari.map((scenario) => ({ params: { slug: scenario.slug }, props: { scenario } }));
+}
+
+const { scenario: s } = Astro.props;
+const percorso = `/en/scenari/${s.slug}/`;
+
+const articoloLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: s.h1,
+  description: s.description,
+  inLanguage: 'en',
+  datePublished: '2026-12-23',
+  dateModified: '2026-12-23',
+  author: { '@type': 'Organization', name: 'NOTTRA' },
+  publisher: { '@type': 'Organization', name: 'Soldi Chiari' },
+  mainEntityOfPage: `https://soldi-chiari.pages.dev${percorso}`,
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: s.faq.map((voce) => ({
+    '@type': 'Question',
+    name: voce.domanda,
+    acceptedAnswer: { '@type': 'Answer', text: voce.risposta },
+  })),
+};
+---
+
+<Base
+  title={s.title}
+  description={s.description}
+  ogType="article"
+  breadcrumb={[
+    { nome: 'Calculators', path: '/en/calcolatori/' },
+    { nome: s.h1, path: percorso },
+  ]}
+  jsonLd={[articoloLd, faqLd]}
+>
+  <article>
+    <header class="contenitore-stretto articolo-testata">
+      <nav aria-label="Breadcrumb" class="briciole">
+        <ol>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/calcolatori/">Calculators</a></li>
+          <li aria-current="page">{s.h1}</li>
+        </ol>
+      </nav>
+      <p class="occhiello">Pre-calculated scenario</p>
+      <h1 style="margin-top:12px">{s.h1}</h1>
+      <p class="meta-riga">
+        <span>Calculated on December 23, 2026</span>
+        <span>Result ready to use</span>
+        <span>Official sources</span>
+      </p>
+    </header>
+
+    <div class="contenitore-stretto" style="padding-block:40px">
+      <section class="blocco" style="margin-top:0" aria-labelledby="in-breve">
+        <h2 id="in-breve">At a glance</h2>
+        <div class="in-breve-box" style="margin-top:12px">
+          <p class="in-breve-lead">{s.inBreve.lead}</p>
+          <ul class="lista-punti">
+            {s.inBreve.punti.map((punto) => <li>{punto}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="risultato">
+        <h2 id="risultato">The result, step by step</h2>
+        <div class="tabella-scorrimento" role="region" aria-labelledby="tabella-titolo" tabindex="0" style="margin-top:16px">
+          <table>
+            <caption id="tabella-titolo">{s.tabellaTitolo}</caption>
+            <thead>
+              <tr>
+                {s.colonne.map((colonna) => <th scope="col">{colonna}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {s.righe.map((riga) => (
+                <tr>
+                  <th scope="row">{riga.voce}</th>
+                  <td>{riga.calcolo}</td>
+                  <td class="num">{riga.valore}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="nota-calcolo">{s.nota}</p>
+      </section>
+
+      <section class="blocco" aria-labelledby="come">
+        <h2 id="come">How we calculated it</h2>
+        <div class="prosa" style="margin-top:16px">
+          {s.come.map((paragrafo) => <p>{paragrafo}</p>)}
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="calcolatore">
+        <h2 id="calcolatore">Redo the calculation with your numbers</h2>
+        <p class="prosa" style="margin-top:12px">
+          Open the site calculator. The values from this scenario are already filled in. You can change them and see the new result straight away.
+        </p>
+        <p style="margin-top:16px">
+          <a class="bottone-primario" href={s.hrefCalcolatore}>Open the calculator <span aria-hidden="true">→</span></a>
+        </p>
+      </section>
+
+      <section class="blocco" aria-labelledby="faq">
+        <h2 id="faq">Frequently asked questions</h2>
+        <div style="margin-top:20px;display:grid;gap:20px">
+          {s.faq.map((voce) => (
+            <div>
+              <h3 style="font-size:1.15rem">{voce.domanda}</h3>
+              <p class="tenue" style="margin-top:6px">{voce.risposta}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="link-titolo">
+        <h2 id="link-titolo">Related guides and scenarios</h2>
+        <div class="link-utili" style="margin-top:16px">
+          {s.link.map((link) => (
+            <div class="link-utile">
+              <a href={link.href}>
+                <strong>{link.testo}</strong>
+                <span class="perche">{link.perche}</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="fonti">
+        <h2 id="fonti">Sources</h2>
+        <ul class="fonti" style="margin-top:16px">
+          {s.fonti.map((fonte) => (
+            <li>
+              <a href={fonte.url} rel="noopener">{fonte.nome}</a>
+              <span class="consultato">Checked on December 23, 2026</span>
+            </li>
+          ))}
+        </ul>
+        <div class="avviso" style="margin-top:24px">
+          <p class="piccolo">
+            Information, not advice: the result is an estimate with the values shown. Soldi Chiari does not know your personal situation.
+          </p>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="ecosistema">
+        <p class="piccolo tenue">
+          Soldi Chiari is part of the NOTTRA ecosystem (the project brand) · <a href="mailto:contact@nottra.is-a.dev">contact@nottra.is-a.dev</a>
+        </p>
+      </section>
+    </div>
+  </article>
+</Base>
