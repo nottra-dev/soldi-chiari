@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { elencoCalcolatori } from '../../data/calcolatori';
 import { elencoCalcolatoriExtra } from '../../data/calcolatori-extra';
+import { scenari } from '../../data/scenari';
 
 const elenco = [...elencoCalcolatori, ...elencoCalcolatoriExtra];
 const grandi = elenco.filter((c) => c.grande);
@@ -84,6 +85,28 @@ const piccoli = elenco.filter((c) => !c.grande);
               <span class="perche">Due stipendi, due bollette, due affitti o due abbonamenti: tabella affiancata e differenze.</span>
             </a>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contenitore sezione" aria-labelledby="scenari-titolo" style="padding-block:32px 64px">
+    <div class="sezione-riga">
+      <div>
+        <h2 id="scenari-titolo" style="font-size:1.6rem">Scenari precalcolati</h2>
+        <p class="piccolo tenue" style="margin-top:8px;max-width:30ch">
+          Risultati già pronti con numeri e formule. Apri lo scenario e poi rifai il conto con i tuoi dati.
+        </p>
+      </div>
+      <div>
+        <div class="link-utili">
+          {scenari.map((scenario) => (
+            <div class="link-utile">
+              <a href={`/scenari/${scenario.slug}/`}>
+                <strong>{scenario.h1}</strong>
+                <span class="perche">Scenario precalcolato con tabella e fonti</span>
+              </a>
+            </div>
+          ))}
         </div>
       </div>
     </div>

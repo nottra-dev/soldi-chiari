@@ -143,7 +143,9 @@ for (const pagina of pagine) {
       continue;
     }
 
-    const [percorso, ancora] = href.split('#');
+    const hrefPulito = href.replace(/&#38;|&amp;/g, '&');
+    const [percorsoConQuery, ancora] = hrefPulito.split('#');
+    const percorso = percorsoConQuery.split('?')[0];
     let fileDestinazione;
     if (percorso === '/') fileDestinazione = path.join(DIST, 'index.html');
     else if (percorso.startsWith('/')) {

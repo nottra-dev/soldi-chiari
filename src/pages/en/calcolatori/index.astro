@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import { elencoCalcolatori } from '../../../data/en/calcolatori';
 import { elencoCalcolatoriExtra } from '../../../data/en/calcolatori-extra';
+import { scenari } from '../../../data/en/scenari';
 
 const elenco = [...elencoCalcolatori, ...elencoCalcolatoriExtra];
 const grandi = elenco.filter((c) => c.grande);
@@ -84,6 +85,28 @@ const piccoli = elenco.filter((c) => !c.grande);
               <span class="perche">Two salaries, two bills, two rents or two subscriptions: side-by-side table and differences.</span>
             </a>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contenitore sezione" aria-labelledby="scenari-titolo" style="padding-block:32px 64px">
+    <div class="sezione-riga">
+      <div>
+        <h2 id="scenari-titolo" style="font-size:1.6rem">Pre-calculated scenarios</h2>
+        <p class="piccolo tenue" style="margin-top:8px;max-width:30ch">
+          Ready results with numbers and formulas. Open a scenario, then redo the calculation with your data.
+        </p>
+      </div>
+      <div>
+        <div class="link-utili">
+          {scenari.map((scenario) => (
+            <div class="link-utile">
+              <a href={`/en/scenari/${scenario.slug}/`}>
+                <strong>{scenario.h1}</strong>
+                <span class="perche">Pre-calculated scenario with table and sources</span>
+              </a>
+            </div>
+          ))}
         </div>
       </div>
     </div>
