@@ -16,7 +16,8 @@
     "test:assistente": "node scripts/test-assistente.mjs",
     "og": "node scripts/og-images.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "fonti": "node scripts/date-fonti.mjs"
+    "fonti": "node scripts/date-fonti.mjs",
+    "test:scenari": "node scripts/scenari-check.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",
