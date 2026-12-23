@@ -459,6 +459,39 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
     </script>
     <script is:inline>
       (function () {
+        function applicaParametri() {
+          var parametri = new URLSearchParams(window.location.search);
+          if (!parametri.toString()) return;
+          var sezioni = document.querySelectorAll('.calcolatore');
+          parametri.forEach(function (valore, nome) {
+            if (!/^[a-zA-Z0-9_-]+$/.test(nome) || nome.indexOf('scn-') === 0) return;
+            sezioni.forEach(function (sezione) {
+              var campi = sezione.querySelectorAll('input[name="' + nome + '"], select[name="' + nome + '"]');
+              campi.forEach(function (campo) {
+                if (campo.type === 'checkbox') {
+                  campo.checked = valore === '1' || valore === 'true' || valore === 'si';
+                } else if (campo.type === 'radio') {
+                  if (campo.value !== valore) return;
+                  campo.checked = true;
+                } else if (campo.tagName === 'SELECT') {
+                  var esiste = Array.prototype.some.call(campo.options, function (o) { return o.value === valore; });
+                  if (!esiste) return;
+                  campo.value = valore;
+                } else {
+                  campo.value = valore;
+                }
+                campo.dispatchEvent(new Event('input', { bubbles: true }));
+                campo.dispatchEvent(new Event('change', { bubbles: true }));
+              });
+            });
+          });
+        }
+        if (document.readyState === 'complete') applicaParametri();
+        else window.addEventListener('load', applicaParametri);
+      })();
+    </script>
+    <script is:inline>
+      (function () {
         var isEn = document.documentElement.lang === 'en';
         var txtClear = isEn ? 'Clear saved data' : 'Cancella dati salvati';
         var txtPrint = isEn ? 'Save as PDF' : 'Salva in PDF';
@@ -477,6 +510,7 @@ const dati = [sitoLd, bricioleLd, ...jsonLd];
           }
           function restore() {
             if (!store) return;
+            if (window.location.search) return;
             try {
               var raw = store.getItem(storageKey);
               if (!raw) return;
